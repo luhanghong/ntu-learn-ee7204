@@ -7,12 +7,12 @@ Scope: lecture numbers 1 to 6 (Chapters 1 to 5), which matches the Quiz 1 syllab
 | Page | Status |
 | --- | --- |
 | `index.html` | ready |
-| `chapter-01-introduction-to-dynamical-systems.html` | ready (style sample, pending review) |
-| `chapter-02-basics-of-linear-algebra.html` | planned |
-| `chapter-03-solution-of-state-space-equations.html` | planned |
-| `chapter-04-stability.html` | planned |
-| `chapter-05-controllability-and-observability.html` | planned |
-| `mock-quiz-1.html` | planned (two short questions, 30 minutes, timed) |
+| `chapter-01-introduction-to-dynamical-systems.html` | ready (approved style template) |
+| `chapter-02-basics-of-linear-algebra.html` | ready |
+| `chapter-03-solution-of-state-space-equations.html` | ready |
+| `chapter-04-stability.html` | ready |
+| `chapter-05-controllability-and-observability.html` | ready |
+| `mock-quiz-1.html` | ready (three self-made papers, two short questions each, 30 minute timer) |
 
 ## Structure
 
