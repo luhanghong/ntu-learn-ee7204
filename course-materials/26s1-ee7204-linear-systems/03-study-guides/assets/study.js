@@ -1,0 +1,308 @@
+/* Shared behavior for the EE7204 study guides.
+   Page contract:
+     <body data-page="ch01">        storage namespace for this page
+     <aside class="side"> ... <nav id="toc"></nav> ... </aside>
+     <main> with <h2 id="..."> sections, .worked, .quiz and .fill blocks
+   Expects KaTeX and its auto-render extension to be loaded first. */
+(function () {
+  "use strict";
+
+  var STORE_PREFIX = "ee7204-study:";
+  var NUM_TOLERANCE = 1e-3;
+
+  // Matrix color code shared by every page (keep in sync with study.css).
+  var MACROS = {
+    "\\cA": "\\textcolor{##c8324b}{#1}",
+    "\\cB": "\\textcolor{##c9711a}{#1}",
+    "\\cC": "\\textcolor{##1f8a70}{#1}",
+    "\\cD": "\\textcolor{##6b4fbb}{#1}",
+    "\\cX": "\\textcolor{##1d5fd0}{#1}",
+    "\\bm": "\\begin{bmatrix}#1\\end{bmatrix}"
+  };
+
+  var page = document.body.getAttribute("data-page") || location.pathname;
+
+  function load(key, fallback) {
+    try {
+      var raw = localStorage.getItem(STORE_PREFIX + key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function save(key, value) {
+    try {
+      localStorage.setItem(STORE_PREFIX + key, JSON.stringify(value));
+    } catch (e) { /* storage is a convenience only */ }
+  }
+
+  /* ---------- math ---------- */
+
+  function renderMath(root) {
+    if (!window.renderMathInElement) { return; }
+    window.renderMathInElement(root, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      macros: MACROS,
+      throwOnError: false
+    });
+  }
+
+  function renderTex(tex, el, display) {
+    if (!window.katex) { el.textContent = tex; return; }
+    window.katex.render(tex, el, { displayMode: !!display, macros: MACROS, throwOnError: false });
+  }
+
+  /* ---------- sidebar: table of contents and scroll spy ---------- */
+
+  function buildToc() {
+    var nav = document.getElementById("toc");
+    if (!nav) { return; }
+    var list = document.createElement("ol");
+    var links = {};
+    document.querySelectorAll("main h2[id]").forEach(function (h) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.getAttribute("data-toc") || h.textContent;
+      li.appendChild(a);
+      list.appendChild(li);
+      links[h.id] = a;
+    });
+    nav.appendChild(list);
+
+    if (!("IntersectionObserver" in window)) { return; }
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) { return; }
+        Object.keys(links).forEach(function (id) { links[id].classList.remove("on"); });
+        links[en.target.id].classList.add("on");
+      });
+    }, { rootMargin: "0px 0px -75% 0px" });
+    document.querySelectorAll("main h2[id]").forEach(function (h) { spy.observe(h); });
+  }
+
+  /* ---------- Chinese gloss toggle ---------- */
+
+  function initZhToggle() {
+    var btn = document.getElementById("zh-toggle");
+    if (!btn) { return; }
+    function apply(hidden) {
+      document.body.classList.toggle("no-zh", hidden);
+      btn.textContent = hidden ? "Show Chinese notes" : "Hide Chinese notes";
+    }
+    apply(load("no-zh", false));
+    btn.addEventListener("click", function () {
+      var hidden = !document.body.classList.contains("no-zh");
+      save("no-zh", hidden);
+      apply(hidden);
+    });
+  }
+
+  /* ---------- worked examples: reveal one step at a time ---------- */
+
+  function initWorked(box) {
+    var steps = Array.prototype.slice.call(box.querySelectorAll(":scope > .step"));
+    if (!steps.length) { return; }
+    steps.forEach(function (s, i) {
+      var h = s.querySelector("h5");
+      if (h) {
+        var n = document.createElement("span");
+        n.className = "n";
+        n.textContent = String(i + 1);
+        h.insertBefore(n, h.firstChild);
+      }
+    });
+
+    var ctrl = document.createElement("div");
+    ctrl.className = "ctrl";
+    var next = document.createElement("button");
+    next.className = "btn pri";
+    var all = document.createElement("button");
+    all.className = "btn";
+    all.textContent = "Show all";
+    var reset = document.createElement("button");
+    reset.className = "btn";
+    reset.textContent = "Hide";
+    var prog = document.createElement("span");
+    prog.className = "prog";
+    ctrl.appendChild(next);
+    ctrl.appendChild(all);
+    ctrl.appendChild(reset);
+    ctrl.appendChild(prog);
+    box.appendChild(ctrl);
+
+    var shown = 0;
+    function update() {
+      steps.forEach(function (s, i) { s.classList.toggle("shown", i < shown); });
+      next.textContent = shown === 0 ? "Try first, then show step 1" : "Next step";
+      next.disabled = shown >= steps.length;
+      all.disabled = shown >= steps.length;
+      reset.disabled = shown === 0;
+      prog.textContent = shown + " / " + steps.length + " steps";
+    }
+    next.addEventListener("click", function () { shown = Math.min(shown + 1, steps.length); update(); });
+    all.addEventListener("click", function () { shown = steps.length; update(); });
+    reset.addEventListener("click", function () { shown = 0; update(); });
+    update();
+  }
+
+  /* ---------- scoring ---------- */
+
+  var results = load(page + ":results", {});
+
+  function record(qid, correct) {
+    if (!qid || Object.prototype.hasOwnProperty.call(results, qid)) { return; }
+    results[qid] = !!correct;
+    save(page + ":results", results);
+    updateScore();
+  }
+
+  function updateScore() {
+    var total = document.querySelectorAll(".quiz[data-qid], .fill[data-qid]").length;
+    var done = Object.keys(results).length;
+    var right = Object.keys(results).filter(function (k) { return results[k]; }).length;
+    var el = document.getElementById("score");
+    if (el) {
+      el.innerHTML = "<b>" + right + "</b> correct on first try, " + done + " of " + total + " answered";
+    }
+    var bar = document.getElementById("score-bar");
+    if (bar) { bar.style.width = (total ? (100 * done / total) : 0) + "%"; }
+  }
+
+  function initReset() {
+    var btn = document.getElementById("reset-score");
+    if (!btn) { return; }
+    btn.addEventListener("click", function () {
+      save(page + ":results", {});
+      location.reload();
+    });
+  }
+
+  /* ---------- multiple choice ---------- */
+
+  function initQuiz(box) {
+    var qid = box.getAttribute("data-qid");
+    var opts = Array.prototype.slice.call(box.querySelectorAll(".opts li"));
+
+    function finish(picked) {
+      box.classList.add("done");
+      opts.forEach(function (li) {
+        li.removeAttribute("tabindex");
+        if (li.hasAttribute("data-ok")) { li.classList.add("is-ok"); }
+      });
+      if (picked && !picked.hasAttribute("data-ok")) { picked.classList.add("is-bad"); }
+    }
+
+    opts.forEach(function (li) {
+      li.setAttribute("tabindex", "0");
+      li.setAttribute("role", "button");
+      function choose() {
+        if (box.classList.contains("done")) { return; }
+        var correct = li.hasAttribute("data-ok");
+        box.classList.add(correct ? "right" : "wrong");
+        finish(li);
+        record(qid, correct);
+      }
+      li.addEventListener("click", choose);
+      li.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); choose(); }
+      });
+    });
+
+    if (Object.prototype.hasOwnProperty.call(results, qid)) {
+      box.classList.add(results[qid] ? "right" : "wrong");
+      finish(null);
+    }
+  }
+
+  /* ---------- fill in the blank (numeric) ---------- */
+
+  function parseNumber(text) {
+    var t = String(text).trim().replace(/−/g, "-");
+    if (t === "") { return NaN; }
+    var frac = t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
+    if (frac) { return parseFloat(frac[1]) / parseFloat(frac[2]); }
+    return Number(t);
+  }
+
+  function initFill(box) {
+    var qid = box.getAttribute("data-qid");
+    var inputs = Array.prototype.slice.call(box.querySelectorAll("input[data-ans]"));
+
+    var ctrl = document.createElement("div");
+    ctrl.className = "ctrl";
+    var check = document.createElement("button");
+    check.className = "btn pri";
+    check.textContent = "Check";
+    var reveal = document.createElement("button");
+    reveal.className = "btn";
+    reveal.textContent = "Show answer";
+    var msg = document.createElement("span");
+    msg.className = "msg";
+    ctrl.appendChild(check);
+    ctrl.appendChild(reveal);
+    ctrl.appendChild(msg);
+    var why = box.querySelector(".why");
+    box.insertBefore(ctrl, why);
+
+    function grade() {
+      var wrong = 0;
+      inputs.forEach(function (inp) {
+        var ok = Math.abs(parseNumber(inp.value) - parseNumber(inp.getAttribute("data-ans"))) <= NUM_TOLERANCE;
+        inp.classList.toggle("ok", ok);
+        inp.classList.toggle("bad", !ok);
+        if (!ok) { wrong += 1; }
+      });
+      return wrong;
+    }
+
+    check.addEventListener("click", function () {
+      var wrong = grade();
+      record(qid, wrong === 0);
+      box.classList.remove("right", "wrong");
+      box.classList.add(wrong === 0 ? "right" : "wrong");
+      if (wrong === 0) {
+        msg.textContent = "All correct.";
+        box.classList.add("revealed");
+      } else {
+        msg.textContent = wrong + " entr" + (wrong === 1 ? "y" : "ies") + " to fix. Try again or show the answer.";
+      }
+    });
+
+    reveal.addEventListener("click", function () {
+      record(qid, false);
+      inputs.forEach(function (inp) {
+        inp.value = inp.getAttribute("data-ans");
+        inp.classList.remove("bad");
+        inp.classList.add("ok");
+      });
+      box.classList.add("revealed");
+      msg.textContent = "";
+    });
+
+    inputs.forEach(function (inp) {
+      inp.setAttribute("inputmode", "text");
+      inp.setAttribute("autocomplete", "off");
+      inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { check.click(); } });
+    });
+  }
+
+  /* ---------- boot ---------- */
+
+  document.addEventListener("DOMContentLoaded", function () {
+    renderMath(document.body);
+    buildToc();
+    initZhToggle();
+    initReset();
+    document.querySelectorAll(".worked").forEach(initWorked);
+    document.querySelectorAll(".quiz").forEach(initQuiz);
+    document.querySelectorAll(".fill").forEach(initFill);
+    updateScore();
+  });
+
+  window.Study = { renderTex: renderTex, renderMath: renderMath };
+}());

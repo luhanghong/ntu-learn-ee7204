@@ -26,6 +26,10 @@ Chapter numbers follow the course overview slide dated August 2026. Several deck
 | 3 | Reading materials: modeling | PDF + MD transcription | `../02-reading-materials/03-system-modelling/` |
 | 4 | Reading materials: simple notes on linear algebra | PDF + MD transcription | `../02-reading-materials/04-linear-algebra/` |
 
+## Study guides
+
+Interactive HTML speed guides live in `../03-study-guides/` (scope: lecture numbers 1 to 6, the Quiz 1 syllabus). Page status is tracked in `../03-study-guides/README.md`.
+
 ## Not collected yet
 
 - Part II of the course (the overview lists 39 lecture hours, 21 of them in Part I).
