@@ -1,0 +1,33 @@
+# Key information
+
+Source: course overview slides in [lecture-01-02-introduction-to-dynamical-systems.pdf](../01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.pdf) (slides 1 to 3) and the Quiz 1 slide in [lecture-06-controllability-and-observability.pdf](../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.pdf).
+
+## Lecturer (Part I)
+
+- **Lihua Xie**, School of Electrical and Electronic Engineering, NTU (office S2-B2c-94 as shown on the title slide)
+- Email: elhxie@ntu.edu.sg
+- Homepage: https://personal.ntu.edu.sg/elhxie
+
+## Course structure
+
+- 39 lecturing hours in total; Part I is 21 hours.
+- Part I chapters: (1) Introduction to Dynamical Systems; (2) Basics of Linear Algebra; (3) Solutions of State-space Equations; (4) Stability; (5) Controllability and Observability; (6) Time-domain Synthesis of Linear Feedback Systems.
+
+## Assessment
+
+| Component | Weight |
+| --- | --- |
+| Continuous assessments: 2 quizzes and 2 take-home assignments | 40% |
+| Final exam | 60% |
+
+## Quiz 1
+
+- Scope: state-space representation, solution of state-space equations, stability (BIBO and internal), controllability and observability.
+- Format: two short questions, 30 minutes, closed book and closed lecture notes, held during lecture hours.
+- Date on the slide: "Tuesday, 23 Sept 2025". This appears to be carried over from the previous run of the course (23 Sep 2026 is a Wednesday); confirm the actual 2026 date on NTULearn or in class.
+
+## Textbook and references
+
+- Textbook: C. T. Chen, *Linear System Theory and Design*, 3rd Edition, Oxford University Press, 1999.
+- P. J. Antsaklis and A. N. Michel, *A Linear Systems Primer*, Birkhauser, 2007.
+- W. L. Brogan, *Modern Control Theory*, Prentice-Hall, 1991.

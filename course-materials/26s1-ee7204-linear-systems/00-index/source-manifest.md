@@ -1,0 +1,21 @@
+# Source PDF manifest
+
+SHA-256 hashes verify that the source PDFs remain unchanged after organisation. "Original name" is the filename as received in `tmp/inbox/` (typos kept verbatim).
+
+| Location | Original name | Pages | Bytes | SHA-256 |
+| --- | --- | ---: | ---: | --- |
+| `01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.pdf` | `Lectrure 1&2 - Introduction to Dynamical Systems.pdf` | 47 | 3,171,612 | `8cdb8756ab89aa32f2245200ce715b11fc2a5d96706f298696ba6518e83b58ba` |
+| `01-lecture-notes/02-basics-of-linear-algebra/lecture-03-basics-of-linear-algebra.pdf` | `Letcure 3.pdf` | 39 | 3,918,784 | `9b84390f42030a29fc0b8a6bd5ee75f1086dfb2ab64c779005b7b5b1cd0f4d96` |
+| `01-lecture-notes/03-solution-of-state-space-equations/lecture-04a-solution-of-state-space-equations.pdf` | `Lectrure 4a.pdf` | 43 | 2,867,702 | `6fa3fb6ed719f2e98bc3ebed657eca57db604b864d1efc695b325c6561d167f9` |
+| `01-lecture-notes/03-solution-of-state-space-equations/lecture-04-state-space-solutions.pdf` | `Lectrure 4.pdf` | 35 | 3,082,014 | `aa6acf63cd7bcdb1065e3a934725a8c92ca0dc09fa182ff2b646e58bd3699176` |
+| `01-lecture-notes/04-stability/lecture-05-stability.pdf` | `Lectrure 5(1).pdf` | 44 | 4,379,324 | `a5e08a994337cd44fa08eb54c3c4cd941bf77496581ed40726a37062dfd03755` |
+| `01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.pdf` | `Lectrure 6(1).pdf` | 60 | 5,055,084 | `5b71e2bf942c3359d413d88a1f53584686faaf59cb5d4489e7a74207fd5fdc09` |
+| `01-lecture-notes/06-time-domain-synthesis/lecture-07-time-domain-synthesis-of-linear-feedback-systems.pdf` | `Lectrure 7.pdf` | 25 | 2,218,807 | `61b30203a6e6b4ad0df62a0ff9a28d8a90fdcd81eff32695f5a938e999338555` |
+| `02-reading-materials/01-laplace-transform/ee2006-laplace-transform-teoh-2017.pdf` | `Reading materials Laplace Transform/EE2006 - Lecture Notes on Laplace Transform by EK Teoh @ Jan 2017.pdf` | 99 | 2,578,921 | `9eaa85b94aef16e1dd6830fa4deb6416cb3aa06da6ce5e09c263fa6d972cd651` |
+| `02-reading-materials/02-state-space-approach/state-variable-techniques-3-1-introduction.pdf` | `Reading materials State-space approach/Section 3.1(1).pdf` | 24 | 113,864 | `78254c4e2acc757f97b99feb68403da83cd06624f07e779c40c174f256b7314d` |
+| `02-reading-materials/02-state-space-approach/state-variable-techniques-3-2-solution-of-state-equations.pdf` | `Reading materials State-space approach/Section 3.2(1).pdf` | 17 | 86,292 | `727fccac4985365345950da0920e023166c390d97a22db2cfb714a5b1a122c8a` |
+| `02-reading-materials/02-state-space-approach/state-variable-techniques-3-3-controllability-and-observability.pdf` | `Reading materials State-space approach/Section 3.3(1).pdf` | 14 | 60,287 | `42c964ca4ccc876908dc4f1dea60787559ecb618ec3f7b8ceb8ca1989f3571d1` |
+| `02-reading-materials/02-state-space-approach/state-variable-techniques-3-4-state-feedback-design.pdf` | `Reading materials State-space approach/Section 3.4.pdf` | 24 | 154,743 | `a0fafa85275b1a0013ba8fccf058d08204d9824d860286117950651e5e99bf87` |
+| `02-reading-materials/02-state-space-approach/system-modelling-lecture-02-block-diagrams.pdf` | `Reading materials State-space approach/Lecture 2.pdf` | 30 | 286,979 | `f239dcac871ad4d1324259ae13085ac9edcf0ac1b2bbddc9c959b485c37d12ec` |
+| `02-reading-materials/03-system-modelling/system-modelling-lecture-03-modelling-of-physical-systems.pdf` | `Reading materials modeling/Lecture 3.pdf` | 24 | 194,012 | `ee3b6ddb2c4d9d32337e7dc7ec6ff69157f681cc7f65873772f023310c471a0f` |
+| `02-reading-materials/04-linear-algebra/simple-notes-on-linear-algebra.pdf` | `Reading materials simple notes on linear algebra/Simple notes on linear algebra.pdf` | 14 | 683,882 | `2fe13766c85bc32957d33b7eccff19732efaf542d4d18be8947608b322e3f4a3` |
