@@ -16,7 +16,7 @@ Scope: lecture numbers 1 to 6 (Chapters 1 to 5), which matches the Quiz 1 syllab
 
 ## Structure
 
-- `assets/study.css`, `assets/study.js`: shared look and behavior (sidebar table of contents, Chinese-note toggle, step-by-step worked examples, multiple-choice and fill-in checks, first-try score kept in `localStorage`).
+- `assets/study.css`, `assets/study.js`: shared look and behavior (sidebar table of contents, Chinese-note toggle, step-by-step worked examples, multiple-choice and fill-in checks; the first-try score, the typed fill-in values and their checked or revealed state are kept in `localStorage` and restored on reload; the mock quiz timer is restored the same way through `Study.load` and `Study.save`).
 - `assets/third-party/katex/`: KaTeX 0.16.11 (MIT, see its `LICENSE`), vendored so math renders without a network connection. Only the `woff2` fonts are kept.
 - Page-specific widgets live in an inline `<script>` at the end of the page.
 

@@ -153,6 +153,7 @@
   /* ---------- scoring ---------- */
 
   var results = load(page + ":results", {});
+  var picks = load(page + ":picks", {});
 
   function record(qid, correct) {
     if (!qid || Object.prototype.hasOwnProperty.call(results, qid)) { return; }
@@ -162,9 +163,13 @@
   }
 
   function updateScore() {
-    var total = document.querySelectorAll(".quiz[data-qid], .fill[data-qid]").length;
-    var done = Object.keys(results).length;
-    var right = Object.keys(results).filter(function (k) { return results[k]; }).length;
+    var boxes = document.querySelectorAll(".quiz[data-qid], .fill[data-qid]");
+    var total = boxes.length;
+    /* count only ids that still exist on the page, so an edited page never shows a stale score */
+    var known = Array.prototype.map.call(boxes, function (b) { return b.getAttribute("data-qid"); });
+    var answered = Object.keys(results).filter(function (k) { return known.indexOf(k) >= 0; });
+    var done = answered.length;
+    var right = answered.filter(function (k) { return results[k]; }).length;
     var el = document.getElementById("score");
     if (el) {
       el.innerHTML = "<b>" + right + "</b> correct on first try, " + done + " of " + total + " answered";
@@ -177,9 +182,20 @@
     var btn = document.getElementById("reset-score");
     if (!btn) { return; }
     btn.addEventListener("click", function () {
-      save(page + ":results", {});
+      clearPage();
       location.reload();
     });
+  }
+
+  /* Remove every saved key of this page (answers, typed values, picks, timers). */
+  function clearPage() {
+    try {
+      var prefix = STORE_PREFIX + page + ":", doomed = [], i;
+      for (i = 0; i < localStorage.length; i += 1) {
+        if (localStorage.key(i).indexOf(prefix) === 0) { doomed.push(localStorage.key(i)); }
+      }
+      doomed.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) { /* storage is a convenience only */ }
   }
 
   /* ---------- multiple choice ---------- */
@@ -205,6 +221,10 @@
         var correct = li.hasAttribute("data-ok");
         box.classList.add(correct ? "right" : "wrong");
         finish(li);
+        if (qid) {
+          picks[qid] = opts.indexOf(li);
+          save(page + ":picks", picks);
+        }
         record(qid, correct);
       }
       li.addEventListener("click", choose);
@@ -215,7 +235,8 @@
 
     if (Object.prototype.hasOwnProperty.call(results, qid)) {
       box.classList.add(results[qid] ? "right" : "wrong");
-      finish(null);
+      /* restore the option that was picked, so a wrong choice stays visible after a reload */
+      finish(Object.prototype.hasOwnProperty.call(picks, qid) ? opts[picks[qid]] || null : null);
     }
   }
 
@@ -229,9 +250,19 @@
     return Number(t);
   }
 
+  /* Typed values and the checked/revealed state of every fill block, so a reload restores them. */
+  var fills = load(page + ":fills", {});
+
   function initFill(box) {
     var qid = box.getAttribute("data-qid");
     var inputs = Array.prototype.slice.call(box.querySelectorAll("input[data-ans]"));
+
+    /* state: "checked", "revealed", or null when the boxes were edited after grading */
+    function remember(state) {
+      if (!qid) { return; }
+      fills[qid] = { values: inputs.map(function (inp) { return inp.value; }), state: state };
+      save(page + ":fills", fills);
+    }
 
     var ctrl = document.createElement("div");
     ctrl.className = "ctrl";
@@ -260,21 +291,18 @@
       return wrong;
     }
 
-    check.addEventListener("click", function () {
-      var wrong = grade();
-      record(qid, wrong === 0);
+    function showResult(wrong, restored) {
       box.classList.remove("right", "wrong");
       box.classList.add(wrong === 0 ? "right" : "wrong");
       if (wrong === 0) {
-        msg.textContent = "All correct.";
+        msg.textContent = restored ? "All correct (restored from your last visit)." : "All correct.";
         box.classList.add("revealed");
       } else {
         msg.textContent = wrong + " entr" + (wrong === 1 ? "y" : "ies") + " to fix. Try again or show the answer.";
       }
-    });
+    }
 
-    reveal.addEventListener("click", function () {
-      record(qid, false);
+    function showAnswer() {
       inputs.forEach(function (inp) {
         inp.value = inp.getAttribute("data-ans");
         inp.classList.remove("bad");
@@ -282,13 +310,38 @@
       });
       box.classList.add("revealed");
       msg.textContent = "";
+    }
+
+    check.addEventListener("click", function () {
+      var wrong = grade();
+      record(qid, wrong === 0);
+      remember("checked");
+      showResult(wrong, false);
+    });
+
+    reveal.addEventListener("click", function () {
+      record(qid, false);
+      showAnswer();
+      remember("revealed");
     });
 
     inputs.forEach(function (inp) {
       inp.setAttribute("inputmode", "text");
       inp.setAttribute("autocomplete", "off");
+      inp.addEventListener("input", function () {
+        inp.classList.remove("ok", "bad");
+        remember(null);
+      });
       inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { check.click(); } });
     });
+
+    /* restore what was typed last time, and the grading state that went with it */
+    var saved = qid && fills[qid];
+    if (saved && saved.values) {
+      inputs.forEach(function (inp, i) { if (saved.values[i] !== undefined) { inp.value = saved.values[i]; } });
+      if (saved.state === "revealed") { showAnswer(); }
+      else if (saved.state === "checked") { showResult(grade(), true); }
+    }
   }
 
   /* ---------- boot ---------- */
@@ -304,5 +357,12 @@
     updateScore();
   });
 
-  window.Study = { renderTex: renderTex, renderMath: renderMath };
+  /* Page scripts may keep their own state under this page's namespace. */
+  window.Study = {
+    renderTex: renderTex,
+    renderMath: renderMath,
+    load: function (key, fallback) { return load(page + ":" + key, fallback); },
+    save: function (key, value) { save(page + ":" + key, value); },
+    forget: function (key) { try { localStorage.removeItem(STORE_PREFIX + page + ":" + key); } catch (e) { /* ignore */ } }
+  };
 }());

@@ -542,8 +542,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var left = QUIZ_SECONDS;
   var handle = null;
+  var paper = "";
 
   function two(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* The timer survives a reload: a running paper stores its deadline, a paused one its remainder. */
+  function persist() {
+    if (!paper) { window.Study.forget("timer"); return; }
+    window.Study.save("timer", { paper: paper, endAt: handle ? Date.now() + left * 1000 : null, left: left });
+  }
 
   function draw() {
     var shown = Math.max(left, 0);
@@ -558,44 +565,70 @@ document.addEventListener("DOMContentLoaded", function () {
     if (handle) { clearInterval(handle); handle = null; }
   }
 
+  function timeUp() {
+    stop();
+    which.textContent = paper + ": time is up, pens down";
+    persist();
+  }
+
   function run() {
     stop();
+    /* count from a fixed deadline, so a throttled background tab cannot drift */
+    var endAt = Date.now() + left * 1000;
     handle = setInterval(function () {
-      left -= 1;
-      if (left <= 0) {
-        stop();
-        which.textContent = which.textContent.replace(" running", "") + ": time is up, pens down";
-      }
+      left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+      if (left <= 0) { timeUp(); }
       draw();
     }, 1000);
   }
 
+  function start(name, seconds, running) {
+    paper = name;
+    left = seconds;
+    which.textContent = paper + (running ? " running" : " paused");
+    toggle.disabled = false;
+    reset.disabled = false;
+    if (running) { run(); }
+    draw();
+  }
+
   document.querySelectorAll("[data-start]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      left = QUIZ_SECONDS;
-      which.textContent = btn.getAttribute("data-start") + " running";
-      toggle.disabled = false;
-      reset.disabled = false;
-      run();
-      draw();
+      start(btn.getAttribute("data-start"), QUIZ_SECONDS, true);
+      persist();
     });
   });
 
   toggle.addEventListener("click", function () {
     if (left <= 0) { return; }
-    if (handle) { stop(); } else { run(); }
+    if (handle) { stop(); which.textContent = paper + " paused"; }
+    else { run(); which.textContent = paper + " running"; }
     draw();
+    persist();
   });
 
   reset.addEventListener("click", function () {
     stop();
+    paper = "";
     left = QUIZ_SECONDS;
     which.textContent = "No paper started";
     toggle.disabled = true;
     reset.disabled = true;
     draw();
     toggle.textContent = "Pause";
+    persist();
   });
+
+  var saved = window.Study.load("timer", null);
+  if (saved && saved.paper) {
+    if (saved.endAt) {
+      var remaining = Math.round((saved.endAt - Date.now()) / 1000);
+      start(saved.paper, Math.max(remaining, 0), remaining > 0);
+      if (remaining <= 0) { timeUp(); }
+    } else {
+      start(saved.paper, saved.left, false);
+    }
+  }
 });
 </script>
 </body>
