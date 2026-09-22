@@ -159,7 +159,10 @@ mark { background: linear-gradient(transparent 55%, #ffe45c 55%); color: inherit
 .hero figcaption { font-size: 14px; color: var(--muted); padding: 4px 6px 8px; }
 .hero svg { width: 100%; height: auto; display: block; }
 
-.flow { stroke-dasharray: 7 7; animation: flow 1.1s linear infinite; }
+/* Dashed signal flow. The animation repaints on every frame, so it only runs while
+   the diagram is on screen (study.js adds .on-screen to the containing svg). */
+.flow { stroke-dasharray: 7 7; animation: flow 1.1s linear infinite; animation-play-state: paused; }
+svg.on-screen .flow { animation-play-state: running; }
 @keyframes flow { to { stroke-dashoffset: -14; } }
 
 /* ---------- content blocks ---------- */

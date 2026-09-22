@@ -85,6 +85,25 @@
     document.querySelectorAll("main h2[id]").forEach(function (h) { spy.observe(h); });
   }
 
+  /* ---------- animated diagrams: run only while visible ---------- */
+
+  function initFlowDiagrams() {
+    var svgs = [];
+    document.querySelectorAll("svg .flow, svg [data-flow]").forEach(function (p) {
+      var svg = p.closest("svg");
+      if (svg && svgs.indexOf(svg) < 0) { svgs.push(svg); }
+    });
+    if (!svgs.length) { return; }
+    if (!("IntersectionObserver" in window)) {
+      svgs.forEach(function (svg) { svg.classList.add("on-screen"); });
+      return;
+    }
+    var watch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle("on-screen", en.isIntersecting); });
+    }, { rootMargin: "80px 0px" });
+    svgs.forEach(function (svg) { watch.observe(svg); });
+  }
+
   /* ---------- Chinese gloss toggle ---------- */
 
   function initZhToggle() {
@@ -349,6 +368,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     renderMath(document.body);
     buildToc();
+    initFlowDiagrams();
     initZhToggle();
     initReset();
     document.querySelectorAll(".worked").forEach(initWorked);
