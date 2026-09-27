@@ -17,7 +17,7 @@ def clean_page(text: str) -> str:
     cleaned: list[str] = []
     blank = False
     for line in lines:
-        line = line.replace("•", "-").replace("–", "-").replace("—", "-")
+        line = line.replace("\u2022", "-").replace("\u2013", "-").replace("\u2014", "-")
         if not line.strip():
             if cleaned and not blank:
                 cleaned.append("")
