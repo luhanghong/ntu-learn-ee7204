@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
-  <img alt="docs.ntu-learn-ee7204" src=".github/assets/banner-light.svg" width="640">
+  <img alt="ntu-learn-ee7204" src=".github/assets/banner-light.svg" width="640">
 </picture>
 
 <h1>📚 NTULearn EE7204 Course Workspace</h1>
