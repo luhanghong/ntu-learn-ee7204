@@ -21,7 +21,7 @@ The commands for rendering pages and dumping a PDF's text layer are in `AGENTS.m
 ## Workflow
 
 1. Place raw NTULearn downloads in `tmp/inbox/` (git-ignored).
-2. Sort each item into `course-materials/<course>/`, following `AGENTS.md` (Content layout).
+2. Sort each item into `course-materials/`, following `AGENTS.md` (Content layout).
 3. Add its structured transcription per [docs/pdf-transcription.md](docs/pdf-transcription.md), and a study summary for a lecture chapter.
 4. Update the course's `00-index/` files.
 5. Commit on `main`: the repository uses the `trunk-solo` workflow, so branches are optional; when used, they follow Branch Naming Variant B (`<type>/<scope>/<short-desc>`) in `.gitmessage`. Commits use the `.gitmessage` format, `<type>(<scope>): <subject>`, one logical change per commit; the `git-*` skills draft and run these steps.

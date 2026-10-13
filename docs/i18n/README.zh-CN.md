@@ -37,9 +37,9 @@
 
 | 课程 | 入口 |
 |---|---|
-| 26S1 EE7204 - Linear Systems | [课程 README](../../course-materials/26s1-ee7204-linear-systems/README.md) |
+| 26S1 EE7204 - Linear Systems | [课程 README](../../course-materials/README.md) |
 
-归档目前包含第一部分讲义（第 1 至 6 章，第 1 至 7 讲，含第 4a 讲），每章附学习摘要，以及 NTULearn 上的四个阅读材料文件夹（Laplace Transform、State-space approach、modeling、simple notes on linear algebra）。第二部分、测验、作业和辅导课资料尚未归档。课程的 [Course Content 地图](../../course-materials/26s1-ee7204-linear-systems/00-index/course-content.md) 记录每一项的状态。
+归档目前包含第一部分讲义（第 1 至 6 章，第 1 至 7 讲，含第 4a 讲），每章附学习摘要，以及 NTULearn 上的四个阅读材料文件夹（Laplace Transform、State-space approach、modeling、simple notes on linear algebra）。第二部分、测验、作业和辅导课资料尚未归档。课程的 [Course Content 地图](../../course-materials/00-index/course-content.md) 记录每一项的状态。
 
 ## 🚀 快速开始
 
@@ -53,7 +53,7 @@
    conda activate ntu-learn-ee7204_env_py312
    ```
 
-2. 在浏览器中打开学习指南：`course-materials/26s1-ee7204-linear-systems/03-study-guides/index.html`。
+2. 在浏览器中打开学习指南：`course-materials/03-study-guides/index.html`。
 
 <details>
 <summary>添加新资料用到的工具</summary>
@@ -78,10 +78,10 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 
 | 路径 | 内容 |
 |---|---|
-| `course-materials/<course>/00-index/` | 课程地图、关键课程信息和源 PDF 哈希 |
-| `course-materials/<course>/01-lecture-notes/` | 按章节整理的讲义 PDF、其转录，以及每章的学习摘要 |
-| `course-materials/<course>/02-reading-materials/` | 阅读材料 PDF 及其转录 |
-| `course-materials/<course>/03-study-guides/` | 交互式 HTML 速览指南 |
+| `course-materials/00-index/` | 课程地图、关键课程信息和源 PDF 哈希 |
+| `course-materials/01-lecture-notes/` | 按章节整理的讲义 PDF、其转录，以及每章的学习摘要 |
+| `course-materials/02-reading-materials/` | 阅读材料 PDF 及其转录 |
+| `course-materials/03-study-guides/` | 交互式 HTML 速览指南 |
 | `docs/` | 转录流程文档（课程 PDF 从不放在这里） |
 | `scripts/` | PDF 文本层提取脚本 |
 
@@ -90,7 +90,7 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 | 文档 | 内容 |
 |---|---|
 | [docs/pdf-transcription.md](../../docs/pdf-transcription.md) | 转录格式和流程 |
-| [学习指南 README](../../course-materials/26s1-ee7204-linear-systems/03-study-guides/README.md) | 学习指南的进度和约定 |
+| [学习指南 README](../../course-materials/03-study-guides/README.md) | 学习指南的进度和约定 |
 | [AGENTS.md](../../AGENTS.md) | 面向 AI 代理的命令和目录规则 |
 | [.gitmessage](../../.gitmessage) | 提交和分支约定 |
 
