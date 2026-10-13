@@ -28,7 +28,7 @@ Chapter numbers follow the course overview slide dated August 2026. Several deck
 
 ## Study guides
 
-Interactive HTML speed guides live in `../03-study-guides/` (scope: lecture numbers 1 to 6, the Quiz 1 syllabus). Page status is tracked in `../03-study-guides/README.md`.
+Interactive HTML speed guides live in `../03-study-guides/` (scope: all of Part I, lecture numbers 1 to 7; the mock quiz covers the Quiz 1 syllabus, lectures 1 to 6). Page status is tracked in `../03-study-guides/README.md`.
 
 ## Not collected yet
 

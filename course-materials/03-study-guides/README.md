@@ -2,7 +2,7 @@
 
 Exam-oriented speed guides for Part I, one self-contained page per chapter. Open `index.html` in a browser; everything works offline.
 
-Scope: lecture numbers 1 to 6 (Chapters 1 to 5), which matches the Quiz 1 syllabus. Lecture 7 (Chapter 6) is out of scope for now.
+Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6). Chapters 1 to 5 match the Quiz 1 syllabus; Chapter 6 (Lecture 7) follows it and ends with a review map of Part I. The mock quiz covers the Quiz 1 syllabus only.
 
 | Page | Status |
 | --- | --- |
@@ -12,6 +12,7 @@ Scope: lecture numbers 1 to 6 (Chapters 1 to 5), which matches the Quiz 1 syllab
 | `chapter-03-solution-of-state-space-equations.html` | ready |
 | `chapter-04-stability.html` | ready |
 | `chapter-05-controllability-and-observability.html` | ready |
+| `chapter-06-time-domain-synthesis.html` | ready (includes an exam-style question and the Part I review map) |
 | `mock-quiz-1.html` | ready (three self-made papers, two short questions each, 30 minute timer) |
 
 ## Structure
