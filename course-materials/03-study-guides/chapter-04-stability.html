@@ -163,7 +163,7 @@
     <h4>&#x1F4E5; BIBO (external)</h4>
     <ul>
       <li>Every bounded input gives a bounded output.<div class="zh-line">任何有界输入都产生有界输出</div></li>
-      <li>Zero initial state<span class="zh">零初始状态</span>: only the zero-state response counts.</li>
+      <li>Zero initial state<span class="zh">零初始状态</span>: only the zero-state response counts.<div class="zh-line">假设初始状态为零，只看零状态响应</div></li>
       <li>Data: $g(t)$ or $\hat g(s)$.<div class="zh-line">用到的数据：脉冲响应或传递函数</div></li>
     </ul>
   </div>
@@ -171,7 +171,7 @@
     <h4>&#x1F300; Internal (Lyapunov)</h4>
     <ul>
       <li>$u=0$, start near the equilibrium<span class="zh">平衡点</span>: does $x(t)$ stay near, and does it return?<div class="zh-line">令输入为零，从平衡点附近出发：状态会不会一直留在附近？会不会回到平衡点？</div></li>
-      <li>Zero input<span class="zh">零输入</span>: only the zero-input response counts.</li>
+      <li>Zero input<span class="zh">零输入</span>: only the zero-input response counts.<div class="zh-line">令输入为零，只看零输入响应</div></li>
       <li>Data: the matrix $\cA{A}$ alone.<div class="zh-line">用到的数据：只有矩阵 A</div></li>
     </ul>
   </div>
@@ -408,14 +408,14 @@
   <table>
     <tr><th>Eigenvalues of $\cA{A}$</th><th>Verdict</th><th>What $x(t)$ does</th></tr>
     <tr><td>All $\mathrm{Re}\,\lambda_i&lt;0$</td><td><span class="badge ok">asymptotically stable</span><div class="zh-line">渐近稳定（对线性定常系统也就是指数稳定）</div></td><td>$x(t)\to0$ exponentially, for every $x(0)$</td></tr>
-    <tr><td>All $\mathrm{Re}\,\lambda_i\le0$, and every eigenvalue with $\mathrm{Re}=0$ and multiplicity $m$ has $\mathrm{nullity}(\cA{A}-\lambda I)=m$</td><td><span class="badge mid">marginally stable</span><div class="zh-line">临界稳定：虚轴上的特征值只对应 1×1 的若尔当块</div></td><td>bounded, but does not decay</td></tr>
+    <tr><td>All $\mathrm{Re}\,\lambda_i\le0$, at least one eigenvalue has $\mathrm{Re}=0$, and every eigenvalue with $\mathrm{Re}=0$ and multiplicity $m$ has $\mathrm{nullity}(\cA{A}-\lambda I)=m$</td><td><span class="badge mid">marginally stable</span><div class="zh-line">临界稳定：至少有一个特征值在虚轴上，并且虚轴上的特征值只对应 1×1 的若尔当块</div></td><td>bounded, but does not decay</td></tr>
     <tr><td>Some $\mathrm{Re}\,\lambda_i&gt;0$, <em>or</em> an eigenvalue with $\mathrm{Re}=0$ whose $\mathrm{nullity}(\cA{A}-\lambda I)&lt;m$</td><td><span class="badge bad">unstable</span><div class="zh-line">不稳定：右半平面有特征值，或虚轴上出现 2×2 以上的若尔当块</div></td><td>some $x(0)$ gives unbounded $x(t)$</td></tr>
   </table>
   </div>
 </div>
 
 <ol class="recipe">
-  <li><strong>Find the eigenvalues</strong> from $\det(\lambda I-\cA{A})=0$. Shortcuts: a triangular<span class="zh">三角</span> or block-triangular matrix shows them on its diagonal (blocks); a companion matrix shows its characteristic polynomial in the last row; for $2\times2$ use $\lambda^2-(\mathrm{tr}\,A)\lambda+\det A$.<div class="zh-line">求特征值。捷径：三角阵或分块三角阵直接读对角线；友矩阵从最后一行读特征多项式；二阶矩阵用“迹和行列式”</div></li>
+  <li><strong>Find the eigenvalues</strong> from $\det(\lambda I-\cA{A})=0$. Shortcuts: a triangular<span class="zh">三角</span> or block-triangular matrix shows them on its diagonal (blocks); a companion matrix shows its characteristic polynomial in the last row, with the signs flipped (last row $[a_0\ a_1\ a_2]$ gives $\lambda^3-a_2\lambda^2-a_1\lambda-a_0$); for $2\times2$ use $\lambda^2-(\mathrm{tr}\,A)\lambda+\det A$.<div class="zh-line">求特征值。捷径：三角阵或分块三角阵直接读对角线；友矩阵从最后一行读特征多项式，但系数要变号；二阶矩阵用“迹和行列式”</div></li>
   <li><strong>Any $\mathrm{Re}\,\lambda&gt;0$?</strong> Then unstable. Stop.<div class="zh-line">只要有一个特征值实部为正，就是不稳定，可以停笔</div></li>
   <li><strong>All $\mathrm{Re}\,\lambda&lt;0$?</strong> Then asymptotically stable. Stop. Repeated eigenvalues are harmless here because $t^ke^{\lambda t}\to0$.<div class="zh-line">全部实部为负，就是渐近稳定。这时重特征值没有影响，因为多项式乘以衰减指数仍趋于零</div></li>
   <li><strong>Otherwise inspect the imaginary axis.</strong> A simple<span class="zh">单重</span> eigenvalue there is fine. For a repeated one with multiplicity $m$, compute $\mathrm{nullity}(\cA{A}-\lambda I)=n-\mathrm{rank}(\cA{A}-\lambda I)$. Equal to $m$: still marginally stable. Less than $m$: a Jordan block of size 2 or more exists, a term $t\,e^{\lambda t}$ appears, unstable.<div class="zh-line">否则检查虚轴上的特征值：单重的没问题；m 重的要算零空间维数（n 减去秩）。等于 m 仍是临界稳定；小于 m 说明有大于 1 阶的若尔当块，响应里出现 t 倍增长项，不稳定</div></li>
@@ -547,6 +547,7 @@
       <button class="btn" type="button" data-pm="0.3,2,simple">Right half plane</button>
     </div>
     <div class="readout" id="pm-read"></div>
+    <p>Try it: put the pair on the imaginary axis and switch between "simple" and "Jordan block" to see a constant oscillation turn into linear growth. Note that a repeated <em>pole</em> of $\hat g(s)$ always brings a factor $t$; the "repeated, diagonalizable" case exists only for eigenvalues of the matrix $\cA{A}$.</p>
     <p class="zh-line">试一试：把极点拖到虚轴上，切换“单重”和“若尔当块”，观察响应从等幅振荡变成线性增长。注意：传递函数的重极点总会带来 t 倍的项；“可对角化的重特征值”只会出现在矩阵 A 里。</p>
   </div>
 </div>
@@ -677,7 +678,7 @@
 </div>
 
 <div class="quiz" data-qid="c4-q7">
-  <div class="q-head">Quick check 10 <span class="tag">slide 7</span></div>
+  <div class="q-head">Quick check 10 <span class="tag src">self-made, slide 7</span></div>
   <p class="q-text">Which statement is true for an LTI state-space model?</p>
   <ol class="opts">
     <li>BIBO stable implies asymptotically stable</li>
@@ -712,15 +713,15 @@
   <li><strong>Choose $Q=I$</strong> unless the question fixes $Q$. Write $P=\bm{p_{11} & p_{12}\\ p_{12} & p_{22}}$: symmetric, three unknowns.<div class="zh-line">题目没有指定 Q 时取单位阵。P 是对称阵，二阶时只有三个未知数</div></li>
   <li><strong>Expand $\cA{A}^TP+P\cA{A}=-Q$</strong> and compare the entries (1,1), (1,2) and (2,2). This gives three linear equations. For $2\times2$ use the template below.<div class="zh-line">展开矩阵方程，比较 (1,1)、(1,2)、(2,2) 三个位置，得到三个线性方程；二阶情形可直接套下面的模板</div></li>
   <li><strong>Solve</strong> the three equations. Start with the equation that has the fewest unknowns.<div class="zh-line">解这三个方程，先从未知数最少的那个下手</div></li>
-  <li><strong>Test $P&gt;0$</strong> with the leading principal minors<span class="zh">顺序主子式</span>: $p_{11}&gt;0$ and $\det P&gt;0$ (for $3\times3$ also the full determinant).<div class="zh-line">用顺序主子式判断正定：左上角元素大于零，行列式大于零（三阶还要整个行列式大于零）</div></li>
+  <li><strong>Test $P&gt;0$</strong> with the leading principal minors<span class="zh">顺序主子式</span>: $\Delta_1=p_{11}&gt;0$ and $\Delta_2=$ the upper-left $2\times2$ determinant $&gt;0$ (for $2\times2$ this is $\det P$); for $3\times3$ also $\Delta_3=\det P&gt;0$.<div class="zh-line">用顺序主子式判断正定：左上角元素大于零，左上角二阶子式的行列式大于零（二阶时就是 P 的行列式）；三阶还要整个 P 的行列式大于零</div></li>
   <li><strong>Conclude.</strong> $P&gt;0$: asymptotically stable. $P$ not positive definite, or no unique solution: <em>not</em> asymptotically stable.<div class="zh-line">下结论：P 正定则渐近稳定；P 不正定，或者方程没有唯一解，则不是渐近稳定</div></li>
 </ol>
 
 <div class="call key">
   <h4>&#x1F511; Template for $2\times2$: $\cA{A}=\bm{a & b\\ c & d}$, $Q=\bm{q_1 & q_2\\ q_2 & q_3}$</h4>
   $$\begin{aligned}(1,1):&\quad 2a\,p_{11}+2c\,p_{12}=-q_1\\ (1,2):&\quad b\,p_{11}+(a+d)\,p_{12}+c\,p_{22}=-q_2\\ (2,2):&\quad 2b\,p_{12}+2d\,p_{22}=-q_3\end{aligned}$$
-  <p>Memory aid: entry $(i,j)$ is (column $i$ of $\cA{A}$) $\cdot$ (column $j$ of $P$) + (column $i$ of $P$) $\cdot$ (column $j$ of $\cA{A}$). A unique solution exists exactly when $(a+d)(ad-bc)\neq0$, that is when no two eigenvalues add up to zero.</p>
-  <p class="zh-line">二阶模板：三个方程可以直接写出来。记忆方法：第 (i,j) 个元素等于 A 的第 i 列与 P 的第 j 列的内积，加上 P 的第 i 列与 A 的第 j 列的内积。当迹和行列式都不为零时（任意两个特征值之和不为零）方程有唯一解。</p>
+  <p>Memory aid: entry $(i,j)$ is (column $i$ of $\cA{A}$) $\cdot$ (column $j$ of $P$) + (column $i$ of $P$) $\cdot$ (column $j$ of $\cA{A}$). A unique solution exists exactly when $(a+d)(ad-bc)\neq0$, that is when no sum $\lambda_i+\lambda_j$ is zero, <em>including</em> $i=j$: both $\mathrm{tr}\,A\neq0$ and $\det A\neq0$. For example $\mathrm{diag}(0,-1)$ has no unique solution, because $0+0=0$.</p>
+  <p class="zh-line">二阶模板：三个方程可以直接写出来。记忆方法：第 (i,j) 个元素等于 A 的第 i 列与 P 的第 j 列的内积，加上 P 的第 i 列与 A 的第 j 列的内积。当迹和行列式都不为零时方程有唯一解，也就是任意 λi+λj 都不为零，包括 i=j 的情形（同一个特征值加自己）。例如 diag(0,−1) 有零特征值，0+0=0，所以没有唯一解。</p>
 </div>
 
 <div class="worked">
@@ -845,6 +846,7 @@
   <li><strong>Find the poles or eigenvalues</strong> exactly as in continuous time.<div class="zh-line">求极点或特征值，方法与连续时间完全相同</div></li>
   <li><strong>Compute the magnitude</strong><span class="zh">模</span> $|\lambda|=\sqrt{(\mathrm{Re}\,\lambda)^2+(\mathrm{Im}\,\lambda)^2}$ of each one. The sign of the real part is irrelevant.<div class="zh-line">算每个极点的模；实部的正负在离散时间里没有意义</div></li>
   <li><strong>Compare with 1.</strong> All strictly less than 1: BIBO stable, or asymptotically stable. Any greater than 1: unstable.<div class="zh-line">与 1 比较：全部严格小于 1 则稳定；有一个大于 1 就不稳定</div></li>
+  <li><strong>Exactly on the circle ($|\lambda|=1$)?</strong> A pole there is never BIBO stable. For an eigenvalue of $\cA{A}$: simple means marginally stable; repeated needs the nullity check, as on the imaginary axis.<div class="zh-line">恰好在单位圆上：作为传递函数极点，一定不是 BIBO 稳定；作为 A 的特征值，单重则临界稳定，多重则像虚轴情形一样检查零空间维数</div></li>
   <li><strong>Lyapunov route, if asked:</strong> solve $\cA{A}^TP\cA{A}-P=-Q$ and test $P&gt;0$ with the minors.<div class="zh-line">如果题目要求用李雅普诺夫方法：解离散李雅普诺夫方程，再用顺序主子式判断 P 是否正定</div></li>
 </ol>
 
@@ -878,7 +880,7 @@
 </div>
 
 <div class="quiz" data-qid="c4-q9">
-  <div class="q-head">Quick check 14 <span class="tag">Theorem 5.6</span></div>
+  <div class="q-head">Quick check 14 <span class="tag src">self-made, Theorem 5.6</span></div>
   <p class="q-text">Which discrete-time transfer function is BIBO stable?</p>
   <ol class="opts">
     <li>$\dfrac{1}{z+2}$</li>
@@ -1017,6 +1019,11 @@
     <p>For $0&lt;r&lt;1$. So the disk $\|x\|&lt;1$ belongs to the domain of attraction<span class="zh">吸引域</span>. Outside it $\dot V&gt;0$: the result is local, not global.</p>
 <p class="zh-line">当 0&lt;r&lt;1 时导数为负，所以单位圆盘内部属于吸引域。圆盘外导数为正，状态会远离原点，因此结论只是局部的，不是全局的。</p>
   </div>
+  <div class="step">
+    <h5>The general rule: use a level set of $V$ (slide 40)</h5>
+    <p class="think">The estimate is the largest level set $\{x: V(x)&lt;c\}$ that lies entirely inside the region where $\dot V&lt;0$, not that region itself. A trajectory starting in such a level set cannot leave it, because $V$ only decreases. Here $V=\frac12\|x\|^2$ has circular level sets, so the largest one is exactly the unit disk.</p>
+<p class="zh-line">一般做法（讲义第 40 页）：吸引域的估计取 V 的水平集 {V&lt;c} 中最大的那个，并且它必须整个落在导数为负的区域里，而不是直接取导数为负的区域。因为 V 沿轨迹只减不增，从水平集内出发的轨迹出不去。本例 V 的水平集是圆，所以最大的那个正好是单位圆盘。</p>
+  </div>
 </div>
 
 <div class="call trap">
@@ -1037,7 +1044,7 @@
 </div>
 
 <div class="quiz" data-qid="c4-q10">
-  <div class="q-head">Quick check 17 <span class="tag">Theorem 5.14</span></div>
+  <div class="q-head">Quick check 17 <span class="tag src">self-made, Theorem 5.14</span></div>
   <p class="q-text">For $\dot x=-x^3$, what does each method say about $x=0$?</p>
   <ol class="opts">
     <li>Linearization: asymptotically stable. Direct method: not needed.</li>
@@ -1171,7 +1178,7 @@
   <div class="q-head">Exercise 5, part a <span class="tag">Type 3 and 4</span></div>
   <p class="q-text">$$\dot x=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ 250 & 0 & -5}x+\bm{0\\0\\10}u,\qquad y=\bm{-25 & 5 & 0}x$$ Find the eigenvalues of $A$: the real one, and the real and imaginary part of the complex pair $\sigma\pm j\omega$.</p>
   <div class="row">real $\lambda=$ <input data-ans="5" aria-label="real eigenvalue"> $\sigma=$ <input data-ans="-5" aria-label="real part of the complex pair"> $\omega=$ <input data-ans="5" aria-label="imaginary part of the complex pair"></div>
-  <div class="why">Companion matrix: read the characteristic polynomial from the last row, $s^3+5s^2+0s-250$. Try $s=5$: $125+125-250=0$. Divide: $(s-5)(s^2+10s+50)$, so $\lambda=5,\ -5\pm5j$. The eigenvalue $+5$ is in the right half plane: <strong>not asymptotically stable</strong> (unstable).
+  <div class="why">Companion matrix: read the characteristic polynomial from the last row $[250\ 0\ -5]$ with the signs flipped, $s^3+5s^2+0s-250$. Try $s=5$: $125+125-250=0$. Divide: $(s-5)(s^2+10s+50)$, so $\lambda=5,\ -5\pm5j$. The eigenvalue $+5$ is in the right half plane: <strong>not asymptotically stable</strong> (unstable).
 <p class="zh-line">A 是友矩阵，特征多项式直接从最后一行读出（注意变号）。试根 s=5 成立，除掉因子后得到一个二次式。特征值 +5 在右半平面，所以系统不是渐近稳定，而是不稳定。</p></div>
 </div>
 
@@ -1193,14 +1200,14 @@
   <ul>
     <li>BIBO $\iff\int_0^\infty|g(t)|dt&lt;\infty\iff$ all poles of the (reduced, proper) $\hat g(s)$ have $\mathrm{Re}&lt;0$. MIMO: every entry.<div class="zh-line">BIBO 稳定：脉冲响应绝对可积，等价于约分后的传递函数所有极点实部为负；多变量系统要求每个元素都满足</div></li>
     <li>Steady state of a BIBO stable system: step $a\to\hat g(0)a$; $\ A\sin\omega_0t\to A|\hat g(j\omega_0)|\sin(\omega_0t+\angle\hat g(j\omega_0))$.<div class="zh-line">稳态响应：阶跃看 g(0)，正弦看 g(jω0) 的幅值和相角；前提是系统 BIBO 稳定</div></li>
-    <li>$\dot x=\cA{A}x$: all $\mathrm{Re}\,\lambda&lt;0$ asymptotically stable; $\mathrm{Re}\,\lambda\le0$ with nullity $=$ multiplicity on the axis: marginally stable; otherwise unstable.<div class="zh-line">内部稳定性三种结论：全在左半平面则渐近稳定；虚轴上有特征值但没有大若尔当块则临界稳定；其余情况不稳定</div></li>
+    <li>$\dot x=\cA{A}x$: all $\mathrm{Re}\,\lambda&lt;0$ asymptotically stable; $\mathrm{Re}\,\lambda\le0$, at least one on the axis, and nullity $=$ multiplicity on the axis: marginally stable; otherwise unstable.<div class="zh-line">内部稳定性三种结论：全在左半平面则渐近稳定；虚轴上有特征值但没有大若尔当块则临界稳定；其余情况不稳定</div></li>
     <li>$2\times2$: asymptotically stable $\iff\mathrm{tr}\,A&lt;0$ and $\det A&gt;0$.<div class="zh-line">二阶矩阵：迹为负且行列式为正</div></li>
     <li>Poles of $\hat G$ $\subseteq$ eigenvalues of $\cA{A}$. Asymptotically stable $\Rightarrow$ BIBO stable; the converse needs "no cancellation".<div class="zh-line">极点是特征值的子集：渐近稳定能推出 BIBO 稳定；反过来只有在没有零极点对消时才成立</div></li>
     <li>Lyapunov: $\cA{A}^TP+P\cA{A}=-Q$, $Q&gt;0$, test $P&gt;0$ by leading principal minors. $\ P=\int_0^\infty e^{A^Tt}Qe^{At}dt$.<div class="zh-line">李雅普诺夫方程：给定正定的 Q 解 P，用顺序主子式判断 P 是否正定</div></li>
-    <li>$2\times2$ template: $2ap_{11}+2cp_{12}=-q_1$, $\ bp_{11}+(a+d)p_{12}+cp_{22}=-q_2$, $\ 2bp_{12}+2dp_{22}=-q_3$.</li>
+    <li>$2\times2$ template: $2ap_{11}+2cp_{12}=-q_1$, $\ bp_{11}+(a+d)p_{12}+cp_{22}=-q_2$, $\ 2bp_{12}+2dp_{22}=-q_3$; unique solution $\iff\mathrm{tr}\,A\neq0$ and $\det A\neq0$.<div class="zh-line">二阶模板：比较 (1,1)、(1,2)、(2,2) 三个位置得到三个线性方程；迹和行列式都不为零时解唯一</div></li>
     <li>Discrete time: $\sum|g(k)|&lt;\infty$; poles and eigenvalues with $|\cdot|&lt;1$; step $\to\hat g(1)a$; $\ \cA{A}^TP\cA{A}-P=-Q$.<div class="zh-line">离散时间：绝对可和、单位圆内、直流增益为 g(1)、离散李雅普诺夫方程</div></li>
     <li>Nonlinear: Jacobian $\cA{A}$ at $x_e$. Hurwitz: locally exponentially stable; some $\mathrm{Re}&gt;0$: unstable; $\mathrm{Re}=0$: inconclusive. Direct method: $V&gt;0$, $\dot V&lt;0$, radially unbounded $\Rightarrow$ global.<div class="zh-line">非线性系统：看平衡点处雅可比矩阵的特征值；实部为零时无法判断。直接法：V 正定、导数负定、径向无界，得到全局渐近稳定</div></li>
-    <li>Integrals and sums: $\int_0^\infty t^ke^{-at}dt=\frac{k!}{a^{k+1}}$, $\ \sum r^k=\frac{1}{1-r}$, $\ \sum kr^k=\frac{r}{(1-r)^2}$.</li>
+    <li>Integrals and sums: $\int_0^\infty t^ke^{-at}dt=\frac{k!}{a^{k+1}}$, $\ \sum r^k=\frac{1}{1-r}$, $\ \sum kr^k=\frac{r}{(1-r)^2}$.<div class="zh-line">常用积分与求和：t 的 k 次方乘衰减指数的积分，以及几何级数和它的加权形式（要求 |r| 小于 1）</div></li>
   </ul>
   <h3>Decision flow<span class="zh">拿到稳定性题目，如何选方法</span></h3>
   <ol>
@@ -1327,6 +1334,9 @@ document.addEventListener("DOMContentLoaded", function () {
       } else {
         internal = "<span class='badge mid'>marginally stable</span> bounded, but it never decays" + (k === "diag" ? " (nullity $=m$, no factor $t$)" : "");
         bibo = "<span class='badge bad'>not BIBO stable</span> pole on the imaginary axis; an input at this frequency resonates";
+      }
+      if (k === "diag") {
+        bibo += " (a repeated pole of $\\hat g(s)$ always brings a factor $t$; the diagonalizable case applies to $A$ only)";
       }
       var lam = num(sigma) + (omega > EPS ? "\\pm " + num(omega) + "j" : "");
       read.innerHTML = "<p>$\\lambda=" + lam + "$ &nbsp; mode: $" + modeTex(sigma, omega, jordan) + "$</p>" +

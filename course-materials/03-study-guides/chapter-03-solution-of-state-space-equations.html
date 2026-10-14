@@ -320,6 +320,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li>Complex $\alpha\pm j\beta$: $\;e^{At}=e^{\alpha t}\Big[\cos\beta t\;I+\dfrac{\sin\beta t}{\beta}(A-\alpha I)\Big]$<div class="zh-line">共轭复特征值：余弦乘单位阵，加上正弦乘 (A−αI)/β</div></li>
   </ul>
   <p>The explorer widget above uses exactly these three formulas.</p>
+  <p class="zh-line">上面的 e^(At) 演示工具用的正是这三个公式。</p>
 </div>
 
 <div class="call trap">
@@ -332,7 +333,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <div class="worked">
-  <header>&#x270D;&#xFE0F; Distinct eigenvalues <span class="tag src">self-made numbers</span></header>
+  <header>&#x270D;&#xFE0F; Distinct eigenvalues <span class="tag">Reading 3.2, Example 3.8 (polynomial method instead of Laplace and diagonalization)</span></header>
   <div class="given">Find $e^{At}$ for $\;\cA{A=\bm{0 & 1\\ -2 & -3}}$ without inverting anything.</div>
   <div class="step">
     <h5>Eigenvalues</h5>
@@ -424,7 +425,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <ul>
     <li>Column order of $T$ not matching the order of the $\lambda_i$ in $J$.<div class="zh-line">T 的列顺序与 J 中特征值的顺序不一致</div></li>
     <li>A repeated eigenvalue does <strong>not</strong> always mean a Jordan block. Check the rank first (see Exercise 3b below: $\lambda=2$ twice, yet diagonalizable, so no $te^{2t}$ term).<div class="zh-line">重特征值不一定有若尔当块，要先看秩。后面的练习 3b 中 λ=2 是二重的，但矩阵可对角化，所以没有 t·e^(2t) 项</div></li>
-    <li>Here $A=TJT^{-1}$ with eigenvectors in $T$. In the equivalence section the slides write $\bar x=Px$, so $P=T^{-1}$. Same idea, inverse letters.<div class="zh-line">这里 T 的列是特征向量；等价变换一节讲义写 x̄=Px，那里的 P 等于这里 T 的逆，别弄反</div></li>
+    <li>Letters clash. In Example 3.2 and on slide 8 the slides call the eigenvector matrix $P$ (so $A=P\Sigma P^{-1}$, $P^{-1}AP=J$), the same role as $T$ here. Only in the equivalence section (slide 19) does $\bar x=Px$ mean $P=T^{-1}$.<div class="zh-line">字母容易混淆：例 3.2 和讲义第 8 页把特征向量矩阵叫 P，作用与这里的 T 相同；只有等价变换一节（第 19 页）写 x̄=Px，那里的 P 才等于 T 的逆</div></li>
   </ul>
 </div>
 
@@ -605,6 +606,14 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <p class="zh-line">零输入部分加零状态部分；用初值和稳态值两头检验。</p></div>
 </div>
 
+<div class="fill" data-qid="c3-f11">
+  <div class="q-head">Reading check <span class="tag">Reading 3.2, Example 3.8</span></div>
+  <p class="q-text">$\dot x=\bm{0 & 1\\ -2 & -3}x+\bm{0\\1}u,\ y=\bm{1 & 0}x$, zero initial state, unit step. $e^{At}$ is the one from the "Distinct eigenvalues" example above. Write $y(t)=a+b\,e^{-t}+c\,e^{-2t}$.</p>
+  <div class="row">$a=$ <input data-ans="0.5" aria-label="a"> $b=$ <input data-ans="-1" aria-label="b"> $c=$ <input data-ans="0.5" aria-label="c"></div>
+  <div class="why">$e^{A\sigma}B$ is the second column of $e^{A\sigma}$: $\bm{e^{-\sigma}-e^{-2\sigma}\\ -e^{-\sigma}+2e^{-2\sigma}}$. With $C=[1\;\,0]$ only the first entry matters: $y(t)=\int_0^t(e^{-\sigma}-e^{-2\sigma})d\sigma=(1-e^{-t})-\tfrac12(1-e^{-2t})=\tfrac12-e^{-t}+\tfrac12e^{-2t}$. Check: $y(0)=0$, and $y(\infty)=-CA^{-1}B=\tfrac12$. Route S agrees: $\dfrac{1}{s(s+1)(s+2)}=\dfrac{1/2}{s}-\dfrac{1}{s+1}+\dfrac{1/2}{s+2}$.
+<p class="zh-line">B 是第二个单位向量，取 e^(Aσ) 的第二列；C 只取第一个分量，所以只需积分一个标量函数。用初值 0 和稳态值 1/2 检验，再用传递函数加部分分式复核。</p></div>
+</div>
+
 <!-- ============================ TYPE 3: PROPERTIES ============================ -->
 <h2 id="prop" data-toc="&#x1F9F7; Type 3: properties of &#934;">&#x1F9F7; Type 3: properties of the state transition matrix</h2>
 <p class="lede">For an LTI system $\Phi(t-t_0)=e^{A(t-t_0)}$. Its properties are short-answer material and free self-checks.</p>
@@ -715,6 +724,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <div class="step">
     <h5>$A_d$: substitute $T=0.1$</h5>
     <p class="think">$e^{-0.2}=0.8187$.</p>
+<p class="zh-line">先算出 e^(−0.2)，再代入 e^(At) 的各个元素。</p>
     $$A_d=\bm{1 & 0.5(1-e^{-0.2})\\ 0 & e^{-0.2}}=\bm{1 & 0.091\\ 0 & 0.819}$$
   </div>
   <div class="step">
@@ -808,6 +818,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li>The sum stops at $m=k-1$: the input $u(k)$ cannot influence $x(k)$ yet. The power is $k-1-m$.<div class="zh-line">求和上限是 k−1：当前时刻的输入还来不及影响当前状态；幂次是 k−1−m</div></li>
     <li>Jordan block: the off-diagonal entry is $k\lambda^{k-1}$, not $k\lambda^k$.<div class="zh-line">若尔当块的幂：右上角是 k 乘 λ 的 k−1 次方</div></li>
     <li>Stability boundary is the unit circle<span class="zh">单位圆</span>, not the imaginary axis. $\lambda=-2$ is stable in continuous time and unstable in discrete time.<div class="zh-line">离散时间的稳定边界是单位圆而不是虚轴：特征值 −2 在连续时间稳定，在离散时间却不稳定</div></li>
+    <li>On the unit circle ($|\lambda|=1$), index 1 keeps every zero-input response bounded, but index 2 or more can make it grow: eigenvalue 1 with index 2 gives the modes $\{1,\ k\}$ (slide 18).<div class="zh-line">单位圆上的特征值：指数为 1 时零输入响应有界；指数为 2 及以上时可能发散，例如特征值 1 的指数为 2 时会出现 1 和 k 两种模态（讲义第 18 页）</div></li>
   </ul>
 </div>
 
@@ -873,7 +884,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <ul>
       <li>Characteristic polynomial and eigenvalues: $\det(\lambda I-\bar A)=\det(\lambda I-A)$<div class="zh-line">特征多项式和特征值不变</div></li>
       <li>Transfer matrix: $\bar C(sI-\bar A)^{-1}\bar B+\bar D=\hat G(s)$<div class="zh-line">传递函数矩阵不变</div></li>
-      <li>$D$, the direct transmission part<span class="zh">直接传输项</span></li>
+      <li>$D$, the direct transmission part<span class="zh">直接传输项</span><div class="zh-line">直接传输项 D 不随坐标变换改变</div></li>
     </ul>
   </div>
   <div class="card">
@@ -990,7 +1001,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>$\Phi(t,t_0)=e^{\int_{t_0}^tA(\tau)d\tau}$ is <mark>wrong in general</mark>. It holds only if $A(t)$ commutes with $\int A$ for all $t$ (constant $A$, diagonal $A(t)$, or $A(t)=a(t)M$ with constant $M$).<div class="zh-line">把矩阵积分放到指数上一般是错的。只有 A(t) 与它的积分可交换时才成立：常数阵、对角阵，或标量函数乘常数阵</div></li>
+    <li>$\Phi(t,t_0)=e^{\int_{t_0}^tA(\tau)d\tau}$ is <mark>wrong in general</mark>. It is guaranteed when $A(t)$ commutes with $\int A$ for all $t$ (constant $A$, diagonal $A(t)$, or $A(t)=a(t)M$ with constant $M$); slide 34 states this as a sufficient condition.<div class="zh-line">把矩阵积分放到指数上一般是错的。当 A(t) 与它的积分可交换时公式一定成立：常数阵、对角阵，或标量函数乘常数阵；讲义第 34 页给出的是充分条件</div></li>
     <li>$\Phi(t,t_0)$ depends on $t$ and $t_0$ <strong>separately</strong>, not only on $t-t_0$.<div class="zh-line">时变系统的状态转移矩阵分别依赖 t 和 t0，不只是依赖它们的差</div></li>
     <li>$X(t)$ is not unique, so different students get different $X$. Everyone must get the same $\Phi$.<div class="zh-line">基本解矩阵不唯一，但由它算出的状态转移矩阵必须相同</div></li>
   </ul>
@@ -1042,8 +1053,8 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li data-ok>$\bm{0 & 1\\ 0 & t}$</li>
     <li>$\bm{\cos t & \cos t\\ 0 & 0}$</li>
   </ol>
-  <div class="why">Option 1 is diagonal. Options 2 and 4 have the form $a(t)M$ with a constant $M$, so they commute with their own integral. For option 3: $\int_0^tA=\bm{0 & t\\ 0 & t^2/2}$, and $A\int A=\bm{0 & t^2/2\\ 0 & t^3/2}$ while $\int A\;A=\bm{0 & t^2\\ 0 & t^3/2}$. They differ, so the exponential formula fails. This is the matrix of lecture Exercise 4.
-<p class="zh-line">第 1 项是对角阵；第 2、4 项是标量函数乘常数阵，都与自身的积分可交换。第 3 项两种顺序相乘结果不同，所以不能用指数公式。它正是讲义练习 4 的矩阵。</p></div>
+  <div class="why">Option 1 is diagonal. Options 2 and 4 have the form $a(t)M$ with a constant $M$, so they commute with their own integral. For option 3: $\int_0^tA=\bm{0 & t\\ 0 & t^2/2}$, and $A\int A=\bm{0 & t^2/2\\ 0 & t^3/2}$ while $\int A\;A=\bm{0 & t^2\\ 0 & t^3/2}$. They differ, so the formula is not guaranteed (commuting is sufficient, not necessary), and here it really fails: at $t=1$ the exponential gives the $(1,2)$ entry $2(e^{0.5}-1)=1.297$, while the true $\Phi_{12}(1,0)=\int_0^1e^{\tau^2/2}d\tau=1.195$. This is the matrix of lecture Exercise 4.
+<p class="zh-line">第 1 项是对角阵；第 2、4 项是标量函数乘常数阵，都与自身的积分可交换。第 3 项两种顺序相乘结果不同，指数公式就失去了保证（可交换只是充分条件）；实际算一下，t=1 时指数公式的右上角为 1.297，而真实值为 1.195，确实不成立。它正是讲义练习 4 的矩阵。</p></div>
 </div>
 
 <div class="fill" data-qid="c3-f10">
@@ -1235,7 +1246,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li>Discretization (zero-order hold): $A_d=e^{AT}$, $B_d=\int_0^Te^{A\tau}d\tau\,B$ $(=A^{-1}(A_d-I)B$ if $\det A\ne0)$, $C_d=C$, $D_d=D$.<div class="zh-line">零阶保持离散化；A 奇异时 Bd 只能直接积分</div></li>
     <li>Discrete solution: $x(k)=A^kx(0)+\sum_{m=0}^{k-1}A^{k-1-m}Bu(m)$; Jordan block power $\bm{\lambda^k & k\lambda^{k-1}\\ 0 & \lambda^k}$; decay needs $|\lambda_i|&lt;1$.<div class="zh-line">离散时间解；若尔当块的幂；衰减条件是特征值的模小于 1</div></li>
     <li>Equivalence $\bar x=Px$: $(PAP^{-1},\ PB,\ CP^{-1},\ D)$. Same eigenvalues, same $\hat G(s)$. Companion: $Q=[b\ Ab\cdots A^{n-1}b]$, $\bar A=Q^{-1}AQ$, last column $\beta_i=-a_{i-1}$.<div class="zh-line">等价变换保持特征值和传递函数；友矩阵形式的最后一列由特征多项式系数取负得到</div></li>
-    <li>LTV: $\Phi(t,t_0)=X(t)X^{-1}(t_0)$; $x(t)=\Phi(t,t_0)x_0+\int_{t_0}^t\Phi(t,\tau)B(\tau)u(\tau)d\tau$; $\Phi=e^{\int A}$ only if $A(t)$ commutes with $\int A$.<div class="zh-line">时变系统：由基本解矩阵求状态转移矩阵；指数公式只在可交换时成立</div></li>
+    <li>LTV: $\Phi(t,t_0)=X(t)X^{-1}(t_0)$; $x(t)=\Phi(t,t_0)x_0+\int_{t_0}^t\Phi(t,\tau)B(\tau)u(\tau)d\tau$; $\Phi=e^{\int A}$ is guaranteed when $A(t)$ commutes with $\int A$, and is wrong in general.<div class="zh-line">时变系统：由基本解矩阵求状态转移矩阵；可交换时指数公式一定成立，一般情况下不成立</div></li>
   </ul>
   <h3>Decision flow for "find $e^{At}$"<span class="zh">拿到“求 e^(At)”的题，如何选方法</span></h3>
   <ol>
@@ -1294,10 +1305,20 @@ document.addEventListener("DOMContentLoaded", function () {
   function texMat(M, digits) {
     return "\\bm{" + M.map(function (r) { return r.map(function (v) { return fmt(v, digits); }).join(" & "); }).join(" \\\\ ") + "}";
   }
+  /* Magnitude as printed: 3 decimals, or 3 significant digits when that would round to 0. */
+  function magStr(v) {
+    var a = Math.abs(v);
+    return a >= 1e-3 ? fmt(a) : String(Number(a.toPrecision(3)));
+  }
+  /* "t" scaled by a coefficient, with the coefficient dropped when it prints as 1. */
+  function texT(v) {
+    var s = magStr(v);
+    return (s === "1" ? "" : s) + "t";
+  }
+  function numStr(v) { return Math.abs(v) < EPS ? "0" : (v < 0 ? "-" : "") + magStr(v); }
   function texExp(rate) {
     if (Math.abs(rate) < EPS) { return ""; }
-    var mag = Math.abs(rate) === 1 ? "" : fmt(Math.abs(rate));
-    return "e^{" + (rate < 0 ? "-" : "") + mag + "t}";
+    return "e^{" + (rate < 0 ? "-" : "") + texT(rate) + "}";
   }
   function svgEl(name, attrs) {
     var el = document.createElementNS("http://www.w3.org/2000/svg", name);
@@ -1352,11 +1373,13 @@ document.addEventListener("DOMContentLoaded", function () {
     function decompose(A) {
       var tr = A[0][0] + A[1][1], det = A[0][0] * A[1][1] - A[0][1] * A[1][0];
       var disc = tr * tr - 4 * det, I = eye(2);
-      var tol = 1e-7 * Math.max(1, tr * tr);
+      /* Repeated when the eigenvalue gap sqrt(|disc|) is below 1e-6 of the eigenvalue size. */
+      var size = Math.max(1, Math.abs(tr), Math.sqrt(Math.abs(det)));
+      var gapTol = 1e-6 * size, tol = gapTol * gapTol;
       if (disc > tol) {
         var l1 = (tr + Math.sqrt(disc)) / 2, l2 = (tr - Math.sqrt(disc)) / 2;
         return {
-          kind: "distinct real", eigTex: "\\lambda_1=" + fmt(l1) + ",\\ \\lambda_2=" + fmt(l2), re: [l1, l2], grows: false,
+          kind: "distinct real", eigTex: "\\lambda_1=" + numStr(l1) + ",\\ \\lambda_2=" + numStr(l2), re: [l1, l2], grows: false,
           terms: [
             { f: function (t) { return Math.exp(l1 * t); }, tex: texExp(l1) || "1", M: scale(add(A, scale(I, -l2)), 1 / (l1 - l2)) },
             { f: function (t) { return Math.exp(l2 * t); }, tex: texExp(l2) || "1", M: scale(add(A, scale(I, -l1)), 1 / (l2 - l1)) }
@@ -1364,9 +1387,9 @@ document.addEventListener("DOMContentLoaded", function () {
         };
       }
       if (disc < -tol) {
-        var sg = tr / 2, om = Math.sqrt(-disc) / 2, e = texExp(sg), w = (om === 1 ? "" : fmt(om)) + "t";
+        var sg = tr / 2, om = Math.sqrt(-disc) / 2, e = texExp(sg), w = texT(om);
         return {
-          kind: "complex pair", eigTex: "\\lambda=" + fmt(sg) + "\\pm j" + fmt(om), re: [sg, sg], grows: false,
+          kind: "complex pair", eigTex: "\\lambda=" + numStr(sg) + "\\pm j" + magStr(om), re: [sg, sg], grows: false,
           terms: [
             { f: function (t) { return Math.exp(sg * t) * Math.cos(om * t); }, tex: e + "\\cos " + w, M: I },
             { f: function (t) { return Math.exp(sg * t) * Math.sin(om * t); }, tex: e + "\\sin " + w, M: scale(add(A, scale(I, -sg)), 1 / om) }
@@ -1374,10 +1397,10 @@ document.addEventListener("DOMContentLoaded", function () {
         };
       }
       var l = tr / 2, N = add(A, scale(I, -l));
-      var hasBlock = N.some(function (r) { return r.some(function (v) { return Math.abs(v) > 1e-7; }); });
+      var hasBlock = N.some(function (r) { return r.some(function (v) { return Math.abs(v) > gapTol; }); });
       var out = {
         kind: hasBlock ? "repeated, one Jordan block of size 2" : "repeated, A is a multiple of I (no Jordan block)",
-        eigTex: "\\lambda_1=\\lambda_2=" + fmt(l), re: [l, l], grows: hasBlock,
+        eigTex: "\\lambda_1=\\lambda_2=" + numStr(l), re: [l, l], grows: hasBlock,
         terms: [{ f: function (t) { return Math.exp(l * t); }, tex: texExp(l) || "1", M: I }]
       };
       if (hasBlock) { out.terms.push({ f: function (t) { return t * Math.exp(l * t); }, tex: "t\\," + texExp(l), M: N }); }
