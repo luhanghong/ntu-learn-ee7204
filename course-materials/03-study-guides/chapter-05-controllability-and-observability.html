@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="assets/study.css">
 <script defer src="assets/third-party/katex/katex.min.js"></script>
 <script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
 <script defer src="assets/study.js"></script>
 <style>
 /* Page-specific additions for Chapter 5 (shared files stay untouched). */
@@ -30,24 +31,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </head>
 <body data-page="ch05">
 
-<aside class="side">
-  <div>
-    <div class="course">EE7204 Linear Systems</div>
-    <p class="chapter">Ch.5 Controllability and Observability</p>
-  </div>
-  <nav id="toc" aria-label="Sections"></nav>
-  <div class="panel score">
-    <div id="score"></div>
-    <div class="bar"><i id="score-bar"></i></div>
-    <button id="reset-score" type="button">Reset my answers</button>
-    <button id="zh-toggle" type="button">Hide Chinese notes</button>
-  </div>
-  <div class="pager">
-    <a href="index.html">All chapters</a>
-    <a href="chapter-04-stability.html">Prev: Ch.4</a>
-    <a href="chapter-06-time-domain-synthesis.html">Next: Ch.6</a>
-  </div>
-</aside>
+<aside class="side"></aside>
 
 <main>
 
@@ -113,7 +97,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
         <text x="300" y="320">Internal stability needs ALL four blocks stable. BIBO stability only looks at the top one.</text>
       </g>
     </svg>
-    <figcaption>The one picture to keep in your head: the Kalman decomposition<span class="zh">卡尔曼分解</span> (Theorem 6.12 on the slides). Only the top block lies on the path from $u$ to $y$, so only its eigenvalues survive as poles of $G(s)$. Couplings between the blocks are left out to keep the picture clean. <span class="hl-B">Amber</span> = reached by the input, <span class="hl-C">teal</span> = seen by the output.<span class="zh">只有“既能控又能观”的那一块位于 u 到 y 的通路上，传递函数里只剩它的极点</span></figcaption>
+    <figcaption>The one picture to keep in your head: the Kalman decomposition<span class="zh">卡尔曼分解</span> (Theorem 6.12 on the slides). Only the top block lies on the path from $u$ to $y$, so only its eigenvalues survive as poles of $G(s)$. Couplings between the blocks are left out to keep the picture clean. <span class="hl-B">Amber</span> = reached by the input, <span class="hl-C">teal</span> = seen by the output.<span class="zh">只有“既能控又能观”的那一块位于 $u$ 到 $y$ 的通路上，传递函数里只剩它的极点</span></figcaption>
   </figure>
 </section>
 
@@ -125,10 +109,10 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <div class="map">
   <a href="#rank"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 1: rank test</span><span class="d">Build $[B\;AB\cdots]$ and $[C;CA;\cdots]$, find the rank fast</span><span class="d zh-line">秩判据：构造能控性矩阵和能观性矩阵，快速求秩</span></a>
   <a href="#pbh"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: PBH and eigenvector test</span><span class="d">Find WHICH mode is uncontrollable or unobservable</span><span class="d zh-line">PBH 判据与特征向量判据：找出到底是哪个模态不能控或不能观</span></a>
-  <a href="#modal"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 3: diagonal and Jordan form</span><span class="d">Read the answer off rows of $B$ and columns of $C$</span><span class="d zh-line">对角型与若尔当型：直接看 B 的行和 C 的列</span></a>
+  <a href="#modal"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 3: diagonal and Jordan form</span><span class="d">Read the answer off rows of $B$ and columns of $C$</span><span class="d zh-line">对角型与若尔当型：直接看 $B$ 的行和 $C$ 的列</span></a>
   <a href="#dual"><span class="stars">&#9733;&#9733;</span><span class="t">Type 4: duality</span><span class="d">Observability of $(A,C)$ = controllability of $(A^T,C^T)$</span><span class="d zh-line">对偶原理：能观性问题可以转成能控性问题来做</span></a>
   <a href="#stab"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: stabilizable, detectable</span><span class="d">Only the unstable modes have to pass the test</span><span class="d zh-line">可镇定与可检测：只要求不稳定模态通过判据</span></a>
-  <a href="#kalman"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 6: Kalman decomposition</span><span class="d">Build $T$, read off the controllable part, minimal realization, pole-zero cancellation</span><span class="d zh-line">卡尔曼分解：构造 T，读出能控部分；最小实现与零极点对消</span></a>
+  <a href="#kalman"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 6: Kalman decomposition</span><span class="d">Build $T$, read off the controllable part, minimal realization, pole-zero cancellation</span><span class="d zh-line">卡尔曼分解：构造 $T$，读出能控部分；最小实现与零极点对消</span></a>
   <a href="#param"><span class="stars">&#9733;&#9733;</span><span class="t">Type 7: parameter questions</span><span class="d">"For which $a$ is the system controllable?"</span><span class="d zh-line">含参数题：参数取何值时系统能控或能观</span></a>
   <a href="#gram"><span class="stars">&#9733;</span><span class="t">Type 8: Gramians</span><span class="d">Definition, Lyapunov equation, minimum-energy input</span><span class="d zh-line">格拉姆矩阵：定义、李雅普诺夫方程、最小能量控制</span></a>
   <a href="#dt"><span class="stars">&#9733;</span><span class="t">Type 9: discrete time and sampling</span><span class="d">Same rank test; sampling can destroy controllability</span><span class="d zh-line">离散时间与采样：秩判据相同；采样可能破坏能控性</span></a>
@@ -144,15 +128,20 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <h2 id="defs" data-toc="&#x1F9E9; Concepts, which test">&#x1F9E9; Concepts in one table, and which test to use</h2>
 <p class="lede">Short-answer material first. Then the decision table that saves the most time in a 30 minute quiz.</p>
 <p class="zh-line">先是简答题素材，然后是在 30 分钟小测里最省时间的“判据选择表”。</p>
+<ul class="recall">
+  <li>Controllable $\iff\mathrm{rank}\,\mathcal{C}=n$; observable $\iff\mathrm{rank}\,\mathcal{O}=n$.<div class="zh-line">能控看能控性矩阵满秩，能观看能观性矩阵满秩</div></li>
+  <li>$D$ never matters, and a change of coordinates $z=Tx$ changes neither property.<div class="zh-line">$D$ 无关；坐标变换不改变能控性和能观性</div></li>
+  <li>Stabilizable (detectable): only the modes with $\mathrm{Re}\,\lambda\ge0$ have to be controllable (observable).<div class="zh-line">可镇定、可检测只要求 $\mathrm{Re}\,\lambda\ge0$ 的模态通过判据</div></li>
+</ul>
 
 <div class="tbl-wrap">
 <table>
   <tr><th>Term</th><th>Meaning</th><th>Fast test (LTI)</th></tr>
   <tr><td><strong>Controllable</strong><span class="zh">能控</span> pair $(A,B)$</td><td>Some input moves <em>any</em> $x_0$ to <em>any</em> $x_f$ in finite time. No need to stay there afterwards.<div class="zh-line">存在输入，能在有限时间内把任意初态转移到任意终态；不要求之后停留在终态</div></td><td>$\mathrm{rank}\,\mathcal{C}=n$</td></tr>
-  <tr><td><strong>Observable</strong><span class="zh">能观</span> pair $(A,C)$</td><td>The output on a finite interval fixes the initial state $x(t_0)$ uniquely (input known, so set $u=0$).<div class="zh-line">有限时间内的输出能唯一确定初始状态；输入已知，所以分析时令 u=0</div></td><td>$\mathrm{rank}\,\mathcal{O}=n$</td></tr>
-  <tr><td><strong>Mode</strong><span class="zh">模态</span></td><td>An eigenvalue $\lambda$ of $A$. A mode is controllable if every left eigenvector has $w^*B\neq0$, observable if every right eigenvector has $Cv\neq0$.<div class="zh-line">模态就是 A 的特征值。左特征向量乘 B 不为零则该模态能控；C 乘右特征向量不为零则该模态能观</div></td><td>PBH rank at that $\lambda$</td></tr>
-  <tr><td><strong>Stabilizable</strong><span class="zh">可镇定</span></td><td>Some feedback $u=Fx$ makes $A+BF$ stable. Same as: every <span class="hl-A">unstable</span> mode is controllable.<div class="zh-line">存在状态反馈使闭环稳定；等价于所有不稳定模态都能控</div></td><td>PBH only for $\mathrm{Re}\,\lambda\ge0$</td></tr>
-  <tr><td><strong>Detectable</strong><span class="zh">可检测</span></td><td>Some $L$ makes $A+LC$ stable. Same as: every <span class="hl-A">unstable</span> mode is observable.<div class="zh-line">存在 L 使 A+LC 稳定；等价于所有不稳定模态都能观</div></td><td>PBH only for $\mathrm{Re}\,\lambda\ge0$</td></tr>
+  <tr><td><strong>Observable</strong><span class="zh">能观</span> pair $(A,C)$</td><td>The output on a finite interval fixes the initial state $x(t_0)$ uniquely (input known, so set $u=0$).<div class="zh-line">有限时间内的输出能唯一确定初始状态；输入已知，所以分析时令 $u=0$</div></td><td>$\mathrm{rank}\,\mathcal{O}=n$</td></tr>
+  <tr><td><strong>Mode</strong><span class="zh">模态</span></td><td>An eigenvalue $\lambda$ of $A$. A mode is controllable if every left eigenvector has $w^*B\neq0$, observable if every right eigenvector has $Cv\neq0$.<div class="zh-line">模态就是 $A$ 的特征值。左特征向量满足 $w^*B\neq0$ 则该模态能控；右特征向量满足 $Cv\neq0$ 则该模态能观</div></td><td>PBH rank at that $\lambda$</td></tr>
+  <tr><td><strong>Stabilizable</strong><span class="zh">可镇定</span></td><td>Some feedback $u=Fx$ makes $A+BF$ stable. Same as: every <span class="hl-A">unstable</span> mode is controllable.<div class="zh-line">存在状态反馈使闭环 $A+BF$ 稳定；等价于所有不稳定模态都能控</div></td><td>PBH only for $\mathrm{Re}\,\lambda\ge0$</td></tr>
+  <tr><td><strong>Detectable</strong><span class="zh">可检测</span></td><td>Some $L$ makes $A+LC$ stable. Same as: every <span class="hl-A">unstable</span> mode is observable.<div class="zh-line">存在 $L$ 使 $A+LC$ 稳定；等价于所有不稳定模态都能观</div></td><td>PBH only for $\mathrm{Re}\,\lambda\ge0$</td></tr>
   <tr><td><strong>Minimal realization</strong><span class="zh">最小实现</span></td><td>A realization that is both controllable and observable. Its order equals the degree of $G(s)$ after all cancellations.<div class="zh-line">既能控又能观的实现；阶数等于传递函数约分之后的次数</div></td><td>both ranks $=n$</td></tr>
 </table>
 </div>
@@ -160,7 +149,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <div class="call key">
   <h4>&#x1F511; Three facts that simplify everything</h4>
   <ul>
-    <li><mark>$\cD{D}$ never matters.</mark> Controllability is about $u\to x$, observability about $x\to y$. Drop $Du$ at once.<div class="zh-line">D 与能控性、能观性无关，看到就可以直接忽略</div></li>
+    <li><mark>$\cD{D}$ never matters.</mark> Controllability is about $u\to x$, observability about $x\to y$. Drop $Du$ at once.<div class="zh-line">$D$ 与能控性、能观性无关，看到就可以直接忽略</div></li>
     <li><mark>A change of coordinates changes nothing.</mark> For $z=Tx$: $\mathcal{C}_z=T\mathcal{C}$ and $\mathcal{O}_z=\mathcal{O}T^{-1}$, so the ranks stay (Theorems 6.3 and 6.7 on the slides). You may move to the easiest coordinates first.<div class="zh-line">坐标变换不改变能控性和能观性，所以可以先换到最好算的坐标系</div></li>
     <li><mark>They are properties of the matrices, not of a particular input.</mark> For LTI systems the time interval does not matter either (Remark 6.1).<div class="zh-line">它们是系统结构的性质，与具体输入无关；对线性时不变系统，也与时间区间无关</div></li>
   </ul>
@@ -170,14 +159,14 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <div class="tbl-wrap">
 <table>
   <tr><th>What the question looks like</th><th>Fastest tool</th><th>Go to</th></tr>
-  <tr><td>General $A$, small $n$, "is it controllable / observable?"<div class="zh-line">一般的 A，阶数不高，只问是否能控或能观</div></td><td>Rank test. SISO: one determinant.</td><td><a href="#rank">Type 1</a></td></tr>
-  <tr><td>"<strong>Which</strong> mode is uncontrollable?", or $A$ is triangular so the eigenvalues are visible<div class="zh-line">问哪个模态不能控，或者 A 是三角阵、特征值一眼可见</div></td><td>PBH test at each eigenvalue, or the eigenvector test</td><td><a href="#pbh">Type 2</a></td></tr>
-  <tr><td>$A$ is diagonal or in Jordan form<div class="zh-line">A 已经是对角型或若尔当型</div></td><td>Inspect rows of $B$, columns of $C$. No computation.</td><td><a href="#modal">Type 3</a></td></tr>
+  <tr><td>General $A$, small $n$, "is it controllable / observable?"<div class="zh-line">一般的 $A$，阶数不高，只问是否能控或能观</div></td><td>Rank test. SISO: one determinant.</td><td><a href="#rank">Type 1</a></td></tr>
+  <tr><td>"<strong>Which</strong> mode is uncontrollable?", or $A$ is triangular so the eigenvalues are visible<div class="zh-line">问哪个模态不能控，或者 $A$ 是三角阵、特征值一眼可见</div></td><td>PBH test at each eigenvalue, or the eigenvector test</td><td><a href="#pbh">Type 2</a></td></tr>
+  <tr><td>$A$ is diagonal or in Jordan form<div class="zh-line">$A$ 已经是对角型或若尔当型</div></td><td>Inspect rows of $B$, columns of $C$. No computation.</td><td><a href="#modal">Type 3</a></td></tr>
   <tr><td>Observability, and you only remember the controllability version<div class="zh-line">要判断能观性，但只记得能控性的结论</div></td><td>Apply it to $(A^T,C^T)$</td><td><a href="#dual">Type 4</a></td></tr>
   <tr><td>"Stabilizable? Detectable?"<div class="zh-line">问是否可镇定、可检测</div></td><td>PBH at the eigenvalues with $\mathrm{Re}\,\lambda\ge0$ only</td><td><a href="#stab">Type 5</a></td></tr>
   <tr><td>"Reduce", "decompose", "minimal realization", "is there a pole-zero cancellation?"<div class="zh-line">出现“化简、分解、最小实现、零极点对消”等字眼</div></td><td>Kalman decomposition, or compute $G(s)$ and cancel</td><td><a href="#kalman">Type 6</a></td></tr>
-  <tr><td>A parameter $a$ sits in $A$, $B$ or $C$<div class="zh-line">矩阵里含有参数 a</div></td><td>$\det\mathcal{C}(a)=0$ gives the bad values</td><td><a href="#param">Type 7</a></td></tr>
-  <tr><td>$A$ is stable and the question mentions a Gramian or control energy<div class="zh-line">A 稳定，且题目提到格拉姆矩阵或控制能量</div></td><td>Lyapunov equation</td><td><a href="#gram">Type 8</a></td></tr>
+  <tr><td>A parameter $a$ sits in $A$, $B$ or $C$<div class="zh-line">矩阵里含有参数 $a$</div></td><td>$\det\mathcal{C}(a)=0$ gives the bad values</td><td><a href="#param">Type 7</a></td></tr>
+  <tr><td>$A$ is stable and the question mentions a Gramian or control energy<div class="zh-line">$A$ 稳定，且题目提到格拉姆矩阵或控制能量</div></td><td>Lyapunov equation</td><td><a href="#gram">Type 8</a></td></tr>
   <tr><td>$x(k+1)=Ax(k)+Bu(k)$, or "after sampling with period $T$"<div class="zh-line">离散时间系统，或者问采样之后是否仍然能控</div></td><td>Same rank test; Theorem 6.15 for sampling</td><td><a href="#dt">Type 9</a></td></tr>
 </table>
 </div>
@@ -191,8 +180,14 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
     <li>observable but not controllable</li>
     <li data-ok>neither controllable nor observable</li>
   </ol>
-  <div class="why">The input cannot create a voltage difference across the balanced bridge, so $u$ never changes $x$: not controllable. With $u=0$ the output is $0$ whatever the initial charge is, so $y$ carries no information about $x$: not observable.
-<p class="zh-line">电桥平衡时，输入无法在电容两端产生电压差，所以不能控；令 u=0 时无论电容初始电荷多少输出都是 0，所以不能观。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>A balanced bridge: the source alone creates no voltage across the capacitor, and the capacitor's own voltage never reaches the output, so the capacitor is cut off from both.</p><p class="zh-line">电桥平衡时，电源本身不会在电容两端产生电压，电容自身的电压也传不到输出端，所以电容与输入和输出都“断开”了。</p></div>
+    <ol class="sol-steps">
+      <li><p>Input side: the input cannot create a voltage difference across the balanced bridge, so $u$ never changes $x$. Not controllable.</p></li>
+      <li><p>Output side: with $u=0$ the output is $0$ whatever the initial charge is, so $y$ carries no information about $x$. Not observable.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Neither controllable nor observable (option 4).</p><p class="zh-line">输入无法在电容两端产生电压差，所以不能控；令 $u=0$ 时无论电容初始电荷多少输出都是 0，所以不能观。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c5-q2">
@@ -203,14 +198,25 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
     <li>controllable, but observability must be rechecked because $D$ changed</li>
     <li>possibly neither, it depends on $T$</li>
   </ol>
-  <div class="why">$\mathcal{C}_z=T\mathcal{C}$ and $\mathcal{O}_z=\mathcal{O}T^{-1}$ keep their ranks because $T$ is invertible, and $D$ does not appear in either matrix.
-<p class="zh-line">可逆变换不改变两个矩阵的秩；D 根本不出现在能控性矩阵和能观性矩阵里。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>An invertible $T$ keeps both ranks, and $D$ appears in neither test matrix.</p><p class="zh-line">可逆变换不改变两个矩阵的秩；$D$ 根本不出现在能控性矩阵和能观性矩阵里。</p></div>
+    <ol class="sol-steps">
+      <li>$$\mathcal{C}_z=T\mathcal{C},\qquad \mathcal{O}_z=\mathcal{O}T^{-1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Still controllable and observable (option 1).</p><p class="zh-line">两个秩都保持为 $n$，结论不变。</p></div>
+    <div class="sol-not"><p>Option 2: $D$ is not part of $\mathcal{O}$. Option 3: the rank argument holds for every invertible $T$.</p><p class="zh-line">$D$ 不影响能观性；任何可逆的 $T$ 都保持秩不变。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
 <h2 id="rank" data-toc="&#x1F9EE; Type 1: rank test">&#x1F9EE; Type 1: the rank test <span class="tag hot">exam hot</span></h2>
 <p class="lede">The default tool. Build the controllability matrix<span class="zh">能控性矩阵</span> column block by column block, or the observability matrix<span class="zh">能观性矩阵</span> row block by row block, and check for full rank<span class="zh">满秩</span>.</p>
 <p class="zh-line">最通用的方法：按列块构造能控性矩阵，或按行块构造能观性矩阵，然后判断是否满秩。</p>
+<ul class="recall">
+  <li>$\mathcal{C}=[B\;\;AB\;\cdots\;A^{n-1}B]$ and $\mathcal{O}=[C;\;CA;\;\cdots;\;CA^{n-1}]$ need rank $n$; SISO: $\det\neq0$.<div class="zh-line">两个矩阵都要求秩为 $n$；单输入单输出时算一个行列式</div></li>
+  <li>Build recursively: $A^kB=A(A^{k-1}B)$ and $CA^k=(CA^{k-1})A$.<div class="zh-line">逐块递推，不要单独计算 $A^2$、$A^3$</div></li>
+  <li>$\mathrm{rank}\,B=r$: the first $n-r+1$ blocks are enough (Corollary 6.1).<div class="zh-line">多输入捷径：只需 $n-r+1$ 个块</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Theorem 6.2 (iii) and Theorem 6.6 (iii) on the slides. $n$ states, $p$ inputs, $q$ outputs</div>
@@ -219,11 +225,11 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <ol class="recipe">
-  <li><strong>Count</strong> $n$, $p$, $q$ and $r=\mathrm{rank}\,B$ (or $\mathrm{rank}\,C$). This tells you how many blocks you need.<div class="zh-line">先数清状态数 n、输入数 p、输出数 q，以及 B（或 C）的秩，从而知道要算几个块</div></li>
-  <li><strong>Build recursively:</strong> next block $=A\times$ (previous block). For $\mathcal{O}$: next row block $=$ (previous row block) $\times A$. <mark>Never compute $A^2$, $A^3$ on their own.</mark><div class="zh-line">递推构造：新的一块等于 A 乘上一块；能观性矩阵则是上一行块右乘 A。千万不要单独去算 A 的幂</div></li>
-  <li><strong>Stop early.</strong> As soon as you have found $n$ independent columns (rows), the rank is $n$. With $r=\mathrm{rank}\,B$ you never need more than $n-r+1$ blocks (Corollary 6.1).<div class="zh-line">能早停就早停：一旦找到 n 个线性无关的列（行）就已经满秩；多输入时最多只需要 n−r+1 个块</div></li>
-  <li><strong>Get the rank.</strong> SISO: $\mathcal{C}$ is square, so use $\det\mathcal{C}\neq0$. MIMO: pick $n$ columns that look independent and take that $n\times n$ determinant, or row-reduce.<div class="zh-line">求秩：单输入时矩阵是方阵，直接算行列式；多输入时挑 n 列算行列式，或者做行化简</div></li>
-  <li><strong>State the verdict</strong> with the rank and $n$ in one sentence: "$\mathrm{rank}\,\mathcal{C}=2&lt;3$, so the system is not controllable."<div class="zh-line">用一句话写结论，把秩和 n 都写出来</div></li>
+  <li><strong>Count</strong> $n$, $p$, $q$ and $r=\mathrm{rank}\,B$ (or $\mathrm{rank}\,C$). This tells you how many blocks you need.<div class="zh-line">先数清状态数 $n$、输入数 $p$、输出数 $q$，以及 $B$（或 $C$）的秩，从而知道要算几个块</div></li>
+  <li><strong>Build recursively:</strong> next block $=A\times$ (previous block). For $\mathcal{O}$: next row block $=$ (previous row block) $\times A$. <mark>Never compute $A^2$, $A^3$ on their own.</mark><div class="zh-line">递推构造：新的一块等于 $A$ 乘上一块；能观性矩阵则是上一行块右乘 $A$。千万不要单独去算 $A$ 的幂</div></li>
+  <li><strong>Stop early.</strong> As soon as you have found $n$ independent columns (rows), the rank is $n$. With $r=\mathrm{rank}\,B$ you never need more than $n-r+1$ blocks (Corollary 6.1).<div class="zh-line">能早停就早停：一旦找到 $n$ 个线性无关的列（行）就已经满秩；多输入时最多只需要 $n-r+1$ 个块</div></li>
+  <li><strong>Get the rank.</strong> SISO: $\mathcal{C}$ is square, so use $\det\mathcal{C}\neq0$. MIMO: pick $n$ columns that look independent and take that $n\times n$ determinant, or row-reduce.<div class="zh-line">求秩：单输入时矩阵是方阵，直接算行列式；多输入时挑 $n$ 列算行列式，或者做行化简</div></li>
+  <li><strong>State the verdict</strong> with the rank and $n$ in one sentence: "$\mathrm{rank}\,\mathcal{C}=2&lt;3$, so the system is not controllable."<div class="zh-line">用一句话写结论，把秩和 $n$ 都写出来</div></li>
 </ol>
 
 <div class="cols">
@@ -241,60 +247,62 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
     <p>If $\mathrm{rank}\,\cB{B}=r$, then</p>
     $$(A,B)\ \text{controllable}\iff\mathrm{rank}\,[\,B\;\;AB\;\cdots\;A^{n-r}B\,]=n$$
     <p>That is $n-r+1$ blocks instead of $n$. Dual: with $\mathrm{rank}\,\cC{C}=r$, stop at $CA^{n-r}$ (Corollary 6.2).</p>
-    <p class="zh-line">B 的秩为 r 时，只需算到 A 的 n−r 次幂，共 n−r+1 个块。对偶地，C 的秩为 r 时，能观性矩阵只需算到 CA 的 n−r 次幂。</p>
+    <p class="zh-line">$B$ 的秩为 $r$ 时，只需算到 $A^{n-r}B$，共 $n-r+1$ 个块。对偶地，$C$ 的秩为 $r$ 时，能观性矩阵只需算到 $CA^{n-r}$。</p>
   </div>
 </div>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>Order of multiplication.</strong> Controllability: $A$ on the <em>left</em> ($AB$). Observability: $A$ on the <em>right</em> ($CA$). $BA$ and $AC$ usually do not even have matching sizes.<div class="zh-line">乘法顺序：能控性是 A 左乘 B，能观性是 C 右乘 A，写反了连维数都对不上</div></li>
-    <li><strong>Stopping too early in the SISO case.</strong> With one input you need all $n$ columns up to $A^{n-1}B$.<div class="zh-line">单输入时必须算满 n 列，一直算到 A 的 n−1 次幂乘 B</div></li>
-    <li><strong>Full rank means rank $n$</strong>, the number of states, not the number of columns.<div class="zh-line">满秩指的是秩等于状态数 n，而不是等于列数</div></li>
+    <li><strong>Order of multiplication.</strong> Controllability: $A$ on the <em>left</em> ($AB$). Observability: $A$ on the <em>right</em> ($CA$). $BA$ and $AC$ usually do not even have matching sizes.<div class="zh-line">乘法顺序：能控性是 $A$ 左乘 $B$，能观性是 $C$ 右乘 $A$，写反了连维数都对不上</div></li>
+    <li><strong>Stopping too early in the SISO case.</strong> With one input you need all $n$ columns up to $A^{n-1}B$.<div class="zh-line">单输入时必须算满 $n$ 列，一直算到 $A^{n-1}B$</div></li>
+    <li><strong>Full rank means rank $n$</strong>, the number of states, not the number of columns.<div class="zh-line">满秩指的是秩等于状态数 $n$，而不是等于列数</div></li>
     <li>A rank test says yes or no. It does <strong>not</strong> say which mode fails. For that use <a href="#pbh">Type 2</a>.<div class="zh-line">秩判据只能回答“是或否”，不能告诉你是哪个模态出了问题</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 6.1 <span class="tag">two inputs, stop early</span></header>
-  <div class="given">$$\cA{A=\bm{-2 & -2 & 0\\ 0 & 0 & 1\\ 0 & -3 & -4}},\qquad \cB{B=\bm{1 & 0\\ 0 & 1\\ 1 & 1}}$$ Is $(A,B)$ controllable?</div>
+  <div class="given">$$\cA{A=\bm{-2 & -2 & 0\\ 0 & 0 & 1\\ 0 & -3 & -4}},\qquad \cB{B=\bm{1 & 0\\ 0 & 1\\ 1 & 1}}$$<p>Is $(A,B)$ controllable?</p></div>
   <div class="step">
     <h5>Plan the amount of work</h5>
     <p class="think">$n=3$ and the two columns of $B$ are independent, so $r=2$. I need at most $n-r+1=2$ blocks: $[B\;\;AB]$.</p>
-    <p class="zh-line">n=3，B 的两列线性无关，秩为 2，所以最多只需要 2 个块，也就是只算到 AB。</p>
+    <p class="zh-line">$n=3$，$B$ 的两列线性无关，秩为 2，所以最多只需要 2 个块，也就是只算到 $AB$。</p>
   </div>
   <div class="step">
     <h5>Compute $AB$ column by column</h5>
-    $$A\bm{1\\0\\1}=\bm{-2\\1\\-4},\qquad A\bm{0\\1\\1}=\bm{-2\\1\\-7}\qquad\Rightarrow\qquad [B\;\;AB]=\left[\begin{array}{cc|cc}1 & 0 & -2 & -2\\ 0 & 1 & 1 & 1\\ 1 & 1 & -4 & -7\end{array}\right]$$
+    $$A\bm{1\\0\\1}=\bm{-2\\1\\-4},\qquad A\bm{0\\1\\1}=\bm{-2\\1\\-7}$$
+    $$[B\;\;AB]=\left[\begin{array}{cc|cc}1 & 0 & -2 & -2\\ 0 & 1 & 1 & 1\\ 1 & 1 & -4 & -7\end{array}\right]$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Find three independent columns</h5>
     <p class="think">Try the first three columns. One $3\times3$ determinant settles it.</p>
     <p class="zh-line">取前三列，算一个三阶行列式即可。</p>
-    $$\det\bm{1 & 0 & -2\\ 0 & 1 & 1\\ 1 & 1 & -4}=1(-4-1)-0+(-2)(0-1)=-3\neq0$$
+    $$\begin{aligned}\det\bm{1 & 0 & -2\\ 0 & 1 & 1\\ 1 & 1 & -4}&=1(-4-1)-0+(-2)(0-1)\\ &=-3\neq0\end{aligned}$$
   </div>
   <div class="step">
     <h5>Verdict</h5>
-    <p>$\mathrm{rank}\,\mathcal{C}=3=n$: <strong>controllable</strong>. The slide writes out all six columns including $A^2B$ and reaches the same rank; the shortcut spared one block.</p>
+    <div class="result">$$\mathrm{rank}\,\mathcal{C}=3=n\quad\Rightarrow\quad\text{controllable}$$</div>
+    <p>The slide writes out all six columns including $A^2B$ and reaches the same rank; the shortcut spared one block.</p>
     <p class="zh-line">秩等于 3，系统能控。讲义把六列全部写出来，结论相同；用捷径可以少算一个块。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 6.6 <span class="tag">four states, $B$ picks columns of $A$</span></header>
-  <div class="given">$$\cA{A=\bm{0 & 1 & 0 & 0\\ 3 & 0 & 0 & 2\\ 0 & 0 & 0 & 1\\ 0 & -2 & 0 & 0}},\qquad \cB{B=\bm{0 & 0\\ 1 & 0\\ 0 & 0\\ 0 & 1}}$$ Is $(A,B)$ controllable?</div>
+  <div class="given">$$\cA{A=\bm{0 & 1 & 0 & 0\\ 3 & 0 & 0 & 2\\ 0 & 0 & 0 & 1\\ 0 & -2 & 0 & 0}},\qquad \cB{B=\bm{0 & 0\\ 1 & 0\\ 0 & 0\\ 0 & 1}}$$<p>Is $(A,B)$ controllable?</p></div>
   <div class="step">
     <h5>Plan</h5>
     <p class="think">$n=4$, $r=\mathrm{rank}\,B=2$, so at most $n-r+1=3$ blocks: $[B\;\;AB\;\;A^2B]$.</p>
-    <p class="zh-line">n=4，B 的秩为 2，最多需要 3 个块。</p>
+    <p class="zh-line">$n=4$，$B$ 的秩为 2，最多需要 3 个块。</p>
   </div>
   <div class="step">
     <h5>Use the structure of $B$</h5>
     <p class="think">The columns of $B$ are the unit vectors $e_2$ and $e_4$. Multiplying by a unit vector just picks a column: $AB=[\,\text{col}_2(A)\;\;\text{col}_4(A)\,]$.</p>
-    <p class="zh-line">B 的两列是单位向量，A 乘单位向量就是取出 A 的对应列，完全不用计算。</p>
+    <p class="zh-line">$B$ 的两列是单位向量，$A$ 乘单位向量就是取出 $A$ 的对应列，完全不用计算。</p>
     $$AB=\bm{1 & 0\\ 0 & 2\\ 0 & 1\\ -2 & 0}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Check whether you can already stop</h5>
     $$[B\;\;AB]=\left[\begin{array}{cc|cc}0 & 0 & 1 & 0\\ 1 & 0 & 0 & 2\\ 0 & 0 & 0 & 1\\ 0 & 1 & -2 & 0\end{array}\right]$$
     <p class="think">Rows 1 and 3 each hold a single entry (columns 3 and 4). Columns 1 and 2 are unit vectors in rows 2 and 4. Every row has its own pivot, so the rank is already 4 (the determinant is $-1$).</p>
@@ -302,29 +310,33 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   </div>
   <div class="step">
     <h5>Verdict</h5>
-    <p>$\mathrm{rank}\,\mathcal{C}=4=n$: <strong>controllable</strong>. The slide also lists $A^2B=\bm{0 & 2\\ -1 & 0\\ -2 & 0\\ 0 & -4}$ and reports rank 4; it was not needed.</p>
-    <p class="zh-line">秩为 4，系统能控。讲义还算了 A²B，其实已经不需要。</p>
+    <div class="result">$$\mathrm{rank}\,\mathcal{C}=4=n\quad\Rightarrow\quad\text{controllable}$$</div>
+    <p>The slide also lists</p>
+    $$A^2B=\bm{0 & 2\\ -1 & 0\\ -2 & 0\\ 0 & -4}$$
+    <p>and reports rank 4; it was not needed.</p>
+    <p class="zh-line">秩为 4，系统能控。讲义还算了 $A^2B$，其实已经不需要。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 5.9 (slide label) <span class="tag">observability, two outputs</span></header>
-  <div class="given">$$\cA{A=\bm{-1 & -4 & -2\\ 0 & 6 & -1\\ 1 & 7 & -1}},\qquad \cC{C=\bm{0 & 2 & 1\\ 1 & 1 & 0}}$$ Is $(A,C)$ observable?</div>
+  <div class="given">$$\cA{A=\bm{-1 & -4 & -2\\ 0 & 6 & -1\\ 1 & 7 & -1}},\qquad \cC{C=\bm{0 & 2 & 1\\ 1 & 1 & 0}}$$<p>Is $(A,C)$ observable?</p></div>
   <div class="step">
     <h5>Plan</h5>
     <p class="think">$n=3$, $\mathrm{rank}\,C=2$, so rows of $C$ and $CA$ are enough. I already hold two independent rows; I need just <em>one</em> more.</p>
-    <p class="zh-line">n=3，C 的秩为 2，只需要 C 和 CA。手里已有两个无关的行，再找一行就够了。</p>
+    <p class="zh-line">$n=3$，$C$ 的秩为 2，只需要 $C$ 和 $CA$。手里已有两个无关的行，再找一行就够了。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Compute only the first row of $CA$</h5>
-    $$\bm{0 & 2 & 1}A=2\,\text{row}_2(A)+\text{row}_3(A)=\bm{0 & 12 & -2}+\bm{1 & 7 & -1}=\bm{1 & 19 & -3}$$
     <p class="think">A row vector times $A$ is a combination of the rows of $A$.</p>
-    <p class="zh-line">行向量乘 A，就是 A 的各行的线性组合。</p>
+    <p class="zh-line">行向量乘 $A$，就是 $A$ 的各行的线性组合。</p>
+    $$\begin{aligned}\bm{0 & 2 & 1}A&=2\,\text{row}_2(A)+\text{row}_3(A)\\ &=\bm{0 & 12 & -2}+\bm{1 & 7 & -1}\\ &=\bm{1 & 19 & -3}\end{aligned}$$
   </div>
   <div class="step">
     <h5>One determinant</h5>
-    $$\det\bm{0 & 2 & 1\\ 1 & 1 & 0\\ 1 & 19 & -3}=0-2(-3-0)+1(19-1)=24\neq0$$
-    <p>$\mathrm{rank}\,\mathcal{O}=3=n$: <strong>observable</strong>. This is why the slide fills the remaining rows with stars: they are not needed.</p>
+    $$\begin{aligned}\det\bm{0 & 2 & 1\\ 1 & 1 & 0\\ 1 & 19 & -3}&=0-2(-3-0)+1(19-1)\\ &=24\neq0\end{aligned}$$
+    <div class="result">$$\mathrm{rank}\,\mathcal{O}=3=n\quad\Rightarrow\quad\text{observable}$$</div>
+    <p>This is why the slide fills the remaining rows with stars: they are not needed.</p>
     <p class="zh-line">秩为 3，系统能观。讲义把剩下的行写成星号，正是因为不需要再算。</p>
   </div>
 </div>
@@ -354,7 +366,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
       <button class="btn" type="button" data-preset="hid">Hidden unstable mode</button>
     </div>
     <p>Where the source example gives no $B$ or no $C$ (Examples 6.2, 6.4, 6.8 and Reading Ex 3.11), the preset adds a simple vector for the demonstration only; the verdict on that side does not come from the slides.</p>
-    <p class="zh-line">讲义例题若没有给出 B 或 C（例 6.2、6.4、6.8 和阅读材料例 3.11），这里补了一个简单的向量，仅用于演示；那一侧的结论并非来自讲义。</p>
+    <p class="zh-line">讲义例题若没有给出 $B$ 或 $C$（例 6.2、6.4、6.8 和阅读材料例 3.11），这里补了一个简单的向量，仅用于演示；那一侧的结论并非来自讲义。</p>
     <div class="out" id="co-ctrb"></div>
     <div class="out" id="co-obsv"></div>
     <div class="verdict" id="co-verdict"></div>
@@ -366,14 +378,23 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <div class="fill" data-qid="c5-f1">
   <div class="q-head">Quick check 3 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ -2 & -3},\ B=\bm{1\\-1}$. Fill in $AB$, then $\det\mathcal{C}$ and $\mathrm{rank}\,\mathcal{C}$.</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{0 & 1\\ -2 & -3},\qquad B=\bm{1\\-1}.$$
+  <p>Fill in $AB$, then $\det\mathcal{C}$ and $\mathrm{rank}\,\mathcal{C}$.</p></div>
   <div class="row">
     $AB=$ <span class="mat" style="--cols:1"><input data-ans="-1" aria-label="AB row 1"><input data-ans="1" aria-label="AB row 2"></span>
     $\det\mathcal{C}=$ <input data-ans="0" aria-label="det of controllability matrix">
     $\mathrm{rank}\,\mathcal{C}=$ <input data-ans="1" aria-label="rank of controllability matrix">
   </div>
-  <div class="why">$AB=[\,0\cdot1+1\cdot(-1),\ -2\cdot1-3\cdot(-1)\,]^T=[-1,\ 1]^T=-B$. So $\mathcal{C}=\bm{1 & -1\\ -1 & 1}$, $\det=1-1=0$, rank 1: <strong>not controllable</strong>. Notice $AB=-B$: $B$ is an eigenvector of $A$ (eigenvalue $-1$), so the input only ever excites that one direction.
-<p class="zh-line">AB 恰好等于 −B，说明 B 是 A 的特征向量（特征值 −1），输入永远只能激励这一个方向，所以不能控。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Build $AB$, put it next to $B$ and take the $2\times2$ determinant. Here $AB$ turns out to be a multiple of $B$.</p><p class="zh-line">先算 $AB$，与 $B$ 拼成二阶方阵求行列式；这里 $AB$ 恰好是 $B$ 的倍数。</p></div>
+    <ol class="sol-steps">
+      <li>$$AB=\bm{0\cdot1+1\cdot(-1)\\ -2\cdot1-3\cdot(-1)}=\bm{-1\\1}=-B$$</li>
+      <li>$$\mathcal{C}=\bm{1 & -1\\ -1 & 1},\qquad \det\mathcal{C}=1-1=0$$</li>
+    </ol>
+    <div class="sol-ans">$$AB=\bm{-1\\1},\qquad \det\mathcal{C}=0,\qquad \mathrm{rank}\,\mathcal{C}=1$$<p><strong>Not controllable.</strong></p></div>
+    <div class="sol-check"><p>$AB=-B$: $B$ is an eigenvector of $A$ (eigenvalue $-1$), so the input only ever excites that one direction.</p><p class="zh-line">$AB=-B$ 说明 $B$ 是 $A$ 的特征向量（特征值 $-1$），输入永远只能激励这一个方向，所以不能控。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c5-q3">
@@ -385,25 +406,44 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
     <li>$[\,B\;\;AB\;\;A^2B\;\;A^3B\,]$</li>
     <li>Only the full $[\,B\;\cdots\;A^4B\,]$</li>
   </ol>
-  <div class="why">Corollary 6.1: stop at $A^{n-r}B=A^{2}B$, which is $n-r+1=3$ blocks. If the rank reaches 5 even earlier you may stop sooner, but three blocks always decide the question.
-<p class="zh-line">n−r=2，所以算到 A²B 为止，共 3 个块，一定足以下结论；如果更早就满秩，当然可以更早停。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Corollary 6.1: with $\mathrm{rank}\,B=r$, the blocks up to $A^{n-r}B$ always decide the question.</p><p class="zh-line">推论 6.1：$B$ 的秩为 $r$ 时，算到 $A^{n-r}B$ 一定足以下结论。</p></div>
+    <ol class="sol-steps">
+      <li>$$n-r=5-3=2\quad\Rightarrow\quad[\,B\;\;AB\;\;A^2B\,],\ \ n-r+1=3\text{ blocks}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$[\,B\;\;AB\;\;A^2B\,]$ (option 2).</p><p class="zh-line">$n-r=2$，所以算到 $A^2B$ 为止，共 3 个块。</p></div>
+    <div class="sol-not"><p>If the rank reaches 5 even earlier you may stop sooner, but two blocks are not guaranteed; more than three blocks are never needed.</p><p class="zh-line">如果更早就满秩，当然可以更早停，但两个块不能保证够用；超过三个块则没有必要。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c5-f2">
   <div class="q-head">Quick check 5 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{1 & 2\\ 0 & 3},\ C=\bm{1 & -1}$. Fill in $CA$ and $\det\mathcal{O}$.</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{1 & 2\\ 0 & 3},\qquad C=\bm{1 & -1}.$$
+  <p>Fill in $CA$ and $\det\mathcal{O}$.</p></div>
   <div class="row">
     $CA=$ <span class="mat" style="--cols:2"><input data-ans="1" aria-label="CA entry 1"><input data-ans="-1" aria-label="CA entry 2"></span>
     $\det\mathcal{O}=$ <input data-ans="0" aria-label="det of observability matrix">
   </div>
-  <div class="why">$CA=1\cdot\text{row}_1-1\cdot\text{row}_2=[1,\ 2-3]=[1,\ -1]=C$. So $\mathcal{O}=\bm{1 & -1\\ 1 & -1}$, $\det=0$, rank 1: <strong>not observable</strong>. The output only ever sees the combination $x_1-x_2$. Which mode is hidden? See Quick check 7.
-<p class="zh-line">CA 与 C 相同，能观性矩阵的两行一样，秩为 1，不能观。输出只能看到 x1−x2 这个组合。到底哪个模态被藏起来了，见小测 7。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>A row vector times $A$ is a combination of the rows of $A$; then stack $C$ and $CA$.</p><p class="zh-line">行向量乘 $A$ 就是 $A$ 各行的线性组合；再把 $C$ 和 $CA$ 叠起来求行列式。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}CA&=1\cdot\text{row}_1(A)-1\cdot\text{row}_2(A)\\ &=[1,\ 2-3]=[1,\ -1]=C\end{aligned}$$</li>
+      <li>$$\mathcal{O}=\bm{1 & -1\\ 1 & -1},\qquad\det\mathcal{O}=0$$</li>
+    </ol>
+    <div class="sol-ans">$$CA=\bm{1 & -1},\qquad \det\mathcal{O}=0$$<p>Rank 1: <strong>not observable</strong>.</p></div>
+    <div class="sol-check"><p>The output only ever sees the combination $x_1-x_2$. Which mode is hidden? See Quick check 7.</p><p class="zh-line">$CA$ 与 $C$ 相同，两行一样，秩为 1。输出只能看到 $x_1-x_2$ 这个组合；到底哪个模态被藏起来了，见小测 7。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
 <h2 id="pbh" data-toc="&#x1F50E; Type 2: PBH test">&#x1F50E; Type 2: PBH test and eigenvector test <span class="tag hot">exam hot</span></h2>
 <p class="lede">The Popov-Belevitch-Hautus (PBH) test<span class="zh">PBH 判据</span> checks one eigenvalue at a time, so it tells you <strong>which mode</strong> is uncontrollable or unobservable. The slides abbreviate it "PHB".</p>
 <p class="zh-line">PBH 判据逐个特征值检查，所以能指出具体是哪个模态不能控或不能观。讲义上缩写成 PHB，是同一个东西。</p>
+<ul class="recall">
+  <li>Mode $\lambda_i$ controllable $\iff\mathrm{rank}\,[A-\lambda_iI\;\;B]=n$; observable $\iff\mathrm{rank}\,[A-\lambda_iI;\;C]=n$. Test only at eigenvalues.<div class="zh-line">只在特征值处检验；在哪个特征值处降秩，哪个模态就出问题</div></li>
+  <li>Eigenvector form: a left eigenvector with $w^TB=0$ marks an uncontrollable mode; a right eigenvector with $Cv=0$ marks an unobservable mode.<div class="zh-line">能控用左特征向量，能观用右特征向量</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Theorem 6.2 (iv)(v) and Theorem 6.6 (iv)(v) on the slides. Only the eigenvalues $\lambda_i$ of $A$ need to be tested.</div>
@@ -412,86 +452,93 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <ol class="recipe">
-  <li><strong>Find the eigenvalues</strong> of $A$. Triangular or block-triangular $A$: read them off the diagonal (blocks).<div class="zh-line">先求 A 的特征值；三角阵或分块三角阵可以直接从对角线（对角块）读出</div></li>
-  <li><strong>For each distinct $\lambda_i$</strong> write $[\,A-\lambda_iI\;\;B\,]$ ($n$ rows) or $\bm{A-\lambda_iI\\ C}$ ($n$ columns).<div class="zh-line">对每个不同的特征值，写出对应的 PBH 矩阵：能控性横着拼 B，能观性竖着拼 C</div></li>
-  <li><strong>Rank.</strong> $A-\lambda_iI$ alone has rank $n$ minus the number of Jordan blocks of $\lambda_i$ (so at most $n-1$). The question is only whether $B$ (or $C$) supplies the missing direction(s), one per Jordan block. Look for a zero row (zero column) first.<div class="zh-line">A−λI 本身的秩等于 n 减去 λ 的若尔当块个数（所以至多为 n−1），关键看 B（或 C）能不能补上缺失的方向，每个若尔当块缺一个；先找有没有全零行（全零列）</div></li>
-  <li><strong>Name the failing modes.</strong> Rank below $n$ at $\lambda_i$ means mode $\lambda_i$ is uncontrollable (unobservable). All modes pass: the pair is controllable (observable).<div class="zh-line">在某个特征值处秩小于 n，则该模态不能控（不能观）；所有模态都通过，则系统能控（能观）</div></li>
-  <li><strong>Eigenvector variant</strong> (good for $2\times2$): a left eigenvector $w$ with $w^TB=0$ marks an uncontrollable mode; a right eigenvector $v$ with $Cv=0$ marks an unobservable mode.<div class="zh-line">特征向量版本（二阶系统特别快）：左特征向量与 B 正交则该模态不能控；右特征向量被 C 乘为零则该模态不能观</div></li>
+  <li><strong>Find the eigenvalues</strong> of $A$. Triangular or block-triangular $A$: read them off the diagonal (blocks).<div class="zh-line">先求 $A$ 的特征值；三角阵或分块三角阵可以直接从对角线（对角块）读出</div></li>
+  <li><strong>For each distinct $\lambda_i$</strong> write $[\,A-\lambda_iI\;\;B\,]$ ($n$ rows) or $[\,A-\lambda_iI;\;C\,]$ ($n$ columns, $C$ stacked below).<div class="zh-line">对每个不同的特征值，写出对应的 PBH 矩阵：能控性横着拼 $B$，能观性竖着拼 $C$</div></li>
+  <li><strong>Rank.</strong> $A-\lambda_iI$ alone has rank $n$ minus the number of Jordan blocks of $\lambda_i$ (so at most $n-1$). The question is only whether $B$ (or $C$) supplies the missing direction(s), one per Jordan block. Look for a zero row (zero column) first.<div class="zh-line">$A-\lambda_iI$ 本身的秩等于 $n$ 减去 $\lambda_i$ 的若尔当块个数（所以至多为 $n-1$），关键看 $B$（或 $C$）能不能补上缺失的方向，每个若尔当块缺一个；先找有没有全零行（全零列）</div></li>
+  <li><strong>Name the failing modes.</strong> Rank below $n$ at $\lambda_i$ means mode $\lambda_i$ is uncontrollable (unobservable). All modes pass: the pair is controllable (observable).<div class="zh-line">在某个特征值处秩小于 $n$，则该模态不能控（不能观）；所有模态都通过，则系统能控（能观）</div></li>
+  <li><strong>Eigenvector variant</strong> (good for $2\times2$): a left eigenvector $w$ with $w^TB=0$ marks an uncontrollable mode; a right eigenvector $v$ with $Cv=0$ marks an unobservable mode.<div class="zh-line">特征向量版本（二阶系统特别快）：左特征向量与 $B$ 正交则该模态不能控；右特征向量满足 $Cv=0$ 则该模态不能观</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>Left versus right.</strong> Controllability uses <em>left</em> eigenvectors ($w^TA=\lambda w^T$, the eigenvectors of $A^T$). Observability uses the ordinary right eigenvectors.<div class="zh-line">能控性用左特征向量（也就是 A 转置的特征向量），能观性用普通的右特征向量，不要弄反</div></li>
-    <li><strong>Testing at a number that is not an eigenvalue</strong> is wasted time: $A-\lambda I$ is then invertible and the rank is $n$ automatically.<div class="zh-line">在不是特征值的点上做 PBH 是白费力气：那里的秩自动等于 n</div></li>
-    <li><strong>Row rank versus column rank.</strong> $[A-\lambda I\;\;B]$ has $n$ rows, so "full" means $n$ independent rows. The stacked matrix with $C$ has $n$ columns.<div class="zh-line">横拼 B 的矩阵有 n 行，要求行满秩；竖拼 C 的矩阵有 n 列，要求列满秩</div></li>
-    <li>$\lambda I-A$ or $A-\lambda I$: same rank. Use whichever you prefer.<div class="zh-line">写成 λI−A 还是 A−λI 都可以，秩相同</div></li>
+    <li><strong>Left versus right.</strong> Controllability uses <em>left</em> eigenvectors ($w^TA=\lambda w^T$, the eigenvectors of $A^T$). Observability uses the ordinary right eigenvectors.<div class="zh-line">能控性用左特征向量（也就是 $A^T$ 的特征向量），能观性用普通的右特征向量，不要弄反</div></li>
+    <li><strong>Testing at a number that is not an eigenvalue</strong> is wasted time: $A-\lambda I$ is then invertible and the rank is $n$ automatically.<div class="zh-line">在不是特征值的点上做 PBH 是白费力气：那里的秩自动等于 $n$</div></li>
+    <li><strong>Row rank versus column rank.</strong> $[A-\lambda I\;\;B]$ has $n$ rows, so "full" means $n$ independent rows. The stacked matrix with $C$ has $n$ columns.<div class="zh-line">横拼 $B$ 的矩阵有 $n$ 行，要求行满秩；竖拼 $C$ 的矩阵有 $n$ 列，要求列满秩</div></li>
+    <li>$\lambda I-A$ or $A-\lambda I$: same rank. Use whichever you prefer.<div class="zh-line">写成 $\lambda I-A$ 还是 $A-\lambda I$ 都可以，秩相同</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 6.2 <span class="tag">PBH finds the dead mode</span></header>
-  <div class="given">$$\cA{A=\bm{\lambda_1 & 0 & 0\\ 0 & \lambda_2 & 1\\ 0 & 0 & \lambda_2}},\qquad \cB{B=\bm{0\\0\\1}},\qquad \lambda_1\neq\lambda_2$$ Is the system controllable? If not, which mode is to blame?</div>
+  <div class="given">$$\cA{A=\bm{\lambda_1 & 0 & 0\\ 0 & \lambda_2 & 1\\ 0 & 0 & \lambda_2}},\qquad \cB{B=\bm{0\\0\\1}},\qquad \lambda_1\neq\lambda_2$$<p>Is the system controllable? If not, which mode is to blame?</p></div>
   <div class="step">
     <h5>Rank test first</h5>
-    $$AB=\bm{0\\1\\\lambda_2},\quad A^2B=A(AB)=\bm{0\\2\lambda_2\\\lambda_2^2}\qquad\Rightarrow\qquad \mathcal{C}=\bm{0 & 0 & 0\\ 0 & 1 & 2\lambda_2\\ 1 & \lambda_2 & \lambda_2^2}$$
+    $$AB=\bm{0\\1\\\lambda_2},\qquad A^2B=A(AB)=\bm{0\\2\lambda_2\\\lambda_2^2}$$
+    $$\mathcal{C}=\bm{0 & 0 & 0\\ 0 & 1 & 2\lambda_2\\ 1 & \lambda_2 & \lambda_2^2}$$
     <p class="think">Zero first row: rank 2, not controllable. But which mode?</p>
     <p class="zh-line">第一行全为零，秩为 2，不能控。但秩判据没有告诉我们是哪个模态。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>PBH at $\lambda_1$</h5>
     $$\bm{A-\lambda_1I & B}=\bm{0 & 0 & 0 & 0\\ 0 & \lambda_2-\lambda_1 & 1 & 0\\ 0 & 0 & \lambda_2-\lambda_1 & 1}$$
     <p class="think">A zero row again, so the rank is $2&lt;3$. Mode $\lambda_1$ is <strong>uncontrollable</strong>.</p>
-    <p class="zh-line">又出现全零行，秩为 2，小于 3，所以模态 λ1 不能控。</p>
+    <p class="zh-line">又出现全零行，秩为 2，小于 3，所以模态 $\lambda_1$ 不能控。</p>
   </div>
   <div class="step">
     <h5>PBH at $\lambda_2$</h5>
     $$\bm{A-\lambda_2I & B}=\bm{\lambda_1-\lambda_2 & 0 & 0 & 0\\ 0 & 0 & 1 & 0\\ 0 & 0 & 0 & 1}$$
     <p class="think">Pivots in columns 1, 3 and 4: rank 3. Mode $\lambda_2$ is controllable.</p>
-    <p class="zh-line">第 1、3、4 列各有一个主元，秩为 3，模态 λ2 能控。</p>
+    <p class="zh-line">第 1、3、4 列各有一个主元，秩为 3，模态 $\lambda_2$ 能控。</p>
+    <div class="result">$$\mathrm{rank}\bm{A-\lambda_1I & B}=2\ \ (\lambda_1\text{ uncontrollable}),\qquad \mathrm{rank}\bm{A-\lambda_2I & B}=3$$</div>
   </div>
   <div class="step">
     <h5>Read the physics</h5>
     <p>Row 1 of the model says $\dot x_1=\lambda_1x_1$: no input, no coupling. The input cannot touch $x_1$. If $\lambda_1&lt;0$ the system is still <strong>stabilizable</strong> (see <a href="#stab">Type 5</a>).</p>
-    <p class="zh-line">第一个方程里既没有输入，也没有与其他状态耦合，输入碰不到 x1。如果 λ1 为负，系统仍然可镇定。</p>
+    <p class="zh-line">第一个方程里既没有输入，也没有与其他状态耦合，输入碰不到 $x_1$。如果 $\lambda_1&lt;0$，系统仍然可镇定。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 6.8 <span class="tag">which mode is unobservable?</span></header>
-  <div class="given">$$\cA{A=\bm{-2 & 0 & 0\\ 1 & 0 & 2\\ 0 & 0 & 0}},\qquad \cC{C=\bm{1 & 0 & 1}}$$ Check observability and identify the hidden mode.</div>
+  <div class="given">$$\cA{A=\bm{-2 & 0 & 0\\ 1 & 0 & 2\\ 0 & 0 & 0}},\qquad \cC{C=\bm{1 & 0 & 1}}$$<p>Check observability and identify the hidden mode.</p></div>
   <div class="step">
     <h5>Observability matrix, row by row</h5>
-    $$CA=\text{row}_1(A)+\text{row}_3(A)=\bm{-2 & 0 & 0},\qquad CA^2=(CA)A=-2\,\text{row}_1(A)=\bm{4 & 0 & 0}$$
+    $$\begin{aligned}CA&=\text{row}_1(A)+\text{row}_3(A)=\bm{-2 & 0 & 0}\\ CA^2&=(CA)A=-2\,\text{row}_1(A)=\bm{4 & 0 & 0}\end{aligned}$$
     $$\mathcal{O}=\bm{1 & 0 & 1\\ -2 & 0 & 0\\ 4 & 0 & 0},\qquad \mathrm{rank}\,\mathcal{O}=2&lt;3$$
     <p class="think">The middle column is zero: $x_2$ never reaches the output. Not observable.</p>
-    <p class="zh-line">中间一列全为零，说明 x2 永远到不了输出，系统不能观。</p>
+    <p class="zh-line">中间一列全为零，说明 $x_2$ 永远到不了输出，系统不能观。</p>
   </div>
   <div class="step">
     <h5>Eigenvalues</h5>
     <p class="think">Expand $\det(sI-A)$ along the third row: $s\cdot(s+2)\cdot s$. Eigenvalues $-2,\ 0,\ 0$.</p>
-    <p class="zh-line">沿第三行展开行列式，得到特征值 −2、0、0。</p>
+    <p class="zh-line">沿第三行展开行列式，得到特征值 $-2,\ 0,\ 0$。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>PBH at each eigenvalue</h5>
-    $$\lambda=0:\ \bm{A\\ C}=\bm{-2 & 0 & 0\\ 1 & 0 & 2\\ 0 & 0 & 0\\ 1 & 0 & 1}\ \text{rank }2\qquad\qquad \lambda=-2:\ \bm{A+2I\\ C}=\bm{0 & 0 & 0\\ 1 & 2 & 2\\ 0 & 0 & 2\\ 1 & 0 & 1}\ \text{rank }3$$
+    $$\lambda=-2:\ \bm{A+2I\\ C}=\bm{0 & 0 & 0\\ 1 & 2 & 2\\ 0 & 0 & 2\\ 1 & 0 & 1}\ \text{rank }3$$
+    $$\lambda=0:\ \bm{A\\ C}=\bm{-2 & 0 & 0\\ 1 & 0 & 2\\ 0 & 0 & 0\\ 1 & 0 & 1}\ \text{rank }2$$
+    <div class="result">$$\lambda=0:\ \text{rank }2&lt;3\quad\Rightarrow\quad\text{mode }0\text{ unobservable}$$</div>
     <p>The test fails at $\lambda=0$: a mode at the origin is <strong>unobservable</strong>. Since $\mathrm{Re}\,\lambda=0$ is not stable, the pair is not even detectable.</p>
-    <p class="zh-line">在 λ=0 处不满秩：原点处有一个模态不能观。实部为零不算稳定，所以这个系统连可检测都不是。</p>
+    <p class="zh-line">在 $\lambda=0$ 处不满秩：原点处有一个模态不能观。实部为零不算稳定，所以这个系统连可检测都不是。</p>
   </div>
   <div class="step">
     <h5>The slide's confirmation</h5>
-    <p>Swapping $x_2$ and $x_3$ gives $\bar A=\bm{-2 & 0 & 0\\ 0 & 0 & 0\\ 1 & 2 & 0}$, $\bar C=\bm{1 & 1 & 0}$: the last state drives nothing that $y$ can see.</p>
-    <p class="zh-line">把 x2 和 x3 交换顺序后可以看得更清楚：最后一个状态既不出现在输出里，也不影响其他状态。</p>
+    <p>Swapping $x_2$ and $x_3$ gives</p>
+    $$\bar A=\bm{-2 & 0 & 0\\ 0 & 0 & 0\\ 1 & 2 & 0},\qquad \bar C=\bm{1 & 1 & 0}:$$
+    <p>the last state drives nothing that $y$ can see.</p>
+    <p class="zh-line">把 $x_2$ 和 $x_3$ 交换顺序后可以看得更清楚：最后一个状态既不出现在输出里，也不影响其他状态。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 5.10 (slide label) <span class="tag">PBH with $n=4$</span></header>
-  <div class="given">$$\cA{A=\bm{0 & 1 & 0 & 0\\ 0 & 0 & -1 & 0\\ 0 & 0 & 0 & 1\\ 0 & 0 & 5 & 0}},\qquad \cC{C=\bm{0 & 1 & 0 & -2\\ 1 & 0 & 1 & 0}}$$ Use the PBH test to decide observability.</div>
+  <div class="given">$$\cA{A=\bm{0 & 1 & 0 & 0\\ 0 & 0 & -1 & 0\\ 0 & 0 & 0 & 1\\ 0 & 0 & 5 & 0}},\qquad \cC{C=\bm{0 & 1 & 0 & -2\\ 1 & 0 & 1 & 0}}$$<p>Use the PBH test to decide observability.</p></div>
   <div class="step">
     <h5>Eigenvalues from the block structure</h5>
-    <p class="think">$A$ is block upper triangular with diagonal blocks $\bm{0 & 1\\ 0 & 0}$ and $\bm{0 & 1\\ 5 & 0}$: characteristic polynomial $\lambda^2(\lambda^2-5)$.</p>
-    <p class="zh-line">A 是分块上三角阵，两个对角块的特征多项式相乘即可。</p>
+    <p class="think">$A$ is block upper triangular: multiply the characteristic polynomials of its two diagonal blocks.</p>
+    <p class="zh-line">$A$ 是分块上三角阵，两个对角块的特征多项式相乘即可。</p>
+    $$\bm{0 & 1\\ 0 & 0}\to\lambda^2,\qquad \bm{0 & 1\\ 5 & 0}\to\lambda^2-5$$
     $$\lambda=0,\ 0,\ +\sqrt5,\ -\sqrt5$$
   </div>
   <div class="step">
@@ -500,19 +547,22 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
     <p class="think">Rows 1, 2, 3 give pivots in columns 2, 3, 4. The last row supplies column 1. Rank 4.</p>
     <p class="zh-line">第 1、2、3 行分别给出第 2、3、4 列的主元，最后一行补上第 1 列，秩为 4。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>PBH at $\lambda=\pm\sqrt5$</h5>
     <p class="think">Take rows 1, 2, 3 of $\lambda I-A$ and the first row of $C$. One $4\times4$ determinant:</p>
-    <p class="zh-line">取 λI−A 的前三行加上 C 的第一行，算一个四阶行列式。</p>
-    $$\det\bm{\lambda & -1 & 0 & 0\\ 0 & \lambda & 1 & 0\\ 0 & 0 & \lambda & -1\\ 0 & 1 & 0 & -2}=\lambda(-2\lambda^2-1)=-11\lambda\neq0\quad\text{for }\lambda^2=5$$
-    <p>Rank 4 at every eigenvalue: <strong>observable</strong>. The repeated eigenvalue $0$ needs one test only.</p>
+    <p class="zh-line">取 $\lambda I-A$ 的前三行加上 $C$ 的第一行，算一个四阶行列式。</p>
+    $$\begin{aligned}\det\bm{\lambda & -1 & 0 & 0\\ 0 & \lambda & 1 & 0\\ 0 & 0 & \lambda & -1\\ 0 & 1 & 0 & -2}&=\lambda(-2\lambda^2-1)\\ &=-11\lambda\neq0\quad\text{for }\lambda^2=5\end{aligned}$$
+    <div class="result">$$\mathrm{rank}=4\ \text{at every eigenvalue}\quad\Rightarrow\quad\text{observable}$$</div>
+    <p>The repeated eigenvalue $0$ needs one test only.</p>
     <p class="zh-line">每个特征值处秩都是 4，系统能观。重特征值 0 只需检验一次。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Eigenvector test on a $2\times2$ system <span class="tag src">self-made</span></header>
-  <div class="given">$A=\bm{0 & 1\\ -2 & -3},\ B=\bm{1\\-1}$ (Quick check 3 showed it is not controllable). Which mode is uncontrollable?</div>
+  <div class="given"><p>Quick check 3 showed that this pair is not controllable:</p>
+    $$A=\bm{0 & 1\\ -2 & -3},\qquad B=\bm{1\\-1}$$
+    <p>Which mode is uncontrollable?</p></div>
   <div class="step">
     <h5>Eigenvalues</h5>
     $$\det(sI-A)=s^2+3s+2=(s+1)(s+2)\quad\Rightarrow\quad\lambda=-1,\ -2$$
@@ -520,55 +570,91 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <div class="step">
     <h5>Left eigenvectors</h5>
     <p class="think">Solve $w^T(A-\lambda I)=0$: $w$ must be orthogonal to every column of $A-\lambda I$.</p>
-    <p class="zh-line">左特征向量要与 A−λI 的每一列都正交。</p>
-    $$\lambda=-1:\ A+I=\bm{1 & 1\\ -2 & -2}\Rightarrow w=\bm{2\\1}\qquad\qquad \lambda=-2:\ A+2I=\bm{2 & 1\\ -2 & -1}\Rightarrow w=\bm{1\\1}$$
+    <p class="zh-line">左特征向量要与 $A-\lambda I$ 的每一列都正交。</p>
+    $$\lambda=-1:\ A+I=\bm{1 & 1\\ -2 & -2}\ \Rightarrow\ w=\bm{2\\1}$$
+    $$\lambda=-2:\ A+2I=\bm{2 & 1\\ -2 & -1}\ \Rightarrow\ w=\bm{1\\1}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Multiply by $B$</h5>
-    $$\lambda=-1:\ w^TB=2-1=1\neq0\ \checkmark\qquad\qquad \lambda=-2:\ w^TB=1-1=\cA{0}$$
+    $$\lambda=-1:\ w^TB=2-1=1\neq0\ \checkmark$$
+    <div class="result">$$\lambda=-2:\ w^TB=1-1=\cA{0}\quad\Rightarrow\quad\text{mode }-2\text{ uncontrollable}$$</div>
     <p>Mode $-2$ is <strong>uncontrollable</strong>; mode $-1$ is controllable. Both are stable, so the system is stabilizable.</p>
-    <p class="zh-line">模态 −2 不能控，模态 −1 能控。两个模态都稳定，所以系统可镇定。</p>
+    <p class="zh-line">模态 $-2$ 不能控，模态 $-1$ 能控。两个模态都稳定，所以系统可镇定。</p>
   </div>
 </div>
 
 <div class="quiz" data-qid="c5-q4">
   <div class="q-head">Quick check 6 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{-1 & 0\\ 1 & -3},\ B=\bm{0\\1}$. Which statement is correct?</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{-1 & 0\\ 1 & -3},\qquad B=\bm{0\\1}.$$
+  <p>Which statement is correct?</p></div>
   <ol class="opts">
     <li>Controllable</li>
     <li data-ok>Mode $-1$ is uncontrollable</li>
     <li>Mode $-3$ is uncontrollable</li>
     <li>Both modes are uncontrollable</li>
   </ol>
-  <div class="why">$[A+I\;\;B]=\bm{0 & 0 & 0\\ 1 & -2 & 1}$ has a zero row: rank 1, mode $-1$ fails. $[A+3I\;\;B]=\bm{2 & 0 & 0\\ 1 & 0 & 1}$ has rank 2. Physically: $\dot x_1=-x_1$ contains neither $u$ nor $x_2$.
-<p class="zh-line">在 λ=−1 处出现全零行，该模态不能控。从方程直接看：x1 的方程里既没有 u 也没有 x2。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$A$ is triangular, so the eigenvalues $-1$ and $-3$ are on the diagonal. Run PBH at each; a zero row marks the failing mode.</p><p class="zh-line">三角阵直接读出特征值，在每个特征值处做 PBH，出现全零行的就是不能控的模态。</p></div>
+    <ol class="sol-steps">
+      <li>$$\bm{A+I & B}=\bm{0 & 0 & 0\\ 1 & -2 & 1}\quad(\text{zero row, rank }1)$$</li>
+      <li>$$\bm{A+3I & B}=\bm{2 & 0 & 0\\ 1 & 0 & 1}\quad(\text{rank }2)$$</li>
+    </ol>
+    <div class="sol-ans"><p>Mode $-1$ is uncontrollable (option 2).</p><p class="zh-line">在 $\lambda=-1$ 处出现全零行，该模态不能控。</p></div>
+    <div class="sol-check"><p>Physically: $\dot x_1=-x_1$ contains neither $u$ nor $x_2$.</p><p class="zh-line">从方程直接看：$x_1$ 的方程里既没有 $u$ 也没有 $x_2$。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c5-q5">
   <div class="q-head">Quick check 7 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{1 & 2\\ 0 & 3},\ C=\bm{1 & -1}$ (from Quick check 5). Which mode is unobservable?</p>
+  <div class="q-text"><p>Given (from Quick check 5)</p>
+  $$A=\bm{1 & 2\\ 0 & 3},\qquad C=\bm{1 & -1}.$$
+  <p>Which mode is unobservable?</p></div>
   <ol class="opts">
     <li>$\lambda=1$</li>
     <li data-ok>$\lambda=3$</li>
     <li>both</li>
     <li>none, the rank test was wrong</li>
   </ol>
-  <div class="why">Right eigenvectors: $\lambda=1$: $v=[1,\ 0]^T$, $Cv=1\neq0$. $\lambda=3$: $(A-3I)v=0$ gives $v=[1,\ 1]^T$, $Cv=1-1=0$. Mode $3$ is unobservable, and it is unstable, so the pair is not detectable.
-<p class="zh-line">特征值 3 对应的右特征向量是 [1,1]，被 C 乘为零，所以模态 3 不能观；它又是不稳定模态，所以系统不可检测。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Eigenvector test for observability: a right eigenvector with $Cv=0$ marks the hidden mode.</p><p class="zh-line">能观性的特征向量判据：被 $C$ 乘为零的右特征向量对应的模态不能观。</p></div>
+    <ol class="sol-steps">
+      <li>$$\lambda=1:\ v=\bm{1\\0},\qquad Cv=1\neq0$$</li>
+      <li>$$\lambda=3:\ (A-3I)v=0\ \Rightarrow\ v=\bm{1\\1},\qquad Cv=1-1=0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Mode $3$ is unobservable (option 2).</p><p class="zh-line">特征值 3 对应的右特征向量 $[1\;\,1]^T$ 被 $C$ 乘为零，所以模态 3 不能观。</p></div>
+    <div class="sol-check"><p>Mode $3$ is also unstable, so the pair is not detectable.</p><p class="zh-line">它又是不稳定模态，所以系统不可检测。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c5-f3">
   <div class="q-head">Quick check 8 <span class="tag">Example 6.10 data</span></div>
-  <p class="q-text">$A=\bm{1 & 1 & 0\\ 0 & 1 & 0\\ 0 & 1 & 1},\ B=\bm{0 & 1\\ 1 & 0\\ 0 & 1}$. The only eigenvalue is $\lambda=1$. Give the rank of the PBH matrix $[\,A-I\;\;B\,]$, and the number of uncontrollable states $n-\mathrm{rank}\,\mathcal{C}$.</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{1 & 1 & 0\\ 0 & 1 & 0\\ 0 & 1 & 1},\qquad B=\bm{0 & 1\\ 1 & 0\\ 0 & 1}.$$
+  <p>The only eigenvalue is $\lambda=1$. Give the rank of the PBH matrix $[\,A-I\;\;B\,]$, and the number of uncontrollable states $n-\mathrm{rank}\,\mathcal{C}$.</p></div>
   <div class="row">$\mathrm{rank}\,[A-I\;\;B]=$ <input data-ans="2" aria-label="PBH rank"> &nbsp; uncontrollable states: <input data-ans="1" aria-label="number of uncontrollable states"></div>
-  <div class="why">$[A-I\;\;B]=\bm{0 & 1 & 0 & 0 & 1\\ 0 & 0 & 0 & 1 & 0\\ 0 & 1 & 0 & 0 & 1}$. Rows 1 and 3 are identical, so the rank is $2&lt;3$: the mode at $1$ is (partly) uncontrollable. The slide finds $\mathrm{rank}\,\mathcal{C}=2$, so one state direction is uncontrollable. See the Kalman decomposition of this system in <a href="#kalman">Type 6</a>.
-<p class="zh-line">第 1、3 行完全相同，秩为 2，小于 3，所以特征值 1 处有不能控的部分。能控性矩阵的秩为 2，即有一个方向不能控。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>One eigenvalue, so one PBH matrix decides. Look for equal rows.</p><p class="zh-line">只有一个特征值，只需检查一个 PBH 矩阵；先找相同的行。</p></div>
+    <ol class="sol-steps">
+      <li>$$\bm{A-I & B}=\bm{0 & 1 & 0 & 0 & 1\\ 0 & 0 & 0 & 1 & 0\\ 0 & 1 & 0 & 0 & 1}$$
+        <p>Rows 1 and 3 are identical, so the rank is $2&lt;3$: the mode at $1$ is (partly) uncontrollable.</p></li>
+      <li><p>The slide finds $\mathrm{rank}\,\mathcal{C}=2$, so one state direction is uncontrollable:</p>
+        $$n-\mathrm{rank}\,\mathcal{C}=3-2=1$$</li>
+    </ol>
+    <div class="sol-ans">$$\mathrm{rank}\,[A-I\;\;B]=2,\qquad n-\mathrm{rank}\,\mathcal{C}=1$$<p class="zh-line">第 1、3 行完全相同，秩为 2；能控性矩阵的秩为 2，即有一个方向不能控。</p></div>
+    <div class="sol-check"><p>See the Kalman decomposition of this system in <a href="#kalman">Type 6</a>: it isolates exactly one uncontrollable state.</p><p class="zh-line">题型 6 的卡尔曼分解正好分离出一个不能控的状态。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
 <h2 id="modal" data-toc="&#x1FA9C; Type 3: diagonal, Jordan">&#x1FA9C; Type 3: diagonal and Jordan form, answer by inspection <span class="tag hot">exam hot</span></h2>
 <p class="lede">When $A$ is diagonal<span class="zh">对角型</span> or in Jordan form<span class="zh">若尔当型</span>, each mode is its own little subsystem. You only have to look at which entries of $B$ and $C$ are zero.</p>
-<p class="zh-line">A 为对角型或若尔当型时，每个模态都是一个独立的小子系统，只要看 B 和 C 中哪些元素为零即可。</p>
+<p class="zh-line">$A$ 为对角型或若尔当型时，每个模态都是一个独立的小子系统，只要看 $B$ 和 $C$ 中哪些元素为零即可。</p>
+<ul class="recall">
+  <li>Diagonal $A$, distinct eigenvalues: controllable $\iff$ no zero row in $B$; observable $\iff$ no zero column in $C$.<div class="zh-line">特征值互异的对角型：$B$ 无零行则能控，$C$ 无零列则能观</div></li>
+  <li>Jordan form: the row of $B$ at the <strong>last</strong> row of each block, the column of $C$ at the <strong>first</strong> column of each block.<div class="zh-line">$B$ 看每块最后一行，$C$ 看每块第一列</div></li>
+  <li>Blocks sharing an eigenvalue need linearly independent rows (columns); one input (output) can never handle two such blocks.<div class="zh-line">同一特征值的多个块要求这些行（列）线性无关；单输入（单输出）一定不行</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Diagonal $A$ with <strong>distinct</strong> eigenvalues (Examples 6.3 and 6.9 on the slides)</div>
@@ -580,7 +666,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <header>&#x1F9EA; See it: three modes in parallel</header>
   <div class="body">
     <p>$A=\mathrm{diag}(-1,-2,-3)$. Drag a gain to $0$ and watch the arrow die: $\cB{b_i}=0$ cuts the input side (mode uncontrollable), $\cC{c_i}=0$ cuts the output side (mode unobservable). Either way that pole disappears from $G(s)$.</p>
-    <p class="zh-line">把某个增益拖到 0，观察对应的箭头变灰：b 为 0 切断输入侧（该模态不能控），c 为 0 切断输出侧（该模态不能观）。无论哪种情况，这个极点都会从传递函数里消失。</p>
+    <p class="zh-line">把某个增益拖到 0，观察对应的箭头变灰：$b_i=0$ 切断输入侧（该模态不能控），$c_i=0$ 切断输出侧（该模态不能观）。无论哪种情况，这个极点都会从传递函数里消失。</p>
     <svg viewBox="0 0 760 300" id="modes-svg" role="img" aria-label="Three first-order blocks in parallel between the input u and the output y. Each input arrow carries a gain b and each output arrow carries a gain c.">
       <defs>
         <marker id="m-ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9711a"/></marker>
@@ -655,94 +741,120 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <ol class="recipe">
   <li><strong>Mark the Jordan blocks</strong> and group them by eigenvalue.<div class="zh-line">先划分若尔当块，并按特征值分组</div></li>
-  <li><strong>Controllability:</strong> for each block, circle the row of $B$ that sits at the block's <em>last</em> row. Single input: each circled entry must be non-zero.<div class="zh-line">能控性：圈出每个若尔当块最后一行所对应的 B 的那一行；单输入时，每个被圈的元素都必须非零</div></li>
-  <li><strong>Observability:</strong> for each block, circle the column of $C$ at the block's <em>first</em> column. Single output: each circled entry must be non-zero.<div class="zh-line">能观性：圈出每个若尔当块第一列所对应的 C 的那一列；单输出时，每个被圈的元素都必须非零</div></li>
+  <li><strong>Controllability:</strong> for each block, circle the row of $B$ that sits at the block's <em>last</em> row. Single input: each circled entry must be non-zero.<div class="zh-line">能控性：圈出每个若尔当块最后一行所对应的 $B$ 的那一行；单输入时，每个被圈的元素都必须非零</div></li>
+  <li><strong>Observability:</strong> for each block, circle the column of $C$ at the block's <em>first</em> column. Single output: each circled entry must be non-zero.<div class="zh-line">能观性：圈出每个若尔当块第一列所对应的 $C$ 的那一列；单输出时，每个被圈的元素都必须非零</div></li>
   <li><strong>Same eigenvalue in several blocks:</strong> the circled rows (columns) of that eigenvalue must be <em>linearly independent</em>. With one input (one output) two blocks of the same eigenvalue can <mark>never</mark> both be controlled (observed).<div class="zh-line">同一特征值有多个若尔当块时，这些被圈出来的行（列）必须线性无关；单输入（单输出）系统遇到这种情况一定不能控（不能观）</div></li>
-  <li><strong>Other entries of $B$ and $C$ are irrelevant</strong> for the yes/no answer.<div class="zh-line">B、C 的其余元素不影响“是否能控、能观”的结论</div></li>
+  <li><strong>Other entries of $B$ and $C$ are irrelevant</strong> for the yes/no answer.<div class="zh-line">$B$、$C$ 的其余元素不影响“是否能控、能观”的结论</div></li>
 </ol>
 
 <div class="call key">
   <h4>&#x1F511; Why "last row" and "first column"</h4>
   <p>Inside a Jordan block the ones form a chain: $\dot x_k=\lambda x_k+x_{k+1}+b_ku$. The <em>last</em> state of the chain is driven by nothing but $u$, so it needs its own $b\neq0$; it then pushes all the states above it. Reading the chain the other way, the <em>first</em> state is the only one that is influenced by all the others, so seeing it ($c\neq0$) is enough to see the whole block.</p>
-  <p class="zh-line">若尔当块内部的那些 1 构成一条链。链的最后一个状态只能靠输入驱动，所以它对应的 b 必须非零，然后它再逐级推动上面的状态。反过来，链的第一个状态受到其余所有状态的影响，所以只要输出能看到它，就能看到整个块。</p>
+  <p class="zh-line">若尔当块内部的那些 1 构成一条链。链的最后一个状态只能靠输入驱动，所以它对应的 $b$ 必须非零，然后它再逐级推动上面的状态。反过来，链的第一个状态受到其余所有状态的影响，所以只要输出能看到它，就能看到整个块。</p>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Reading a Jordan form <span class="tag src">self-made</span></header>
-  <div class="given">$$\cA{A=\left[\begin{array}{cc|c}-2 & 1 & 0\\ 0 & -2 & 0\\ \hline 0 & 0 & -5\end{array}\right]},\qquad \cB{B=\bm{1\\0\\1}},\qquad \cC{C=\bm{1 & 0 & 1}}$$ Controllable? Observable?</div>
+  <div class="given">$$\cA{A=\left[\begin{array}{cc|c}-2 & 1 & 0\\ 0 & -2 & 0\\ \hline 0 & 0 & -5\end{array}\right]},\qquad \cB{B=\bm{1\\0\\1}},\qquad \cC{C=\bm{1 & 0 & 1}}$$<p>Controllable? Observable?</p></div>
   <div class="step">
     <h5>Mark the blocks</h5>
     <p class="think">One $2\times2$ block for $\lambda=-2$ (states 1, 2) and one $1\times1$ block for $\lambda=-5$ (state 3). Different eigenvalues, so each block is judged alone.</p>
-    <p class="zh-line">特征值 −2 对应一个二阶块（状态 1、2），特征值 −5 对应一个一阶块（状态 3）。特征值不同，各块单独判断。</p>
+    <p class="zh-line">特征值 $-2$ 对应一个二阶块（状态 1、2），特征值 $-5$ 对应一个一阶块（状态 3）。特征值不同，各块单独判断。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Controllability: last rows</h5>
     <p class="think">Last row of block 1 is row 2: $b_2=\cA{0}$. Last row of block 2 is row 3: $b_3=1$.</p>
-    <p class="zh-line">第一个块的最后一行是第 2 行，对应的 b 为 0；第二个块对应的 b 为 1。</p>
-    <p>$b_2=0$: <strong>not controllable</strong>. Indeed $\dot x_2=-2x_2$ has no input. Check: $\mathcal{C}=\bm{1 & -2 & 4\\ 0 & 0 & 0\\ 1 & -5 & 25}$ has rank 2. The non-zero $b_1$ does not help.</p>
-    <p class="zh-line">b2 为 0，所以不能控：x2 的方程里没有输入。b1 虽然非零，但帮不上忙。</p>
+    <p class="zh-line">第一个块的最后一行是第 2 行，对应 $b_2=0$；第二个块对应 $b_3=1$。</p>
+    <p>$b_2=0$: <strong>not controllable</strong>. Indeed $\dot x_2=-2x_2$ has no input. Check:</p>
+    $$\mathcal{C}=\bm{1 & -2 & 4\\ 0 & 0 & 0\\ 1 & -5 & 25}\quad\text{has rank }2.$$
+    <p>The non-zero $b_1$ does not help.</p>
+    <p class="zh-line">$b_2=0$，所以不能控：$x_2$ 的方程里没有输入。$b_1$ 虽然非零，但帮不上忙。</p>
   </div>
   <div class="step">
     <h5>Observability: first columns</h5>
     <p class="think">First column of block 1 is column 1: $c_1=1$. First column of block 2 is column 3: $c_3=1$. Both non-zero.</p>
-    <p class="zh-line">第一个块的第一列对应 c1=1，第二个块对应 c3=1，都非零。</p>
+    <p class="zh-line">第一个块的第一列对应 $c_1=1$，第二个块对应 $c_3=1$，都非零。</p>
+    <div class="result">$$b_2=0\ \Rightarrow\ \text{not controllable};\qquad c_1,\,c_3\neq0\ \Rightarrow\ \text{observable}$$</div>
     <p><strong>Observable</strong>, even though $c_2=0$: $x_2$ is seen through $x_1$ because $\dot x_1=-2x_1+x_2$.</p>
-    <p class="zh-line">能观。虽然 c2 为 0，但 x2 会影响 x1，输出通过 x1 间接看到 x2。</p>
+    <p class="zh-line">能观。虽然 $c_2=0$，但 $x_2$ 会影响 $x_1$，输出通过 $x_1$ 间接看到 $x_2$。</p>
   </div>
 </div>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>"No zero row in $B$" is only valid for distinct eigenvalues.</strong> $A=\mathrm{diag}(-1,-1)$ with $B=[1\;\,2]^T$ is <em>not</em> controllable: two blocks share $\lambda=-1$ and two scalars can never be linearly independent. Tick the box in the widget to see it.<div class="zh-line">“B 没有全零行”只在特征值互异时才是充要条件。对角元有重复时，单输入系统一定不能控，可以在上面的演示里勾选重特征值来验证</div></li>
-    <li><strong>Mixing up last and first.</strong> $B$: last row of the block. $C$: first column of the block. (For a lower-triangular Jordan convention it flips; the slides use ones above the diagonal.)<div class="zh-line">不要记反：B 看块的最后一行，C 看块的第一列。讲义采用 1 在对角线上方的写法</div></li>
-    <li><strong>Time-varying $B(t)$ breaks the rule.</strong> Example 6.3: $A=\mathrm{diag}(a_1,a_2)$ with $b_i(t)=e^{a_it}$ is never zero, yet the system is not controllable. The inspection rule is for constant matrices only.<div class="zh-line">时变的 B(t) 不适用这条规则：例 6.3 中 B(t) 的元素始终不为零，系统却不能控</div></li>
+    <li><strong>"No zero row in $B$" is only valid for distinct eigenvalues.</strong> $A=\mathrm{diag}(-1,-1)$ with $B=[1\;\,2]^T$ is <em>not</em> controllable: two blocks share $\lambda=-1$ and two scalars can never be linearly independent. Tick the box in the widget to see it.<div class="zh-line">“$B$ 没有全零行”只在特征值互异时才是充要条件。对角元有重复时，单输入系统一定不能控，可以在上面的演示里勾选重特征值来验证</div></li>
+    <li><strong>Mixing up last and first.</strong> $B$: last row of the block. $C$: first column of the block. (For a lower-triangular Jordan convention it flips; the slides use ones above the diagonal.)<div class="zh-line">不要记反：$B$ 看块的最后一行，$C$ 看块的第一列。讲义采用 1 在对角线上方的写法</div></li>
+    <li><strong>Time-varying $B(t)$ breaks the rule.</strong> Example 6.3: $A=\mathrm{diag}(a_1,a_2)$ with $b_i(t)=e^{a_it}$ is never zero, yet the system is not controllable. The inspection rule is for constant matrices only.<div class="zh-line">时变的 $B(t)$ 不适用这条规则：例 6.3 中 $B(t)$ 的元素始终不为零，系统却不能控</div></li>
   </ul>
 </div>
 
 <div class="quiz" data-qid="c5-q6">
   <div class="q-head">Quick check 9 <span class="tag">Example 6.9</span></div>
-  <p class="q-text">$A=\bm{\lambda_1 & 0\\ 0 & \lambda_2}$ with $\lambda_1\neq\lambda_2$, $B=\bm{1\\ \alpha}$, $C=\bm{1 & \beta}$. For $\alpha=0$ and $\beta=3$:</p>
+  <div class="q-text"><p>Given, with $\lambda_1\neq\lambda_2$,</p>
+  $$A=\bm{\lambda_1 & 0\\ 0 & \lambda_2},\qquad B=\bm{1\\ \alpha},\qquad C=\bm{1 & \beta}.$$
+  <p>For $\alpha=0$ and $\beta=3$:</p></div>
   <ol class="opts">
     <li>mode $\lambda_1$ is uncontrollable</li>
     <li data-ok>mode $\lambda_2$ is uncontrollable but observable</li>
     <li>mode $\lambda_2$ is unobservable but controllable</li>
     <li>the system is controllable and observable</li>
   </ol>
-  <div class="why">$\alpha$ is the $B$ entry of mode $\lambda_2$: zero means the input never reaches $x_2$. $\beta=3\neq0$ means the output still sees $x_2$. The transfer function is $\frac{1}{s-\lambda_1}+\frac{\alpha\beta}{s-\lambda_2}=\frac{1}{s-\lambda_1}$: the pole $\lambda_2$ has dropped out.
-<p class="zh-line">α 是模态 λ2 在 B 中的元素，为零说明输入到不了 x2；β 非零说明输出仍能看到 x2。传递函数里 λ2 这个极点消失了。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Diagonal with distinct eigenvalues: $\alpha$ is the $B$ entry and $\beta$ the $C$ entry of mode $\lambda_2$.</p><p class="zh-line">对角型且特征值互异：$\alpha$ 是模态 $\lambda_2$ 在 $B$ 中的元素，$\beta$ 是它在 $C$ 中的元素。</p></div>
+    <ol class="sol-steps">
+      <li><p>$\alpha=0$: the input never reaches $x_2$. $\beta=3\neq0$: the output still sees $x_2$.</p></li>
+      <li>$$G(s)=\frac{1}{s-\lambda_1}+\frac{\alpha\beta}{s-\lambda_2}=\frac{1}{s-\lambda_1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Mode $\lambda_2$ is uncontrollable but observable (option 2).</p><p class="zh-line">$\alpha=0$ 说明输入到不了 $x_2$；$\beta\neq0$ 说明输出仍能看到 $x_2$。</p></div>
+    <div class="sol-check"><p>The pole $\lambda_2$ has dropped out of $G(s)$, as every hidden mode must.</p><p class="zh-line">传递函数里 $\lambda_2$ 这个极点消失了。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c5-q7">
   <div class="q-head">Quick check 10 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{-2 & 1 & 0\\ 0 & -2 & 0\\ 0 & 0 & -5}$. Which single-input $B$ makes $(A,B)$ controllable?</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{-2 & 1 & 0\\ 0 & -2 & 0\\ 0 & 0 & -5}.$$
+  <p>Which single-input $B$ makes $(A,B)$ controllable?</p></div>
   <ol class="opts">
     <li>$B=[1\;\;0\;\;1]^T$</li>
     <li data-ok>$B=[0\;\;1\;\;1]^T$</li>
     <li>$B=[1\;\;1\;\;0]^T$</li>
     <li>$B=[0\;\;1\;\;0]^T$</li>
   </ol>
-  <div class="why">The circled entries are $b_2$ (last row of the $-2$ block) and $b_3$ (the $-5$ block). Both must be non-zero; $b_1$ is free. Only $[0\;1\;1]^T$ qualifies. The other three give $\mathrm{rank}\,\mathcal{C}=2$.
-<p class="zh-line">关键元素是 b2（−2 块的最后一行）和 b3（−5 块），两者都必须非零，b1 随意。其余三个选项的能控性矩阵秩都是 2。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Jordan rule: the circled entries are $b_2$ (last row of the $-2$ block) and $b_3$ (the $-5$ block). Both must be non-zero; $b_1$ is free.</p><p class="zh-line">关键元素是 $b_2$（$-2$ 块的最后一行）和 $b_3$（$-5$ 块），两者都必须非零，$b_1$ 随意。</p></div>
+    <div class="sol-ans"><p>Only $B=[0\;1\;1]^T$ qualifies (option 2).</p><p class="zh-line">只有选项 2 同时满足 $b_2\neq0$ 和 $b_3\neq0$。</p></div>
+    <div class="sol-not"><p>Options 1, 3 and 4 each have $b_2=0$ or $b_3=0$; they give $\mathrm{rank}\,\mathcal{C}=2$.</p><p class="zh-line">其余三个选项的能控性矩阵秩都是 2。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c5-q8">
   <div class="q-head">Quick check 11 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\left[\begin{array}{cc|c}2 & 1 & 0\\ 0 & 2 & 0\\ \hline 0 & 0 & 2\end{array}\right]$ has two Jordan blocks with the same eigenvalue $2$. Which $B$ makes it controllable?</p>
+  <div class="q-text"><p>The matrix</p>
+  $$A=\left[\begin{array}{cc|c}2 & 1 & 0\\ 0 & 2 & 0\\ \hline 0 & 0 & 2\end{array}\right]$$
+  <p>has two Jordan blocks with the same eigenvalue $2$. Which $B$ makes it controllable?</p></div>
   <ol class="opts">
     <li>$B=[0\;\;1\;\;1]^T$ (one input)</li>
     <li>$B=\bm{1 & 0\\ 1 & 2\\ 2 & 4}$</li>
     <li data-ok>$B=\bm{5 & 5\\ 1 & 1\\ 1 & -1}$</li>
     <li>$B=\bm{1 & 0\\ 0 & 0\\ 0 & 1}$</li>
   </ol>
-  <div class="why">Circle rows 2 and 3 of $B$ (last rows of the two blocks). They must be linearly independent. Option 1: two scalars, impossible with one input. Option 2: $[1\;2]$ and $[2\;4]$ are proportional. Option 4: row 2 is zero. Option 3: $[1\;1]$ and $[1\;{-1}]$ are independent, so it works; row 1 does not matter.
-<p class="zh-line">圈出 B 的第 2、3 行（两个块的最后一行），它们必须线性无关。单输入时不可能；选项 2 的两行成比例；选项 4 的第 2 行为零；只有选项 3 的两行线性无关。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Circle rows 2 and 3 of $B$ (the last rows of the two blocks). Because the blocks share an eigenvalue, these rows must be linearly independent.</p><p class="zh-line">圈出 $B$ 的第 2、3 行（两个块的最后一行），它们必须线性无关。</p></div>
+    <div class="sol-ans"><p>Option 3: $[1\;1]$ and $[1\;{-1}]$ are independent, so it works; row 1 does not matter.</p><p class="zh-line">只有选项 3 的两行线性无关。</p></div>
+    <div class="sol-not"><p>Option 1: two scalars, impossible with one input. Option 2: $[1\;2]$ and $[2\;4]$ are proportional. Option 4: row 2 is zero.</p><p class="zh-line">单输入时不可能；选项 2 的两行成比例；选项 4 的第 2 行为零。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
 <h2 id="dual" data-toc="&#x1FA9E; Type 4: duality">&#x1FA9E; Type 4: duality, learn one side only</h2>
 <p class="lede">Every observability statement is a controllability statement about the transposed system. This is the duality principle<span class="zh">对偶原理</span>.</p>
 <p class="zh-line">每一条能观性结论，都是转置系统的一条能控性结论，这就是对偶原理。只需要记住一边。</p>
+<ul class="recall">
+  <li>$(A,C)$ observable $\iff(A^T,C^T)$ controllable, because $\mathcal{O}(A,C)=[\mathcal{C}(A^T,C^T)]^T$.<div class="zh-line">能观性问题转成转置系统的能控性问题</div></li>
+  <li>Swap $B\leftrightarrow C^T$, rows $\leftrightarrow$ columns, left $\leftrightarrow$ right eigenvectors, last row $\leftrightarrow$ first column.<div class="zh-line">对应关系：行换列，左特征向量换右特征向量，最后一行换第一列</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Theorem 6.6 on the slides, last item</div>
@@ -757,35 +869,41 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <tr><td>$[\,A-\lambda I\;\;B\,]$</td><td>$\bm{A-\lambda I\\ C}$</td></tr>
   <tr><td><strong>left</strong> eigenvector, $w^*B\neq0$</td><td><strong>right</strong> eigenvector, $Cv\neq0$</td></tr>
   <tr><td>Jordan block: <strong>last row</strong> of $B$</td><td>Jordan block: <strong>first column</strong> of $C$</td></tr>
-  <tr><td>controllable $\iff$ eigenvalues of $A+BF$ freely assignable</td><td>observable $\iff$ eigenvalues of $A+LC$ freely assignable (Chapter 6 writes the observer as $A-LC$: the same statement with $L$ replaced by $-L$)<div class="zh-line">能控等价于 A+BF 的特征值可以任意配置；能观等价于 A+LC 的特征值可以任意配置。第 6 章观测器写成 A−LC，只是把 L 换成了 −L</div></td></tr>
-  <tr><td>stabilizable<span class="zh">可镇定</span>: $A+BF$ Hurwitz for <em>some</em> $F$ (not every eigenvalue can be moved)</td><td>detectable<span class="zh">可检测</span>: $A+LC$ Hurwitz for <em>some</em> $L$<div class="zh-line">可镇定只要求存在某个 F 使 A+BF 稳定，并不是所有特征值都能任意配置；可检测同理</div></td></tr>
+  <tr><td>controllable $\iff$ eigenvalues of $A+BF$ freely assignable</td><td>observable $\iff$ eigenvalues of $A+LC$ freely assignable (Chapter 6 writes the observer as $A-LC$: the same statement with $L$ replaced by $-L$)<div class="zh-line">能控等价于 $A+BF$ 的特征值可以任意配置；能观等价于 $A+LC$ 的特征值可以任意配置。第 6 章观测器写成 $A-LC$，只是把 $L$ 换成了 $-L$</div></td></tr>
+  <tr><td>stabilizable<span class="zh">可镇定</span>: $A+BF$ Hurwitz for <em>some</em> $F$ (not every eigenvalue can be moved)</td><td>detectable<span class="zh">可检测</span>: $A+LC$ Hurwitz for <em>some</em> $L$<div class="zh-line">可镇定只要求存在某个 $F$ 使 $A+BF$ 稳定，并不是所有特征值都能任意配置；可检测同理</div></td></tr>
   <tr><td>controllable canonical form<span class="zh">能控标准型</span>: always controllable</td><td>observable canonical form<span class="zh">能观标准型</span>: always observable</td></tr>
   <tr><td>$AW_c+W_cA^T=-BB^T$</td><td>$A^TW_o+W_oA=-C^TC$</td></tr>
 </table>
 </div>
-<p class="zh-line">左右两列一一对应：把 A 换成 A 的转置、把 B 换成 C 的转置，“行”换成“列”，“左特征向量”换成“右特征向量”。</p>
+<p class="zh-line">左右两列一一对应：把 $A$ 换成 $A^T$、把 $B$ 换成 $C^T$，“行”换成“列”，“左特征向量”换成“右特征向量”。</p>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Examples 6.5 and 6.7 <span class="tag">canonical forms</span></header>
-  <div class="given">Show that the controllable canonical form $\cA{A=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ -a_0 & -a_1 & -a_2}},\ \cB{B=\bm{0\\0\\1}}$ is controllable for <em>all</em> coefficients, and state the dual fact.</div>
+  <div class="given"><p>Show that the controllable canonical form</p>
+    $$\cA{A=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ -a_0 & -a_1 & -a_2}},\qquad \cB{B=\bm{0\\0\\1}}$$
+    <p>is controllable for <em>all</em> coefficients, and state the dual fact.</p></div>
   <div class="step">
     <h5>Build $\mathcal{C}$ recursively</h5>
-    $$AB=\bm{0\\1\\-a_2},\qquad A(AB)=\bm{1\\-a_2\\-a_1+a_2^2}\qquad\Rightarrow\qquad\mathcal{C}=\bm{0 & 0 & 1\\ 0 & 1 & -a_2\\ 1 & -a_2 & -a_1+a_2^2}$$
+    $$AB=\bm{0\\1\\-a_2},\qquad A(AB)=\bm{1\\-a_2\\-a_1+a_2^2}$$
+    $$\mathcal{C}=\bm{0 & 0 & 1\\ 0 & 1 & -a_2\\ 1 & -a_2 & -a_1+a_2^2}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Rank without arithmetic</h5>
     <p class="think">Ones on the anti-diagonal, zeros above it: $\det\mathcal{C}=-1$ whatever the $a_i$ are.</p>
-    <p class="zh-line">反对角线全是 1，其上方全是 0，所以行列式恒为 −1，与系数无关。</p>
+    <p class="zh-line">反对角线全是 1，其上方全是 0，所以行列式恒为 $-1$，与系数无关。</p>
     <p>Always <strong>controllable</strong>. That is where the name comes from.</p>
     <p class="zh-line">永远能控，“能控标准型”因此得名。</p>
   </div>
   <div class="step">
     <h5>Dual statement (Example 6.7)</h5>
-    <p class="think">Transpose: the pair $\big(A^T,\ C=B^T\big)$ with $A^T=\bm{0 & 0 & -a_0\\ 1 & 0 & -a_1\\ 0 & 1 & -a_2}$ and $C=[0\;0\;1]$ has $\mathcal{O}=\mathcal{C}^T$, so $\det\mathcal{O}=-1$ for all coefficients. No new computation is needed.</p>
-    <p class="zh-line">转置之后得到 A 的转置与 C=[0 0 1]，它的能观性矩阵正是能控性矩阵的转置，行列式恒为 −1，不需要任何新的计算。</p>
+    <p class="think">Transpose: the pair $\big(A^T,\ C=B^T\big)$ has $\mathcal{O}=\mathcal{C}^T$, so $\det\mathcal{O}=-1$ for all coefficients. No new computation is needed.</p>
+    <p class="zh-line">转置之后得到 $A^T$ 与 $C=[0\;0\;1]$，它的能观性矩阵正是能控性矩阵的转置，行列式恒为 $-1$，不需要任何新的计算。</p>
+    $$A^T=\bm{0 & 0 & -a_0\\ 1 & 0 & -a_1\\ 0 & 1 & -a_2},\qquad C=[0\;0\;1]$$
     <p class="think">The slides' observable canonical form (Example 6.7) is the same system with the state order reversed:</p>
     <p class="zh-line">讲义例 6.7 的能观标准型，只是把上面这个系统的状态顺序倒过来写。</p>
-    $$\cA{A=\bm{-a_2 & 1 & 0\\ -a_1 & 0 & 1\\ -a_0 & 0 & 0}},\ \cC{C=\bm{1 & 0 & 0}}:\qquad \mathcal{O}=\bm{1 & 0 & 0\\ -a_2 & 1 & 0\\ a_2^2-a_1 & -a_2 & 1},\quad\det\mathcal{O}=1$$
+    $$\cA{A=\bm{-a_2 & 1 & 0\\ -a_1 & 0 & 1\\ -a_0 & 0 & 0}},\qquad \cC{C=\bm{1 & 0 & 0}}$$
+    $$\mathcal{O}=\bm{1 & 0 & 0\\ -a_2 & 1 & 0\\ a_2^2-a_1 & -a_2 & 1}$$
+    <div class="result">$$\det\mathcal{O}=1\quad\text{for all }a_0,a_1,a_2$$</div>
     <p>Always <strong>observable</strong>. Reversing the state order is a change of coordinates, so it cannot change the verdict.</p>
     <p class="zh-line">永远能观。倒排状态顺序只是一种坐标变换，不会改变结论。</p>
   </div>
@@ -793,21 +911,35 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <div class="quiz" data-qid="c5-q9">
   <div class="q-head">Quick check 12 <span class="tag src">self-made</span></div>
-  <p class="q-text">$\hat g(s)=\dfrac{s+1}{(s+1)(s+2)}$ is realized in controllable canonical form: $A=\bm{0 & 1\\ -2 & -3},\ B=\bm{0\\1},\ C=\bm{1 & 1}$. This realization is:</p>
+  <div class="q-text"><p>The transfer function</p>
+  $$\hat g(s)=\frac{s+1}{(s+1)(s+2)}$$
+  <p>is realized in controllable canonical form:</p>
+  $$A=\bm{0 & 1\\ -2 & -3},\qquad B=\bm{0\\1},\qquad C=\bm{1 & 1}.$$
+  <p>This realization is:</p></div>
   <ol class="opts">
     <li>controllable and observable</li>
     <li data-ok>controllable but not observable</li>
     <li>observable but not controllable</li>
     <li>neither</li>
   </ol>
-  <div class="why">The companion form with $B=[0\;1]^T$ is always controllable. But $\mathcal{O}=\bm{1 & 1\\ -2 & -2}$ has rank 1. A second-order realization of a transfer function that is really first order, $\frac{1}{s+2}$, cannot be both. The canonical form keeps controllability, so observability must go.
-<p class="zh-line">能控标准型一定能控；但传递函数约分后其实只有一阶，二阶实现不可能既能控又能观，所以丢掉的只能是能观性。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>The companion form with $B=[0\;1]^T$ is always controllable. The transfer function is really first order, so a second-order realization cannot be both; observability must go.</p><p class="zh-line">能控标准型一定能控；传递函数约分后只有一阶，二阶实现不可能既能控又能观，所以丢掉的只能是能观性。</p></div>
+    <ol class="sol-steps">
+      <li>$$\hat g(s)=\frac{s+1}{(s+1)(s+2)}=\frac{1}{s+2}$$</li>
+      <li>$$\mathcal{O}=\bm{C\\ CA}=\bm{1 & 1\\ -2 & -2},\qquad \mathrm{rank}\,\mathcal{O}=1$$</li>
+    </ol>
+    <div class="sol-ans"><p>Controllable but not observable (option 2).</p><p class="zh-line">能观性矩阵秩为 1，不能观；能控性由标准型保证。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
 <h2 id="stab" data-toc="&#x1F6DF; Type 5: stabilizable">&#x1F6DF; Type 5: stabilizability and detectability</h2>
 <p class="lede">A weaker, more practical demand: the modes you cannot control (or observe) are allowed to exist as long as they are <strong>stable on their own</strong>.</p>
 <p class="zh-line">比能控、能观弱一些但更实用的要求：允许存在不能控（不能观）的模态，只要这些模态本身是稳定的。</p>
+<ul class="recall">
+  <li>Stabilizable $\iff\mathrm{rank}\,[A-\lambda I\;\;B]=n$ for every eigenvalue with $\mathrm{Re}\,\lambda\ge0$; detectable: the same with $C$ stacked below.<div class="zh-line">只在 $\mathrm{Re}\,\lambda\ge0$ 的特征值处做 PBH</div></li>
+  <li>Controllable $\Rightarrow$ stabilizable, observable $\Rightarrow$ detectable; $\mathrm{Re}\,\lambda=0$ counts as unstable.<div class="zh-line">能控推出可镇定，能观推出可检测；实部为零算不稳定</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Theorems 6.9 and 6.10 on the slides: the PBH test, restricted to the closed right half plane</div>
@@ -818,43 +950,49 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <ol class="recipe">
   <li><strong>Eigenvalues of $A$.</strong> Sort them: $\mathrm{Re}\,\lambda&lt;0$ (harmless) and $\mathrm{Re}\,\lambda\ge0$ (must be checked).<div class="zh-line">求特征值并分类：实部为负的不用管，实部大于等于零的必须检查</div></li>
   <li><strong>All eigenvalues stable?</strong> Then the system is stabilizable and detectable at once. Done.<div class="zh-line">如果所有特征值都稳定，系统自动可镇定且可检测，直接下结论</div></li>
-  <li><strong>PBH at every unstable eigenvalue</strong> with $B$ (stabilizable?) and with $C$ (detectable?).<div class="zh-line">对每个不稳定特征值做 PBH：横拼 B 判断可镇定，竖拼 C 判断可检测</div></li>
+  <li><strong>PBH at every unstable eigenvalue</strong> with $B$ (stabilizable?) and with $C$ (detectable?).<div class="zh-line">对每个不稳定特征值做 PBH：横拼 $B$ 判断可镇定，竖拼 $C$ 判断可检测</div></li>
   <li><strong>Verdict.</strong> One unstable mode that fails means not stabilizable (not detectable).<div class="zh-line">只要有一个不稳定模态没通过，就不可镇定（不可检测）</div></li>
 </ol>
 
 <div class="call key">
   <h4>&#x1F511; The implication chain</h4>
   <p><mark>controllable $\Rightarrow$ stabilizable</mark> and <mark>observable $\Rightarrow$ detectable</mark>, never the other way round. In the Kalman decomposition: stabilizable $\iff$ $\bar A_{22}$ (the uncontrollable block) is stable; detectable $\iff$ the unobservable block is stable. Stabilizable and detectable are dual, like controllable and observable.</p>
-  <p class="zh-line">能控一定可镇定，能观一定可检测，反过来不成立。用卡尔曼分解的语言：可镇定等价于不能控的那一块稳定，可检测等价于不能观的那一块稳定。</p>
+  <p class="zh-line">能控一定可镇定，能观一定可检测，反过来不成立。用卡尔曼分解的语言：可镇定等价于不能控的那一块 $\bar A_{22}$ 稳定，可检测等价于不能观的那一块稳定。</p>
 </div>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>$\mathrm{Re}\,\lambda=0$ counts as unstable here.</strong> An uncontrollable integrator ($\lambda=0$) already kills stabilizability.<div class="zh-line">实部等于零在这里算不稳定：一个不能控的积分器就足以让系统不可镇定</div></li>
+    <li><strong>$\mathrm{Re}\,\lambda=0$ counts as unstable here.</strong> An uncontrollable integrator ($\lambda=0$) already kills stabilizability.<div class="zh-line">实部等于零在这里算不稳定：一个不能控的积分器（$\lambda=0$）就足以让系统不可镇定</div></li>
     <li><strong>Answering only "not controllable" and stopping.</strong> If the question asks about stabilizability you must say which mode fails and whether it is stable.<div class="zh-line">不要只答“不能控”就结束：必须指出是哪个模态不能控，以及它是否稳定</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Two slide systems, one question: stabilizable? <span class="tag">Reading Ex 3.10 and Example 6.10</span></header>
-  <div class="given">(a) $A=\bm{0 & 1\\ 2.5 & -1.5},\ B=\bm{1\\1}$. &nbsp; (b) $A=\bm{1 & 1 & 0\\ 0 & 1 & 0\\ 0 & 1 & 1},\ B=\bm{0 & 1\\ 1 & 0\\ 0 & 1}$. Both are uncontrollable. Are they stabilizable?</div>
+  <div class="given">
+    $$\text{(a)}\quad A=\bm{0 & 1\\ 2.5 & -1.5},\qquad B=\bm{1\\1}$$
+    $$\text{(b)}\quad A=\bm{1 & 1 & 0\\ 0 & 1 & 0\\ 0 & 1 & 1},\qquad B=\bm{0 & 1\\ 1 & 0\\ 0 & 1}$$
+    <p>Both are uncontrollable. Are they stabilizable?</p></div>
   <div class="step">
     <h5>(a) Eigenvalues</h5>
-    $$\det(sI-A)=s^2+1.5s-2.5=(s-1)(s+2.5)\quad\Rightarrow\quad\lambda=1\ (\text{unstable}),\ -2.5\ (\text{stable})$$
+    $$\det(sI-A)=s^2+1.5s-2.5=(s-1)(s+2.5)$$
+    $$\lambda=1\ (\text{unstable}),\qquad \lambda=-2.5\ (\text{stable})$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>(a) PBH at the unstable eigenvalue only</h5>
     $$\bm{A-I & B}=\bm{-1 & 1 & 1\\ 2.5 & -2.5 & 1}$$
     <p class="think">Columns 1 and 3: $\det=-1-2.5=-3.5\neq0$, rank 2. The unstable mode is controllable.</p>
     <p class="zh-line">取第 1、3 列算行列式，不为零，秩为 2：不稳定模态是能控的。</p>
-    <p><strong>Stabilizable.</strong> The uncontrollable mode must then be $-2.5$: indeed $[A+2.5I\;\;B]=\bm{2.5 & 1 & 1\\ 2.5 & 1 & 1}$ has rank 1.</p>
-    <p class="zh-line">可镇定。不能控的模态只能是 −2.5，验证一下：那里的 PBH 矩阵两行相同，秩为 1。</p>
+    <p><strong>Stabilizable.</strong> The uncontrollable mode must then be $-2.5$: indeed</p>
+    $$\bm{A+2.5I & B}=\bm{2.5 & 1 & 1\\ 2.5 & 1 & 1}\quad\text{has rank }1.$$
+    <p class="zh-line">可镇定。不能控的模态只能是 $-2.5$，验证一下：那里的 PBH 矩阵两行相同，秩为 1。</p>
   </div>
   <div class="step">
     <h5>(b) The only eigenvalue is $1$</h5>
     <p class="think">Quick check 8 showed $\mathrm{rank}\,[A-I\;\;B]=2&lt;3$. The failing mode is $\lambda=1$, which is unstable.</p>
     <p class="zh-line">小测 8 已经算出 PBH 矩阵在特征值 1 处不满秩，而 1 是不稳定的。</p>
+    <div class="result">$$\text{(a) stabilizable};\qquad \text{(b) }\mathrm{rank}\,[A-I\;\;B]=2&lt;3,\ \lambda=1\ \Rightarrow\ \text{not stabilizable}$$</div>
     <p><strong>Not stabilizable.</strong> No state feedback can move the uncontrollable eigenvalue at $1$.</p>
     <p class="zh-line">不可镇定：任何状态反馈都无法移动那个不能控的特征值 1。</p>
   </div>
@@ -862,21 +1000,34 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <div class="quiz" data-qid="c5-q10">
   <div class="q-head">Quick check 13 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{2 & 0\\ 0 & -1},\ B=\bm{1\\0},\ C=\bm{0 & 1}$. The system is:</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{2 & 0\\ 0 & -1},\qquad B=\bm{1\\0},\qquad C=\bm{0 & 1}.$$
+  <p>The system is:</p></div>
   <ol class="opts">
     <li>stabilizable and detectable</li>
     <li data-ok>stabilizable but not detectable</li>
     <li>detectable but not stabilizable</li>
     <li>neither</li>
   </ol>
-  <div class="why">Diagonal, distinct eigenvalues: read $B$ and $C$. Mode $2$ (unstable): $b_1=1$, controllable; $c_1=0$, <em>unobservable</em>. Mode $-1$ (stable): uncontrollable but harmless. So the unstable mode is controllable (stabilizable) but hidden from the output (not detectable).
-<p class="zh-line">对角型直接看 B 和 C：不稳定模态 2 能控但不能观；稳定模态 −1 不能控但无害。所以可镇定，但不可检测。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Diagonal with distinct eigenvalues: read $B$ and $C$ mode by mode. Only the unstable mode $2$ decides.</p><p class="zh-line">对角型直接看 $B$ 和 $C$；只有不稳定模态 2 起决定作用。</p></div>
+    <ol class="sol-steps">
+      <li><p>Mode $2$ (unstable): $b_1=1$, controllable; $c_1=0$, <em>unobservable</em>.</p></li>
+      <li><p>Mode $-1$ (stable): $b_2=0$, uncontrollable but harmless.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Stabilizable but not detectable (option 2): the unstable mode is controllable but hidden from the output.</p><p class="zh-line">不稳定模态 2 能控但不能观；稳定模态 $-1$ 不能控但无害。所以可镇定，但不可检测。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
 <h2 id="kalman" data-toc="&#x1F9F1; Type 6: Kalman decomp.">&#x1F9F1; Type 6: Kalman decomposition, minimal realization, pole-zero cancellation <span class="tag hot">exam hot</span></h2>
 <p class="lede">When a rank test fails, a change of coordinates separates the part the input can reach from the part it cannot. The transfer function only keeps the reachable and visible part.</p>
 <p class="zh-line">秩判据不通过时，可以通过坐标变换把“输入够得着的部分”和“够不着的部分”分开。传递函数里只保留既能控又能观的部分。</p>
+<ul class="recall">
+  <li>$\mathrm{rank}\,\mathcal{C}=k_1&lt;n$: the first $k_1$ columns of $Q=T^{-1}$ are independent columns of $\mathcal{C}$; then $\bar A=Q^{-1}AQ$ has a zero lower-left block and $\bar B=[\bar B_1;\,0]$.<div class="zh-line">能控性矩阵的无关列放进 $T^{-1}$，变换后左下块和 $\bar B$ 的下半部分为零</div></li>
+  <li>$G(s)$ keeps only the controllable and observable part; a cancelled factor $(s-\lambda)$ marks a hidden mode.<div class="zh-line">传递函数只含既能控又能观的部分；被约掉的因子就是隐藏模态</div></li>
+  <li>BIBO stability sees only the poles of $G(s)$; internal stability needs every eigenvalue of $A$.<div class="zh-line">BIBO 稳定只看传递函数极点，内部稳定看 $A$ 的全部特征值</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Controllable decomposition (slide 39): $\mathrm{rank}\,\mathcal{C}=k_1&lt;n$, new state $z=Tx$</div>
@@ -887,48 +1038,53 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <ol class="recipe">
-  <li><strong>Rank test.</strong> Compute $\mathcal{C}$ and $k_1=\mathrm{rank}\,\mathcal{C}$. If $k_1=n$ there is nothing to decompose.<div class="zh-line">先做秩判据，得到能控性矩阵的秩 k1；如果等于 n，就不需要分解</div></li>
-  <li><strong>Build $Q=T^{-1}$.</strong> First $k_1$ columns: independent columns of $\mathcal{C}$, picked left to right. Remaining $n-k_1$ columns: anything that makes $Q$ invertible (unit vectors are easiest).<div class="zh-line">构造 Q（即 T 的逆）：前 k1 列从能控性矩阵里从左到右挑线性无关的列；其余列随便补，只要 Q 可逆，通常补单位向量</div></li>
-  <li><strong>Transform.</strong> $\bar A=Q^{-1}AQ$, $\bar B=Q^{-1}B$, $\bar C=CQ$. Shortcut without inverting $Q$: column $j$ of $\bar A$ holds the coordinates of $Aq_j$ in the basis $q_1,\dots,q_n$; same for the columns of $B$.<div class="zh-line">做变换。不想求逆的话：Ā 的第 j 列就是 A 乘 q_j 之后在 q 这组基下的坐标，B̄ 同理</div></li>
-  <li><strong>Check the zero pattern.</strong> Lower-left block of $\bar A$ and the bottom of $\bar B$ must be zero. If not, a column choice or a product is wrong.<div class="zh-line">检查零块：Ā 的左下块和 B̄ 的下半部分必须为零，否则前面算错了</div></li>
-  <li><strong>Read off.</strong> Controllable part $(\bar A_{11},\bar B_1,\bar C_1)$; uncontrollable modes are the eigenvalues of $\bar A_{22}$; $G(s)$ comes from the controllable part only.<div class="zh-line">读结果：能控子系统、不能控模态（Ā22 的特征值）；传递函数只由能控部分决定</div></li>
-  <li><strong>Observable version (dual):</strong> the <em>rows</em> of $T$ are $k_2$ independent rows of $\mathcal{O}$ plus fill-in rows. Then $\bar C=[\bar C_1\;\;0]$ and the upper-right block of $\bar A$ is zero.<div class="zh-line">能观分解是对偶的：T 的前 k2 行取能观性矩阵的线性无关行，再补行使 T 可逆；结果中 C̄ 的后半部分为零，Ā 的右上块为零</div></li>
+  <li><strong>Rank test.</strong> Compute $\mathcal{C}$ and $k_1=\mathrm{rank}\,\mathcal{C}$. If $k_1=n$ there is nothing to decompose.<div class="zh-line">先做秩判据，得到能控性矩阵的秩 $k_1$；如果 $k_1=n$，就不需要分解</div></li>
+  <li><strong>Build $Q=T^{-1}$.</strong> First $k_1$ columns: independent columns of $\mathcal{C}$, picked left to right. Remaining $n-k_1$ columns: anything that makes $Q$ invertible (unit vectors are easiest).<div class="zh-line">构造 $Q=T^{-1}$：前 $k_1$ 列从能控性矩阵里从左到右挑线性无关的列；其余列随便补，只要 $Q$ 可逆，通常补单位向量</div></li>
+  <li><strong>Transform.</strong> $\bar A=Q^{-1}AQ$, $\bar B=Q^{-1}B$, $\bar C=CQ$. Shortcut without inverting $Q$: column $j$ of $\bar A$ holds the coordinates of $Aq_j$ in the basis $q_1,\dots,q_n$; same for the columns of $B$.<div class="zh-line">做变换。不想求逆的话：$\bar A$ 的第 $j$ 列就是 $Aq_j$ 在基 $q_1,\dots,q_n$ 下的坐标，$\bar B$ 同理</div></li>
+  <li><strong>Check the zero pattern.</strong> Lower-left block of $\bar A$ and the bottom of $\bar B$ must be zero. If not, a column choice or a product is wrong.<div class="zh-line">检查零块：$\bar A$ 的左下块和 $\bar B$ 的下半部分必须为零，否则前面算错了</div></li>
+  <li><strong>Read off.</strong> Controllable part $(\bar A_{11},\bar B_1,\bar C_1)$; uncontrollable modes are the eigenvalues of $\bar A_{22}$; $G(s)$ comes from the controllable part only.<div class="zh-line">读结果：能控子系统、不能控模态（$\bar A_{22}$ 的特征值）；传递函数只由能控部分决定</div></li>
+  <li><strong>Observable version (dual):</strong> the <em>rows</em> of $T$ are $k_2$ independent rows of $\mathcal{O}$ plus fill-in rows. Then $\bar C=[\bar C_1\;\;0]$ and the upper-right block of $\bar A$ is zero.<div class="zh-line">能观分解是对偶的：$T$ 的前 $k_2$ 行取能观性矩阵的线性无关行，再补行使 $T$ 可逆；结果中 $\bar C$ 的后半部分为零，$\bar A$ 的右上块为零</div></li>
   <li><strong>Minimal realization:</strong> remove the uncontrollable part, then remove the unobservable part of what is left (or the other way round).<div class="zh-line">求最小实现：先去掉不能控部分，再对剩下的系统去掉不能观部分（顺序可以交换）</div></li>
 </ol>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 6.10 <span class="tag">controllable decomposition</span></header>
-  <div class="given">$$\dot x=\cA{\bm{1 & 1 & 0\\ 0 & 1 & 0\\ 0 & 1 & 1}}x+\cB{\bm{0 & 1\\ 1 & 0\\ 0 & 1}}u,\qquad y=\cC{\bm{1 & 1 & 1}}x$$ Decompose the system and find $G(s)$.</div>
+  <div class="given">$$\dot x=\cA{\bm{1 & 1 & 0\\ 0 & 1 & 0\\ 0 & 1 & 1}}x+\cB{\bm{0 & 1\\ 1 & 0\\ 0 & 1}}u,\qquad y=\cC{\bm{1 & 1 & 1}}x$$<p>Decompose the system and find $G(s)$.</p></div>
   <div class="step">
     <h5>Rank test with the shortcut</h5>
     <p class="think">$\mathrm{rank}\,B=2$, so $[B\;\;AB]$ is enough.</p>
-    <p class="zh-line">B 的秩为 2，只需算到 AB。</p>
+    <p class="zh-line">$B$ 的秩为 2，只需算到 $AB$。</p>
     $$[B\;\;AB]=\left[\begin{array}{cc|cc}0 & 1 & 1 & 1\\ 1 & 0 & 1 & 0\\ 0 & 1 & 1 & 1\end{array}\right]\qquad\text{rows 1 and 3 are equal}\ \Rightarrow\ k_1=2&lt;3$$
   </div>
   <div class="step">
     <h5>Build $Q=T^{-1}$</h5>
     <p class="think">$q_1,q_2$: the first two columns of $\mathcal{C}$ (they are independent). $q_3$: the slide picks $e_1=[1\;0\;0]^T$.</p>
-    <p class="zh-line">前两列取能控性矩阵的前两列（线性无关），第三列讲义补的是单位向量 e1。</p>
+    <p class="zh-line">前两列取能控性矩阵的前两列（线性无关），第三列讲义补的是单位向量 $e_1$。</p>
     $$Q=T^{-1}=\bm{0 & 1 & 1\\ 1 & 0 & 0\\ 0 & 1 & 0}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Columns of $\bar A$ without inverting</h5>
-    $$Aq_1=\bm{1\\1\\1}=q_1+q_2,\qquad Aq_2=\bm{1\\0\\1}=q_2,\qquad Aq_3=\bm{1\\0\\0}=q_3$$
+    $$\begin{aligned}Aq_1&=\bm{1\\1\\1}=q_1+q_2\\ Aq_2&=\bm{1\\0\\1}=q_2\\ Aq_3&=\bm{1\\0\\0}=q_3\end{aligned}$$
     <p class="think">Write the coefficients as columns. $B$ itself is $[q_1\;\;q_2]$.</p>
-    <p class="zh-line">把系数竖着写成 Ā 的各列；B 的两列恰好就是 q1、q2。</p>
+    <p class="zh-line">把系数竖着写成 $\bar A$ 的各列；$B$ 的两列恰好就是 $q_1$、$q_2$。</p>
     $$\bar A=\left[\begin{array}{cc|c}1 & 0 & 0\\ 1 & 1 & 0\\ \hline 0 & 0 & 1\end{array}\right],\qquad \bar B=\left[\begin{array}{cc}1 & 0\\ 0 & 1\\ \hline 0 & 0\end{array}\right],\qquad \bar C=CQ=\left[\begin{array}{cc|c}1 & 2 & 1\end{array}\right]$$
   </div>
   <div class="step">
     <h5>Read off</h5>
     <p>Zero pattern is right. $\bar A_{22}=1$: the uncontrollable mode is $\lambda=1$, unstable, so the system is <strong>not stabilizable</strong>. ($\bar A_{12}$ happens to be zero here.) Reduced model:</p>
-    <p class="zh-line">零块位置正确。Ā22 等于 1：不能控模态是 1，不稳定，所以系统不可镇定。降阶后的模型如下。</p>
+    <p class="zh-line">零块位置正确。$\bar A_{22}=1$：不能控模态是 1，不稳定，所以系统不可镇定。降阶后的模型如下。</p>
     $$\dot z_1=\bm{1 & 0\\ 1 & 1}z_1+\bm{1 & 0\\ 0 & 1}u,\qquad y=\bm{1 & 2}z_1$$
   </div>
   <div class="step">
     <h5>Transfer function from the small model</h5>
-    $$(sI-\bar A_{11})^{-1}=\frac{1}{(s-1)^2}\bm{s-1 & 0\\ 1 & s-1}\qquad\Rightarrow\qquad G(s)=\bm{\dfrac{s+1}{(s-1)^2} & \dfrac{2}{s-1}}$$
-    <p class="think">$A$ has three eigenvalues at $1$, but no entry of $G(s)$ has more than two poles there: one copy was cancelled. The reduced model is also observable ($\det\bm{1 & 2\\ 3 & 2}=-4$), so it is a minimal realization.</p>
-    <p class="zh-line">A 在 1 处有三重特征值，但传递函数的每个元素最多只有两个极点，有一个被消掉了。降阶模型同时也是能观的，所以它就是最小实现。</p>
+    $$(sI-\bar A_{11})^{-1}=\frac{1}{(s-1)^2}\bm{s-1 & 0\\ 1 & s-1}$$
+    <div class="result">$$G(s)=\bar C_1(sI-\bar A_{11})^{-1}\bar B_1=\bm{\dfrac{s+1}{(s-1)^2} & \dfrac{2}{s-1}}$$</div>
+    <p class="think">$A$ has three eigenvalues at $1$, but no entry of $G(s)$ has more than two poles there: one copy was cancelled.</p>
+    <p class="zh-line">$A$ 在 1 处有三重特征值，但传递函数的每个元素最多只有两个极点，有一个被消掉了。</p>
+    <p>The reduced model is also observable,</p>
+    $$\det\bm{1 & 2\\ 3 & 2}=-4\neq0,$$
+    <p>so it is a minimal realization.</p>
+    <p class="zh-line">降阶模型同时也是能观的，所以它就是最小实现。</p>
   </div>
 </div>
 
@@ -937,26 +1093,30 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <div class="given">$$\dot x=\cA{\bm{-2 & 0 & 0\\ 1 & -2 & 0\\ 0 & 0 & -2}}x+\cB{\bm{0 & 1\\ 1 & 0\\ 0 & 1}}u,\qquad y=\cC{\bm{1 & 0 & 1}}x$$</div>
   <div class="step">
     <h5>Rank of $\mathcal{O}$</h5>
-    $$CA=\bm{-2 & 0 & -2}=-2C,\quad CA^2=4C\qquad\Rightarrow\qquad\mathcal{O}=\bm{1 & 0 & 1\\ -2 & 0 & -2\\ 4 & 0 & 4},\quad k_2=1$$
+    $$CA=\bm{-2 & 0 & -2}=-2C,\qquad CA^2=4C$$
+    $$\mathcal{O}=\bm{1 & 0 & 1\\ -2 & 0 & -2\\ 4 & 0 & 4},\qquad k_2=1$$
     <p class="think">Every row is a multiple of $C$. Only the combination $x_1+x_3$ is visible.</p>
-    <p class="zh-line">每一行都是 C 的倍数，输出只能看到 x1+x3 这一个组合。</p>
+    <p class="zh-line">每一行都是 $C$ 的倍数，输出只能看到 $x_1+x_3$ 这一个组合。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Build $T$ by rows</h5>
     <p class="think">Row 1: the independent row of $\mathcal{O}$, that is $C$. Rows 2, 3: fill with $e_2^T,e_3^T$.</p>
-    <p class="zh-line">第一行取能观性矩阵的无关行（就是 C），后两行补单位行向量。</p>
+    <p class="zh-line">第一行取能观性矩阵的无关行（就是 $C$），后两行补单位行向量。</p>
     $$T=\bm{1 & 0 & 1\\ 0 & 1 & 0\\ 0 & 0 & 1},\qquad T^{-1}=\bm{1 & 0 & -1\\ 0 & 1 & 0\\ 0 & 0 & 1}$$
   </div>
   <div class="step">
     <h5>Transform</h5>
-    $$\bar A=TAT^{-1}=\left[\begin{array}{c|cc}-2 & 0 & 0\\ \hline 1 & -2 & -1\\ 0 & 0 & -2\end{array}\right],\qquad \bar B=TB=\left[\begin{array}{cc}0 & 2\\ \hline 1 & 0\\ 0 & 1\end{array}\right],\qquad \bar C=CT^{-1}=\left[\begin{array}{c|cc}1 & 0 & 0\end{array}\right]$$
+    $$\bar A=TAT^{-1}=\left[\begin{array}{c|cc}-2 & 0 & 0\\ \hline 1 & -2 & -1\\ 0 & 0 & -2\end{array}\right]$$
+    $$\bar B=TB=\left[\begin{array}{cc}0 & 2\\ \hline 1 & 0\\ 0 & 1\end{array}\right],\qquad \bar C=CT^{-1}=\left[\begin{array}{c|cc}1 & 0 & 0\end{array}\right]$$
   </div>
   <div class="step">
     <h5>Read off</h5>
-    <p>Observable part: $\dot z_1=-2z_1+[0\;\;2]u,\ y=z_1$, so $G(s)=\bm{0 & \dfrac{2}{s+2}}$. Two unobservable modes at $-2$, both stable: the system is <strong>detectable</strong>.</p>
-    <p class="zh-line">能观部分只有一阶；两个不能观模态都在 −2，是稳定的，所以系统可检测。</p>
-    <p class="think">Sanity check from the original equations: $y=x_1+x_3$ and both obey $\dot x_i=-2x_i+u_2$, so $y=\frac{2}{s+2}u_2$. It matches.</p>
-    <p class="zh-line">用原方程验证：x1 和 x3 都只由 u2 驱动且极点为 −2，相加后与上面的结果一致。</p>
+    <p>Observable part: $\dot z_1=-2z_1+[0\;\;2]u,\ y=z_1$, so</p>
+    <div class="result">$$G(s)=\bm{0 & \dfrac{2}{s+2}}$$</div>
+    <p>Two unobservable modes at $-2$, both stable: the system is <strong>detectable</strong>.</p>
+    <p class="zh-line">能观部分只有一阶；两个不能观模态都在 $-2$，是稳定的，所以系统可检测。</p>
+    <p class="think">Sanity check from the original equations: $y=x_1+x_3$ and both obey $\dot x_i=-2x_i+u_2$, so $\hat y=2\hat u_2/(s+2)$. It matches.</p>
+    <p class="zh-line">用原方程验证：$x_1$ 和 $x_3$ 都只由 $u_2$ 驱动且极点为 $-2$，相加后与上面的结果一致。</p>
   </div>
 </div>
 
@@ -964,50 +1124,65 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <h4>&#x1F511; The link to transfer functions and to Chapter 4</h4>
   <ul>
     <li><mark>$G(s)$ only contains the controllable and observable part</mark> (Theorem 6.12). Every uncontrollable or unobservable mode is removed by a <strong>pole-zero cancellation</strong><span class="zh">零极点对消</span>.<div class="zh-line">传递函数只包含既能控又能观的部分；每一个不能控或不能观的模态，都会以零极点对消的方式从传递函数里消失</div></li>
-    <li>SISO shortcut: compute $G(s)=\dfrac{C\,\mathrm{adj}(sI-A)B}{\det(sI-A)}$. <strong>No common factor $\iff$ controllable and observable $\iff$ minimal.</strong> A cancelled factor $(s-\lambda)$ marks the hidden mode; PBH tells you whether it is hidden from $u$, from $y$, or both.<div class="zh-line">单输入单输出的捷径：算出传递函数，分子分母没有公因子就说明既能控又能观，即最小实现；被约掉的因子就是隐藏模态，再用 PBH 判断它是不能控、不能观还是两者都有</div></li>
-    <li><strong>BIBO stability</strong> looks at the poles of $G(s)$, that is the top block only. <strong>Internal (asymptotic) stability</strong> looks at all eigenvalues of $A$ (Remark 6.6). A hidden unstable mode gives "BIBO stable but internally unstable". For a minimal realization the two notions coincide.<div class="zh-line">BIBO 稳定只看传递函数的极点，也就是最上面那一块；内部（渐近）稳定要看 A 的全部特征值。隐藏的不稳定模态会造成“BIBO 稳定但内部不稳定”。对最小实现，两种稳定性等价</div></li>
+    <li>SISO shortcut: compute
+      $$G(s)=\frac{C\,\mathrm{adj}(sI-A)B}{\det(sI-A)}.$$
+      <strong>No common factor $\iff$ controllable and observable $\iff$ minimal.</strong> A cancelled factor $(s-\lambda)$ marks the hidden mode; PBH tells you whether it is hidden from $u$, from $y$, or both.<div class="zh-line">单输入单输出的捷径：算出传递函数，分子分母没有公因子就说明既能控又能观，即最小实现；被约掉的因子就是隐藏模态，再用 PBH 判断它是不能控、不能观还是两者都有</div></li>
+    <li><strong>BIBO stability</strong> looks at the poles of $G(s)$, that is the top block only. <strong>Internal (asymptotic) stability</strong> looks at all eigenvalues of $A$ (Remark 6.6). A hidden unstable mode gives "BIBO stable but internally unstable". For a minimal realization the two notions coincide.<div class="zh-line">BIBO 稳定只看传递函数的极点，也就是最上面那一块；内部（渐近）稳定要看 $A$ 的全部特征值。隐藏的不稳定模态会造成“BIBO 稳定但内部不稳定”。对最小实现，两种稳定性等价</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Reading Example 3.10 <span class="tag">cancellation, then the reason</span></header>
-  <div class="given">$A=\bm{0 & 1\\ 2.5 & -1.5},\ B=\bm{1\\1},\ C=\bm{1 & 0}$. Find $G(s)$ and explain the cancellation.</div>
+  <div class="given">
+    $$A=\bm{0 & 1\\ 2.5 & -1.5},\qquad B=\bm{1\\1},\qquad C=\bm{1 & 0}$$
+    <p>Find $G(s)$ and explain the cancellation.</p></div>
   <div class="step">
     <h5>Transfer function</h5>
-    $$G(s)=\frac{C\,\mathrm{adj}(sI-A)B}{\det(sI-A)}=\frac{\bm{1 & 0}\bm{s+1.5 & 1\\ 2.5 & s}\bm{1\\1}}{s^2+1.5s-2.5}=\frac{s+2.5}{(s+2.5)(s-1)}=\frac{1}{s-1}$$
+    $$\begin{aligned}G(s)&=\frac{C\,\mathrm{adj}(sI-A)B}{\det(sI-A)}=\frac{\bm{1 & 0}\bm{s+1.5 & 1\\ 2.5 & s}\bm{1\\1}}{s^2+1.5s-2.5}\\[4pt] &=\frac{s+2.5}{(s+2.5)(s-1)}=\frac{1}{s-1}\end{aligned}$$
     <p class="think">The factor $(s+2.5)$ cancels. The mode $-2.5$ is hidden.</p>
-    <p class="zh-line">因子 (s+2.5) 被约掉，说明模态 −2.5 被隐藏了。</p>
+    <p class="zh-line">因子 $(s+2.5)$ 被约掉，说明模态 $-2.5$ 被隐藏了。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Hidden from the input or from the output?</h5>
-    <p class="think">$\mathcal{C}=[B\;\;AB]=\bm{1 & 1\\ 1 & 1}$ has rank 1, while $\mathcal{O}=\bm{1 & 0\\ 0 & 1}$ has rank 2. The mode is uncontrollable, but observable.</p>
+    $$\mathcal{C}=[B\;\;AB]=\bm{1 & 1\\ 1 & 1}\ (\text{rank }1),\qquad \mathcal{O}=\bm{1 & 0\\ 0 & 1}\ (\text{rank }2)$$
+    <p class="think">The mode is uncontrollable, but observable.</p>
     <p class="zh-line">能控性矩阵秩为 1，能观性矩阵秩为 2，所以这个模态是不能控但能观的。</p>
   </div>
   <div class="step">
     <h5>Decompose</h5>
-    <p class="think">$q_1=B=[1\;1]^T$, fill with $q_2=[0\;{-1}]^T$ (the reading's choice, $T=T^{-1}=\bm{1 & 0\\ 1 & -1}$). $Aq_1=q_1$ and $Aq_2=[-1\;\;1.5]^T=-q_1-2.5q_2$.</p>
-    <p class="zh-line">q1 取 B 本身，q2 按阅读材料的选择补上；然后把 A 乘 q1、q2 的结果用这组基表示。</p>
-    $$\dot z=\bm{1 & -1\\ 0 & -2.5}z+\bm{1\\0}u,\qquad y=\bm{1 & 0}z$$
-    <p>$\dot z_2=-2.5z_2$ receives no input: that is the uncontrollable mode. The controllable part $\dot z_1=z_1+u,\ y=z_1$ gives $\frac{1}{s-1}$ again.</p>
-    <p class="zh-line">z2 的方程里没有输入，它就是不能控模态；能控部分给出的传递函数与上面一致。</p>
+    <p class="think">$q_1=B=[1\;1]^T$, fill with $q_2=[0\;{-1}]^T$ (the reading's choice). Then $Aq_1=q_1$ and $Aq_2=[-1\;\;1.5]^T=-q_1-2.5q_2$.</p>
+    <p class="zh-line">$q_1$ 取 $B$ 本身，$q_2$ 按阅读材料的选择补上；然后把 $Aq_1$、$Aq_2$ 用这组基表示。</p>
+    $$T=T^{-1}=\bm{1 & 0\\ 1 & -1}$$
+    <div class="result">$$\dot z=\bm{1 & -1\\ 0 & -2.5}z+\bm{1\\0}u,\qquad y=\bm{1 & 0}z$$</div>
+    <p>$\dot z_2=-2.5z_2$ receives no input: that is the uncontrollable mode. The controllable part $\dot z_1=z_1+u,\ y=z_1$ gives $1/(s-1)$ again.</p>
+    <p class="zh-line">$z_2$ 的方程里没有输入，它就是不能控模态；能控部分给出的传递函数与上面一致。</p>
   </div>
 </div>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>$T$ or $T^{-1}$?</strong> With the slides' convention $z=Tx$, the chosen <em>columns</em> of $\mathcal{C}$ go into $T^{-1}$, the chosen <em>rows</em> of $\mathcal{O}$ go into $T$. Example 6.8 on the slides writes $\bar A=T^{-1}AT$ for a swap matrix, which is harmless only because that $T$ is its own inverse.<div class="zh-line">分清 T 和 T 的逆：能控性矩阵的列放进 T 的逆，能观性矩阵的行放进 T。讲义例 6.8 的写法看似相反，只是因为那个交换矩阵的逆等于它自己</div></li>
+    <li><strong>$T$ or $T^{-1}$?</strong> With the slides' convention $z=Tx$, the chosen <em>columns</em> of $\mathcal{C}$ go into $T^{-1}$, the chosen <em>rows</em> of $\mathcal{O}$ go into $T$. Example 6.8 on the slides writes $\bar A=T^{-1}AT$ for a swap matrix, which is harmless only because that $T$ is its own inverse.<div class="zh-line">分清 $T$ 和 $T^{-1}$：能控性矩阵的列放进 $T^{-1}$，能观性矩阵的行放进 $T$。讲义例 6.8 的写法看似相反，只是因为那个交换矩阵的逆等于它自己</div></li>
     <li><strong>Different fill-in vectors give different $\bar A_{12},\bar A_{22}$ entries</strong>, but the same zero pattern, the same eigenvalues of $\bar A_{22}$ and the same $G(s)$. Your answer may differ from a classmate's and still be right.<div class="zh-line">补的向量不同，得到的具体数值会不同，但零块位置、不能控模态和传递函数都相同，所以答案不唯一</div></li>
-    <li><strong>Cancelling in $G(s)$ and then judging internal stability from what is left.</strong> Use the eigenvalues of $A$ for that.<div class="zh-line">不要先约分再用剩下的极点判断内部稳定性；内部稳定性必须看 A 的特征值</div></li>
+    <li><strong>Cancelling in $G(s)$ and then judging internal stability from what is left.</strong> Use the eigenvalues of $A$ for that.<div class="zh-line">不要先约分再用剩下的极点判断内部稳定性；内部稳定性必须看 $A$ 的特征值</div></li>
   </ul>
 </div>
 
 <div class="fill" data-qid="c5-f4">
   <div class="q-head">Quick check 14 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ 2 & -1},\ B=\bm{0\\1},\ C=\bm{-1 & 1}$. After cancellation $G(s)=\dfrac{1}{s+p}$. Give $p$, the hidden eigenvalue, and the order of a minimal realization.</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{0 & 1\\ 2 & -1},\qquad B=\bm{0\\1},\qquad C=\bm{-1 & 1}.$$
+  <p>After cancellation</p>
+  $$G(s)=\frac{1}{s+p}.$$
+  <p>Give $p$, the hidden eigenvalue, and the order of a minimal realization.</p></div>
   <div class="row">$p=$ <input data-ans="2" aria-label="p"> hidden eigenvalue $=$ <input data-ans="1" aria-label="hidden eigenvalue"> minimal order $=$ <input data-ans="1" aria-label="minimal order"></div>
-  <div class="why">Companion form, so read $G(s)$ directly: $\dfrac{s-1}{s^2+s-2}=\dfrac{s-1}{(s-1)(s+2)}=\dfrac{1}{s+2}$. The cancelled pole is $\lambda=1$. One pole is left, so the minimal order is 1.
-<p class="zh-line">友矩阵形式可以直接读出传递函数；(s−1) 被约掉，隐藏的特征值是 1；约分后只剩一个极点，所以最小实现是一阶。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Companion form, so read $G(s)$ directly from the last row of $A$ and from $C$, then cancel the common factor.</p><p class="zh-line">友矩阵形式可以直接读出传递函数，再约去公因子。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}G(s)&=\frac{s-1}{s^2+s-2}\\ &=\frac{s-1}{(s-1)(s+2)}=\frac{1}{s+2}\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans">$$p=2,\qquad \text{hidden eigenvalue }\lambda=1,\qquad \text{minimal order }1$$<p class="zh-line">$(s-1)$ 被约掉，隐藏的特征值是 1；约分后只剩一个极点，所以最小实现是一阶。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c5-q11">
@@ -1019,14 +1194,25 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
     <li data-ok>Mode $1$ is unobservable; BIBO stable, internally unstable, not detectable</li>
     <li>BIBO unstable because $A$ has an eigenvalue at $1$</li>
   </ol>
-  <div class="why">$(A,B)$ is a controllable canonical form, so the hidden mode must be unobservable: $\mathcal{O}=\bm{-1 & 1\\ 2 & -2}$ has rank 1, and the eigenvector $v=[1\;1]^T$ of $\lambda=1$ gives $Cv=0$. $G(s)=\frac{1}{s+2}$ is BIBO stable, but $x(t)$ contains $e^{t}$ for almost every initial state. An unstable unobservable mode means not detectable.
-<p class="zh-line">能控标准型一定能控，所以隐藏模态只能是不能观的。传递函数的极点在 −2，BIBO 稳定；但状态里含有发散的分量，内部不稳定。不稳定模态不能观，所以不可检测。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$(A,B)$ is a controllable canonical form, so the hidden mode must be unobservable.</p><p class="zh-line">能控标准型一定能控，所以隐藏模态只能是不能观的。</p></div>
+    <ol class="sol-steps">
+      <li>$$\mathcal{O}=\bm{-1 & 1\\ 2 & -2},\qquad \mathrm{rank}\,\mathcal{O}=1$$</li>
+      <li>$$\lambda=1:\ v=\bm{1\\1},\qquad Cv=-1+1=0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3: mode $1$ is unobservable; BIBO stable, internally unstable, not detectable.</p><p class="zh-line">传递函数的极点在 $-2$，BIBO 稳定；但状态里含有发散的分量，内部不稳定。不稳定模态不能观，所以不可检测。</p></div>
+    <div class="sol-not"><p>$G(s)=1/(s+2)$ is BIBO stable, but $x(t)$ contains $e^{t}$ for almost every initial state, so options 1 and 4 fail. Option 2 fails because the canonical form is controllable.</p><p class="zh-line">选项 1、4 混淆了 BIBO 稳定与内部稳定；选项 2 与能控标准型矛盾。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 7 ============================ -->
 <h2 id="param" data-toc="&#x1F39B;&#xFE0F; Type 7: parameters">&#x1F39B;&#xFE0F; Type 7: "for which values of $a$ ...?"</h2>
 <p class="lede">A parameter sits somewhere in $A$, $B$ or $C$. You are asked for the values that keep (or destroy) controllability or observability.</p>
 <p class="zh-line">矩阵里含有参数，题目问参数取何值时系统能控（能观），或者何时失去能控性（能观性）。</p>
+<ul class="recall">
+  <li>SISO: controllable $\iff\det\mathcal{C}(a)\neq0$, observable $\iff\det\mathcal{O}(a)\neq0$; the roots are the bad values.<div class="zh-line">令行列式为零，解出的根就是坏的参数值</div></li>
+  <li>Explain a bad value: substitute it, find the cut connection, or name the lost mode with PBH.<div class="zh-line">解释原因：代入坏值，找出被切断的通道，或用 PBH 指出丢失的模态</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Single input or single output: the test matrix is square, so one determinant decides</div>
@@ -1036,63 +1222,81 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <ol class="recipe">
   <li><strong>Keep the parameter symbolic</strong> and build $\mathcal{C}(a)$ or $\mathcal{O}(a)$ recursively.<div class="zh-line">保留参数符号，按递推方式构造矩阵</div></li>
   <li><strong>Determinant</strong>, expanded along the row or column with the most zeros. Factor it.<div class="zh-line">沿零最多的行或列展开行列式，然后因式分解</div></li>
-  <li><strong>Roots are the bad values.</strong> State both cases: "controllable if and only if $a\neq\dots$".<div class="zh-line">行列式的根就是失去能控性的参数值；结论要写成“当且仅当 a 不等于……时能控”</div></li>
+  <li><strong>Roots are the bad values.</strong> State both cases: "controllable if and only if $a\neq\dots$".<div class="zh-line">行列式的根就是失去能控性的参数值；结论要写成“当且仅当 $a\neq\dots$ 时能控”</div></li>
   <li><strong>Explain the bad value</strong> (often asked: "can you explain?"). Substitute it and look for a state that the input cannot reach, or use PBH to name the lost mode.<div class="zh-line">解释原因（讲义常追问“为什么”）：代入该参数值，找出输入够不着的状态，或者用 PBH 指出丢失的模态</div></li>
-  <li><strong>Diagonal or Jordan $A$:</strong> skip the determinant and use the inspection rules of <a href="#modal">Type 3</a>.<div class="zh-line">如果 A 已经是对角型或若尔当型，直接用题型 3 的观察法，不必算行列式</div></li>
+  <li><strong>Diagonal or Jordan $A$:</strong> skip the determinant and use the inspection rules of <a href="#modal">Type 3</a>.<div class="zh-line">如果 $A$ 已经是对角型或若尔当型，直接用题型 3 的观察法，不必算行列式</div></li>
 </ol>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Reading Example 3.11 <span class="tag">parameter in $A$</span></header>
-  <div class="given">$$\dot x=\cA{\bm{1 & 2 & 0\\ 3 & -1 & a\\ 0 & 0 & 2}}x+\cB{\bm{0\\0\\1}}u$$ For which $a$ is the system controllable?</div>
+  <div class="given">$$\dot x=\cA{\bm{1 & 2 & 0\\ 3 & -1 & a\\ 0 & 0 & 2}}x+\cB{\bm{0\\0\\1}}u$$<p>For which $a$ is the system controllable?</p></div>
   <div class="step">
     <h5>Build $\mathcal{C}(a)$</h5>
-    $$AB=\text{col}_3(A)=\bm{0\\a\\2},\qquad A(AB)=\bm{2a\\ -a+2a\\ 4}=\bm{2a\\a\\4}\qquad\Rightarrow\qquad\mathcal{C}=\bm{0 & 0 & 2a\\ 0 & a & a\\ 1 & 2 & 4}$$
+    $$AB=\text{col}_3(A)=\bm{0\\a\\2},\qquad A(AB)=\bm{2a\\ -a+2a\\ 4}=\bm{2a\\a\\4}$$
+    $$\mathcal{C}=\bm{0 & 0 & 2a\\ 0 & a & a\\ 1 & 2 & 4}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Determinant along the first column</h5>
     $$\det\mathcal{C}=1\cdot\det\bm{0 & 2a\\ a & a}=-2a^2$$
+    <div class="result">$$\det\mathcal{C}=-2a^2\neq0\iff a\neq0$$</div>
     <p><strong>Controllable if and only if $a\neq0$.</strong></p>
-    <p class="zh-line">当且仅当 a 不等于 0 时系统能控。</p>
+    <p class="zh-line">当且仅当 $a\neq0$ 时系统能控。</p>
   </div>
   <div class="step">
     <h5>Explain $a=0$</h5>
     <p class="think">The input drives $x_3$ only. The entry $a$ is the single wire from $x_3$ into the $(x_1,x_2)$ subsystem. Cut it and that subsystem runs on its own.</p>
-    <p class="zh-line">输入只直接驱动 x3，而 a 是 x3 通往 (x1, x2) 子系统的唯一通道；a 为 0 时通道被切断，该子系统自行演化。</p>
-    <p>With $a=0$ the modes of $\bm{1 & 2\\ 3 & -1}$, namely $\pm\sqrt7$, are uncontrollable. Since $+\sqrt7$ is unstable the system is then not even stabilizable. Load this case in the calculator above to see the PBH table.</p>
-    <p class="zh-line">a 为 0 时，左上角二阶子系统的两个模态（正负根号 7）不能控；其中一个不稳定，所以系统连可镇定都不是。可以在上面的计算器里载入这个例子查看。</p>
+    <p class="zh-line">输入只直接驱动 $x_3$，而 $a$ 是 $x_3$ 通往 $(x_1,x_2)$ 子系统的唯一通道；$a=0$ 时通道被切断，该子系统自行演化。</p>
+    <p>With $a=0$ the modes of the upper-left block,</p>
+    $$\bm{1 & 2\\ 3 & -1}:\qquad \lambda^2-7=0\ \Rightarrow\ \lambda=\pm\sqrt7,$$
+    <p>are uncontrollable. Since $+\sqrt7$ is unstable the system is then not even stabilizable. Load this case in the calculator above to see the PBH table.</p>
+    <p class="zh-line">$a=0$ 时，左上角二阶子系统的两个模态 $\pm\sqrt7$ 不能控；其中 $+\sqrt7$ 不稳定，所以系统连可镇定都不是。可以在上面的计算器里载入这个例子查看。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Reading Example 3.12 <span class="tag">parameter in $C$</span></header>
-  <div class="given">$A=\bm{-1 & 0\\ 0 & -2},\ B=\bm{1\\0},\ C=\bm{1 & c}$. Study the observability.</div>
-  <div class="step">
+  <div class="given">
+    $$A=\bm{-1 & 0\\ 0 & -2},\qquad B=\bm{1\\0},\qquad C=\bm{1 & c}$$
+    <p>Study the observability.</p></div>
+  <div class="step pivot">
     <h5>Determinant route</h5>
-    $$\mathcal{O}=\bm{C\\CA}=\bm{1 & c\\ -1 & -2c},\qquad\det\mathcal{O}=-2c+c=-c$$
+    $$\mathcal{O}=\bm{C\\CA}=\bm{1 & c\\ -1 & -2c}$$
+    <div class="result">$$\det\mathcal{O}=-2c+c=-c$$</div>
     <p><strong>Observable if and only if $c\neq0$.</strong></p>
-    <p class="zh-line">当且仅当 c 不等于 0 时能观。</p>
+    <p class="zh-line">当且仅当 $c\neq0$ 时能观。</p>
   </div>
   <div class="step">
     <h5>Inspection route (faster)</h5>
     <p class="think">$A$ is diagonal with distinct eigenvalues, so observable means no zero column in $C=[1\;\;c]$.</p>
-    <p class="zh-line">A 是对角阵且特征值互异，能观等价于 C 没有零列，一眼就能看出条件是 c 不为 0。</p>
+    <p class="zh-line">$A$ 是对角阵且特征值互异，能观等价于 $C$ 没有零列，一眼就能看出条件是 $c\neq0$。</p>
     <p>For $c=0$ the output $y=x_1$ never sees $x_2$ (mode $-2$). Note that $B$ plays no role in observability: the zero in $B$ makes mode $-2$ uncontrollable as well, but that is a separate question.</p>
-    <p class="zh-line">c 为 0 时输出看不到 x2。注意能观性与 B 无关；B 里的 0 另外使模态 −2 不能控，但那是另一个问题。</p>
+    <p class="zh-line">$c=0$ 时输出看不到 $x_2$。注意能观性与 $B$ 无关；$B$ 里的 0 另外使模态 $-2$ 不能控，但那是另一个问题。</p>
   </div>
 </div>
 
 <details class="note">
   <summary>Side note: the bridge circuit with numbers (Reading Example 3.9)</summary>
-  <p>With $L=C=1$ the bridge has $Q=\mathcal{C}=\bm{1 & a\\ 0 & c}$ and $W=\mathcal{O}=\bm{0 & 1\\ c & d}$ where $c=\dfrac{R_2R_3-R_1R_4}{(R_1+R_2)(R_3+R_4)}$. Both determinants equal $\pm c$, so the circuit is controllable and observable exactly when the bridge is <em>not</em> balanced, $R_1R_4\neq R_2R_3$. This is a related bridge, not the slide 3 circuit of Quick check 1 (it adds an inductor and measures $u_c$), but the balanced-bridge effect is the same.</p>
-  <p class="zh-line">电桥电路的数值版本：两个行列式都等于正负 c，而 c 为零恰好对应电桥平衡。所以电桥不平衡时既能控又能观，平衡时两者都失去。它与小测 1 的电路并不相同（多了电感，输出是电容电压），但电桥平衡的效果一样。</p>
+  <p>With $L=C=1$ the bridge has</p>
+  $$Q=\mathcal{C}=\bm{1 & a\\ 0 & c},\qquad W=\mathcal{O}=\bm{0 & 1\\ c & d},\qquad c=\frac{R_2R_3-R_1R_4}{(R_1+R_2)(R_3+R_4)}.$$
+  <p>Both determinants equal $\pm c$, so the circuit is controllable and observable exactly when the bridge is <em>not</em> balanced, $R_1R_4\neq R_2R_3$. This is a related bridge, not the slide 3 circuit of Quick check 1 (it adds an inductor and measures $u_c$), but the balanced-bridge effect is the same.</p>
+  <p class="zh-line">电桥电路的数值版本：两个行列式都等于 $\pm c$，而 $c=0$ 恰好对应电桥平衡。所以电桥不平衡时既能控又能观，平衡时两者都失去。它与小测 1 的电路并不相同（多了电感，输出是电容电压），但电桥平衡的效果一样。</p>
 </details>
 
 <div class="fill" data-qid="c5-f5">
   <div class="q-head">Quick check 16 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ -2 & -3},\ B=\bm{1\\a}$. The pair is uncontrollable for exactly two values of $a$. Enter them, smaller one first.</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{0 & 1\\ -2 & -3},\qquad B=\bm{1\\a}.$$
+  <p>The pair is uncontrollable for exactly two values of $a$. Enter them, smaller one first.</p></div>
   <div class="row">$a=$ <input data-ans="-2" aria-label="smaller value of a"> and $a=$ <input data-ans="-1" aria-label="larger value of a"></div>
-  <div class="why">$AB=[\,a,\ -2-3a\,]^T$, so $\det\mathcal{C}=\det\bm{1 & a\\ a & -2-3a}=-2-3a-a^2=-(a+1)(a+2)$. Bad values: $a=-1$ and $a=-2$. They are the eigenvalues of $A$, and that is no accident: $B=[1\;\,\lambda]^T$ is an eigenvector of a companion matrix, so the input then excites only one mode.
-<p class="zh-line">行列式分解后得到 a=−1 和 a=−2。它们正好是 A 的特征值，这不是巧合：此时 B 是友矩阵的特征向量，输入只能激励一个模态。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Single input: one $2\times2$ determinant in $a$; its roots are the bad values.</p><p class="zh-line">单输入：算含参数的二阶行列式，它的根就是坏值。</p></div>
+    <ol class="sol-steps">
+      <li>$$AB=\bm{a\\ -2-3a}$$</li>
+      <li>$$\begin{aligned}\det\mathcal{C}&=\det\bm{1 & a\\ a & -2-3a}=-2-3a-a^2\\ &=-(a+1)(a+2)\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans">$$a=-2\quad\text{and}\quad a=-1$$<p class="zh-line">行列式分解后得到 $a=-1$ 和 $a=-2$。</p></div>
+    <div class="sol-check"><p>They are the eigenvalues of $A$, and that is no accident: $B=[1\;\,\lambda]^T$ is an eigenvector of a companion matrix, so the input then excites only one mode.</p><p class="zh-line">它们正好是 $A$ 的特征值，这不是巧合：此时 $B$ 是友矩阵的特征向量，输入只能激励一个模态。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c5-q12">
@@ -1103,14 +1307,25 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
     <li>$\lambda=-2$</li>
     <li>both</li>
   </ol>
-  <div class="why">$B$ is the eigenvector of $\lambda=-2$, so the input excites mode $-2$ only and mode $-1$ is lost. PBH confirms it: $[A+I\;\;B]=\bm{1 & 1 & 1\\ -2 & -2 & -2}$ has rank 1, while $[A+2I\;\;B]=\bm{2 & 1 & 1\\ -2 & -1 & -2}$ has rank 2.
-<p class="zh-line">B 是特征值 −2 的特征向量，输入只激励模态 −2，丢失的是模态 −1。用 PBH 验证：在 −1 处两行成比例，秩为 1。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$B$ is the eigenvector of $\lambda=-2$, so the input excites mode $-2$ only and mode $-1$ is lost.</p><p class="zh-line">$B$ 是特征值 $-2$ 的特征向量，输入只激励模态 $-2$，丢失的是模态 $-1$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\bm{A+I & B}=\bm{1 & 1 & 1\\ -2 & -2 & -2}\quad(\text{rank }1)$$</li>
+      <li>$$\bm{A+2I & B}=\bm{2 & 1 & 1\\ -2 & -1 & -2}\quad(\text{rank }2)$$</li>
+    </ol>
+    <div class="sol-ans"><p>Mode $\lambda=-1$ is uncontrollable (option 1).</p><p class="zh-line">用 PBH 验证：在 $-1$ 处两行成比例，秩为 1。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 8 ============================ -->
 <h2 id="gram" data-toc="&#x1F4CA; Type 8: Gramians">&#x1F4CA; Type 8: Gramians</h2>
 <p class="lede">The controllability Gramian<span class="zh">能控性格拉姆矩阵</span> is the integral version of the rank test. It is the only test that also works for time-varying systems, and it hands you the steering input.</p>
 <p class="zh-line">格拉姆矩阵是秩判据的“积分版本”。它是唯一对时变系统也适用的判据，而且能直接给出把状态转移到目标的控制输入。</p>
+<ul class="recall">
+  <li>$W_c(t)=\int_0^te^{A\tau}BB^Te^{A^T\tau}d\tau\succ0\iff$ controllable.<div class="zh-line">格拉姆矩阵正定等价于能控</div></li>
+  <li>Stable $A$: $AW_c+W_cA^T=-BB^T$; diagonal $A$: $w_{ij}=-b_ib_j/(\lambda_i+\lambda_j)$.<div class="zh-line">$A$ 稳定时解李雅普诺夫方程；对角型可直接写出每个元素</div></li>
+  <li>Steering input: $u(t)=-B^Te^{A^T(t_f-t)}W_c^{-1}(t_f)\big[e^{At_f}x_0-x_f\big]$.<div class="zh-line">最小能量控制输入公式，从右往左计算</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Theorem 6.2 (ii), Theorem 6.6 (ii), Remarks 6.2 and 6.5 on the slides</div>
@@ -1136,39 +1351,42 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
     <p>For $A=\mathrm{diag}(\lambda_i)$ and $B=[b_i]$:</p>
     $$[W_c(t)]_{ij}=b_ib_j\,\frac{e^{(\lambda_i+\lambda_j)t}-1}{\lambda_i+\lambda_j}\ \xrightarrow{\ t\to\infty\ }\ \frac{-\,b_ib_j}{\lambda_i+\lambda_j}$$
     <p>The limit needs all $\lambda_i&lt;0$. For $W_o$ replace $b_i$ by $c_i$.</p>
-    <p class="zh-line">A 为对角阵时每个元素可以直接写出，不用真的去积分；取极限要求所有特征值为负。能观性格拉姆矩阵把 b 换成 c 即可。</p>
+    <p class="zh-line">$A$ 为对角阵时每个元素可以直接写出，不用真的去积分；取极限要求所有特征值为负。能观性格拉姆矩阵把 $b_i$ 换成 $c_i$ 即可。</p>
   </div>
 </div>
 
 <ol class="recipe">
-  <li><strong>Is $A$ stable and is the infinite-horizon Gramian wanted?</strong> Then write $W=\bm{w_{11} & w_{12}\\ w_{12} & w_{22}}$ (symmetric) and solve the Lyapunov equation entry by entry.<div class="zh-line">A 稳定且要求无穷时间格拉姆矩阵：设对称矩阵 W，代入李雅普诺夫方程逐个元素求解</div></li>
-  <li><strong>Finite time:</strong> compute $e^{A\tau}B$ first (a vector), then integrate the outer product $(e^{A\tau}B)(e^{A\tau}B)^T$.<div class="zh-line">有限时间：先算向量 e^{Aτ}B，再对它与自身转置的乘积积分</div></li>
-  <li><strong>Positive definite check</strong> for $2\times2$: $w_{11}&gt;0$ and $\det W&gt;0$.<div class="zh-line">二阶矩阵的正定判断：左上角元素为正且行列式为正</div></li>
+  <li><strong>Is $A$ stable and is the infinite-horizon Gramian wanted?</strong> Then write a symmetric unknown and solve the Lyapunov equation entry by entry:
+    $$W=\bm{w_{11} & w_{12}\\ w_{12} & w_{22}}$$<div class="zh-line">$A$ 稳定且要求无穷时间格拉姆矩阵：设对称矩阵 $W$，代入李雅普诺夫方程逐个元素求解</div></li>
+  <li><strong>Finite time:</strong> compute $e^{A\tau}B$ first (a vector), then integrate the outer product $(e^{A\tau}B)(e^{A\tau}B)^T$.<div class="zh-line">有限时间：先算向量 $e^{A\tau}B$，再对它与自身转置的乘积积分</div></li>
+  <li><strong>Positive definite check</strong> for $2\times2$: $w_{11}&gt;0$ and $\det W&gt;0$.<div class="zh-line">二阶矩阵的正定判断：$w_{11}&gt;0$ 且 $\det W&gt;0$</div></li>
   <li><strong>If an input is asked for,</strong> plug into the steering formula. Work from the right: $e^{At_f}x_0-x_f$, then $W_c^{-1}(\cdot)$, then the row vector $B^Te^{A^T(t_f-t)}$.<div class="zh-line">如果要求控制输入：代入公式，从右往左依次计算</div></li>
 </ol>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 6.4 <span class="tag">steer to the origin in 2 seconds</span></header>
-  <div class="given">$$\dot x=\cA{\bm{-0.5 & 0\\ 0 & -1}}x+\cB{\bm{0.5\\1}}u,\qquad x(0)=\bm{10\\-1}$$ Can an input bring the state to $0$ at $t_f=2$?</div>
+  <div class="given">$$\dot x=\cA{\bm{-0.5 & 0\\ 0 & -1}}x+\cB{\bm{0.5\\1}}u,\qquad x(0)=\bm{10\\-1}$$<p>Can an input bring the state to $0$ at $t_f=2$?</p></div>
   <div class="step">
     <h5>Existence: rank test</h5>
     $$\mathcal{C}=[B\;\;AB]=\bm{0.5 & -0.25\\ 1 & -1},\qquad\det=-0.5+0.25=-0.25\neq0$$
     <p class="think">Controllable, so the answer is yes, for any $t_f&gt;0$. (Diagonal $A$, distinct eigenvalues, no zero in $B$: also visible by inspection.)</p>
-    <p class="zh-line">能控，所以对任意正的终止时间都能做到。对角型、特征值互异、B 没有零元素，其实一眼就能看出。</p>
+    <p class="zh-line">能控，所以对任意正的终止时间都能做到。对角型、特征值互异、$B$ 没有零元素，其实一眼就能看出。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Gramian with the diagonal shortcut</h5>
-    $$W_c(2)=\bm{0.25\,\dfrac{1-e^{-2}}{1} & 0.5\,\dfrac{1-e^{-3}}{1.5}\\[6pt] 0.5\,\dfrac{1-e^{-3}}{1.5} & 1\cdot\dfrac{1-e^{-4}}{2}}=\bm{0.2162 & 0.3167\\ 0.3167 & 0.4908}$$
+    $$\begin{aligned}W_c(2)&=\bm{0.25\,\dfrac{1-e^{-2}}{1} & 0.5\,\dfrac{1-e^{-3}}{1.5}\\[6pt] 0.5\,\dfrac{1-e^{-3}}{1.5} & 1\cdot\dfrac{1-e^{-4}}{2}}\\[6pt] &=\bm{0.2162 & 0.3167\\ 0.3167 & 0.4908}\end{aligned}$$
   </div>
   <div class="step">
     <h5>Steering input with $x_f=0$</h5>
-    $$u(t)=-\bm{0.5 & 1}\bm{e^{-0.5(2-t)} & 0\\ 0 & e^{-(2-t)}}W_c^{-1}(2)\bm{e^{-1} & 0\\ 0 & e^{-2}}\bm{10\\-1}=-58.82\,e^{0.5t}+27.96\,e^{t}$$
+    $$u(t)=-\bm{0.5 & 1}\bm{e^{-0.5(2-t)} & 0\\ 0 & e^{-(2-t)}}W_c^{-1}(2)\bm{e^{-1} & 0\\ 0 & e^{-2}}\bm{10\\-1}$$
+    <div class="result">$$u(t)=-58.82\,e^{0.5t}+27.96\,e^{t}$$</div>
     <p class="think">Checked for this guide by simulating the system with this input: $x(2)$ comes out as zero.</p>
     <p class="zh-line">本指南用数值仿真验证过：在这个输入作用下，2 秒时状态确实回到零。</p>
   </div>
   <div class="step">
     <h5>Bonus: the infinite-horizon Gramian by formula</h5>
-    $$W_c(\infty)=\bm{\dfrac{0.25}{1} & \dfrac{0.5}{1.5}\\[6pt] \dfrac{0.5}{1.5} & \dfrac{1}{2}}=\bm{1/4 & 1/3\\ 1/3 & 1/2},\qquad\det=\tfrac18-\tfrac19=\tfrac1{72}&gt;0$$
+    $$W_c(\infty)=\bm{\dfrac{0.25}{1} & \dfrac{0.5}{1.5}\\[6pt] \dfrac{0.5}{1.5} & \dfrac{1}{2}}=\bm{1/4 & 1/3\\ 1/3 & 1/2}$$
+    $$\det W_c(\infty)=\tfrac18-\tfrac19=\tfrac1{72}&gt;0$$
     <p>It satisfies $AW+WA^T=-BB^T$ and is positive definite, as Remark 6.2 promises. Allowing 4 seconds instead of 2 gives a larger $W_c$ and a smaller input (Remark 6.3).</p>
     <p class="zh-line">它满足李雅普诺夫方程并且正定。把时间放宽到 4 秒，格拉姆矩阵变大，所需控制量变小。</p>
   </div>
@@ -1176,26 +1394,40 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <div class="fill" data-qid="c5-f6">
   <div class="q-head">Quick check 18 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{-1 & 0\\ 0 & -2},\ B=\bm{1\\1}$. Solve $AW_c+W_cA^T=-BB^T$ (fractions such as 1/3 are accepted).</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{-1 & 0\\ 0 & -2},\qquad B=\bm{1\\1}.$$
+  <p>Solve $AW_c+W_cA^T=-BB^T$ (fractions such as 1/3 are accepted).</p></div>
   <div class="row">$W_c=$ <span class="mat" style="--cols:2"><input data-ans="1/2" aria-label="W11"><input data-ans="1/3" aria-label="W12"><input data-ans="1/3" aria-label="W21"><input data-ans="1/4" aria-label="W22"></span></div>
-  <div class="why">Diagonal shortcut: $w_{ij}=\dfrac{-b_ib_j}{\lambda_i+\lambda_j}$, so $w_{11}=\frac{1}{2}$, $w_{12}=\frac{1}{3}$, $w_{22}=\frac{1}{4}$. Entry by entry from the equation: $(1,1)$: $-2w_{11}=-1$; $(1,2)$: $-3w_{12}=-1$; $(2,2)$: $-4w_{22}=-1$. $\det W_c=\frac18-\frac19=\frac1{72}&gt;0$: positive definite, so controllable.
-<p class="zh-line">用对角型捷径逐个写出元素；也可以把方程按元素展开来解。行列式为正、左上角元素为正，矩阵正定，系统能控。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Diagonal $A$: use the shortcut $w_{ij}=-b_ib_j/(\lambda_i+\lambda_j)$, or expand the Lyapunov equation entry by entry.</p><p class="zh-line">用对角型捷径逐个写出元素；也可以把方程按元素展开来解。</p></div>
+    <ol class="sol-steps">
+      <li>$$w_{11}=\frac{-1}{-2}=\frac12,\qquad w_{12}=\frac{-1}{-3}=\frac13,\qquad w_{22}=\frac{-1}{-4}=\frac14$$</li>
+      <li><p>Entry by entry from the equation:</p>
+        $$(1,1):\ -2w_{11}=-1,\qquad (1,2):\ -3w_{12}=-1,\qquad (2,2):\ -4w_{22}=-1$$</li>
+    </ol>
+    <div class="sol-ans">$$W_c=\bm{1/2 & 1/3\\ 1/3 & 1/4}$$</div>
+    <div class="sol-check"><p>$w_{11}&gt;0$ and</p>$$\det W_c=\tfrac18-\tfrac19=\tfrac1{72}&gt;0,$$<p>so $W_c$ is positive definite and the pair is controllable.</p><p class="zh-line">行列式为正、左上角元素为正，矩阵正定，系统能控。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 9 ============================ -->
 <h2 id="dt" data-toc="&#x23F1;&#xFE0F; Type 9: discrete, sampled">&#x23F1;&#xFE0F; Type 9: discrete time and sampled-data systems</h2>
 <p class="lede">The algebraic tests carry over unchanged. Two things are new: a discrete system needs up to $n$ steps, and sampling a controllable system can make it uncontrollable.</p>
-<p class="zh-line">代数判据原样照搬。新内容有两点：离散系统最多需要 n 步才能到达目标；对能控的连续系统采样，可能得到不能控的离散系统。</p>
+<p class="zh-line">代数判据原样照搬。新内容有两点：离散系统最多需要 $n$ 步才能到达目标；对能控的连续系统采样，可能得到不能控的离散系统。</p>
+<ul class="recall">
+  <li>$x(k+1)=Ax(k)+Bu(k)$: the same rank and PBH tests; a single input may need all $n$ steps.<div class="zh-line">离散系统判据不变，单输入可能需要整整 $n$ 步</div></li>
+  <li>Sampling a controllable pair: eigenvalues with equal real parts forbid $T=2\pi m/|\mathrm{Im}(\lambda_i-\lambda_j)|$; a conjugate pair $\alpha\pm j\beta$ forbids $T=m\pi/\beta$.<div class="zh-line">实部相同的特征值对给出禁用的采样周期；共轭复根的禁用周期是 $m\pi/\beta$</div></li>
+</ul>
 
 <div class="tbl-wrap">
 <table>
   <tr><th></th><th>Continuous time</th><th>Discrete time $x(k+1)=Ax(k)+Bu(k)$</th></tr>
   <tr><td>Rank and PBH tests</td><td>$\mathrm{rank}\,[B\;\cdots\;A^{n-1}B]=n$</td><td><strong>identical</strong> (Theorems 6.13, 6.14)<div class="zh-line">秩判据和 PBH 判据完全相同</div></td></tr>
   <tr><td>Why the matrix appears</td><td>via Cayley-Hamilton and $e^{At}$</td><td>$x(n)-A^nx(0)=[B\;\;AB\cdots A^{n-1}B]\,[u(n-1);\dots;u(0)]$: a plain linear equation<div class="zh-line">离散情形下，能控性矩阵直接出现在一个线性方程组里</div></td></tr>
-  <tr><td>Time needed</td><td>any $t_f&gt;0$</td><td>up to $n$ steps for a single input (Remark 6.7)<div class="zh-line">单输入系统可能需要整整 n 步</div></td></tr>
+  <tr><td>Time needed</td><td>any $t_f&gt;0$</td><td>up to $n$ steps for a single input (Remark 6.7)<div class="zh-line">单输入系统可能需要整整 $n$ 步</div></td></tr>
   <tr><td>Gramian</td><td>$\int_0^te^{A\tau}BB^Te^{A^T\tau}d\tau$</td><td>$W_{dc}=\sum_{m}A^mBB^T(A^T)^m$</td></tr>
-  <tr><td>Lyapunov form</td><td>$AW+WA^T=-BB^T$, needs $\mathrm{Re}\,\lambda&lt;0$</td><td>$W_{dc}-AW_{dc}A^T=BB^T$, needs $|\lambda|&lt;1$<div class="zh-line">离散李雅普诺夫方程要求所有特征值的模小于 1</div></td></tr>
-  <tr><td>"To any state", "to the origin", "from the origin" (reachability<span class="zh">能达性</span>)</td><td>all equivalent</td><td>equivalent only if $A$ is non-singular (Remark 6.8)<div class="zh-line">只有 A 非奇异时三种定义才等价</div></td></tr>
+  <tr><td>Lyapunov form</td><td>$AW+WA^T=-BB^T$, needs $\mathrm{Re}\,\lambda&lt;0$</td><td>$W_{dc}-AW_{dc}A^T=BB^T$, needs $|\lambda|&lt;1$<div class="zh-line">离散李雅普诺夫方程要求所有特征值满足 $|\lambda|&lt;1$</div></td></tr>
+  <tr><td>"To any state", "to the origin", "from the origin" (reachability<span class="zh">能达性</span>)</td><td>all equivalent</td><td>equivalent only if $A$ is non-singular (Remark 6.8)<div class="zh-line">只有 $A$ 非奇异时三种定义才等价</div></td></tr>
 </table>
 </div>
 
@@ -1209,26 +1441,26 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <li><strong>Check the continuous pair first.</strong> If $(A,B)$ is not controllable, no sampling period can repair it.<div class="zh-line">先检查连续系统：连续系统不能控的话，任何采样周期都救不回来</div></li>
   <li><strong>List the eigenvalues</strong> and find every pair with the <em>same real part</em> but different imaginary parts.<div class="zh-line">列出特征值，找出所有“实部相同、虚部不同”的特征值对</div></li>
   <li><strong>No such pair</strong> (for example all eigenvalues real): every $T&gt;0$ is fine.<div class="zh-line">没有这样的特征值对（例如特征值全为实数）：任何采样周期都可以</div></li>
-  <li><strong>For each pair</strong> with imaginary gap $\Delta=|\mathrm{Im}(\lambda_i-\lambda_j)|$ the forbidden periods are $T=\dfrac{2\pi m}{\Delta}$. For a conjugate pair $\alpha\pm j\beta$: $\Delta=2\beta$, so $T\neq\dfrac{m\pi}{\beta}$.<div class="zh-line">对每一对，禁用的采样周期是 2πm 除以虚部之差；共轭复根的虚部之差是 2β，所以禁用周期为 mπ/β</div></li>
-  <li><strong>Collect</strong> all forbidden values and state the verdict for the given $T$.<div class="zh-line">汇总所有禁用的周期，对题目给定的 T 下结论</div></li>
+  <li><strong>For each pair</strong> with imaginary gap $\Delta=|\mathrm{Im}(\lambda_i-\lambda_j)|$ the forbidden periods are $T=2\pi m/\Delta$. For a conjugate pair $\alpha\pm j\beta$: $\Delta=2\beta$, so $T\neq m\pi/\beta$.<div class="zh-line">对每一对，禁用的采样周期是 $T=2\pi m/\Delta$；共轭复根的虚部之差是 $2\beta$，所以禁用周期为 $m\pi/\beta$</div></li>
+  <li><strong>Collect</strong> all forbidden values and state the verdict for the given $T$.<div class="zh-line">汇总所有禁用的周期，对题目给定的 $T$ 下结论</div></li>
 </ol>
 
 <div class="call key">
   <h4>&#x1F511; Why sampling can hurt</h4>
   <p>Sampling maps $\lambda\mapsto e^{\lambda T}$. Two eigenvalues with <em>equal real parts</em> whose imaginary parts differ by $2\pi m/T$ land on the <em>same</em> point. Two different modes become one repeated eigenvalue with two separate blocks, and a single input cannot control two blocks of the same eigenvalue (the Type 3 rule).</p>
-  <p class="zh-line">采样把特征值 λ 映射为 e 的 λT 次方。实部相同且虚部相差 2πm/T 的两个特征值会落到同一个点上，变成重特征值且对应两个独立的块，而单输入无法同时控制同一特征值的两个块（题型 3 的结论）。</p>
+  <p class="zh-line">采样把特征值映射为 $\lambda\mapsto e^{\lambda T}$。实部相同且虚部相差 $2\pi m/T$ 的两个特征值会落到同一个点上，变成重特征值且对应两个独立的块，而单输入无法同时控制同一特征值的两个块（题型 3 的结论）。</p>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 6.12 <span class="tag">forbidden sampling periods</span></header>
-  <div class="given">$$\dot x=\cA{\bm{-3 & -7 & -5\\ 1 & 0 & 0\\ 0 & 1 & 0}}x+\cB{\bm{1\\0\\0}}u,\qquad y=\cC{\bm{0 & 1 & 2}}x$$ For which sampling periods $T$ is the discretized system controllable?</div>
+  <div class="given">$$\dot x=\cA{\bm{-3 & -7 & -5\\ 1 & 0 & 0\\ 0 & 1 & 0}}x+\cB{\bm{1\\0\\0}}u,\qquad y=\cC{\bm{0 & 1 & 2}}x$$<p>For which sampling periods $T$ is the discretized system controllable?</p></div>
   <div class="step">
     <h5>Continuous pair and eigenvalues</h5>
     <p class="think">Companion-type pair: controllable. First row gives $s^3+3s^2+7s+5=(s+1)(s^2+2s+5)$.</p>
     <p class="zh-line">这是友矩阵型的结构，连续系统能控。特征多项式可以从第一行读出并分解。</p>
     $$\lambda=-1,\quad-1+j2,\quad-1-j2\qquad(\text{all three share the real part }-1)$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Imaginary gaps</h5>
     <p class="think">$-1$ against $-1\pm j2$: gap $2$. The conjugate pair against each other: gap $4$.</p>
     <p class="zh-line">实根与复根之间虚部差为 2，两个共轭复根之间虚部差为 4。</p>
@@ -1236,17 +1468,18 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   </div>
   <div class="step">
     <h5>Verdict</h5>
-    <p>Single input, so the condition is necessary and sufficient: controllable $\iff T\neq\dfrac{m\pi}{2}$, $m=1,2,\dots$ (the second list contains the first).</p>
-    <p class="zh-line">单输入系统，条件是充要的：当且仅当 T 不等于 π/2 的整数倍时，采样后的系统能控。</p>
+    <p>Single input, so the condition is necessary and sufficient (the second list contains the first):</p>
+    <div class="result">$$\text{controllable}\iff T\neq\frac{m\pi}{2},\quad m=1,2,\dots$$</div>
+    <p class="zh-line">单输入系统，条件是充要的：当且仅当 $T$ 不等于 $\pi/2$ 的整数倍时，采样后的系统能控。</p>
     <p class="think">Numerical check: at $T=\pi/2$ the sampled pair has $\mathrm{rank}\,\mathcal{C}_d=2$ (the slide's MATLAB result). At $T=\pi$ all three eigenvalues collapse to $e^{-\pi}$, $\bar A=e^{-\pi}I$ and the rank is only 1. At $T=1$ the rank is 3.</p>
-    <p class="zh-line">数值验证：T=π/2 时秩为 2，与讲义的 MATLAB 结果一致；T=π 时三个特征值全部重合，秩只有 1；T=1 时秩为 3。</p>
+    <p class="zh-line">数值验证：$T=\pi/2$ 时秩为 2，与讲义的 MATLAB 结果一致；$T=\pi$ 时三个特征值全部重合，秩只有 1；$T=1$ 时秩为 3。</p>
   </div>
 </div>
 
 <details class="note">
   <summary>Side note: a small slip in the slide's $\bar A$ for Example 6.12</summary>
   <p>Slide 57 prints the entry $\bar A_{21}=-0.1390$. Recomputing $e^{A\pi/2}$ for this guide in two independent ways (scaled Taylor series, and Runge-Kutta integration of $\dot X=AX$) gives $\bar A_{21}=-0.1039$; every other entry of $\bar A$ and $\bar B$ matches the slide to four decimals. The digits look transposed. The conclusion (rank 2, uncontrollable) holds for the corrected matrix.</p>
-  <p class="zh-line">讲义第 57 页矩阵的 (2,1) 元素印成了 −0.1390，本指南用两种独立方法重新计算得到 −0.1039，看起来是数字顺序印错了；其余元素与讲义一致，秩为 2 的结论不受影响。</p>
+  <p class="zh-line">讲义第 57 页矩阵的 $(2,1)$ 元素印成了 $-0.1390$，本指南用两种独立方法重新计算得到 $-0.1039$，看起来是数字顺序印错了；其余元素与讲义一致，秩为 2 的结论不受影响。</p>
 </details>
 
 <div class="quiz" data-qid="c5-q13">
@@ -1258,20 +1491,36 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
     <li>$T=\pi/2$</li>
     <li>$T=1$</li>
   </ol>
-  <div class="why">Only the conjugate pair shares a real part; its imaginary gap is $6$, so the forbidden periods are $T=2\pi m/6=m\pi/3$. The eigenvalue $-2$ has a different real part and creates no condition. $\pi/6$ and $\pi/2$ are not integer multiples of $\pi/3$. Verified numerically for this guide: the sampled rank is 2 at $T=\pi/3$ and 3 at the other three values.
-<p class="zh-line">只有那对共轭复根实部相同，虚部之差为 6，所以禁用周期是 π/3 的整数倍。特征值 −2 的实部不同，不产生任何限制。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Only eigenvalues with equal real parts create forbidden periods. Here that is the conjugate pair $-1\pm j3$.</p><p class="zh-line">只有那对共轭复根实部相同，只有它们产生禁用周期。</p></div>
+    <ol class="sol-steps">
+      <li>$$\Delta=|3-(-3)|=6\quad\Rightarrow\quad T\neq\frac{2\pi m}{6}=\frac{m\pi}{3}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$T=\pi/3$ (option 2).</p><p class="zh-line">虚部之差为 6，所以禁用周期是 $\pi/3$ 的整数倍。</p></div>
+    <div class="sol-check"><p>Verified numerically for this guide: the sampled rank is 2 at $T=\pi/3$ and 3 at the other three values.</p><p class="zh-line">数值验证：$T=\pi/3$ 时秩为 2，其余三个值秩为 3。</p></div>
+    <div class="sol-not"><p>The eigenvalue $-2$ has a different real part and creates no condition. $\pi/6$ and $\pi/2$ are not integer multiples of $\pi/3$.</p><p class="zh-line">特征值 $-2$ 的实部不同，不产生任何限制。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c5-q14">
   <div class="q-head">Quick check 20 <span class="tag">Remark 6.8</span></div>
-  <p class="q-text">$x(k+1)=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ 0 & 0 & 0}x(k)+\bm{0\\0\\0}u(k)$. Which statement is true?</p>
+  <div class="q-text"><p>Consider</p>
+  $$x(k+1)=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ 0 & 0 & 0}x(k)+\bm{0\\0\\0}u(k).$$
+  <p>Which statement is true?</p></div>
   <ol class="opts">
     <li>Controllable, because every state reaches the origin</li>
     <li data-ok>Not controllable ($\mathrm{rank}\,\mathcal{C}_d=0$), yet every state reaches the origin in 3 steps</li>
     <li>Not controllable, and no state ever reaches the origin</li>
   </ol>
-  <div class="why">$B=0$ gives $\mathcal{C}_d=0$. But $A^3=0$ (nilpotent), so $x(3)=A^3x(0)=0$ without any input. "Controllable to the origin" is weaker than controllability when $A$ is singular. In continuous time $e^{At}$ is always invertible, so this cannot happen there.
-<p class="zh-line">B 为零，能控性矩阵的秩为 0；但 A 的三次方为零，三步之后状态自动回到原点。A 奇异时，“能控到原点”比“能控”弱。连续时间下 e^{At} 总是可逆的，不会出现这种情况。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$B=0$ makes $\mathcal{C}_d=0$, but $A$ is nilpotent, so the state dies out by itself.</p><p class="zh-line">$B$ 为零，能控性矩阵为零；但 $A$ 幂零，状态会自己归零。</p></div>
+    <ol class="sol-steps">
+      <li>$$B=0\quad\Rightarrow\quad\mathcal{C}_d=0,\qquad\mathrm{rank}\,\mathcal{C}_d=0$$</li>
+      <li>$$A^3=0\quad\Rightarrow\quad x(3)=A^3x(0)=0\ \text{ without any input}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2: not controllable, yet every state reaches the origin in 3 steps.</p><p class="zh-line">能控性矩阵的秩为 0；但 $A^3=0$，三步之后状态自动回到原点。</p></div>
+    <div class="sol-check"><p>"Controllable to the origin" is weaker than controllability when $A$ is singular. In continuous time $e^{At}$ is always invertible, so this cannot happen there.</p><p class="zh-line">$A$ 奇异时，“能控到原点”比“能控”弱。连续时间下 $e^{At}$ 总是可逆的，不会出现这种情况。</p></div>
+  </div>
 </div>
 
 <!-- ============================ SKIM ============================ -->
@@ -1282,7 +1531,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <details class="note">
   <summary>Controllability and observability indices (slides 17 to 21, 33, 34)</summary>
   <p>Scan the columns of $\mathcal{C}=[b_1\cdots b_p\;|\;Ab_1\cdots Ab_p\;|\;\cdots]$ from left to right and keep the independent ones. $\mu_m$ counts the kept columns that belong to input $b_m$. If the pair is controllable, $\mu_1+\dots+\mu_p=n$. The controllability index $\mu=\max\mu_m$ is the smallest number of blocks with $\mathrm{rank}\,[B\cdots A^{\mu-1}B]=n$, and $n/p\le\mu\le n-p+1$. That upper bound is exactly the multi-input shortcut of Type 1. Example 6.6 has $\mu_1=\mu_2=2$. The indices do not change under $z=Tx$ or when the columns of $B$ are reordered (Theorem 6.4). Observability indices $\nu_m$ are the dual notion for the rows of $C$.</p>
-  <p class="zh-line">能控性指数：从左到右扫描能控性矩阵的列，保留线性无关的列，统计每个输入贡献了几列。系统能控时各指数之和等于 n；最大的那个指数就是满秩所需的最少块数，它的上界正是题型 1 里的多输入捷径。能观性指数是对偶概念。</p>
+  <p class="zh-line">能控性指数：从左到右扫描能控性矩阵的列，保留线性无关的列，统计每个输入贡献了几列。系统能控时各指数之和等于 $n$；最大的那个指数就是满秩所需的最少块数，它的上界正是题型 1 里的多输入捷径。能观性指数是对偶概念。</p>
 </details>
 
 <details class="note">
@@ -1310,14 +1559,24 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <div class="fill" data-qid="c5-e1a">
   <div class="q-head">Exercise 1, controllability <span class="tag">Type 1, two inputs</span></div>
-  <p class="q-text">$\cA{A=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ 0 & 2 & -1}},\ \cB{B=\bm{0 & 1\\ 1 & 0\\ 0 & 0}},\ \cC{C=\bm{1 & 0 & 1}}$. How many blocks of $\mathcal{C}$ are enough, what is $AB$, and what is the rank?</p>
+  <div class="q-text"><p>Given</p>
+  $$\cA{A=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ 0 & 2 & -1}},\qquad \cB{B=\bm{0 & 1\\ 1 & 0\\ 0 & 0}},\qquad \cC{C=\bm{1 & 0 & 1}}.$$
+  <p>How many blocks of $\mathcal{C}$ are enough, what is $AB$, and what is the rank?</p></div>
   <div class="row">
     Blocks needed, $n-\mathrm{rank}(B)+1=$ <input data-ans="2" aria-label="number of blocks">
     $AB=$ <span class="mat" style="--cols:2"><input data-ans="1" aria-label="AB 11"><input data-ans="0" aria-label="AB 12"><input data-ans="0" aria-label="AB 21"><input data-ans="0" aria-label="AB 22"><input data-ans="2" aria-label="AB 31"><input data-ans="0" aria-label="AB 32"></span>
     $\mathrm{rank}\,[B\;\;AB]=$ <input data-ans="3" aria-label="rank">
   </div>
-  <div class="why">$\mathrm{rank}(B)=2$, so $[B\;\;AB]$ is enough. $[B\;\;AB]=\bm{0 & 1 & 1 & 0\\ 1 & 0 & 0 & 0\\ 0 & 0 & 2 & 0}$: columns 1, 2 and 3 are independent (the $3\times3$ minor has determinant $-2$), rank 3. <strong>Controllable.</strong>
-<p class="zh-line">B 的秩为 2，所以只需算到 AB 这一块。前三列线性无关，秩为 3，系统能控。多输入时不必算 A 的平方乘 B。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$\mathrm{rank}(B)=2$, so $n-r+1=2$ blocks, $[B\;\;AB]$, are enough. The columns of $B$ are $e_2$ and $e_1$, so $AB$ just picks columns 2 and 1 of $A$.</p><p class="zh-line">$B$ 的秩为 2，只需算到 $AB$ 这一块；$B$ 的列是单位向量，$AB$ 就是取出 $A$ 的第 2、1 列。</p></div>
+    <ol class="sol-steps">
+      <li>$$AB=[\,\text{col}_2(A)\;\;\text{col}_1(A)\,]=\bm{1 & 0\\ 0 & 0\\ 2 & 0}$$</li>
+      <li>$$[B\;\;AB]=\bm{0 & 1 & 1 & 0\\ 1 & 0 & 0 & 0\\ 0 & 0 & 2 & 0}$$</li>
+      <li><p>Columns 1, 2 and 3 are independent:</p>
+        $$\det\bm{0 & 1 & 1\\ 1 & 0 & 0\\ 0 & 0 & 2}=-2\neq0$$</li>
+    </ol>
+    <div class="sol-ans">$$\text{blocks}=2,\qquad AB=\bm{1 & 0\\ 0 & 0\\ 2 & 0},\qquad \mathrm{rank}\,[B\;\;AB]=3=n$$<p><strong>Controllable.</strong></p><p class="zh-line">前三列线性无关，秩为 3，系统能控。多输入时不必算 $A^2B$。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c5-e1b">
@@ -1328,87 +1587,129 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
     $CA^2=$ <span class="mat" style="--cols:3"><input data-ans="0" aria-label="CA2 1"><input data-ans="-2" aria-label="CA2 2"><input data-ans="4" aria-label="CA2 3"></span>
     $\det\mathcal{O}=$ <input data-ans="10" aria-label="det O">
   </div>
-  <div class="why">$CA=\text{row}_1(A)+\text{row}_3(A)=[0\;\,3\;\,{-1}]$. $CA^2=(CA)A=3\,\text{row}_2(A)-\text{row}_3(A)=[0\;\,{-2}\;\,4]$. Expanding along the first column, $\det\mathcal{O}=1\cdot(3\cdot4-(-1)(-2))=10\neq0$. <strong>Observable.</strong> Tip: get $CA^2$ from $(CA)A$, never from $A^2$.
-<p class="zh-line">CA 等于 A 的第一行加第三行；CA² 用上一行再乘 A 得到，不要先算 A 的平方。行列式为 10，不为零，系统能观。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Build each row from the previous one: $CA^2=(CA)A$, never from $A^2$. A row vector times $A$ is a combination of the rows of $A$.</p><p class="zh-line">$CA^2$ 用上一行再乘 $A$ 得到，不要先算 $A$ 的平方。</p></div>
+    <ol class="sol-steps">
+      <li>$$CA=\text{row}_1(A)+\text{row}_3(A)=\bm{0 & 3 & -1}$$</li>
+      <li>$$CA^2=(CA)A=3\,\text{row}_2(A)-\text{row}_3(A)=\bm{0 & -2 & 4}$$</li>
+      <li><p>Expand along the first column:</p>
+        $$\begin{aligned}\det\mathcal{O}=\det\bm{1 & 0 & 1\\ 0 & 3 & -1\\ 0 & -2 & 4}&=1\cdot\big(3\cdot4-(-1)(-2)\big)\\ &=10\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans">$$CA=\bm{0 & 3 & -1},\qquad CA^2=\bm{0 & -2 & 4},\qquad \det\mathcal{O}=10\neq0$$<p><strong>Observable.</strong></p><p class="zh-line">$CA$ 等于 $A$ 的第一行加第三行；行列式为 10，不为零，系统能观。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c5-e1c">
   <div class="q-head">Exercise 1, extension <span class="tag src">self-made</span></div>
   <p class="q-text">Now use only one input at a time. Rank of $\mathcal{C}$ with $b_1=[0\;\,1\;\,0]^T$ alone, and with $b_2=[1\;\,0\;\,0]^T$ alone?</p>
   <div class="row">$b_1$ alone: <input data-ans="3" aria-label="rank with b1"> &nbsp; $b_2$ alone: <input data-ans="1" aria-label="rank with b2"></div>
-  <div class="why">$b_1$: $[b_1\;\,Ab_1\;\,A^2b_1]=\bm{0 & 1 & 0\\ 1 & 0 & 2\\ 0 & 2 & -2}$, determinant $2\neq0$, rank 3. $b_2$: the first column of $A$ is zero, so $Ab_2=0$ and the rank stays 1. The second input adds nothing; the first one alone already controls the system.
-<p class="zh-line">只用第一个输入就已经能控；第二个输入对应的 A·b2 为零向量，单独使用时秩只有 1。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Run the single-input rank test once per column of $B$.</p><p class="zh-line">对 $B$ 的每一列分别做单输入秩判据。</p></div>
+    <ol class="sol-steps">
+      <li><p>$b_1$ alone:</p>
+        $$[b_1\;\;Ab_1\;\;A^2b_1]=\bm{0 & 1 & 0\\ 1 & 0 & 2\\ 0 & 2 & -2},\qquad\det=2\neq0$$</li>
+      <li><p>$b_2$ alone: the first column of $A$ is zero, so</p>
+        $$Ab_2=\text{col}_1(A)=0\quad\Rightarrow\quad\mathrm{rank}=1$$</li>
+    </ol>
+    <div class="sol-ans"><p>$b_1$ alone: rank 3. $b_2$ alone: rank 1.</p><p class="zh-line">只用第一个输入就已经能控；第二个输入单独使用时秩只有 1。</p></div>
+    <div class="sol-check"><p>The second input adds nothing; the first one alone already controls the system.</p><p class="zh-line">$Ab_2$ 为零向量，第二个输入对能控性没有贡献。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c5-e2a">
   <div class="q-head">Exercise 2, choose the tool <span class="tag">proof question</span></div>
-  <p class="q-text">$\dot x=\bm{A_{11} & A_{12}\\ A_{21} & A_{22}}x+\bm{B_1\\0}u$ is controllable iff $(A_{22},A_{21})$ is controllable. Which tool gives the shortest proof?</p>
+  <div class="q-text"><p>The system</p>
+  $$\dot x=\bm{A_{11} & A_{12}\\ A_{21} & A_{22}}x+\bm{B_1\\0}u$$
+  <p>is controllable iff $(A_{22},A_{21})$ is controllable. Which tool gives the shortest proof?</p></div>
   <ol class="opts">
     <li>Compute $e^{At}$ and the Gramian</li>
     <li data-ok>The PBH rank test, then eliminate blocks using the columns of $B_1$</li>
     <li>Transform $A$ to Jordan form</li>
     <li>Compute the transfer function and look for cancellations</li>
   </ol>
-  <div class="why">Block structure plus "for every $s$" is the signature of a PBH argument. The statement needs $B_1$ to have full row rank (for example square and invertible); the slide leaves this implicit.
-<p class="zh-line">分块结构加上“对所有 s 成立”，正是 PBH 判据的用武之地。注意命题需要 B1 行满秩（例如可逆方阵），讲义没有明说。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Block structure plus "for every $s$" is the signature of a PBH argument.</p><p class="zh-line">分块结构加上“对所有 $s$ 成立”，正是 PBH 判据的用武之地。</p></div>
+    <div class="sol-ans"><p>The PBH rank test (option 2); the proof follows below.</p><p class="zh-line">选 PBH 判据，证明见下面的例题。</p></div>
+    <div class="sol-check"><p>The statement needs $B_1$ to have full row rank (for example square and invertible); the slide leaves this implicit.</p><p class="zh-line">注意命题需要 $B_1$ 行满秩（例如可逆方阵），讲义没有明说。</p></div>
+  </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Exercise 2, proof in three lines <span class="tag">PBH</span></header>
-  <div class="given">Let $x_1\in\mathbb{R}^{n_1}$, $x_2\in\mathbb{R}^{n_2}$ and assume $B_1$ has full row rank $n_1$.<p class="zh-line">设 B1 行满秩。思路：输入直接驱动 x1，而 x1 再通过 A21 充当 x2 的“输入”。</p></div>
+  <div class="given"><p>Let $x_1\in\mathbb{R}^{n_1}$, $x_2\in\mathbb{R}^{n_2}$ and assume $B_1$ has full row rank $n_1$.</p><p class="zh-line">设 $B_1$ 行满秩。思路：输入直接驱动 $x_1$，而 $x_1$ 再通过 $A_{21}$ 充当 $x_2$ 的“输入”。</p></div>
   <div class="step">
     <h5>Write the PBH matrix</h5>
     $$(A,B)\text{ controllable}\iff \mathrm{rank}\bm{A_{11}-sI & A_{12} & B_1\\ A_{21} & A_{22}-sI & 0}=n_1+n_2\quad\text{for every }s$$
-    <p class="zh-line">先写出 PBH 矩阵：系统能控等价于它对每个 s 都行满秩。</p>
+    <p class="zh-line">先写出 PBH 矩阵：系统能控等价于它对每个 $s$ 都行满秩。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Clear the first block row with the columns of $B_1$</h5>
     <p class="think">Column operations do not change rank. $B_1$ has full row rank, so its columns can cancel $A_{11}-sI$ and $A_{12}$.</p>
-    <p class="zh-line">列变换不改变秩。B1 行满秩，可以用它的列把第一行的另外两块消成零。</p>
+    <p class="zh-line">列变换不改变秩。$B_1$ 行满秩，可以用它的列把第一行的另外两块消成零。</p>
     $$\mathrm{rank}\bm{0 & 0 & B_1\\ A_{21} & A_{22}-sI & 0}=n_1+\mathrm{rank}\,[\,A_{21}\;\;A_{22}-sI\,]$$
   </div>
   <div class="step">
     <h5>Read the result as PBH for the small pair</h5>
-    $$\text{full rank for every }s\iff \mathrm{rank}\,[\,A_{22}-sI\;\;A_{21}\,]=n_2\ \text{for every }s\iff (A_{22},A_{21})\text{ controllable}$$
+    <div class="result">$$\text{full rank for every }s\iff \mathrm{rank}\,[\,A_{22}-sI\;\;A_{21}\,]=n_2\ \text{for every }s\iff (A_{22},A_{21})\text{ controllable}$$</div>
     <p>Intuition: $u$ commands $x_1$ directly, and $x_1$ then acts as the input of the $x_2$ subsystem through $A_{21}$.</p>
-    <p class="zh-line">剩下的条件恰好是小系统 (A22, A21) 的 PBH 判据。直观理解：u 直接控制 x1，x1 再通过 A21 去控制 x2。</p>
+    <p class="zh-line">剩下的条件恰好是小系统 $(A_{22},A_{21})$ 的 PBH 判据。直观理解：$u$ 直接控制 $x_1$，$x_1$ 再通过 $A_{21}$ 去控制 $x_2$。</p>
   </div>
 </div>
 
 <div class="fill" data-qid="c5-e2b">
   <div class="q-head">Exercise 2, numeric check <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{1 & 2 & 0\\ 1 & 0 & 1\\ 0 & 0 & 3},\ B=\bm{1\\0\\0}$, so $A_{22}=\bm{0 & 1\\ 0 & 3}$ and $A_{21}=\bm{1\\0}$. Give both ranks.</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{1 & 2 & 0\\ 1 & 0 & 1\\ 0 & 0 & 3},\qquad B=\bm{1\\0\\0},$$
+  <p>so that</p>
+  $$A_{22}=\bm{0 & 1\\ 0 & 3},\qquad A_{21}=\bm{1\\0}.$$
+  <p>Give both ranks.</p></div>
   <div class="row">$\mathrm{rank}\,\mathcal{C}(A,B)=$ <input data-ans="2" aria-label="rank full"> &nbsp; $\mathrm{rank}\,\mathcal{C}(A_{22},A_{21})=$ <input data-ans="1" aria-label="rank sub pair"></div>
-  <div class="why">Small pair: $A_{22}A_{21}=0$, rank 1, not controllable. Full system: $[B\;AB\;A^2B]=\bm{1 & 1 & 3\\ 0 & 1 & 1\\ 0 & 0 & 0}$, rank 2, not controllable. Both fail together, as the exercise claims. The third state ($\dot x_3=3x_3$) is never reached. Swap $A_{21}$ to $[0\;\,1]^T$ and both become controllable.
-<p class="zh-line">小系统不能控，整个系统也不能控，两者同时成立，与命题一致。第三个状态不受任何输入影响。把 A21 换成 [0 1]ᵀ 后两者同时变为能控。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Compute both controllability matrices; the exercise claims they fail or pass together.</p><p class="zh-line">分别算两个能控性矩阵的秩，命题说它们同时成立或同时失败。</p></div>
+    <ol class="sol-steps">
+      <li><p>Small pair:</p>
+        $$A_{22}A_{21}=\bm{0\\0}\quad\Rightarrow\quad\mathrm{rank}\,\mathcal{C}(A_{22},A_{21})=1$$</li>
+      <li><p>Full system:</p>
+        $$[B\;\;AB\;\;A^2B]=\bm{1 & 1 & 3\\ 0 & 1 & 1\\ 0 & 0 & 0}\quad\Rightarrow\quad\mathrm{rank}=2$$</li>
+    </ol>
+    <div class="sol-ans">$$\mathrm{rank}\,\mathcal{C}(A,B)=2,\qquad \mathrm{rank}\,\mathcal{C}(A_{22},A_{21})=1$$<p>Neither pair is controllable: they fail together, as the exercise claims.</p><p class="zh-line">小系统不能控，整个系统也不能控，两者同时成立，与命题一致。</p></div>
+    <div class="sol-check"><p>The third state ($\dot x_3=3x_3$) is never reached. Swap $A_{21}$ to $[0\;\,1]^T$ and both become controllable.</p><p class="zh-line">第三个状态不受任何输入影响。把 $A_{21}$ 换成 $[0\;\,1]^T$ 后两者同时变为能控。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c5-e3a">
   <div class="q-head">Exercise 3, count first <span class="tag">Type 3 and Type 6</span></div>
   <p class="q-text">Jordan blocks: $\lambda_1$ of size 3 (states 1 to 3) and $\lambda_2$ of size 2 (states 4, 5), $\lambda_1\ne\lambda_2$. $B=[0\;\,1\;\,0\;\,0\;\,1]^T$ and $C=[0\;\,1\;\,1\;\,0\;\,1]$. Give the ranks and the order of the minimal realization.</p>
   <div class="row">$\mathrm{rank}\,\mathcal{C}=$ <input data-ans="4" aria-label="rank C"> &nbsp; $\mathrm{rank}\,\mathcal{O}=$ <input data-ans="3" aria-label="rank O"> &nbsp; minimal order: <input data-ans="2" aria-label="minimal order"></div>
-  <div class="why">The slide prints six entries in $C$ for a five-state system; this page reads it as $[0\;1\;1\;0\;1]$. Controllable states: $x_1,x_2,x_4,x_5$ (only $x_3$ is lost, because $b_3=0$ at the end of the first block). Observable states: $x_2,x_3,x_5$ ($c_1=0$ and $c_4=0$ at the start of each block). Both at once: $x_2$ and $x_5$.
-<p class="zh-line">讲义中的 C 多印了一个元素，这里按 [0 1 1 0 1] 处理。第一块最后一行对应的 b3 为 0，所以只丢掉 x3；每块第一列对应的 c1、c4 为 0，所以 x1、x4 不能观。既能控又能观的只有 x2 和 x5。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Jordan rule: $B$ at the last row of each block, $C$ at the first column. The slide prints six entries in $C$ for a five-state system; this page reads it as $[0\;1\;1\;0\;1]$.</p><p class="zh-line">讲义中的 $C$ 多印了一个元素，这里按 $[0\;1\;1\;0\;1]$ 处理；$B$ 看每块最后一行，$C$ 看每块第一列。</p></div>
+    <ol class="sol-steps">
+      <li><p>Controllable states: $x_1,x_2,x_4,x_5$. Only $x_3$ is lost, because $b_3=0$ at the end of the first block.</p></li>
+      <li><p>Observable states: $x_2,x_3,x_5$, because $c_1=0$ and $c_4=0$ at the start of each block.</p></li>
+      <li><p>Both at once: $x_2$ and $x_5$.</p></li>
+    </ol>
+    <div class="sol-ans">$$\mathrm{rank}\,\mathcal{C}=4,\qquad\mathrm{rank}\,\mathcal{O}=3,\qquad\text{minimal order }2$$<p class="zh-line">只丢掉 $x_3$ 的能控性；$x_1$、$x_4$ 不能观；既能控又能观的只有 $x_2$ 和 $x_5$。</p></div>
+  </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Exercise 3, the reduction <span class="tag">read the chains, no $T$ needed</span></header>
-  <div class="given">In a Jordan block the states form a chain: $\dot x_1=\lambda_1x_1+x_2$, $\dot x_2=\lambda_1x_2+x_3+u$, $\dot x_3=\lambda_1x_3$. Follow who drives whom.<p class="zh-line">若尔当块里的状态构成一条链。顺着“谁驱动谁”去看，不需要构造变换矩阵。</p></div>
+  <div class="given"><p>In a Jordan block the states form a chain: $\dot x_1=\lambda_1x_1+x_2$, $\dot x_2=\lambda_1x_2+x_3+u$, $\dot x_3=\lambda_1x_3$. Follow who drives whom.</p><p class="zh-line">若尔当块里的状态构成一条链。顺着“谁驱动谁”去看，不需要构造变换矩阵。</p></div>
   <div class="step">
     <h5>Remove the uncontrollable part</h5>
     <p class="think">$x_3$ has no input and nothing feeds it. From zero initial state it stays at 0, so delete it.</p>
-    <p class="zh-line">x3 既不受输入影响，也没有别的状态驱动它；零初始状态下恒为 0，可以直接删掉。</p>
+    <p class="zh-line">$x_3$ 既不受输入影响，也没有别的状态驱动它；零初始状态下恒为 0，可以直接删掉。</p>
     $$\dot x_c=\bm{\lambda_1 & 1 & 0 & 0\\ 0 & \lambda_1 & 0 & 0\\ 0 & 0 & \lambda_2 & 1\\ 0 & 0 & 0 & \lambda_2}x_c+\bm{0\\1\\0\\1}u,\qquad y=\bm{0 & 1 & 0 & 1}x_c,\qquad x_c=(x_1,x_2,x_4,x_5)$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Remove the unobservable part</h5>
     <p class="think">$x_1$ and $x_4$ are driven by $x_2$ and $x_5$ but are not measured and feed nothing that is measured.</p>
-    <p class="zh-line">x1 和 x4 分别被 x2、x5 驱动，但它们既不出现在输出里，也不影响任何被测量的状态，所以不能观，删掉。</p>
+    <p class="zh-line">$x_1$ 和 $x_4$ 分别被 $x_2$、$x_5$ 驱动，但它们既不出现在输出里，也不影响任何被测量的状态，所以不能观，删掉。</p>
     $$\dot{\bar x}=\cA{\bm{\lambda_1 & 0\\ 0 & \lambda_2}}\bar x+\cB{\bm{1\\1}}u,\qquad y=\cC{\bm{1 & 1}}\bar x,\qquad \bar x=(x_2,x_5)$$
   </div>
   <div class="step">
     <h5>Check with the transfer function</h5>
-    $$\hat g(s)=\frac{1}{s-\lambda_1}+\frac{1}{s-\lambda_2}$$
+    <div class="result">$$\hat g(s)=\frac{1}{s-\lambda_1}+\frac{1}{s-\lambda_2}$$</div>
     <p>Two distinct poles, both gains non-zero: the reduced model is controllable and observable, so it is minimal. The original five-state model has the same $\hat g(s)$.</p>
     <p class="zh-line">两个互异极点，增益都不为零，所以化简后的二阶模型既能控又能观，是最小实现；原来的五阶模型与它的传递函数相同。</p>
   </div>
@@ -1416,15 +1717,24 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <div class="quiz" data-qid="c5-e4a">
   <div class="q-head">Exercise 4, the key fact <span class="tag">real modal form</span></div>
-  <p class="q-text">For one complex pair, $A_i=\bm{\alpha & \beta\\ -\beta & \alpha}$ with $\beta\neq0$ and $b=\bm{b_{i1}\\b_{i2}}$. Why is "$b_{i1}\ne0$ or $b_{i2}\ne0$" enough?</p>
+  <div class="q-text"><p>For one complex pair, with $\beta\neq0$,</p>
+  $$A_i=\bm{\alpha & \beta\\ -\beta & \alpha},\qquad b=\bm{b_{i1}\\b_{i2}}.$$
+  <p>Why is "$b_{i1}\ne0$ or $b_{i2}\ne0$" enough?</p></div>
   <ol class="opts">
     <li>Because $A_i$ is diagonal</li>
     <li data-ok>Because $\det[\,b\;\;A_ib\,]=-\beta\,(b_{i1}^2+b_{i2}^2)$, which is zero only for $b=0$</li>
     <li>Because both entries multiply the same eigenvalue</li>
     <li>It is not enough; both entries must be non-zero</li>
   </ol>
-  <div class="why">$A_ib=[\alpha b_{i1}+\beta b_{i2},\ -\beta b_{i1}+\alpha b_{i2}]^T$, so $\det[b\;\,A_ib]=-\beta(b_{i1}^2+b_{i2}^2)$. A real vector is never an eigenvector of a rotation-type block, so any non-zero $b$ excites both states. The blocks have distinct eigenvalues, so the whole system is controllable iff every block is. Observability is the dual statement for $C$.
-<p class="zh-line">直接算二阶能控性矩阵的行列式，只有 b 为零向量时才为零。复特征值块没有实特征向量，任何非零的 b 都能激励两个状态。各块特征值互不相同，所以整体能控等价于每一块都能控；能观性同理。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Compute the $2\times2$ controllability determinant of the block directly.</p><p class="zh-line">直接算二阶能控性矩阵的行列式。</p></div>
+    <ol class="sol-steps">
+      <li>$$A_ib=\bm{\alpha b_{i1}+\beta b_{i2}\\ -\beta b_{i1}+\alpha b_{i2}}$$</li>
+      <li>$$\begin{aligned}\det[\,b\;\;A_ib\,]&=b_{i1}(-\beta b_{i1}+\alpha b_{i2})-b_{i2}(\alpha b_{i1}+\beta b_{i2})\\ &=-\beta(b_{i1}^2+b_{i2}^2)\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2: the determinant is zero only for $b=0$.</p><p class="zh-line">只有 $b$ 为零向量时行列式才为零。</p></div>
+    <div class="sol-check"><p>A real vector is never an eigenvector of a rotation-type block, so any non-zero $b$ excites both states. The blocks have distinct eigenvalues, so the whole system is controllable iff every block is. Observability is the dual statement for $C$.</p><p class="zh-line">复特征值块没有实特征向量，任何非零的 $b$ 都能激励两个状态。各块特征值互不相同，所以整体能控等价于每一块都能控；能观性同理。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c5-e4b">
@@ -1432,8 +1742,16 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <p class="q-text">Rank of $\mathcal{C}$ (or $\mathcal{O}$) is the sum of the sizes of the blocks that are "hit": 1 for the real mode, 2 for each complex pair. Fill in the ranks.</p>
   <div class="row">$b=[1\;\,0\;\,3\;\,2\;\,0]^T$: <input data-ans="5" aria-label="rank case 1"> &nbsp; $b=[1\;\,0\;\,0\;\,2\;\,1]^T$: <input data-ans="3" aria-label="rank case 2"> &nbsp; $b=[0\;\,1\;\,1\;\,1\;\,1]^T$: <input data-ans="4" aria-label="rank case 3"></div>
   <div class="row">$c=[2\;\,0\;\,1\;\,0\;\,0]$: <input data-ans="3" aria-label="rank case 4"> &nbsp; $c=[2\;\,0\;\,1\;\,5\;\,0]$: <input data-ans="5" aria-label="rank case 5"></div>
-  <div class="why">Case 1: every block has a non-zero entry, $1+2+2=5$. Case 2: the first pair gets $(0,0)$, $1+0+2=3$. Case 3: $b_1=0$ loses the real mode, $0+2+2=4$. Case 4: second pair unseen, $1+2+0=3$. Case 5: all seen, 5.
-<p class="zh-line">每个块只要对应的 b（或 c）不全为零就算“命中”：实模态贡献 1，每对复模态贡献 2，把命中的块的维数加起来就是秩。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>A block is hit when its entries of $b$ (or $c$) are not all zero. Add up the sizes of the hit blocks.</p><p class="zh-line">每个块只要对应的 $b$（或 $c$）不全为零就算“命中”：实模态贡献 1，每对复模态贡献 2。</p></div>
+    <ol class="sol-steps">
+      <li><p>Case 1: every block has a non-zero entry. Case 2: the first pair gets $(0,0)$. Case 3: $b_1=0$ loses the real mode.</p>
+        $$1+2+2=5,\qquad 1+0+2=3,\qquad 0+2+2=4$$</li>
+      <li><p>Case 4: second pair unseen. Case 5: all seen.</p>
+        $$1+2+0=3,\qquad 1+2+2=5$$</li>
+    </ol>
+    <div class="sol-ans">$$5,\quad 3,\quad 4,\quad 3,\quad 5$$<p class="zh-line">把命中的块的维数加起来就是秩。</p></div>
+  </div>
 </div>
 
 <!-- ============================ CHEAT SHEET ============================ -->
@@ -1444,30 +1762,30 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <div class="sheet">
   <h3>Formulas<span class="zh">公式</span></h3>
   <ul>
-    <li>Rank tests: $\mathcal{C}=[\cB{B}\;\;\cA{A}\cB{B}\;\cdots\;\cA{A}^{n-1}\cB{B}]$ and $\mathcal{O}=[\cC{C};\;\cC{C}\cA{A};\;\cdots;\;\cC{C}\cA{A}^{n-1}]$, both need rank $n$. Multi-input: $n-\mathrm{rank}(B)+1$ blocks are enough.<div class="zh-line">两个秩判据都要求秩等于 n；多输入时只需算 n − rank(B) + 1 块</div></li>
+    <li>Rank tests: $\mathcal{C}=[\cB{B}\;\;\cA{A}\cB{B}\;\cdots\;\cA{A}^{n-1}\cB{B}]$ and $\mathcal{O}=[\cC{C};\;\cC{C}\cA{A};\;\cdots;\;\cC{C}\cA{A}^{n-1}]$, both need rank $n$. Multi-input: $n-\mathrm{rank}(B)+1$ blocks are enough.<div class="zh-line">两个秩判据都要求秩等于 $n$；多输入时只需算 $n-\mathrm{rank}(B)+1$ 块</div></li>
     <li>PBH: controllable iff $\mathrm{rank}[\cA{A}-\lambda I\;\;\cB{B}]=n$ at every eigenvalue; observable iff $\mathrm{rank}[\cA{A}-\lambda I;\;\cC{C}]=n$. The $\lambda$ where the rank drops is the dead mode.<div class="zh-line">PBH 判据：只需在特征值处检查；在哪个特征值处降秩，哪个模态就不能控或不能观</div></li>
-    <li>Eigenvector form: uncontrollable iff some left eigenvector has $q^TB=0$; unobservable iff some right eigenvector has $Cv=0$.<div class="zh-line">特征向量判据：存在与 B 正交的左特征向量则不能控；存在被 C 映为零的右特征向量则不能观</div></li>
-    <li>Diagonal form, distinct eigenvalues: no zero row in $B$, no zero column in $C$. Jordan form: look at the <em>last</em> row of each block in $B$ and the <em>first</em> column of each block in $C$; blocks sharing an eigenvalue need independent rows (columns).<div class="zh-line">对角型且特征值互异：B 无零行、C 无零列。若尔当型：看每块最后一行对应的 B、第一列对应的 C；同一特征值的多个块要求这些行（列）线性无关</div></li>
-    <li>Duality: $(A,C)$ observable $\iff$ $(A^T,C^T)$ controllable.<div class="zh-line">对偶：把 A 转置、C 转置当作 B，能观性问题就变成能控性问题</div></li>
+    <li>Eigenvector form: uncontrollable iff some left eigenvector has $q^TB=0$; unobservable iff some right eigenvector has $Cv=0$.<div class="zh-line">特征向量判据：存在与 $B$ 正交的左特征向量则不能控；存在被 $C$ 映为零的右特征向量则不能观</div></li>
+    <li>Diagonal form, distinct eigenvalues: no zero row in $B$, no zero column in $C$. Jordan form: look at the <em>last</em> row of each block in $B$ and the <em>first</em> column of each block in $C$; blocks sharing an eigenvalue need independent rows (columns).<div class="zh-line">对角型且特征值互异：$B$ 无零行、$C$ 无零列。若尔当型：看每块最后一行对应的 $B$、第一列对应的 $C$；同一特征值的多个块要求这些行（列）线性无关</div></li>
+    <li>Duality: $(A,C)$ observable $\iff$ $(A^T,C^T)$ controllable.<div class="zh-line">对偶：把 $A$ 转置、$C$ 转置当作 $B$，能观性问题就变成能控性问题</div></li>
     <li>Stabilizable: every uncontrollable mode has $\mathrm{Re}\,\lambda&lt;0$. Detectable: every unobservable mode has $\mathrm{Re}\,\lambda&lt;0$.<div class="zh-line">可镇定：不能控的模态全部稳定；可检测：不能观的模态全部稳定</div></li>
     <li>Kalman decomposition: $\bar A=\bm{A_c & A_{12}\\ 0 & A_{\bar c}}$, $\bar B=\bm{B_c\\0}$, and $\hat G(s)=\cC{C_{co}}(sI-\cA{A_{co}})^{-1}\cB{B_{co}}+\cD{D}$. Only the controllable and observable part reaches the transfer function.<div class="zh-line">卡尔曼分解：只有既能控又能观的部分出现在传递函数里，其余模态都被零极点对消掉</div></li>
-    <li>Gramian: $W_c(t)=\int_0^te^{A\tau}BB^Te^{A^T\tau}d\tau&gt;0$; for Hurwitz $A$: $AW_c+W_cA^T=-BB^T$.<div class="zh-line">格拉姆矩阵正定等价于能控；A 稳定时可由李雅普诺夫方程求出</div></li>
+    <li>Gramian: $W_c(t)=\int_0^te^{A\tau}BB^Te^{A^T\tau}d\tau&gt;0$; for Hurwitz $A$: $AW_c+W_cA^T=-BB^T$.<div class="zh-line">格拉姆矩阵正定等价于能控；$A$ 稳定时可由李雅普诺夫方程求出</div></li>
   </ul>
   <h3>Decision flow<span class="zh">拿到题目如何选方法</span></h3>
   <ol>
-    <li>$A$ diagonal or Jordan? Inspect $B$ and $C$. No calculation.<div class="zh-line">A 已是对角型或若尔当型：直接观察 B、C，不用计算</div></li>
+    <li>$A$ diagonal or Jordan? Inspect $B$ and $C$. No calculation.<div class="zh-line">$A$ 已是对角型或若尔当型：直接观察 $B$、$C$，不用计算</div></li>
     <li>$n\le3$ with numbers? Build $\mathcal{C}$ or $\mathcal{O}$ and take a determinant.<div class="zh-line">三阶以内的数值题：构造矩阵，算行列式</div></li>
     <li>Asked <em>which</em> mode, or about stabilizable / detectable? PBH at each eigenvalue.<div class="zh-line">问“哪个模态”，或问可镇定、可检测：对每个特征值做 PBH 检验</div></li>
     <li>A parameter in $A$ or $B$? $\det\mathcal{C}=0$ gives the bad values.<div class="zh-line">含参数的题：令能控性矩阵的行列式为零，解出使系统不能控的参数值</div></li>
     <li>Asked for a minimal realization or to explain a cancellation? Kalman decomposition, or read the chains of a Jordan form.<div class="zh-line">求最小实现或解释零极点对消：用卡尔曼分解，或在若尔当型里顺着状态链去读</div></li>
-    <li>Proof with block matrices and "for all $s$"? PBH.<div class="zh-line">涉及分块矩阵、“对所有 s 成立”的证明题：用 PBH 判据</div></li>
+    <li>Proof with block matrices and "for all $s$"? PBH.<div class="zh-line">涉及分块矩阵、“对所有 $s$ 成立”的证明题：用 PBH 判据</div></li>
   </ol>
   <h3>Self-checks that cost ten seconds<span class="zh">十秒钟自检</span></h3>
   <ul>
     <li>Number of poles left in $\hat g(s)$ after cancellation equals the dimension of the controllable and observable part; if a pole is missing, some mode is uncontrollable or unobservable.<div class="zh-line">对消之后传递函数的阶数等于既能控又能观部分的维数；少了极点就说明有模态不能控或不能观</div></li>
     <li>Companion (controllable canonical) form is always controllable; observable canonical form is always observable.<div class="zh-line">能控标准型一定能控，能观标准型一定能观</div></li>
     <li>Single input, two Jordan blocks with the same eigenvalue: never controllable.<div class="zh-line">单输入系统中同一特征值出现两个若尔当块：一定不能控</div></li>
-    <li>Build $CA^k$ as $(CA^{k-1})A$ and $A^kB$ as $A(A^{k-1}B)$. Never compute $A^2$ on its own.<div class="zh-line">逐步左乘或右乘 A 来构造各块，不要单独去算 A 的平方</div></li>
+    <li>Build $CA^k$ as $(CA^{k-1})A$ and $A^kB$ as $A(A^{k-1}B)$. Never compute $A^2$ on its own.<div class="zh-line">逐步左乘或右乘 $A$ 来构造各块，不要单独去算 $A$ 的平方</div></li>
     <li>A hidden mode with $\mathrm{Re}\,\lambda\ge0$ means BIBO stable is possible while the system is internally unstable (Ch.4).<div class="zh-line">被隐藏的模态若不稳定，就会出现 BIBO 稳定而内部不稳定的情况（见第 4 章）</div></li>
   </ul>
 </div>
