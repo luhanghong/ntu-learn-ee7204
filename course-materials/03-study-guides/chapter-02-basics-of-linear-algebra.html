@@ -15,9 +15,9 @@
 .used { background: #eaf1fd; border: 1.5px dashed var(--mX); border-radius: 6px; padding: 8px 14px; margin: 14px 0 18px; font-size: 15.5px; }
 .used b { font-family: var(--font-head); color: var(--mX); }
 .used .zh-line { margin: 2px 0 0; }
-.wgrid { display: grid; grid-template-columns: minmax(240px, 350px) 1fr; gap: 18px; align-items: start; }
+.wgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; align-items: start; }
+.wgrid svg { max-width: 380px; margin: 0 auto; }
 .wgrid > div { min-width: 0; }
-@media (max-width: 760px) { .wgrid { grid-template-columns: 1fr; } }
 .widget select { font: inherit; font-size: 15px; padding: 4px 6px; border: 1.5px solid var(--rule); border-radius: 4px; background: #fff; }
 .widget .mat input[type="number"] { width: 66px; text-align: center; }
 .widget .verdict { font-family: var(--font-head); font-size: 16.5px; padding: 8px 12px; border-radius: 5px; background: var(--note-bg); margin-top: 8px; }
@@ -39,7 +39,7 @@
 <section class="hero">
   <div class="kicker">Lecture 3, slides 1 to 39 (the deck's own title slide says "Chapter 3")</div>
   <h1>The toolbox behind every later chapter</h1>
-  <div class="hero-eq">$\cA{A}=T\,J\,T^{-1}\quad\Longrightarrow\quad f(\cA{A})=T\,f(J)\,T^{-1}$</div>
+  <div class="hero-eq">$\cA{A}=T\,J\,T^{-1}$ $\Longrightarrow\ f(\cA{A})=T\,f(J)\,T^{-1}$</div>
   <p class="sub">No quiz question says "linear algebra", yet <strong>every quiz question runs on it</strong>. This page keeps only the tools that solve problems: rank, eigenvalues, Jordan form, functions of a matrix, and the positive definite test.</p>
   <p class="zh-line">考试不会单独考“线性代数”，但每道题都要用到它。本页只保留解题用得上的工具：秩、特征值、若尔当型、矩阵函数、正定性判别。</p>
 
@@ -143,7 +143,7 @@
 
 <div class="formula">
   <div class="name">For $A\in\mathcal R^{m\times n}$ ($m$ equations, $n$ unknowns)</div>
-  $$\mathrm{rank}(A)\le\min(m,n)\qquad \text{nullity}(A)=n-\mathrm{rank}(A)\qquad Ax=y\ \text{solvable}\iff \mathrm{rank}(A)=\mathrm{rank}([A\ \ y])$$
+  $$\begin{gathered}\mathrm{rank}(A)\le\min(m,n)\qquad \text{nullity}(A)=n-\mathrm{rank}(A)\\ Ax=y\ \text{solvable}\iff \mathrm{rank}(A)=\mathrm{rank}([A\ \ y])\end{gathered}$$
   $$\text{all solutions:}\quad x=\cX{x_p}+\alpha_1\cC{n_1}+\dots+\alpha_k\cC{n_k},\qquad k=n-\mathrm{rank}(A),\quad A\cC{n_i}=0$$
 </div>
 
@@ -337,7 +337,7 @@
   </div>
   <div class="card">
     <h4>&#x26A1; 3&times;3: expand along the row or column with the most zeros</h4>
-    $$\det\bm{a & b & c\\ d & e & f\\ g & h & k}=a\begin{vmatrix}e & f\\ h & k\end{vmatrix}-b\begin{vmatrix}d & f\\ g & k\end{vmatrix}+c\begin{vmatrix}d & e\\ g & h\end{vmatrix}$$
+    $$\begin{aligned}\det\bm{a & b & c\\ d & e & f\\ g & h & k}&=a\begin{vmatrix}e & f\\ h & k\end{vmatrix}\\ &\quad-b\begin{vmatrix}d & f\\ g & k\end{vmatrix}+c\begin{vmatrix}d & e\\ g & h\end{vmatrix}\end{aligned}$$
     <p>Sign pattern<span class="zh">符号棋盘</span>:</p>
     $$\bm{+ & - & +\\ - & + & -\\ + & - & +}$$
     <p class="zh-line">三阶行列式：挑 0 最多的一行或一列展开，注意正负号按棋盘格交替。</p>
@@ -347,7 +347,7 @@
 <div class="formula">
   <div class="name">Inverse of any nonsingular square matrix, and the properties worth memorizing<span class="zh">值得背下来的性质</span></div>
   $$A^{-1}=\frac{1}{\det A}\,\big[\text{cofactor matrix}\big]^T\qquad (AB)^{-1}=B^{-1}A^{-1}\qquad (AB)^T=B^TA^T$$
-  $$\det(AB)=\det A\,\det B\qquad \det(A^T)=\det A\qquad \det(cA)=c^{\,n}\det A\qquad \det\bm{X & Z\\ 0 & Y}=\det X\,\det Y$$
+  $$\begin{gathered}\det(AB)=\det A\,\det B\qquad \det(A^T)=\det A\\ \det(cA)=c^{\,n}\det A\qquad \det\bm{X & Z\\ 0 & Y}=\det X\,\det Y\end{gathered}$$
 </div>
 
 <ol class="recipe">
@@ -434,7 +434,7 @@
 
 <div class="formula">
   <div class="name">Characteristic polynomial<span class="zh">特征多项式</span> and the two free checks</div>
-  $$\Delta(\lambda)=\det(\lambda I-\cA{A})=0\qquad (\lambda_iI-\cA{A})\,x_i=0,\ x_i\ne0\qquad \sum\lambda_i=\mathrm{trace}(\cA{A})\qquad \prod\lambda_i=\det(\cA{A})$$
+  $$\begin{gathered}\Delta(\lambda)=\det(\lambda I-\cA{A})=0\qquad (\lambda_iI-\cA{A})\,x_i=0,\ x_i\ne0\\ \sum\lambda_i=\mathrm{trace}(\cA{A})\qquad \prod\lambda_i=\det(\cA{A})\end{gathered}$$
   $$2\times2\ \text{shortcut:}\qquad \Delta(\lambda)=\lambda^2-\mathrm{trace}(\cA{A})\,\lambda+\det(\cA{A})$$
 </div>
 
@@ -615,7 +615,7 @@
 
 <div class="formula">
   <div class="name">Similarity transformation<span class="zh">相似变换</span> with $T=[\,x_1\ \ x_2\ \cdots\ x_n\,]$</div>
-  $$T^{-1}\cA{A}T=\mathrm{diag}\{\lambda_1,\dots,\lambda_n\}\ \ (n\text{ independent eigenvectors})\qquad\text{in general}\quad T^{-1}\cA{A}T=\mathrm{diag}\{J_1,\dots,J_k\},\quad J_i=\bm{\lambda_i & 1 & \\ & \lambda_i & 1\\ & & \lambda_i}$$
+  $$\begin{gathered}T^{-1}\cA{A}T=\mathrm{diag}\{\lambda_1,\dots,\lambda_n\}\ \ (n\text{ independent eigenvectors})\\ \text{in general}\quad T^{-1}\cA{A}T=\mathrm{diag}\{J_1,\dots,J_k\},\quad J_i=\bm{\lambda_i & 1 & \\ & \lambda_i & 1\\ & & \lambda_i}\end{gathered}$$
   $$\#\{\text{Jordan blocks of }\lambda\}=\#\{\text{independent eigenvectors of }\lambda\}=n-\mathrm{rank}(\cA{A}-\lambda I)$$
 </div>
 
@@ -803,8 +803,8 @@
 
 <div class="formula">
   <div class="name">Cayley-Hamilton theorem<span class="zh">凯莱哈密顿定理</span>: $\Delta(\cA{A})=0$. Consequence:</div>
-  $$f(\cA{A})=h(\cA{A})=\beta_0I+\beta_1\cA{A}+\dots+\beta_{n-1}\cA{A}^{n-1}\qquad\text{where}\quad h(\lambda)=\beta_0+\beta_1\lambda+\dots+\beta_{n-1}\lambda^{n-1}$$
-  $$\text{distinct }\lambda_i:\ \ f(\lambda_i)=h(\lambda_i)\qquad\qquad \lambda_i\text{ repeated }n_i\text{ times}:\ \ f^{(l)}(\lambda_i)=h^{(l)}(\lambda_i),\ \ l=0,1,\dots,n_i-1$$
+  $$\begin{gathered}f(\cA{A})=h(\cA{A})=\beta_0I+\beta_1\cA{A}+\dots+\beta_{n-1}\cA{A}^{n-1}\\ \text{where}\quad h(\lambda)=\beta_0+\beta_1\lambda+\dots+\beta_{n-1}\lambda^{n-1}\end{gathered}$$
+  $$\begin{gathered}\text{distinct }\lambda_i:\ \ f(\lambda_i)=h(\lambda_i)\\ \lambda_i\text{ repeated }n_i\text{ times}:\ \ f^{(l)}(\lambda_i)=h^{(l)}(\lambda_i),\ \ l=0,1,\dots,n_i-1\end{gathered}$$
 </div>
 
 <ol class="recipe">
@@ -820,14 +820,14 @@
   <div class="card">
     <h4>&#x26A1; Derivatives you need</h4>
     $$f=e^{\lambda t}:\quad f'=t\,e^{\lambda t},\quad f''=t^2e^{\lambda t}$$
-    $$f=\lambda^k:\quad f'=k\lambda^{k-1},\quad f''=k(k-1)\lambda^{k-2}$$
+    $$\begin{aligned}f=\lambda^k:\quad f'&=k\lambda^{k-1},\\ f''&=k(k-1)\lambda^{k-2}\end{aligned}$$
     $$h=\beta_0+\beta_1\lambda+\beta_2\lambda^2:\quad h'=\beta_1+2\beta_2\lambda$$
     <p class="zh-line">对 $\lambda$ 求导：$e^{\lambda t}$ 每求一次导多出一个 $t$；$\lambda^k$ 按普通求导法则。</p>
   </div>
   <div class="card">
     <h4>&#x26A1; 2&times;2 closed form</h4>
     <p>Distinct eigenvalues:</p>
-    $$\beta_1=\frac{f(\lambda_1)-f(\lambda_2)}{\lambda_1-\lambda_2},\qquad \beta_0=f(\lambda_1)-\beta_1\lambda_1$$
+    $$\begin{aligned}\beta_1&=\frac{f(\lambda_1)-f(\lambda_2)}{\lambda_1-\lambda_2},\\ \beta_0&=f(\lambda_1)-\beta_1\lambda_1\end{aligned}$$
     <p>Repeated eigenvalue:</p>
     $$\beta_1=f'(\lambda),\qquad \beta_0=f(\lambda)-\lambda f'(\lambda)$$
     <p class="zh-line">二阶矩阵可以直接套公式：互异特征值用“差商”，重特征值用导数。</p>
@@ -1032,7 +1032,7 @@
 
 <div class="formula">
   <div class="name">For a real symmetric<span class="zh">实对称</span> $P=P^T$ (its eigenvalues are always real)</div>
-  $$P&gt;0\iff\text{all }\lambda_i(P)&gt;0\iff\text{all leading principal minors }D_1,D_2,\dots,D_n&gt;0\qquad\qquad P\ge0\iff\text{all }\lambda_i(P)\ge0$$
+  $$\begin{aligned}P&gt;0&\iff\text{all }\lambda_i(P)&gt;0\\ &\iff\text{all leading principal minors }D_1,D_2,\dots,D_n&gt;0\\[4pt] P\ge0&\iff\text{all }\lambda_i(P)\ge0\end{aligned}$$
   $$\text{Rayleigh-Ritz:}\qquad\lambda_{\min}(P)\,x^Tx\ \le\ x^TPx\ \le\ \lambda_{\max}(P)\,x^Tx$$
 </div>
 <p>The eigenvalue definition is the one on the slides. The minor test (Sylvester's criterion<span class="zh">西尔维斯特判据</span>) is the standard hand method: $D_k$ is the determinant of the top-left $k\times k$ corner<span class="zh">顺序主子式</span>.</p>
@@ -1271,8 +1271,8 @@
 
 <details class="note">
   <summary>Skim shelf 2: block determinants and the matrix inversion lemma (with a slide erratum)</summary>
-  $$\det\bm{A & B\\ C & D}=\det(A)\det(D-CA^{-1}B)\ \ (A\text{ nonsingular})\qquad=\det(D)\det(A-BD^{-1}C)\ \ (D\text{ nonsingular})$$
-  $$\det(I_m+AB)=\det(I_n+BA)\qquad (A+BCD)^{-1}=A^{-1}-A^{-1}B(DA^{-1}B+C^{-1})^{-1}DA^{-1}\qquad (I+AB)^{-1}A=A(I+BA)^{-1}$$
+  $$\begin{aligned}\det\bm{A & B\\ C & D}&=\det(A)\det(D-CA^{-1}B)\ \ (A\text{ nonsingular})\\ &=\det(D)\det(A-BD^{-1}C)\ \ (D\text{ nonsingular})\end{aligned}$$
+  $$\begin{gathered}\det(I_m+AB)=\det(I_n+BA)\qquad (I+AB)^{-1}A=A(I+BA)^{-1}\\ (A+BCD)^{-1}=A^{-1}-A^{-1}B(DA^{-1}B+C^{-1})^{-1}DA^{-1}\end{gathered}$$
   <p><strong>Erratum:</strong> slide 33 prints $\det(A)\det(B-CA^{-1}D)$ and $\det(B)\det(A-DB^{-1}C)$. Those are not correct in general. Test with scalar blocks $a,b,c,d$: the determinant is $ad-bc=a(d-ca^{-1}b)$, whereas the slide's version gives $a(b-ca^{-1}d)=ab-cd$. The formulas above (Schur complement<span class="zh">舒尔补</span>) were checked numerically for this guide.</p>
   <p class="zh-line">勘误：讲义第 33 页的分块行列式公式把 $B$ 和 $D$ 的位置印错了。用 $1\times1$ 的块检验即可发现：正确结果是 $ad-bc$，而讲义的写法给出 $ab-cd$。上面是经过数值验证的正确公式（舒尔补）。</p>
 </details>

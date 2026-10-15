@@ -40,7 +40,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 <section class="hero">
   <div class="kicker">Lecture 7, slides 1 to 25, with Reading 3.4 (state feedback design)</div>
   <h1>Put the poles where you want them</h1>
-  <div class="hero-eq">$u=-K\hat x+v \qquad \dot{\hat x}=\cA{A}\hat x+\cB{B}u+L(y-\cC{C}\hat x)$</div>
+  <div class="hero-eq">$u=-K\hat x+v$ $\dot{\hat x}=\cA{A}\hat x+\cB{B}u+L(y-\cC{C}\hat x)$</div>
   <p class="sub">Chapter 5 asked <em>whether</em> the input can reach every state. This chapter cashes that in: <strong>state feedback</strong><span class="zh">状态反馈</span> moves the poles, an <strong>observer</strong><span class="zh">观测器</span> estimates the state you cannot measure, and the <strong>separation principle</strong><span class="zh">分离原理</span> says you may design the two separately.</p>
   <p class="zh-line">第 5 章问的是“输入能否到达每个状态”，本章把这个结论用起来：用状态反馈任意配置极点，用观测器估计测不到的状态，而分离原理保证两者可以分开设计。</p>
   <p class="numnote">&#x1F516; <strong>Numbering note.</strong> The deck's title slide says "Chapter 7" and its examples are numbered 7.1 and 7.2. The course overview calls this topic Chapter 6. This page says "Ch.6" and cites the slide numbering, for example "Example 7.1 on the slides". Reading examples come from section 3.4 of the State Variable Techniques notes.<span class="zh">讲义标题写的是第 7 章，例题编号为 7.x；课程大纲称之为第 6 章。本页统一称 Ch.6，引用时沿用讲义编号；“Reading”指阅读材料 3.4 节</span></p>
@@ -209,7 +209,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 <div class="formula">
   <div class="name">Slides 5 and 6: $T^2\ddot y+2\zeta T\dot y+y=u$, time constant $T$, natural frequency $\omega_n=1/T$, damping ratio $\zeta\le0.707$</div>
   $$s_{1,2}=-\zeta\omega_n\pm j\,\omega_n\sqrt{1-\zeta^2}\qquad\qquad \Delta^*(s)=s^2+2\zeta\omega_n\,s+\omega_n^2$$
-  $$\sigma=e^{-\pi\zeta/\sqrt{1-\zeta^2}}\qquad t_p=\frac{\pi}{\omega_n\sqrt{1-\zeta^2}}\qquad t_s\approx\frac{3-\ln\sqrt{1-\zeta^2}}{\zeta\omega_n}\ (5\%)\qquad t_r=\frac{\pi-\arccos\zeta}{\omega_n\sqrt{1-\zeta^2}}$$
+  $$\begin{gathered}\sigma=e^{-\pi\zeta/\sqrt{1-\zeta^2}}\qquad t_p=\frac{\pi}{\omega_n\sqrt{1-\zeta^2}}\\ t_s\approx\frac{3-\ln\sqrt{1-\zeta^2}}{\zeta\omega_n}\ (5\%)\qquad t_r=\frac{\pi-\arccos\zeta}{\omega_n\sqrt{1-\zeta^2}}\end{gathered}$$
   <div class="name">Order $n&gt;2$ (slide 7): keep the dominant pair, put the other $n-2$ poles at $s_i=-m\,\zeta\omega_n$ with $4\le m\le6$</div>
 </div>
 
@@ -500,7 +500,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   $$\bar K=\big[\,a_0^*-a_0\;\;\;a_1^*-a_1\;\;\cdots\;\;a_{n-1}^*-a_{n-1}\,\big]\qquad\qquad K=\bar K\,P^{-1}$$
   $$P=\big[\,\cA{A}^{n-1}\cB{b}\;\cdots\;\cA{A}\cB{b}\;\;\cB{b}\,\big]\bm{1 & & & \\ a_{n-1} & 1 & & \\ \vdots & \ddots & \ddots & \\ a_1 & \cdots & a_{n-1} & 1},\qquad x=P\bar x$$
   <div class="name">Reading 3.4, Ackermann's formula (same $K$, no $P$ needed)</div>
-  $$K=\bm{0 & \cdots & 0 & 1}\,\mathcal{C}^{-1}\,\Delta^*(\cA{A}),\qquad \mathcal{C}=[\,\cB{b}\;\;\cA{A}\cB{b}\;\cdots\;\cA{A}^{n-1}\cB{b}\,],\qquad \Delta^*(A)=A^n+a_{n-1}^*A^{n-1}+\cdots+a_0^*I$$
+  $$\begin{gathered}K=\bm{0 & \cdots & 0 & 1}\,\mathcal{C}^{-1}\,\Delta^*(\cA{A})\\ \mathcal{C}=[\,\cB{b}\;\;\cA{A}\cB{b}\;\cdots\;\cA{A}^{n-1}\cB{b}\,]\\ \Delta^*(A)=A^n+a_{n-1}^*A^{n-1}+\cdots+a_0^*I\end{gathered}$$
 </div>
 
 <ol class="recipe">
@@ -778,8 +778,8 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 
 <div class="formula">
   <div class="name">Slides 16 to 18. $L\in\mathbb{R}^{n\times1}$ is a column</div>
-  $$\dot{\hat x}=\cA{A}\hat x+\cB{B}u+L\,(y-\cC{C}\hat x),\qquad e=x-\hat x\qquad\Longrightarrow\qquad \dot e=(\cA{A}-L\cC{C})\,e,\quad e(0)=x_0-\hat x_0$$
-  $$\det\big(sI-(\cA{A}-L\cC{C})\big)=\prod_{i=1}^n(s-\mu_i^*)\qquad\qquad L=K_d^T\ \text{ where } K_d \text{ places } \lambda(\cA{A}^T-\cC{C}^TK_d)=\mu_i^*$$
+  $$\begin{gathered}\dot{\hat x}=\cA{A}\hat x+\cB{B}u+L\,(y-\cC{C}\hat x),\qquad e=x-\hat x\\ \Longrightarrow\qquad \dot e=(\cA{A}-L\cC{C})\,e,\quad e(0)=x_0-\hat x_0\end{gathered}$$
+  $$\begin{gathered}\det\big(sI-(\cA{A}-L\cC{C})\big)=\prod_{i=1}^n(s-\mu_i^*)\\ L=K_d^T\ \text{ where } K_d \text{ places } \lambda(\cA{A}^T-\cC{C}^TK_d)=\mu_i^*\end{gathered}$$
   <div class="name">Observer poles arbitrary $\iff(A,C)$ observable. $A-LC$ can be made Hurwitz $\iff(A,C)$ detectable.</div>
 </div>
 

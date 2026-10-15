@@ -228,8 +228,10 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 
 <div class="tbl-wrap">
 <table>
-  <tr><th>$F(s)$</th><td class="c">$\dfrac{1}{s}$</td><td class="c">$\dfrac{1}{s-a}$</td><td class="c">$\dfrac{1}{(s-a)^2}$</td><td class="c">$\dfrac{1}{(s-a)^{3}}$</td><td class="c">$\dfrac{s-\alpha}{(s-\alpha)^2+\beta^2}$</td><td class="c">$\dfrac{\beta}{(s-\alpha)^2+\beta^2}$</td></tr>
-  <tr><th>$f(t)$</th><td class="c">$1$</td><td class="c">$e^{at}$</td><td class="c">$te^{at}$</td><td class="c">$\tfrac12t^2e^{at}$</td><td class="c">$e^{\alpha t}\cos\beta t$</td><td class="c">$e^{\alpha t}\sin\beta t$</td></tr>
+  <tr><th>$F(s)$</th><td class="c">$\dfrac{1}{s}$</td><td class="c">$\dfrac{1}{s-a}$</td><td class="c">$\dfrac{1}{(s-a)^2}$</td><td class="c">$\dfrac{1}{(s-a)^{3}}$</td></tr>
+  <tr><th>$f(t)$</th><td class="c">$1$</td><td class="c">$e^{at}$</td><td class="c">$te^{at}$</td><td class="c">$\tfrac12t^2e^{at}$</td></tr>
+  <tr><th>$F(s)$</th><td class="c" colspan="2">$\dfrac{s-\alpha}{(s-\alpha)^2+\beta^2}$</td><td class="c" colspan="2">$\dfrac{\beta}{(s-\alpha)^2+\beta^2}$</td></tr>
+  <tr><th>$f(t)$</th><td class="c" colspan="2">$e^{\alpha t}\cos\beta t$</td><td class="c" colspan="2">$e^{\alpha t}\sin\beta t$</td></tr>
 </table>
 </div>
 <p class="zh-line">上表是本章用得到的全部拉普拉斯变换对，必须背熟。</p>
@@ -321,7 +323,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <div class="formula">
   <div class="name">Match $h(\lambda)=\beta_0+\beta_1\lambda+\dots+\beta_{n-1}\lambda^{n-1}$ to $f(\lambda)=e^{\lambda t}$ on the spectrum of $A$<span class="zh">在 $A$ 的谱上匹配</span></div>
   $$e^{\cA{A}t}=\beta_0(t)\,I+\beta_1(t)\,\cA{A}+\dots+\beta_{n-1}(t)\,\cA{A}^{n-1}$$
-  $$\text{distinct }\lambda_i:\ \ h(\lambda_i)=e^{\lambda_it}\qquad\qquad \text{repeated }\lambda_i\ (m\text{ times}):\ \ \frac{d^kh}{d\lambda^k}\bigg|_{\lambda_i}=t^ke^{\lambda_it},\ \ k=0,\dots,m-1$$
+  $$\begin{aligned}\text{distinct }\lambda_i&:\ \ h(\lambda_i)=e^{\lambda_it}\\ \text{repeated }\lambda_i\ (m\text{ times})&:\ \ \frac{d^kh}{d\lambda^k}\bigg|_{\lambda_i}=t^ke^{\lambda_it},\ \ k=0,\dots,m-1\end{aligned}$$
 </div>
 
 <ol class="recipe P">
@@ -455,7 +457,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <div class="formula">
   <div class="name">$T=[\,v_1\ v_2\ \cdots\,]$ holds the (generalized) eigenvectors<span class="zh">（广义）特征向量</span> as columns</div>
   $$\cA{A}=TJT^{-1}\quad\Longrightarrow\quad e^{\cA{A}t}=T\,e^{Jt}\,T^{-1}$$
-  $$e^{\mathrm{diag}(\lambda_i)t}=\mathrm{diag}(e^{\lambda_it})\qquad \exp\!\left(\bm{\lambda & 1 & 0\\ 0 & \lambda & 1\\ 0 & 0 & \lambda}t\right)=e^{\lambda t}\bm{1 & t & t^2/2\\ 0 & 1 & t\\ 0 & 0 & 1}\qquad \exp\!\left(\bm{\alpha & \beta\\ -\beta & \alpha}t\right)=e^{\alpha t}\bm{\cos\beta t & \sin\beta t\\ -\sin\beta t & \cos\beta t}$$
+  $$\begin{gathered}e^{\mathrm{diag}(\lambda_i)t}=\mathrm{diag}(e^{\lambda_it})\\ \exp\!\left(\bm{\lambda & 1 & 0\\ 0 & \lambda & 1\\ 0 & 0 & \lambda}t\right)=e^{\lambda t}\bm{1 & t & t^2/2\\ 0 & 1 & t\\ 0 & 0 & 1}\\ \exp\!\left(\bm{\alpha & \beta\\ -\beta & \alpha}t\right)=e^{\alpha t}\bm{\cos\beta t & \sin\beta t\\ -\sin\beta t & \cos\beta t}\end{gathered}$$
 </div>
 
 <ol class="recipe J">
@@ -1171,7 +1173,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <div class="formula">
   <div class="name">$X(t)$: columns are $n$ solutions of $\dot x=\cA{A(t)}x$ with independent initial states (slides 26 to 30)</div>
   $$\Phi(t,t_0)=X(t)\,X^{-1}(t_0)\qquad\qquad \cX{x(t)}=\Phi(t,t_0)\,x_0+\int_{t_0}^{t}\Phi(t,\tau)\,\cB{B(\tau)}\,u(\tau)\,d\tau$$
-  $$\Phi(t,t)=I\qquad \Phi^{-1}(t,t_0)=\Phi(t_0,t)\qquad \Phi(t,t_0)=\Phi(t,t_1)\Phi(t_1,t_0)\qquad \tfrac{\partial}{\partial t}\Phi(t,t_0)=\cA{A(t)}\Phi(t,t_0)$$
+  $$\begin{gathered}\Phi(t,t)=I\qquad \Phi^{-1}(t,t_0)=\Phi(t_0,t)\\ \Phi(t,t_0)=\Phi(t,t_1)\Phi(t_1,t_0)\qquad \tfrac{\partial}{\partial t}\Phi(t,t_0)=\cA{A(t)}\Phi(t,t_0)\end{gathered}$$
 </div>
 
 <ol class="recipe">

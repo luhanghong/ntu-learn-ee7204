@@ -39,7 +39,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <section class="hero">
   <div class="kicker">Lecture 6, slides 1 to 60</div>
   <h1>Can the input reach it? Can the output see it?</h1>
-  <div class="hero-eq">$\mathrm{rank}\,[\,\cB{B}\;\;\cA{A}\cB{B}\;\cdots\;\cA{A}^{n-1}\cB{B}\,]=n \qquad \mathrm{rank}\bm{\cC{C}\\ \cC{C}\cA{A}\\ \vdots\\ \cC{C}\cA{A}^{n-1}}=n$</div>
+  <div class="hero-eq">$\mathrm{rank}\,[\,\cB{B}\;\;\cA{A}\cB{B}\;\cdots\;\cA{A}^{n-1}\cB{B}\,]=n$ $\mathrm{rank}\bm{\cC{C}\\ \cC{C}\cA{A}\\ \vdots\\ \cC{C}\cA{A}^{n-1}}=n$</div>
   <p class="sub">This chapter is <strong>two rank tests plus their shortcuts</strong>. Controllability<span class="zh">能控性</span> asks whether $u$ can steer every state. Observability<span class="zh">能观性</span> asks whether $y$ reveals every state. Everything else (PBH, Jordan form, Kalman decomposition) tells you <em>which part</em> fails.</p>
   <p class="zh-line">本章核心就是两个秩判据加上各种捷径。能控性问：输入能不能驱动每一个状态；能观性问：输出能不能反映每一个状态。其余工具（PBH、若尔当型、卡尔曼分解）用来回答“到底是哪一部分出了问题”。</p>
   <p class="numnote">&#x1F516; <strong>Numbering note.</strong> The deck's own title slide says "Chapter 6" and its theorems and examples are numbered 6.x (two are even labelled 5.9 and 5.10). The course overview calls this topic Chapter 5. This page says "Ch.5" and cites results with the slide numbering, for example "Theorem 6.2 on the slides".<span class="zh">讲义标题写的是第 6 章，定理编号为 6.x；课程大纲称之为第 5 章。本页统一称 Ch.5，引用时沿用讲义编号</span></p>
@@ -245,7 +245,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <div class="card">
     <h4>&#x26A1; Multi-input shortcut (Corollary 6.1)</h4>
     <p>If $\mathrm{rank}\,\cB{B}=r$, then</p>
-    $$(A,B)\ \text{controllable}\iff\mathrm{rank}\,[\,B\;\;AB\;\cdots\;A^{n-r}B\,]=n$$
+    $$\begin{aligned}&(A,B)\ \text{controllable}\\ \iff{}&\mathrm{rank}\,[\,B\;\;AB\;\cdots\;A^{n-r}B\,]=n\end{aligned}$$
     <p>That is $n-r+1$ blocks instead of $n$. Dual: with $\mathrm{rank}\,\cC{C}=r$, stop at $CA^{n-r}$ (Corollary 6.2).</p>
     <p class="zh-line">$B$ 的秩为 $r$ 时，只需算到 $A^{n-r}B$，共 $n-r+1$ 个块。对偶地，$C$ 的秩为 $r$ 时，能观性矩阵只需算到 $CA^{n-r}$。</p>
   </div>
@@ -447,8 +447,8 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <div class="formula">
   <div class="name">Theorem 6.2 (iv)(v) and Theorem 6.6 (iv)(v) on the slides. Only the eigenvalues $\lambda_i$ of $A$ need to be tested.</div>
-  $$\text{mode }\lambda_i\text{ controllable}\iff\mathrm{rank}\,\bm{\cA{A}-\lambda_iI & \cB{B}}=n\iff w^*\cB{B}\neq0\ \text{ for every left eigenvector }\ w^*\cA{A}=\lambda_iw^*$$
-  $$\text{mode }\lambda_i\text{ observable}\iff\mathrm{rank}\bm{\cA{A}-\lambda_iI\\ \cC{C}}=n\iff \cC{C}v\neq0\ \text{ for every right eigenvector }\ \cA{A}v=\lambda_iv$$
+  $$\begin{aligned}\text{mode }\lambda_i\text{ controllable}&\iff\mathrm{rank}\,\bm{\cA{A}-\lambda_iI & \cB{B}}=n\\ &\iff w^*\cB{B}\neq0\ \text{ for every left eigenvector }\ w^*\cA{A}=\lambda_iw^*\end{aligned}$$
+  $$\begin{aligned}\text{mode }\lambda_i\text{ observable}&\iff\mathrm{rank}\bm{\cA{A}-\lambda_iI\\ \cC{C}}=n\\ &\iff \cC{C}v\neq0\ \text{ for every right eigenvector }\ \cA{A}v=\lambda_iv\end{aligned}$$
 </div>
 
 <ol class="recipe">
@@ -735,8 +735,8 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <div class="formula">
   <div class="name">Jordan form rule (the tool behind lecture Exercises 3 and 4). Group the Jordan blocks by eigenvalue.</div>
-  $$\text{controllable}\iff\text{for each }\lambda:\ \text{the rows of }\cB{B}\text{ at the \textbf{last} row of every Jordan block of }\lambda\text{ are linearly independent}$$
-  $$\text{observable}\iff\text{for each }\lambda:\ \text{the columns of }\cC{C}\text{ at the \textbf{first} column of every Jordan block of }\lambda\text{ are linearly independent}$$
+  $$\begin{aligned}\text{controllable}\iff{}&\text{for each }\lambda:\ \text{the rows of }\cB{B}\text{ at the \textbf{last} row}\\ &\text{of every Jordan block of }\lambda\text{ are linearly independent}\end{aligned}$$
+  $$\begin{aligned}\text{observable}\iff{}&\text{for each }\lambda:\ \text{the columns of }\cC{C}\text{ at the \textbf{first} column}\\ &\text{of every Jordan block of }\lambda\text{ are linearly independent}\end{aligned}$$
 </div>
 
 <ol class="recipe">
@@ -858,7 +858,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <div class="formula">
   <div class="name">Theorem 6.6 on the slides, last item</div>
-  $$(\cA{A},\cC{C})\ \text{observable}\iff(\cA{A}^T,\cC{C}^T)\ \text{controllable}\qquad\text{because}\qquad \mathcal{O}(A,C)=\big[\,\mathcal{C}(A^T,C^T)\,\big]^T$$
+  $$\begin{gathered}(\cA{A},\cC{C})\ \text{observable}\iff(\cA{A}^T,\cC{C}^T)\ \text{controllable}\\ \text{because}\qquad \mathcal{O}(A,C)=\big[\,\mathcal{C}(A^T,C^T)\,\big]^T\end{gathered}$$
 </div>
 
 <div class="tbl-wrap">
@@ -1032,7 +1032,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <div class="formula">
   <div class="name">Controllable decomposition (slide 39): $\mathrm{rank}\,\mathcal{C}=k_1&lt;n$, new state $z=Tx$</div>
   $$\bar A=T\cA{A}T^{-1}=\bm{\bar A_{11} & \bar A_{12}\\ \cA{0} & \bar A_{22}},\qquad \bar B=T\cB{B}=\bm{\bar B_1\\ \cA{0}},\qquad \bar C=\cC{C}T^{-1}=\bm{\bar C_1 & \bar C_2}$$
-  $$(\bar A_{11},\bar B_1)\ \text{controllable},\qquad G(s)=\bar C_1(sI-\bar A_{11})^{-1}\bar B_1+D,\qquad \text{uncontrollable modes}=\text{eigenvalues of }\bar A_{22}$$
+  $$\begin{gathered}(\bar A_{11},\bar B_1)\ \text{controllable},\qquad G(s)=\bar C_1(sI-\bar A_{11})^{-1}\bar B_1+D,\\ \text{uncontrollable modes}=\text{eigenvalues of }\bar A_{22}\end{gathered}$$
   <div class="name">Observable decomposition (Theorem 6.11): $\mathrm{rank}\,\mathcal{O}=k_2&lt;n$</div>
   $$\bar A=\bm{\bar A_{11} & \cA{0}\\ \bar A_{21} & \bar A_{22}},\qquad \bar B=\bm{\bar B_1\\ \bar B_2},\qquad \bar C=\bm{\bar C_1 & \cA{0}},\qquad G(s)=\bar C_1(sI-\bar A_{11})^{-1}\bar B_1+D$$
 </div>
@@ -1330,7 +1330,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <div class="formula">
   <div class="name">Theorem 6.2 (ii), Theorem 6.6 (ii), Remarks 6.2 and 6.5 on the slides</div>
   $$W_c(t)=\int_0^te^{\cA{A}\tau}\cB{B}\cB{B}^Te^{\cA{A}^T\tau}d\tau\qquad\qquad W_o(t)=\int_0^te^{\cA{A}^T\tau}\cC{C}^T\cC{C}e^{\cA{A}\tau}d\tau$$
-  $$\text{controllable}\iff W_c(t)\succ0\ \text{for any }t&gt;0\qquad\qquad\text{observable}\iff W_o(t)\succ0\ \text{for any }t&gt;0$$
+  $$\begin{aligned}\text{controllable}&\iff W_c(t)\succ0\ \text{for any }t&gt;0\\ \text{observable}&\iff W_o(t)\succ0\ \text{for any }t&gt;0\end{aligned}$$
   <div class="name">If $A$ is asymptotically stable, $t\to\infty$ gives the solution of a Lyapunov equation<span class="zh">李雅普诺夫方程</span></div>
   $$\cA{A}W_c+W_c\cA{A}^T=-\cB{B}\cB{B}^T\qquad\qquad \cA{A}^TW_o+W_o\cA{A}=-\cC{C}^T\cC{C}$$
 </div>
@@ -1341,7 +1341,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
     <ul>
       <li>Test: invertible (positive definite) means controllable.<div class="zh-line">判据：格拉姆矩阵可逆（正定）即能控</div></li>
       <li>Steering input from $x_0$ to $x_f$ in time $t_f$ (it has minimum energy):
-        $$u(t)=-\cB{B}^Te^{\cA{A}^T(t_f-t)}W_c^{-1}(t_f)\big[e^{\cA{A}t_f}x_0-x_f\big]$$
+        $$\begin{aligned}u(t)=-&\cB{B}^Te^{\cA{A}^T(t_f-t)}W_c^{-1}(t_f)\\ &\cdot\big[e^{\cA{A}t_f}x_0-x_f\big]\end{aligned}$$
         <div class="zh-line">给出把初态转移到终态的控制输入，而且是能量最小的那一个</div></li>
       <li>Size: a "small" $W_c$ means large inputs are needed. A longer $t_f$ makes $W_c$ bigger and $u$ smaller (Remark 6.3).<div class="zh-line">格拉姆矩阵越“小”，需要的控制量越大；允许的时间越长，矩阵越大，控制量越小</div></li>
     </ul>
@@ -1349,7 +1349,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <div class="card">
     <h4>&#x26A1; Diagonal $A$: no integral needed</h4>
     <p>For $A=\mathrm{diag}(\lambda_i)$ and $B=[b_i]$:</p>
-    $$[W_c(t)]_{ij}=b_ib_j\,\frac{e^{(\lambda_i+\lambda_j)t}-1}{\lambda_i+\lambda_j}\ \xrightarrow{\ t\to\infty\ }\ \frac{-\,b_ib_j}{\lambda_i+\lambda_j}$$
+    $$\begin{aligned}[W_c(t)]_{ij}&=b_ib_j\,\frac{e^{(\lambda_i+\lambda_j)t}-1}{\lambda_i+\lambda_j}\\ &\xrightarrow{\ t\to\infty\ }\ \frac{-\,b_ib_j}{\lambda_i+\lambda_j}\end{aligned}$$
     <p>The limit needs all $\lambda_i&lt;0$. For $W_o$ replace $b_i$ by $c_i$.</p>
     <p class="zh-line">$A$ 为对角阵时每个元素可以直接写出，不用真的去积分；取极限要求所有特征值为负。能观性格拉姆矩阵把 $b_i$ 换成 $c_i$ 即可。</p>
   </div>
@@ -1423,7 +1423,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <table>
   <tr><th></th><th>Continuous time</th><th>Discrete time $x(k+1)=Ax(k)+Bu(k)$</th></tr>
   <tr><td>Rank and PBH tests</td><td>$\mathrm{rank}\,[B\;\cdots\;A^{n-1}B]=n$</td><td><strong>identical</strong> (Theorems 6.13, 6.14)<div class="zh-line">秩判据和 PBH 判据完全相同</div></td></tr>
-  <tr><td>Why the matrix appears</td><td>via Cayley-Hamilton and $e^{At}$</td><td>$x(n)-A^nx(0)=[B\;\;AB\cdots A^{n-1}B]\,[u(n-1);\dots;u(0)]$: a plain linear equation<div class="zh-line">离散情形下，能控性矩阵直接出现在一个线性方程组里</div></td></tr>
+  <tr><td>Why the matrix appears</td><td>via Cayley-Hamilton and $e^{At}$</td><td>$x(n)-A^nx(0)=[B\;\;AB\cdots A^{n-1}B]\,\allowbreak[u(n-1);\dots;u(0)]$: a plain linear equation<div class="zh-line">离散情形下，能控性矩阵直接出现在一个线性方程组里</div></td></tr>
   <tr><td>Time needed</td><td>any $t_f&gt;0$</td><td>up to $n$ steps for a single input (Remark 6.7)<div class="zh-line">单输入系统可能需要整整 $n$ 步</div></td></tr>
   <tr><td>Gramian</td><td>$\int_0^te^{A\tau}BB^Te^{A^T\tau}d\tau$</td><td>$W_{dc}=\sum_{m}A^mBB^T(A^T)^m$</td></tr>
   <tr><td>Lyapunov form</td><td>$AW+WA^T=-BB^T$, needs $\mathrm{Re}\,\lambda&lt;0$</td><td>$W_{dc}-AW_{dc}A^T=BB^T$, needs $|\lambda|&lt;1$<div class="zh-line">离散李雅普诺夫方程要求所有特征值满足 $|\lambda|&lt;1$</div></td></tr>
@@ -1433,7 +1433,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <div class="formula">
   <div class="name">Theorem 6.15: sampling $(A,B)$ with period $T$ and a zero-order hold gives $\bar A=e^{AT},\ \bar B=\big(\int_0^Te^{At}dt\big)B$. Assume $(A,B)$ is controllable.</div>
-  $$(\bar A,\bar B)\ \text{controllable if}\quad \big|\mathrm{Im}(\lambda_i-\lambda_j)\big|\neq\frac{2\pi m}{T}\ \ (m=1,2,\dots)\quad\text{whenever}\quad\mathrm{Re}(\lambda_i-\lambda_j)=0$$
+  $$\begin{gathered}(\bar A,\bar B)\ \text{controllable if}\quad \big|\mathrm{Im}(\lambda_i-\lambda_j)\big|\neq\frac{2\pi m}{T}\ \ (m=1,2,\dots)\\ \text{whenever}\quad\mathrm{Re}(\lambda_i-\lambda_j)=0\end{gathered}$$
   <div class="name">Sufficient in general. For a single input it is also necessary ("if and only if").</div>
 </div>
 
@@ -1650,7 +1650,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   </div>
   <div class="step">
     <h5>Read the result as PBH for the small pair</h5>
-    <div class="result">$$\text{full rank for every }s\iff \mathrm{rank}\,[\,A_{22}-sI\;\;A_{21}\,]=n_2\ \text{for every }s\iff (A_{22},A_{21})\text{ controllable}$$</div>
+    <div class="result">$$\begin{aligned}\text{full rank for every }s&\iff \mathrm{rank}\,[\,A_{22}-sI\;\;A_{21}\,]=n_2\ \text{for every }s\\ &\iff (A_{22},A_{21})\text{ controllable}\end{aligned}$$</div>
     <p>Intuition: $u$ commands $x_1$ directly, and $x_1$ then acts as the input of the $x_2$ subsystem through $A_{21}$.</p>
     <p class="zh-line">剩下的条件恰好是小系统 $(A_{22},A_{21})$ 的 PBH 判据。直观理解：$u$ 直接控制 $x_1$，$x_1$ 再通过 $A_{21}$ 去控制 $x_2$。</p>
   </div>

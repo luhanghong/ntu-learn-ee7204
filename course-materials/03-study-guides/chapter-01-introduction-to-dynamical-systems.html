@@ -21,7 +21,7 @@
 <section class="hero">
   <div class="kicker">Lectures 1 and 2, slides 1 to 47</div>
   <h1>Five routes into one model</h1>
-  <div class="hero-eq">$\dot x = \cA{A}x + \cB{B}u \qquad y = \cC{C}x + \cD{D}u$</div>
+  <div class="hero-eq">$\dot x = \cA{A}x + \cB{B}u$ $y = \cC{C}x + \cD{D}u$</div>
   <p class="sub">This chapter is about <strong>converting between model forms</strong>. Learn five conversions and one page of vocabulary, and you can answer every Chapter 1 question.</p>
   <p class="zh-line">本章核心：在不同模型形式之间互相转换。掌握 5 种转换套路加一页概念词汇，就能应付本章所有题目。</p>
 
@@ -740,7 +740,7 @@
 
 <div class="formula">
   <div class="name">Nonlinear $\dot x=f(x,u),\ y=h(x,u)$, operating point $(x_0,u_0)$, deviations $\bar x=x-x_0,\ \bar u=u-u_0,\ \bar y=y-y_0$<span class="zh">线性化模型使用偏差变量</span></div>
-  $$\dot{\bar x}=\cA{A}\bar x+\cB{B}\bar u,\quad \bar y=\cC{C}\bar x+\cD{D}\bar u \qquad \cA{A=\frac{\partial f}{\partial x}}\quad \cB{B=\frac{\partial f}{\partial u}}\quad \cC{C=\frac{\partial h}{\partial x}}\quad \cD{D=\frac{\partial h}{\partial u}}\quad\text{all at }(x_0,u_0)$$
+  $$\begin{gathered}\dot{\bar x}=\cA{A}\bar x+\cB{B}\bar u,\quad \bar y=\cC{C}\bar x+\cD{D}\bar u \\ \cA{A=\frac{\partial f}{\partial x}}\quad \cB{B=\frac{\partial f}{\partial u}}\quad \cC{C=\frac{\partial h}{\partial x}}\quad \cD{D=\frac{\partial h}{\partial u}}\quad\text{all at }(x_0,u_0)\end{gathered}$$
 </div>
 
 <ol class="recipe">
@@ -1107,8 +1107,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
       var note = document.getElementById("w-note");
       if (b3 !== 0) {
-        window.Study.renderTex("\\text{biproper: }\\cD{D=" + fmt(b3) + "},\\quad \\cC{C_i=b_i-b_3a_i}:\\;" +
-          [0, 1, 2].map(function (i) { return fmt(b[i]) + "-" + fmtP(b3) + "\\times" + fmtP(a[i]) + "=\\cC{" + fmt(c[i]) + "}"; }).join(",\\;\\;"),
+        window.Study.renderTex("\\begin{gathered}\\text{biproper: }\\cD{D=" + fmt(b3) + "},\\quad \\cC{C_i=b_i-b_3a_i}:\\\\ " +
+          [0, 1, 2].map(function (i) { return fmt(b[i]) + "-" + fmtP(b3) + "\\times" + fmtP(a[i]) + "=\\cC{" + fmt(c[i]) + "}"; }).join(",\\;\\;") +
+          "\\end{gathered}",
           note, true);
       } else {
         window.Study.renderTex("\\text{strictly proper: }\\cD{D=0},\\ \\text{numerator coefficients go straight into }\\cC{C}", note, true);

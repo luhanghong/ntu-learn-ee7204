@@ -35,7 +35,7 @@
 <section class="hero">
   <div class="kicker">Lecture 5, slides 1 to 44</div>
   <h1>Find the poles, read the verdict</h1>
-  <div class="hero-eq">$\text{all } \mathrm{Re}\,\lambda_i(\cA{A}) &lt; 0 \;\iff\; \cA{A}^TP+P\cA{A}=-Q \ \text{ has a solution } P&gt;0$</div>
+  <div class="hero-eq">$\text{all } \mathrm{Re}\,\lambda_i(\cA{A}) &lt; 0$ $\iff\; \cA{A}^TP+P\cA{A}=-Q \ \text{ has a solution } P&gt;0$</div>
   <p class="sub">Almost every stability question reduces to one picture: <strong>where do the poles or eigenvalues sit</strong>? Learn which object to look at (impulse response, transfer function, or the matrix $A$), and the verdict follows in a few lines.</p>
   <p class="zh-line">几乎所有稳定性题目都归结为一张图：极点或特征值落在哪里？先分清该看哪个对象（脉冲响应、传递函数，还是矩阵 $A$），结论几行就能写完。</p>
   <p><span class="tag src">numbering</span> The slide deck calls itself "Chapter 5" and numbers its results 5.x, while the course overview lists stability as Chapter 4. This page says Ch.4 and cites results as they appear on the slides, for example "Theorem 5.11".</p>
@@ -357,7 +357,7 @@
 
 <div class="formula">
   <div class="name">Theorem 5.2 on the slides: if the system is BIBO stable then, as $t\to\infty$</div>
-  $$u(t)=a\ \Rightarrow\ y(t)\to\hat g(0)\,a\qquad\qquad u(t)=A\sin\omega_0t\ \Rightarrow\ y(t)\to A\,|\hat g(j\omega_0)|\sin\!\big(\omega_0t+\angle\hat g(j\omega_0)\big)$$
+  $$\begin{gathered}u(t)=a\ \Rightarrow\ y(t)\to\hat g(0)\,a\\ u(t)=A\sin\omega_0t\ \Rightarrow\ y(t)\to A\,|\hat g(j\omega_0)|\sin\!\big(\omega_0t+\angle\hat g(j\omega_0)\big)\end{gathered}$$
 </div>
 
 <ol class="recipe">
@@ -679,7 +679,7 @@
 <div class="formula">
   <div class="name">Slide 7: every pole of $\hat G(s)$ is an eigenvalue of $\cA{A}$, but not every eigenvalue has to show up as a pole</div>
   $$\hat G(s)=\frac{\cC{C}\,\mathrm{adj}(sI-\cA{A})\,\cB{B}}{\det(sI-\cA{A})}+\cD{D}\qquad\Longrightarrow\qquad\{\text{poles of }\hat G\}\subseteq\{\text{eigenvalues of }\cA{A}\}$$
-  $$\text{asymptotically stable}\ \Longrightarrow\ \text{BIBO stable}\qquad\qquad\text{BIBO stable}\ \not\Longrightarrow\ \text{asymptotically stable}$$
+  $$\begin{gathered}\text{asymptotically stable}\ \Longrightarrow\ \text{BIBO stable}\\ \text{BIBO stable}\ \not\Longrightarrow\ \text{asymptotically stable}\end{gathered}$$
 </div>
 
 <ol class="recipe">
@@ -797,7 +797,7 @@
 
 <div class="formula">
   <div class="name">Theorem 5.11 on the slides<span class="zh">李雅普诺夫方程</span></div>
-  $$\dot x=\cA{A}x\ \text{ is asymptotically stable}\iff\text{for any }Q=Q^T&gt;0,\quad\cA{A}^TP+P\cA{A}=-Q\quad\text{has a unique solution }P=P^T&gt;0$$
+  $$\begin{aligned}&\dot x=\cA{A}x\ \text{ is asymptotically stable}\\ \iff\ &\text{for any }Q=Q^T&gt;0,\quad\cA{A}^TP+P\cA{A}=-Q\\ &\text{has a unique solution }P=P^T&gt;0\end{aligned}$$
   $$\text{and then}\qquad P=\int_0^\infty e^{\cA{A}^Tt}\,Q\,e^{\cA{A}t}\,dt$$
 </div>
 
@@ -1053,7 +1053,7 @@
     <tr><td>Some $\mathrm{Re}=0$, the rest negative</td><td><span class="badge mid">inconclusive</span> higher-order terms decide; try the direct method<div class="zh-line">无法判断：由高阶项决定，改用直接法</div></td></tr>
   </table>
   </div>
-  $$\textbf{Direct method: }\ V(0)=0,\quad V(x)&gt;0,\quad\dot V(x)=\frac{\partial V}{\partial x}f(x)&lt;0\ \ (x\ne0),\quad V\to\infty\text{ as }\|x\|\to\infty\ \Longrightarrow\ \text{globally asymptotically stable}$$
+  $$\begin{gathered}\textbf{Direct method: }\ V(0)=0,\quad V(x)&gt;0,\quad\dot V(x)=\frac{\partial V}{\partial x}f(x)&lt;0\ \ (x\ne0),\\ V\to\infty\text{ as }\|x\|\to\infty \\ \Longrightarrow\ \text{globally asymptotically stable}\end{gathered}$$
 </div>
 
 <h3>Recipe A: indirect method (linearization)</h3>
