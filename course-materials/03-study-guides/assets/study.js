@@ -241,7 +241,7 @@
         box.classList.add(correct ? "right" : "wrong");
         finish(li);
         if (qid) {
-          picks[qid] = opts.indexOf(li);
+          picks[qid] = { i: opts.indexOf(li), t: fingerprint(li) };
           save(page + ":picks", picks);
         }
         record(qid, correct);
@@ -252,20 +252,43 @@
       });
     });
 
+    /* The option picked last time, found by its text so a reordered or edited
+       question never highlights the wrong option; null when it cannot be found. */
+    function savedPick() {
+      if (!Object.prototype.hasOwnProperty.call(picks, qid)) { return null; }
+      var p = picks[qid];
+      if (typeof p === "number") { return opts[p] || null; } /* older saves held the index only */
+      if (!p || typeof p.t !== "string") { return null; }
+      return opts.filter(function (li) { return fingerprint(li) === p.t; })[0] || null;
+    }
+
     if (Object.prototype.hasOwnProperty.call(results, qid)) {
       box.classList.add(results[qid] ? "right" : "wrong");
       /* restore the option that was picked, so a wrong choice stays visible after a reload */
-      finish(Object.prototype.hasOwnProperty.call(picks, qid) ? opts[picks[qid]] || null : null);
+      finish(savedPick());
     }
+  }
+
+  function fingerprint(li) {
+    return li.textContent.replace(/\s+/g, " ").trim().slice(0, 160);
   }
 
   /* ---------- fill in the blank (numeric) ---------- */
 
+  /* Minus signs and slashes that phones and Chinese input methods produce:
+     U+2212 minus sign, U+2013 en dash, U+FF0D full-width hyphen-minus, U+FF0F full-width solidus.
+     Built from char codes so this file stays ASCII. */
+  var MINUS_LIKE = new RegExp("[" + String.fromCharCode(0x2212, 0x2013, 0xFF0D) + "]", "g");
+  var SLASH_LIKE = new RegExp(String.fromCharCode(0xFF0F), "g");
+  var DECIMAL = "[+-]?(?:\\d+\\.?\\d*|\\.\\d+)";
+  var FRACTION = new RegExp("^(" + DECIMAL + ")\\s*\\/\\s*(" + DECIMAL + ")$");
+
   function parseNumber(text) {
-    var t = String(text).trim().replace(/−/g, "-");
+    var t = String(text).trim().replace(MINUS_LIKE, "-").replace(SLASH_LIKE, "/");
+    t = t.replace(/^([+-])\s+/, "$1");
     if (t === "") { return NaN; }
-    var frac = t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
-    if (frac) { return parseFloat(frac[1]) / parseFloat(frac[2]); }
+    var frac = t.match(FRACTION);
+    if (frac) { return Number(frac[1]) / Number(frac[2]); }
     return Number(t);
   }
 
@@ -332,6 +355,14 @@
     }
 
     check.addEventListener("click", function () {
+      /* a half-filled block is not an attempt: no grading, no first-try record */
+      var empty = inputs.filter(function (inp) { return inp.value.trim() === ""; });
+      if (empty.length) {
+        box.classList.remove("right", "wrong");
+        msg.textContent = "Fill in every box first.";
+        empty[0].focus();
+        return;
+      }
       var wrong = grade();
       record(qid, wrong === 0);
       remember("checked");
@@ -351,7 +382,13 @@
         inp.classList.remove("ok", "bad");
         remember(null);
       });
-      inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { check.click(); } });
+      /* Enter moves to the next box of this block; on the last box it checks */
+      inp.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter") { return; }
+        ev.preventDefault();
+        var i = inputs.indexOf(inp);
+        if (i < inputs.length - 1) { inputs[i + 1].focus(); } else { check.click(); }
+      });
     });
 
     /* restore what was typed last time, and the grading state that went with it */

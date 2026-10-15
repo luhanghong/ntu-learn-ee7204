@@ -34,7 +34,10 @@
   .qbox ol.parts .m { font-family: var(--font-head); color: var(--muted); font-size: 13.5px; margin-left: 6px; }
   .enter { font-family: var(--font-head); color: var(--mX); margin: 18px 0 4px; font-size: 17px; }
   @media (prefers-reduced-motion: reduce) { .timer .track i { transition: none; } }
-  @media print { .timer { display: none; } }
+  /* A printed paper is for sitting the quiz: drop the timer, the answer boxes and every solution. */
+  @media print {
+    .timer, .paper-head .btn, .enter, .fill, .quiz, .worked { display: none; }
+  }
 </style>
 </head>
 <body data-page="mock1">
@@ -249,6 +252,7 @@
     <p class="zh-line">B 只有一个非零元素，只需要伴随矩阵的第二列。</p>
     $$(sI-A)^{-1}\cB{B}=\frac{1}{(s-1)(s+2)}\bm{1\\ s},\qquad \hat g(s)=\frac{-1+s}{(s-1)(s+2)}=\frac{1}{s+2}$$
     <p>Single pole at $-2$: BIBO stable.</p>
+    <p class="zh-line">约分后只剩一个极点 −2，在左半开平面内，所以 BIBO 稳定。</p>
   </div>
   <div class="step">
     <h5>(c) Rank tests, 4 marks</h5>
@@ -381,6 +385,7 @@
     <h5>(b) Determinant of the controllability matrix, 3 marks</h5>
     $$AB=\bm{b\\ -2-3b},\qquad \det\bm{1 & b\\ b & -2-3b}=-2-3b-b^2=-(b+1)(b+2)$$
     <p>Not controllable exactly when $b=-1$ or $b=-2$.</p>
+    <p class="zh-line">能控性矩阵的行列式为零，当且仅当 b=−1 或 b=−2，这两个值下系统不能控。</p>
   </div>
   <div class="step">
     <h5>(c) PBH at each eigenvalue, 2 marks</h5>
@@ -434,6 +439,7 @@
   <div class="step">
     <h5>(a) Equilibria, 2 marks</h5>
     <p>$\dot x_1=0\Rightarrow x_2=0$. Then $\dot x_2=0\Rightarrow x_1-x_1^3=0\Rightarrow x_1\in\{0,1,-1\}$.</p>
+    <p class="zh-line">第一个方程给出 x2=0；代入第二个方程得 x1(1−x1²)=0，所以 x1 取 0、1、−1，共三个平衡点。</p>
   </div>
   <div class="step">
     <h5>(b) Jacobians, 4 marks</h5>
@@ -454,12 +460,12 @@
   <h3>Question C2</h3>
   <p>Consider $\;\dot x=\bm{-1 & 1 & 0\\ 0 & -1 & 0\\ 0 & 0 & -2}x+\bm{0\\1\\1}u,\quad y=\bm{1 & 0 & 1}x$.</p>
   <ol class="parts">
-    <li>Decide controllability and observability by inspection of the Jordan form. <span class="m">3 marks</span></li>
+    <li>Decide controllability and observability by inspection (Jordan-form rule) or by PBH. <span class="m">3 marks</span></li>
     <li>If $B$ is replaced by $[1\;\,0\;\,1]^T$, find the rank of the controllability matrix. <span class="m">2 marks</span></li>
     <li>For the original $B$, find the impulse response $g(t)$ and evaluate $g(1)$. <span class="m">3 marks</span></li>
     <li>Compute $\int_0^\infty|g(t)|\,dt$ and conclude on BIBO stability. <span class="m">2 marks</span></li>
   </ol>
-  <p class="zh-line">(a) 直接观察若尔当型判断能控性与能观性；(b) 把 B 换成 [1 0 1]ᵀ 后求能控性矩阵的秩；(c) 求脉冲响应及其在 t=1 的值；(d) 计算脉冲响应绝对值的积分并判断 BIBO 稳定性。</p>
+  <p class="zh-line">(a) 用若尔当型判据直接观察，或用 PBH 判据，判断能控性与能观性；(b) 把 B 换成 [1 0 1]ᵀ 后求能控性矩阵的秩；(c) 求脉冲响应及其在 t=1 的值；(d) 计算脉冲响应绝对值的积分并判断 BIBO 稳定性。</p>
 </div>
 
 <p class="enter">Enter your answers for C2</p>
@@ -487,11 +493,14 @@
     <h5>(a) Inspection, 3 marks</h5>
     <p>Rows of $B$ at the end of each block: $b_2=1\ne0$, $b_3=1\ne0$: controllable. Columns of $C$ at the start of each block: $c_1=1\ne0$, $c_3=1\ne0$: observable.</p>
     <p class="zh-line">能控看每块最后一行对应的 B，能观看每块第一列对应的 C，全部非零即成立。</p>
+    <p>By PBH instead: at $\lambda=-1$ and at $\lambda=-2$, both $[\,A-\lambda I\;\;B\,]$ and $\bm{A-\lambda I\\ C}$ have rank 3.</p>
+    <p class="zh-line">也可以用 PBH 判据：在 λ=−1 和 λ=−2 处，两个检验矩阵的秩都等于 3，结论相同。</p>
   </div>
   <div class="step">
     <h5>(b) Rank with the new input matrix, 2 marks</h5>
     $$\mathcal C=[\,B\;\;AB\;\;A^2B\,]=\bm{1 & -1 & 1\\ 0 & 0 & 0\\ 1 & -2 & 4}$$
     <p>The middle row is zero and the other two rows are independent: rank 2.</p>
+    <p class="zh-line">中间一行全为零，另外两行线性无关，所以秩为 2，系统不能控。</p>
   </div>
   <div class="step">
     <h5>(c) Impulse response from the block exponentials, 3 marks</h5>
@@ -499,6 +508,7 @@
     <p class="zh-line">脉冲响应等于 C·e^{At}·B；若尔当型的矩阵指数是分块对角的，可以直接写出。</p>
     $$e^{At}=\bm{e^{-t} & t\,e^{-t} & 0\\ 0 & e^{-t} & 0\\ 0 & 0 & e^{-2t}},\qquad g(t)=\cC{C}e^{At}\cB{B}=t\,e^{-t}+e^{-2t}$$
     <p>$g(1)=e^{-1}+e^{-2}\approx0.368+0.135=0.503$. Equivalent: $\hat g(s)=\dfrac{1}{(s+1)^2}+\dfrac{1}{s+2}$.</p>
+    <p class="zh-line">代入 t=1 得 g(1) 约为 0.503；也可以对传递函数逐项做拉普拉斯反变换来核对。</p>
   </div>
   <div class="step">
     <h5>(d) Absolute integrability, 2 marks</h5>
@@ -559,6 +569,10 @@ document.addEventListener("DOMContentLoaded", function () {
     box.classList.toggle("low", left > 0 && left <= LOW_SECONDS);
     box.classList.toggle("over", left <= 0);
     toggle.textContent = handle ? "Pause" : "Resume";
+    /* nothing to pause or resume once time is up */
+    toggle.disabled = !paper || left <= 0;
+    reset.disabled = !paper;
+    padForTimer();
   }
 
   function stop() {
@@ -567,7 +581,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function timeUp() {
     stop();
+    left = 0;
     which.textContent = paper + ": time is up, pens down";
+    draw();
     persist();
   }
 
@@ -586,15 +602,19 @@ document.addEventListener("DOMContentLoaded", function () {
     paper = name;
     left = seconds;
     which.textContent = paper + (running ? " running" : " paused");
-    toggle.disabled = false;
-    reset.disabled = false;
     if (running) { run(); }
     draw();
   }
 
   document.querySelectorAll("[data-start]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      start(btn.getAttribute("data-start"), QUIZ_SECONDS, true);
+      var name = btn.getAttribute("data-start");
+      /* a paper with time already used is only replaced after a confirmation */
+      if (paper && left < QUIZ_SECONDS &&
+          !window.confirm("Start a fresh 30:00 for " + name + "? The timer of " + paper + " will be lost.")) {
+        return;
+      }
+      start(name, QUIZ_SECONDS, true);
       persist();
     });
   });
@@ -612,21 +632,29 @@ document.addEventListener("DOMContentLoaded", function () {
     paper = "";
     left = QUIZ_SECONDS;
     which.textContent = "No paper started";
-    toggle.disabled = true;
-    reset.disabled = true;
     draw();
     toggle.textContent = "Pause";
     persist();
   });
 
+  /* Keep anchored headings clear of the sticky timer, whose height changes when it wraps. */
+  function padForTimer() {
+    document.documentElement.style.scrollPaddingTop = (box.offsetHeight + 16) + "px";
+  }
+  padForTimer();
+  window.addEventListener("resize", padForTimer);
+
+  /* Restore: a running paper from its deadline, a paused one from its remainder,
+     and a finished one (remainder 0) straight into the time-up state. */
   var saved = window.Study.load("timer", null);
   if (saved && saved.paper) {
-    if (saved.endAt) {
-      var remaining = Math.round((saved.endAt - Date.now()) / 1000);
-      start(saved.paper, Math.max(remaining, 0), remaining > 0);
-      if (remaining <= 0) { timeUp(); }
+    var remaining = saved.endAt ? Math.round((saved.endAt - Date.now()) / 1000) : Number(saved.left);
+    if (!isFinite(remaining)) {
+      window.Study.forget("timer");
     } else {
-      start(saved.paper, saved.left, false);
+      remaining = Math.min(Math.max(remaining, 0), QUIZ_SECONDS);
+      start(saved.paper, remaining, Boolean(saved.endAt) && remaining > 0);
+      if (remaining <= 0) { timeUp(); }
     }
   }
 });
