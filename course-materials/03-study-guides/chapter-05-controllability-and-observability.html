@@ -353,7 +353,8 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
       <button class="btn" type="button" data-preset="ex64">Example 6.4</button>
       <button class="btn" type="button" data-preset="hid">Hidden unstable mode</button>
     </div>
-    <p class="zh-line">讲义例题若没有给出 B 或 C，这里补了一个简单的向量，仅用于演示。</p>
+    <p>Where the source example gives no $B$ or no $C$ (Examples 6.2, 6.4, 6.8 and Reading Ex 3.11), the preset adds a simple vector for the demonstration only; the verdict on that side does not come from the slides.</p>
+    <p class="zh-line">讲义例题若没有给出 B 或 C（例 6.2、6.4、6.8 和阅读材料例 3.11），这里补了一个简单的向量，仅用于演示；那一侧的结论并非来自讲义。</p>
     <div class="out" id="co-ctrb"></div>
     <div class="out" id="co-obsv"></div>
     <div class="verdict" id="co-verdict"></div>
@@ -413,7 +414,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 <ol class="recipe">
   <li><strong>Find the eigenvalues</strong> of $A$. Triangular or block-triangular $A$: read them off the diagonal (blocks).<div class="zh-line">先求 A 的特征值；三角阵或分块三角阵可以直接从对角线（对角块）读出</div></li>
   <li><strong>For each distinct $\lambda_i$</strong> write $[\,A-\lambda_iI\;\;B\,]$ ($n$ rows) or $\bm{A-\lambda_iI\\ C}$ ($n$ columns).<div class="zh-line">对每个不同的特征值，写出对应的 PBH 矩阵：能控性横着拼 B，能观性竖着拼 C</div></li>
-  <li><strong>Rank.</strong> $A-\lambda_iI$ alone has rank at most $n-1$. The question is only whether $B$ (or $C$) supplies the missing direction. Look for a zero row (zero column) first.<div class="zh-line">A−λI 本身的秩至多为 n−1，关键看 B（或 C）能不能补上缺失的那个方向；先找有没有全零行（全零列）</div></li>
+  <li><strong>Rank.</strong> $A-\lambda_iI$ alone has rank $n$ minus the number of Jordan blocks of $\lambda_i$ (so at most $n-1$). The question is only whether $B$ (or $C$) supplies the missing direction(s), one per Jordan block. Look for a zero row (zero column) first.<div class="zh-line">A−λI 本身的秩等于 n 减去 λ 的若尔当块个数（所以至多为 n−1），关键看 B（或 C）能不能补上缺失的方向，每个若尔当块缺一个；先找有没有全零行（全零列）</div></li>
   <li><strong>Name the failing modes.</strong> Rank below $n$ at $\lambda_i$ means mode $\lambda_i$ is uncontrollable (unobservable). All modes pass: the pair is controllable (observable).<div class="zh-line">在某个特征值处秩小于 n，则该模态不能控（不能观）；所有模态都通过，则系统能控（能观）</div></li>
   <li><strong>Eigenvector variant</strong> (good for $2\times2$): a left eigenvector $w$ with $w^TB=0$ marks an uncontrollable mode; a right eigenvector $v$ with $Cv=0$ marks an unobservable mode.<div class="zh-line">特征向量版本（二阶系统特别快）：左特征向量与 B 正交则该模态不能控；右特征向量被 C 乘为零则该模态不能观</div></li>
 </ol>
@@ -756,7 +757,8 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <tr><td>$[\,A-\lambda I\;\;B\,]$</td><td>$\bm{A-\lambda I\\ C}$</td></tr>
   <tr><td><strong>left</strong> eigenvector, $w^*B\neq0$</td><td><strong>right</strong> eigenvector, $Cv\neq0$</td></tr>
   <tr><td>Jordan block: <strong>last row</strong> of $B$</td><td>Jordan block: <strong>first column</strong> of $C$</td></tr>
-  <tr><td>stabilizable<span class="zh">可镇定</span>, eigenvalues of $A+BF$ assignable</td><td>detectable<span class="zh">可检测</span>, eigenvalues of $A+LC$ assignable</td></tr>
+  <tr><td>controllable $\iff$ eigenvalues of $A+BF$ freely assignable</td><td>observable $\iff$ eigenvalues of $A+LC$ freely assignable (Chapter 6 writes the observer as $A-LC$: the same statement with $L$ replaced by $-L$)<div class="zh-line">能控等价于 A+BF 的特征值可以任意配置；能观等价于 A+LC 的特征值可以任意配置。第 6 章观测器写成 A−LC，只是把 L 换成了 −L</div></td></tr>
+  <tr><td>stabilizable<span class="zh">可镇定</span>: $A+BF$ Hurwitz for <em>some</em> $F$ (not every eigenvalue can be moved)</td><td>detectable<span class="zh">可检测</span>: $A+LC$ Hurwitz for <em>some</em> $L$<div class="zh-line">可镇定只要求存在某个 F 使 A+BF 稳定，并不是所有特征值都能任意配置；可检测同理</div></td></tr>
   <tr><td>controllable canonical form<span class="zh">能控标准型</span>: always controllable</td><td>observable canonical form<span class="zh">能观标准型</span>: always observable</td></tr>
   <tr><td>$AW_c+W_cA^T=-BB^T$</td><td>$A^TW_o+W_oA=-C^TC$</td></tr>
 </table>
@@ -779,11 +781,13 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   </div>
   <div class="step">
     <h5>Dual statement (Example 6.7)</h5>
-    <p class="think">Transpose everything: $A^T$ with $C=[1\;0\;0]$ is the observable canonical form.</p>
-    <p class="zh-line">把所有矩阵转置，就得到能观标准型。</p>
+    <p class="think">Transpose: the pair $\big(A^T,\ C=B^T\big)$ with $A^T=\bm{0 & 0 & -a_0\\ 1 & 0 & -a_1\\ 0 & 1 & -a_2}$ and $C=[0\;0\;1]$ has $\mathcal{O}=\mathcal{C}^T$, so $\det\mathcal{O}=-1$ for all coefficients. No new computation is needed.</p>
+    <p class="zh-line">转置之后得到 A 的转置与 C=[0 0 1]，它的能观性矩阵正是能控性矩阵的转置，行列式恒为 −1，不需要任何新的计算。</p>
+    <p class="think">The slides' observable canonical form (Example 6.7) is the same system with the state order reversed:</p>
+    <p class="zh-line">讲义例 6.7 的能观标准型，只是把上面这个系统的状态顺序倒过来写。</p>
     $$\cA{A=\bm{-a_2 & 1 & 0\\ -a_1 & 0 & 1\\ -a_0 & 0 & 0}},\ \cC{C=\bm{1 & 0 & 0}}:\qquad \mathcal{O}=\bm{1 & 0 & 0\\ -a_2 & 1 & 0\\ a_2^2-a_1 & -a_2 & 1},\quad\det\mathcal{O}=1$$
-    <p>Always <strong>observable</strong>. No new computation was needed.</p>
-    <p class="zh-line">永远能观，不需要任何新的计算。</p>
+    <p>Always <strong>observable</strong>. Reversing the state order is a change of coordinates, so it cannot change the verdict.</p>
+    <p class="zh-line">永远能观。倒排状态顺序只是一种坐标变换，不会改变结论。</p>
   </div>
 </div>
 
@@ -1079,8 +1083,8 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <details class="note">
   <summary>Side note: the bridge circuit with numbers (Reading Example 3.9)</summary>
-  <p>With $L=C=1$ the bridge has $Q=\mathcal{C}=\bm{1 & a\\ 0 & c}$ and $W=\mathcal{O}=\bm{0 & 1\\ c & d}$ where $c=\dfrac{R_2R_3-R_1R_4}{(R_1+R_2)(R_3+R_4)}$. Both determinants equal $\pm c$, so the circuit is controllable and observable exactly when the bridge is <em>not</em> balanced, $R_1R_4\neq R_2R_3$. This is the circuit picture behind Quick check 1.</p>
-  <p class="zh-line">电桥电路的数值版本：两个行列式都等于正负 c，而 c 为零恰好对应电桥平衡。所以电桥不平衡时既能控又能观，平衡时两者都失去。</p>
+  <p>With $L=C=1$ the bridge has $Q=\mathcal{C}=\bm{1 & a\\ 0 & c}$ and $W=\mathcal{O}=\bm{0 & 1\\ c & d}$ where $c=\dfrac{R_2R_3-R_1R_4}{(R_1+R_2)(R_3+R_4)}$. Both determinants equal $\pm c$, so the circuit is controllable and observable exactly when the bridge is <em>not</em> balanced, $R_1R_4\neq R_2R_3$. This is a related bridge, not the slide 3 circuit of Quick check 1 (it adds an inductor and measures $u_c$), but the balanced-bridge effect is the same.</p>
+  <p class="zh-line">电桥电路的数值版本：两个行列式都等于正负 c，而 c 为零恰好对应电桥平衡。所以电桥不平衡时既能控又能观，平衡时两者都失去。它与小测 1 的电路并不相同（多了电感，输出是电容电压），但电桥平衡的效果一样。</p>
 </details>
 
 <div class="fill" data-qid="c5-f5">
@@ -1211,8 +1215,8 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 
 <div class="call key">
   <h4>&#x1F511; Why sampling can hurt</h4>
-  <p>Sampling maps $\lambda\mapsto e^{\lambda T}$. Two eigenvalues whose imaginary parts differ by $2\pi m/T$ land on the <em>same</em> point. Two different modes become one repeated eigenvalue with two separate blocks, and a single input cannot control two blocks of the same eigenvalue (the Type 3 rule).</p>
-  <p class="zh-line">采样把特征值 λ 映射为 e 的 λT 次方。虚部相差 2πm/T 的两个特征值会落到同一个点上，变成重特征值且对应两个独立的块，而单输入无法同时控制同一特征值的两个块（题型 3 的结论）。</p>
+  <p>Sampling maps $\lambda\mapsto e^{\lambda T}$. Two eigenvalues with <em>equal real parts</em> whose imaginary parts differ by $2\pi m/T$ land on the <em>same</em> point. Two different modes become one repeated eigenvalue with two separate blocks, and a single input cannot control two blocks of the same eigenvalue (the Type 3 rule).</p>
+  <p class="zh-line">采样把特征值 λ 映射为 e 的 λT 次方。实部相同且虚部相差 2πm/T 的两个特征值会落到同一个点上，变成重特征值且对应两个独立的块，而单输入无法同时控制同一特征值的两个块（题型 3 的结论）。</p>
 </div>
 
 <div class="worked">
@@ -1475,20 +1479,21 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
 
-  var TOL = 1e-8;
+  var TOL = 1e-8, PBH_TOL = 1e-6;
 
   /* ----- matrix and polynomial helpers ----- */
   function eye(n) { return Array.from({ length: n }, function (_, i) { return Array.from({ length: n }, function (_, j) { return i === j ? 1 : 0; }); }); }
   function mul(A, B) { return A.map(function (r) { return B[0].map(function (_, j) { return r.reduce(function (s, v, k) { return s + v * B[k][j]; }, 0); }); }); }
   function addScaled(A, B, c) { return A.map(function (r, i) { return r.map(function (v, j) { return v + c * B[i][j]; }); }); }
   function trace(A) { return A.reduce(function (s, r, i) { return s + r[i]; }, 0); }
-  function rank(M) {
+  function rank(M, tol) {
     var A = M.map(function (r) { return r.slice(); }), rows = A.length, cols = A[0].length, rk = 0, c, r, k, p, f;
+    tol = tol || TOL;
     var big = Math.max.apply(null, A.map(function (row) { return Math.max.apply(null, row.map(Math.abs)); }).concat([1]));
     for (c = 0; c < cols && rk < rows; c += 1) {
       p = rk;
       for (r = rk + 1; r < rows; r += 1) { if (Math.abs(A[r][c]) > Math.abs(A[p][c])) { p = r; } }
-      if (Math.abs(A[p][c]) < TOL * big) { continue; }
+      if (Math.abs(A[p][c]) < tol * big) { continue; }
       k = A[rk]; A[rk] = A[p]; A[p] = k;
       for (r = 0; r < rows; r += 1) {
         if (r !== rk) { f = A[r][c] / A[rk][c]; for (k = c; k < cols; k += 1) { A[r][k] -= f * A[rk][k]; } }
@@ -1540,6 +1545,27 @@ document.addEventListener("DOMContentLoaded", function () {
       if (Math.abs(d) > 1e-12) { r -= polyval(p, r) / d; }
     }
     return [{ re: r, im: 0 }].concat(roots(deflate(p, [1, -r])));
+  }
+  /* A repeated root comes back from roots() split into a small cloud (about 1e-8 for a
+     double root, about 1e-5 for a triple root, sometimes with a tiny imaginary part).
+     Merge roots that lie within a relative distance into their mean, which is accurate
+     because the sum of the roots is exact, and repeat the mean once per member. */
+  function clusterRoots(list) {
+    var scale = 1 + Math.max.apply(null, list.map(function (e) { return Math.hypot(e.re, e.im); }));
+    var tol = 1e-4 * scale, groups = [], out = [];
+    list.forEach(function (e) {
+      var g = groups.filter(function (gr) {
+        return gr.some(function (m) { return Math.hypot(m.re - e.re, m.im - e.im) < tol; });
+      })[0];
+      if (g) { g.push(e); } else { groups.push([e]); }
+    });
+    groups.forEach(function (gr) {
+      var re = gr.reduce(function (s, m) { return s + m.re; }, 0) / gr.length;
+      var im = gr.reduce(function (s, m) { return s + m.im; }, 0) / gr.length;
+      if (Math.abs(im) < tol) { im = 0; }
+      gr.forEach(function () { out.push({ re: re, im: im }); });
+    });
+    return out;
   }
 
   function fmt(v) {
@@ -1616,10 +1642,10 @@ document.addEventListener("DOMContentLoaded", function () {
         zero = extra[0].map(function () { return 0; });
         im = im.map(function (r) { return r.concat(zero); });
       }
-      if (Math.abs(e.im) < 1e-7) { return rank(re); }
+      if (Math.abs(e.im) < 1e-7) { return rank(re, PBH_TOL); }
       var top = re.map(function (r, i) { return r.concat(im[i].map(function (v) { return -v; })); });
       var bottom = im.map(function (r, i) { return r.concat(re[i]); });
-      return rank(top.concat(bottom)) / 2;
+      return Math.round(rank(top.concat(bottom), PBH_TOL) / 2);
     }
 
     function compute() {
@@ -1636,7 +1662,7 @@ document.addEventListener("DOMContentLoaded", function () {
       window.Study.renderTex("\\mathcal{O}=[\\," + onames + "\\,]=" + texMat(Om) + ",\\qquad \\mathrm{rank}\\,\\mathcal{O}=" + ro,
         document.getElementById("co-obsv"), true);
 
-      var res = resolvent(A), eig = roots(res.den);
+      var res = resolvent(A), eig = clusterRoots(roots(res.den));
       var num = res.mats.map(function (M) { return mul(mul(C, M), B)[0][0]; });
       var deadC = [], deadO = [], table = "<table class=\"pbh\"><tr><th>eigenvalue</th><th>rank [A &minus; &lambda;I, B]</th><th>rank [A &minus; &lambda;I; C]</th><th>mode is</th></tr>";
       var seen = [];
@@ -1660,19 +1686,28 @@ document.addEventListener("DOMContentLoaded", function () {
         (rc < n ? pill(unstable(deadC) ? "bad" : "info", unstable(deadC) ? "not stabilizable" : "stabilizable") : "") +
         (ro < n ? pill(unstable(deadO) ? "bad" : "info", unstable(deadO) ? "not detectable" : "detectable") : "");
 
-      /* cancel every eigenvalue that is also a root of the numerator */
+      /* cancel each distinct eigenvalue as many times as its factor divides the numerator */
       var rn = num.slice(), rd = res.den.slice(), cancelled = [];
       while (rn.length > 1 && Math.abs(rn[0]) < 1e-9) { rn.shift(); }
       var scaleN = Math.max.apply(null, rn.map(Math.abs).concat([1e-12]));
+      var distinct = [];
       eig.forEach(function (e) {
-        if (e.im < -1e-7 || rn.length < 2) { return; }
-        var v = polyvalC(rn, e.re, e.im);
-        if (Math.hypot(v[0], v[1]) > 1e-6 * scaleN * Math.pow(1 + Math.hypot(e.re, e.im), rn.length - 1)) { return; }
+        if (e.im < -1e-7) { return; } /* one factor per conjugate pair */
+        var d = distinct.filter(function (x) { return x.e.re === e.re && x.e.im === e.im; })[0];
+        if (d) { d.mult += 1; } else { distinct.push({ e: e, mult: 1 }); }
+      });
+      distinct.forEach(function (d) {
+        var e = d.e, k, v, sc;
         var factor = Math.abs(e.im) < 1e-7 ? [1, -e.re] : [1, -2 * e.re, e.re * e.re + e.im * e.im];
-        if (factor.length > rn.length) { return; }
-        rn = deflate(rn, factor);
-        rd = deflate(rd, factor);
-        cancelled.push(e);
+        for (k = 0; k < d.mult; k += 1) {
+          if (factor.length > rn.length) { return; }
+          v = polyvalC(rn, e.re, e.im);
+          sc = Math.max.apply(null, rn.map(Math.abs).concat([1e-12]));
+          if (Math.hypot(v[0], v[1]) > 1e-6 * sc * Math.pow(1 + Math.hypot(e.re, e.im), rn.length - 1)) { return; }
+          rn = deflate(rn, factor);
+          rd = deflate(rd, factor);
+          cancelled.push(e);
+        }
       });
       var tex = "\\hat g(s)=\\frac{" + texPoly(num) + "}{" + texPoly(res.den) + "}";
       if (cancelled.length) { tex += "=\\frac{" + texPoly(rn) + "}{" + texPoly(rd) + "}"; }
@@ -1684,7 +1719,12 @@ document.addEventListener("DOMContentLoaded", function () {
       } else if (!cancelled.length) {
         note.textContent = "No pole-zero cancellation: this realization is minimal, every eigenvalue of A is a pole.";
       } else {
-        var hidden = cancelled.map(function (e) { return texEig(e).replace("+j", " +/- j"); }).join(", ");
+        var labels = cancelled.map(function (e) { return texEig(e).replace("+j", " +/- j"); }), hiddenList = [];
+        labels.forEach(function (l) { if (hiddenList.indexOf(l) < 0) { hiddenList.push(l); } });
+        var hidden = hiddenList.map(function (l) {
+          var count = labels.filter(function (x) { return x === l; }).length;
+          return l + (count > 1 ? " (cancelled " + count + " times)" : "");
+        }).join(", ");
         note.textContent = "Cancelled (hidden) mode at s = " + hidden + ". " +
           (unstable(cancelled) ? "It is not stable, so the system can look BIBO stable while being internally unstable." : "It is stable, so hiding it is harmless for stability.");
       }
@@ -1726,7 +1766,8 @@ document.addEventListener("DOMContentLoaded", function () {
         el("m-lab-" + i).setAttribute("fill", inOn && outOn ? COLOR.ink : "#8a97ab");
         el("m-b-" + i).textContent = "b" + (i + 1) + " = " + b[i];
         el("m-c-" + i).textContent = "c" + (i + 1) + " = " + c[i];
-        el("m-st-" + i).textContent = (inOn ? "controllable" : "uncontrollable") + ", " + (outOn ? "observable" : "unobservable");
+        el("m-st-" + i).textContent = rep.checked && i > 0 ? "repeated: see verdict" :
+          (inOn ? "controllable" : "uncontrollable") + ", " + (outOn ? "observable" : "unobservable");
       });
 
       /* residues per distinct pole */
