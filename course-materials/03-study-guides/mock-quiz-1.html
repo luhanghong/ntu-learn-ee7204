@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/study.css">
 <script defer src="assets/third-party/katex/katex.min.js"></script>
 <script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
 <script defer src="assets/study.js"></script>
 <style>
   .timer {
-    position: sticky; top: 0; z-index: 5;
+    position: sticky; top: var(--top-h); z-index: 5;
     display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
     background: var(--ink); color: #fff;
     border-radius: 0 0 6px 6px;
@@ -42,23 +43,7 @@
 </head>
 <body data-page="mock1">
 
-<aside class="side">
-  <div>
-    <div class="course">EE7204 Linear Systems</div>
-    <p class="chapter">Mock Quiz 1</p>
-  </div>
-  <nav id="toc" aria-label="Sections"></nav>
-  <div class="panel score">
-    <div id="score"></div>
-    <div class="bar"><i id="score-bar"></i></div>
-    <button id="reset-score" type="button">Reset my answers</button>
-    <button id="zh-toggle" type="button">Hide Chinese notes</button>
-  </div>
-  <div class="pager">
-    <a href="index.html">All chapters</a>
-    <a href="chapter-06-time-domain-synthesis.html">Prev: Ch.6</a>
-  </div>
-</aside>
+<aside class="side"></aside>
 
 <main>
 
@@ -81,12 +66,17 @@
 <h2 id="plan" data-toc="&#x1F9ED; Game plan">&#x1F9ED; Game plan for 30 minutes</h2>
 <p class="lede">Short questions reward a fixed routine. Decide the routine now, not in the exam room.</p>
 <p class="zh-line">短题考的是熟练的固定流程。流程要现在定好，而不是进了考场再想。</p>
+<ul class="recall">
+  <li>Ten-second checks: $e^{A\cdot 0}=I$, and the numerator leading coefficient of $\hat G(s)$ equals $CB$.<div class="zh-line">十秒自检：$t=0$ 时 $e^{At}=I$；传递函数分子首项系数等于 $CB$</div></li>
+  <li>Always name the stability: internal (asymptotic) uses every eigenvalue of $A$, BIBO only the poles left in $\hat g(s)$ after cancellation.<div class="zh-line">写稳定性一定要说明是哪一种：内部稳定看 $A$ 的全部特征值，BIBO 只看相消后 $\hat g(s)$ 的极点</div></li>
+  <li>Repeated eigenvalue $\lambda$: expect a $t\,e^{\lambda t}$ term.<div class="zh-line">重特征值时一定会出现 $t\,e^{\lambda t}$ 项</div></li>
+</ul>
 
 <ol class="recipe">
-  <li><strong>Minute 0 to 2: read both questions.</strong> Mark each part with its type (realization, $e^{At}$, response, stability, rank test).<div class="zh-line">前 2 分钟：通读两道题，给每个小问标上题型（实现、矩阵指数、响应、稳定性、秩判据）</div></li>
+  <li><strong>Minute 0 to 2: read both questions.</strong> Mark each part with its type (realization, $e^{At}$, response, stability, rank test).<div class="zh-line">前 2 分钟：通读两道题，给每个小问标上题型（实现、矩阵指数 $e^{At}$、响应、稳定性、秩判据）</div></li>
   <li><strong>Minute 2 to 14: the question you find easier.</strong> Write the formula first, then substitute. Method marks come from the formula line.<div class="zh-line">第 2 到 14 分钟：先做更有把握的那道。先写公式再代数，公式那一行就是步骤分</div></li>
   <li><strong>Minute 14 to 26: the other question.</strong> If a part blocks you for two minutes, write what you would do and move on.<div class="zh-line">第 14 到 26 分钟：做另一道。某一小问卡住超过 2 分钟，就写出思路然后继续往下</div></li>
-  <li><strong>Minute 26 to 30: ten-second checks.</strong> $e^{A\cdot 0}=I$; numerator leading coefficient equals $CB$; $\det$ of a $2\times2$; signs in $sI-A$.<div class="zh-line">最后 4 分钟：做十秒钟自检，包括 t=0 时矩阵指数应为单位阵、分子首项系数等于 CB、二阶行列式、sI−A 的符号</div></li>
+  <li><strong>Minute 26 to 30: ten-second checks.</strong> $e^{A\cdot 0}=I$; numerator leading coefficient equals $CB$; $\det$ of a $2\times2$; signs in $sI-A$.<div class="zh-line">最后 4 分钟：做十秒钟自检，包括 $t=0$ 时 $e^{At}$ 应为单位阵、分子首项系数等于 $CB$、二阶行列式、$sI-A$ 的符号</div></li>
 </ol>
 
 <div class="cols">
@@ -107,7 +97,7 @@
     <ul>
       <li>Saying "stable" without saying which kind (BIBO, asymptotic, marginal).<div class="zh-line">只写“稳定”而不说明是哪一种稳定</div></li>
       <li>Judging internal stability from the transfer function poles after a cancellation.<div class="zh-line">发生零极点相消后，仍然用传递函数的极点判断内部稳定性</div></li>
-      <li>Repeated eigenvalue: forgetting the $t\,e^{\lambda t}$ term.<div class="zh-line">重特征值时漏掉 t·e^{λt} 项</div></li>
+      <li>Repeated eigenvalue: forgetting the $t\,e^{\lambda t}$ term.<div class="zh-line">重特征值时漏掉 $t\,e^{\lambda t}$ 项</div></li>
       <li>Rank stated without showing the matrix or a determinant.<div class="zh-line">只写秩的结论，没有写出矩阵或行列式</div></li>
     </ul>
   </div>
@@ -123,20 +113,21 @@
 <h2 id="paper-a" data-toc="&#x1F4DD; Paper A">&#x1F4DD; Paper A</h2>
 <div class="paper-head">
   <button class="btn pri" type="button" data-start="Paper A">Start 30:00</button>
-  <span class="lede">Realization, $e^{At}$ with distinct eigenvalues, hidden unstable mode.</span>
+  <span class="lede">Realization, $e^{At}$, stability, controllability and observability.</span>
 </div>
-<p class="zh-line">考点：能控标准型实现、互异特征值的矩阵指数、被相消隐藏的不稳定模态。</p>
+<p class="zh-line">考点：能控标准型实现、矩阵指数、稳定性、能控性与能观性。</p>
 
 <div class="qbox">
   <span class="marks">10 marks</span>
   <h3>Question A1</h3>
-  <p>A system has transfer function $\hat g(s)=\dfrac{s+3}{s^2+3s+2}$.</p>
+  <p>A system has transfer function</p>
+  $$\hat g(s)=\frac{s+3}{s^2+3s+2}.$$
   <ol class="parts">
     <li>Write a companion-form (controllable canonical) realization $(A,B,C)$ with $B=[0\;\,1]^T$. <span class="m">3 marks</span></li>
     <li>Compute $e^{At}$ for your $A$. <span class="m">4 marks</span></li>
     <li>With $u\equiv0$ and $x(0)=[1\;\,0]^T$, find $y(t)$. <span class="m">3 marks</span></li>
   </ol>
-  <p class="zh-line">已知传递函数：(a) 写出 B=[0 1]ᵀ 的能控标准型实现；(b) 求矩阵指数；(c) 零输入、给定初始状态下求输出。</p>
+  <p class="zh-line">已知传递函数：(a) 写出 $B=[0\;\,1]^T$ 的能控标准型实现；(b) 求矩阵指数 $e^{At}$；(c) 零输入、给定初始状态下求输出 $y(t)$。</p>
 </div>
 
 <p class="enter">Enter your answers for A1</p>
@@ -146,19 +137,47 @@
     Last row of $A$: <span class="mat" style="--cols:2"><input data-ans="-2" aria-label="A21"><input data-ans="-3" aria-label="A22"></span>
     $C=$ <span class="mat" style="--cols:2"><input data-ans="3" aria-label="C1"><input data-ans="1" aria-label="C2"></span>
   </div>
-  <div class="why">Denominator $s^2+3s+2$ gives the last row $[-a_0\;\,{-a_1}]=[-2\;\,{-3}]$. Numerator $s+3$ in ascending order gives $C=[3\;\,1]$.<p class="zh-line">分母系数按升幂变号填入最后一行；分子系数按升幂填入 C。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Companion form: the denominator coefficients, in ascending order and with their signs flipped, fill the last row of $A$; the numerator coefficients, in ascending order, fill $C$.</p><p class="zh-line">能控标准型：分母系数按升幂变号填入 $A$ 的最后一行；分子系数按升幂填入 $C$。</p></div>
+    <ol class="sol-steps">
+      <li><p>Denominator $s^2+3s+2$, so $a_0=2,\ a_1=3$:</p>
+        $$[-a_0\;\;{-a_1}]=[-2\;\;{-3}]$$</li>
+      <li><p>Numerator $s+3$ in ascending order:</p>
+        $$C=[3\;\;1]$$</li>
+    </ol>
+    <div class="sol-ans">$$A=\bm{0 & 1\\ -2 & -3},\qquad C=[3\;\;1]$$<p class="zh-line">最后一行为 $[-2\;\;{-3}]$，$C=[3\;\;1]$。</p></div>
+  </div>
 </div>
 <div class="fill" data-qid="m1-a1b">
   <div class="q-head">A1 (b)</div>
   <p class="q-text">Entry (1,2) of $e^{At}$ is $\alpha e^{-t}+\beta e^{-2t}$; entry (2,2) is $\gamma e^{-t}+\delta e^{-2t}$.</p>
   <div class="row">$\alpha=$ <input data-ans="1" aria-label="alpha"> $\beta=$ <input data-ans="-1" aria-label="beta"> $\gamma=$ <input data-ans="-1" aria-label="gamma"> $\delta=$ <input data-ans="2" aria-label="delta"></div>
-  <div class="why">See the solution below. Check: at $t=0$ entry (1,2) is $1-1=0$ and entry (2,2) is $-1+2=1$, as the identity matrix requires.<p class="zh-line">自检：t=0 时矩阵指数必须等于单位阵，所以 (1,2) 元为 0、(2,2) 元为 1。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>For a $2\times2$ matrix the inverse Laplace route is the fastest: invert $sI-A$, then split each entry into partial fractions.</p><p class="zh-line">二阶矩阵用拉普拉斯反变换法最快：先求 $(sI-A)^{-1}$，再对每个元素做部分分式。</p></div>
+    <ol class="sol-steps">
+      <li>$$(sI-A)^{-1}=\frac{1}{(s+1)(s+2)}\bm{s+3 & 1\\ -2 & s}$$</li>
+      <li><p>Entry (1,2):</p>
+        $$\frac{1}{(s+1)(s+2)}=\frac{1}{s+1}-\frac{1}{s+2}$$</li>
+      <li><p>Entry (2,2):</p>
+        $$\frac{s}{(s+1)(s+2)}=\frac{-1}{s+1}+\frac{2}{s+2}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\alpha=1,\ \beta=-1,\ \gamma=-1,\ \delta=2$. The full matrix is in Solution A1 below.</p></div>
+    <div class="sol-check"><p>At $t=0$ entry (1,2) is $1-1=0$ and entry (2,2) is $-1+2=1$, as the identity matrix requires.</p><p class="zh-line">自检：$t=0$ 时 $e^{At}$ 必须等于单位阵，所以 $(1,2)$ 元为 0、$(2,2)$ 元为 1。</p></div>
+  </div>
 </div>
 <div class="fill" data-qid="m1-a1c">
   <div class="q-head">A1 (c)</div>
   <p class="q-text">$y(t)=p\,e^{-t}+q\,e^{-2t}$</p>
   <div class="row">$p=$ <input data-ans="4" aria-label="p"> $q=$ <input data-ans="-1" aria-label="q"></div>
-  <div class="why">$x(t)$ is the first column of $e^{At}$, and $y=3x_1+x_2$. Check: $y(0)=4-1=3=Cx(0)$.<p class="zh-line">初始状态为 [1 0]ᵀ 时，x(t) 就是矩阵指数的第一列；再用 C 组合。t=0 时 y 应等于 C·x(0)=3。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>With $x(0)=[1\;\,0]^T$, $x(t)$ is the first column of $e^{At}$, and $y=3x_1+x_2$.</p><p class="zh-line">初始状态为 $[1\;\,0]^T$ 时，$x(t)$ 就是 $e^{At}$ 的第一列；再用 $C$ 组合。</p></div>
+    <ol class="sol-steps">
+      <li>$$x(t)=\bm{2e^{-t}-e^{-2t}\\ -2e^{-t}+2e^{-2t}}$$</li>
+      <li>$$y(t)=3x_1+x_2=4e^{-t}-e^{-2t}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$p=4,\ q=-1$.</p></div>
+    <div class="sol-check"><p>$y(0)=4-1=3=Cx(0)$.</p><p class="zh-line">$t=0$ 时 $y$ 应等于 $Cx(0)=3$。</p></div>
+  </div>
 </div>
 
 <div class="worked">
@@ -168,32 +187,34 @@
     <h5>(a) Read the coefficients, 3 marks</h5>
     <p class="think">Strictly proper and already monic, so no preparation is needed.</p>
     <p class="zh-line">严格真且首项系数已为 1，可以直接套公式。</p>
-    $$\cA{A=\bm{0 & 1\\ -2 & -3}},\qquad \cB{B=\bm{0\\1}},\qquad \cC{C=\bm{3 & 1}},\qquad \cD{D=0}$$
+    <div class="result">$$\cA{A=\bm{0 & 1\\ -2 & -3}},\qquad \cB{B=\bm{0\\1}},\qquad \cC{C=\bm{3 & 1}},\qquad \cD{D=0}$$</div>
   </div>
   <div class="step">
     <h5>(b) Resolvent, 2 marks</h5>
     <p class="think">For a $2\times2$ matrix the inverse Laplace route is the fastest.</p>
-    <p class="zh-line">二阶矩阵用拉普拉斯反变换法最快：先求 (sI−A) 的逆。</p>
+    <p class="zh-line">二阶矩阵用拉普拉斯反变换法最快：先求 $(sI-A)^{-1}$。</p>
     $$(sI-A)^{-1}=\frac{1}{(s+1)(s+2)}\bm{s+3 & 1\\ -2 & s}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>(b) Partial fractions entry by entry, 2 marks</h5>
-    $$\frac{s+3}{(s+1)(s+2)}=\frac{2}{s+1}-\frac{1}{s+2},\quad \frac{1}{(s+1)(s+2)}=\frac{1}{s+1}-\frac{1}{s+2},\quad \frac{s}{(s+1)(s+2)}=\frac{-1}{s+1}+\frac{2}{s+2}$$
-    $$e^{At}=\bm{2e^{-t}-e^{-2t} & e^{-t}-e^{-2t}\\ -2e^{-t}+2e^{-2t} & -e^{-t}+2e^{-2t}}$$
+    $$\begin{aligned}\frac{s+3}{(s+1)(s+2)}&=\frac{2}{s+1}-\frac{1}{s+2}\\ \frac{1}{(s+1)(s+2)}&=\frac{1}{s+1}-\frac{1}{s+2}\\ \frac{s}{(s+1)(s+2)}&=\frac{-1}{s+1}+\frac{2}{s+2}\end{aligned}$$
+    <div class="result">$$e^{At}=\bm{2e^{-t}-e^{-2t} & e^{-t}-e^{-2t}\\ -2e^{-t}+2e^{-2t} & -e^{-t}+2e^{-2t}}$$</div>
     <p class="zh-line">每个元素分别做部分分式，再逐项反变换。</p>
   </div>
   <div class="step">
     <h5>(c) Zero-input response, 3 marks</h5>
     <p class="think">$x(t)=e^{At}x(0)$ picks the first column.</p>
-    <p class="zh-line">零输入响应等于矩阵指数乘初始状态，这里正好取第一列。</p>
-    $$y(t)=\cC{C}x(t)=3(2e^{-t}-e^{-2t})+(-2e^{-t}+2e^{-2t})=4e^{-t}-e^{-2t}$$
+    <p class="zh-line">零输入响应等于 $e^{At}x(0)$，这里正好取第一列。</p>
+    $$y(t)=\cC{C}x(t)=3(2e^{-t}-e^{-2t})+(-2e^{-t}+2e^{-2t})$$
+    <div class="result">$$y(t)=4e^{-t}-e^{-2t}$$</div>
   </div>
 </div>
 
 <div class="qbox">
   <span class="marks">10 marks</span>
   <h3>Question A2</h3>
-  <p>Consider $\;\dot x=\bm{0 & 1\\ 2 & -1}x+\bm{0\\1}u,\quad y=\bm{-1 & 1}x$.</p>
+  <p>Consider</p>
+  $$\dot x=\bm{0 & 1\\ 2 & -1}x+\bm{0\\1}u,\qquad y=\bm{-1 & 1}x.$$
   <ol class="parts">
     <li>Find the eigenvalues of $A$ and state whether the system is asymptotically stable. <span class="m">2 marks</span></li>
     <li>Find the transfer function and state whether the system is BIBO stable. <span class="m">3 marks</span></li>
@@ -207,7 +228,15 @@
 <div class="fill" data-qid="m1-a2a">
   <div class="q-head">A2 (a) and (b)</div>
   <div class="row">Eigenvalues, larger first: <input data-ans="1" aria-label="eigenvalue 1"> <input data-ans="-2" aria-label="eigenvalue 2"> &nbsp; Pole of the reduced $\hat g(s)$: <input data-ans="-2" aria-label="pole"></div>
-  <div class="why">$\det(sI-A)=s^2+s-2=(s-1)(s+2)$. After cancellation $\hat g(s)=\dfrac{1}{s+2}$.<p class="zh-line">特征多项式分解得到 1 和 −2；传递函数里 (s−1) 被消掉，只剩极点 −2。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Eigenvalues come from $\det(sI-A)$; the poles of $\hat g(s)$ are what remains after cancelling common factors.</p><p class="zh-line">特征值来自 $\det(sI-A)$；传递函数的极点是约去公因子之后剩下的。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det(sI-A)=s^2+s-2=(s-1)(s+2)$$</li>
+      <li><p>The factor $(s-1)$ cancels:</p>
+        $$\hat g(s)=\frac{s-1}{(s-1)(s+2)}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Eigenvalues $1$ and $-2$; after cancellation</p>$$\hat g(s)=\frac{1}{s+2},\qquad \text{pole }-2$$<p class="zh-line">特征多项式分解得到 $1$ 和 $-2$；传递函数里 $(s-1)$ 被消掉，只剩极点 $-2$。</p></div>
+  </div>
 </div>
 <div class="quiz" data-qid="m1-a2b">
   <div class="q-head">A2 (a) and (b), verdicts</div>
@@ -218,12 +247,25 @@
     <li>Asymptotically stable, but not BIBO stable</li>
     <li>Neither</li>
   </ol>
-  <div class="why">Eigenvalue $+1$ makes $\dot x=Ax$ unstable. The only pole of $\hat g(s)$ is $-2$, so the input-output map is BIBO stable.<p class="zh-line">特征值 +1 使内部不稳定；传递函数唯一的极点是 −2，所以输入输出是 BIBO 稳定的。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Asymptotic stability looks at every eigenvalue of $A$; BIBO stability looks only at the poles of the reduced $\hat g(s)$.</p><p class="zh-line">渐近稳定看 $A$ 的全部特征值；BIBO 稳定只看约分后传递函数的极点。</p></div>
+    <div class="sol-ans"><p>Option 2. Eigenvalue $+1$ makes $\dot x=Ax$ unstable. The only pole of $\hat g(s)$ is $-2$, so the input-output map is BIBO stable.</p><p class="zh-line">特征值 $+1$ 使内部不稳定；传递函数唯一的极点是 $-2$，所以输入输出是 BIBO 稳定的。</p></div>
+    <div class="sol-not"><p>Options 1 and 3 claim asymptotic stability, which the eigenvalue $+1$ rules out. Option 4 ignores that the pole $-2$ is all that BIBO stability sees.</p><p class="zh-line">选项 1、3 声称渐近稳定，被特征值 $+1$ 否定；选项 4 忽略了 BIBO 只看得到极点 $-2$。</p></div>
+  </div>
 </div>
 <div class="fill" data-qid="m1-a2c">
   <div class="q-head">A2 (c)</div>
   <div class="row">$\mathrm{rank}\,\mathcal C=$ <input data-ans="2" aria-label="rank C"> $\mathrm{rank}\,\mathcal O=$ <input data-ans="1" aria-label="rank O"> Unobservable mode $\lambda=$ <input data-ans="1" aria-label="unobservable mode"></div>
-  <div class="why">$\mathcal C=\bm{0 & 1\\ 1 & -1}$ has determinant $-1$. $\mathcal O=\bm{-1 & 1\\ 2 & -2}$ has determinant $0$. PBH at $\lambda=1$: the rows of $\bm{A-I\\ C}$ are all multiples of $[-1\;\,1]$, rank 1.<p class="zh-line">能控性矩阵满秩；能观性矩阵第二行是第一行的 −2 倍，秩为 1。用 PBH 判据可确认不能观的模态是 λ=1。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Determinants of $\mathcal C$ and $\mathcal O$ give the ranks; PBH at each eigenvalue then locates the lost mode.</p><p class="zh-line">用 $\mathcal C$、$\mathcal O$ 的行列式判断秩，再用 PBH 判据定位丢失的模态。</p></div>
+    <ol class="sol-steps">
+      <li>$$\mathcal C=\bm{0 & 1\\ 1 & -1},\qquad \det\mathcal C=-1$$</li>
+      <li>$$\mathcal O=\bm{-1 & 1\\ 2 & -2},\qquad \det\mathcal O=0$$</li>
+      <li><p>PBH at $\lambda=1$: the rows of $\bm{A-I\\ C}$ are all multiples of $[-1\;\,1]$:</p>
+        $$\mathrm{rank}\bm{-1 & 1\\ 2 & -2\\ -1 & 1}=1$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\mathrm{rank}\,\mathcal C=2$, $\mathrm{rank}\,\mathcal O=1$, unobservable mode $\lambda=1$.</p><p class="zh-line">能控性矩阵满秩；能观性矩阵第二行是第一行的 $-2$ 倍，秩为 1。用 PBH 判据可确认不能观的模态是 $\lambda=1$。</p></div>
+  </div>
 </div>
 <div class="quiz" data-qid="m1-a2d">
   <div class="q-head">A2 (d)</div>
@@ -234,7 +276,11 @@
     <li>The mode $\lambda=1$ is uncontrollable, so the input cannot excite it</li>
     <li>The realization is minimal, so eigenvalues and poles may differ</li>
   </ol>
-  <div class="why">Poles of $\hat g(s)$ are only the eigenvalues of the controllable and observable part. Here the mode at $+1$ is controllable but hidden from the output. The system is also <strong>not detectable</strong>.<p class="zh-line">传递函数的极点只包含既能控又能观部分的特征值。这里 +1 模态能控但不能观，从输出上看不见；由于它不稳定，系统也不是可检测的。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Poles of $\hat g(s)$ are only the eigenvalues of the controllable and observable part.</p><p class="zh-line">传递函数的极点只包含既能控又能观部分的特征值。</p></div>
+    <div class="sol-ans"><p>Option 2. The mode at $+1$ is controllable but hidden from the output. The system is also <strong>not detectable</strong>.</p><p class="zh-line">$+1$ 模态能控但不能观，从输出上看不见；由于它不稳定，系统也不是可检测的。</p></div>
+    <div class="sol-not"><p>Option 1: BIBO stability is used for continuous-time systems throughout. Option 3: part (c) shows the pair is controllable. Option 4: the realization is not minimal, since it is not observable.</p><p class="zh-line">选项 1：连续时间系统同样讨论 BIBO 稳定；选项 3：(c) 已证明系统能控；选项 4：系统不能观，所以实现不是最小的。</p></div>
+  </div>
 </div>
 
 <div class="worked">
@@ -242,23 +288,28 @@
   <div class="given">Model answer with the marks for each line.<p class="zh-line">参考答案，附每一步的分值。</p></div>
   <div class="step">
     <h5>(a) Eigenvalues, 2 marks</h5>
-    $$\det(sI-\cA{A})=\det\bm{s & -1\\ -2 & s+1}=s^2+s-2=(s-1)(s+2)$$
+    $$\begin{aligned}\det(sI-\cA{A})&=\det\bm{s & -1\\ -2 & s+1}\\ &=s^2+s-2\\ &=(s-1)(s+2)\end{aligned}$$
     <p>$\lambda_1=1&gt;0$, so the system is <strong>not</strong> asymptotically stable. It is unstable.</p>
     <p class="zh-line">有一个正实部特征值，所以不是渐近稳定，而是不稳定。</p>
   </div>
   <div class="step">
     <h5>(b) Transfer function, 3 marks</h5>
     <p class="think">$B$ has one non-zero entry, so only the second column of the adjugate is needed.</p>
-    <p class="zh-line">B 只有一个非零元素，只需要伴随矩阵的第二列。</p>
-    $$(sI-A)^{-1}\cB{B}=\frac{1}{(s-1)(s+2)}\bm{1\\ s},\qquad \hat g(s)=\frac{-1+s}{(s-1)(s+2)}=\frac{1}{s+2}$$
+    <p class="zh-line">$B$ 只有一个非零元素，只需要伴随矩阵的第二列。</p>
+    $$(sI-A)^{-1}\cB{B}=\frac{1}{(s-1)(s+2)}\bm{1\\ s}$$
+    $$\hat g(s)=\frac{-1+s}{(s-1)(s+2)}$$
+    <div class="result">$$\hat g(s)=\frac{1}{s+2}$$</div>
     <p>Single pole at $-2$: BIBO stable.</p>
-    <p class="zh-line">约分后只剩一个极点 −2，在左半开平面内，所以 BIBO 稳定。</p>
+    <p class="zh-line">约分后只剩一个极点 $-2$，在左半开平面内，所以 BIBO 稳定。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>(c) Rank tests, 4 marks</h5>
-    $$\mathcal C=[\,B\;\;AB\,]=\bm{0 & 1\\ 1 & -1},\ \det=-1\ne0\qquad \mathcal O=\bm{C\\ CA}=\bm{-1 & 1\\ 2 & -2},\ \det=0$$
-    <p>Controllable, not observable. PBH for observability at $\lambda=1$: $\mathrm{rank}\bm{-1 & 1\\ 2 & -2\\ -1 & 1}=1&lt;2$, so the mode $\lambda=1$ is unobservable. At $\lambda=-2$ the rank is 2.</p>
-    <p class="zh-line">能控但不能观。对每个特征值做 PBH 检验，可以定位不能观的是 λ=1 这个模态。</p>
+    $$\begin{aligned}\mathcal C&=[\,B\;\;AB\,]=\bm{0 & 1\\ 1 & -1}, &\det\mathcal C&=-1\ne0\\ \mathcal O&=\bm{C\\ CA}=\bm{-1 & 1\\ 2 & -2}, &\det\mathcal O&=0\end{aligned}$$
+    <p>Controllable, not observable. PBH for observability at $\lambda=1$:</p>
+    $$\mathrm{rank}\bm{-1 & 1\\ 2 & -2\\ -1 & 1}=1&lt;2$$
+    <p>So the mode $\lambda=1$ is unobservable. At $\lambda=-2$ the rank is 2.</p>
+    <div class="result">$$\text{unobservable mode: }\lambda=1$$</div>
+    <p class="zh-line">能控但不能观。对每个特征值做 PBH 检验，可以定位不能观的是 $\lambda=1$ 这个模态。</p>
   </div>
   <div class="step">
     <h5>(d) One sentence, 1 mark</h5>
@@ -271,9 +322,9 @@
 <h2 id="paper-b" data-toc="&#x1F4DD; Paper B">&#x1F4DD; Paper B</h2>
 <div class="paper-head">
   <button class="btn pri" type="button" data-start="Paper B">Start 30:00</button>
-  <span class="lede">Repeated eigenvalue, step response, Lyapunov equation, parameter-dependent controllability.</span>
+  <span class="lede">Matrix exponential, step response, Lyapunov equation, parameter-dependent controllability.</span>
 </div>
-<p class="zh-line">考点：重特征值的矩阵指数、阶跃响应、李雅普诺夫方程、含参数的能控性。</p>
+<p class="zh-line">考点：矩阵指数、阶跃响应、李雅普诺夫方程、含参数的能控性。</p>
 
 <div class="qbox">
   <span class="marks">10 marks</span>
@@ -284,7 +335,7 @@
     <li>Compute $e^{At}$. <span class="m">4 marks</span></li>
     <li>For $x(0)=[1\;\,0]^T$ and $u\equiv0$, find $x_1(1)$. For zero initial state and a unit step input, find $\lim_{t\to\infty}y(t)$. <span class="m">3 marks</span></li>
   </ol>
-  <p class="zh-line">(a) 求传递函数并写出能控标准型；(b) 求矩阵指数；(c) 求零输入时 x1 在 t=1 的值，以及零状态单位阶跃响应的稳态值。</p>
+  <p class="zh-line">(a) 求传递函数并写出能控标准型；(b) 求矩阵指数 $e^{At}$；(c) 求零输入时 $x_1$ 在 $t=1$ 的值，以及零状态单位阶跃响应的稳态值。</p>
 </div>
 
 <p class="enter">Enter your answers for B1</p>
@@ -294,18 +345,45 @@
     Last row of $A$: <span class="mat" style="--cols:2"><input data-ans="-4" aria-label="A21"><input data-ans="-4" aria-label="A22"></span>
     $C=$ <span class="mat" style="--cols:2"><input data-ans="3" aria-label="C1"><input data-ans="1" aria-label="C2"></span>
   </div>
-  <div class="why">$\hat g(s)=\dfrac{s+3}{s^2+4s+4}$. The right side contains $\dot u$, so go through the transfer function instead of choosing $x_1=y$.<p class="zh-line">方程右边含有 u 的导数，不能直接取 x1=y，要先写出传递函数再套能控标准型。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>The right side contains $\dot u$, so go through the transfer function instead of choosing $x_1=y$.</p><p class="zh-line">方程右边含有 $\dot u$，不能直接取 $x_1=y$，要先写出传递函数再套能控标准型。</p></div>
+    <ol class="sol-steps">
+      <li><p>Laplace transform with zero initial conditions:</p>
+        $$\hat g(s)=\frac{s+3}{s^2+4s+4}$$</li>
+      <li><p>Companion form: denominator coefficients with flipped signs in the last row, numerator coefficients in $C$, both in ascending order.</p>
+        $$A=\bm{0 & 1\\ -4 & -4},\qquad C=[3\;\;1]$$</li>
+    </ol>
+    <div class="sol-ans"><p>Last row of $A$: $[-4\;\,{-4}]$; $C=[3\;\,1]$.</p><p class="zh-line">最后一行为 $[-4\;\,{-4}]$，$C=[3\;\,1]$。</p></div>
+  </div>
 </div>
 <div class="fill" data-qid="m1-b1b">
   <div class="q-head">B1 (b)</div>
-  <p class="q-text">$e^{At}=e^{-2t}\bm{1+a\,t & b\,t\\ c\,t & 1+d\,t}$</p>
+  <div class="q-text"><p>The matrix exponential has the form</p>
+  $$e^{At}=e^{-2t}\bm{1+a\,t & b\,t\\ c\,t & 1+d\,t}.$$</div>
   <div class="row">$a=$ <input data-ans="2" aria-label="a"> $b=$ <input data-ans="1" aria-label="b"> $c=$ <input data-ans="-4" aria-label="c"> $d=$ <input data-ans="-2" aria-label="d"></div>
-  <div class="why">Repeated eigenvalue $-2$. Check: the derivative of $e^{At}$ at $t=0$ must equal $A$: $-2I+\bm{2 & 1\\ -4 & -2}=\bm{0 & 1\\ -4 & -4}$.<p class="zh-line">重特征值 −2。自检方法：矩阵指数在 t=0 处的导数必须等于 A。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Repeated eigenvalue $-2$: write $e^{At}=\beta_0I+\beta_1A$ and get the second equation by differentiating in $\lambda$.</p><p class="zh-line">重特征值 $-2$：设 $e^{At}=\beta_0I+\beta_1A$，第二个方程对 $\lambda$ 求导得到。</p></div>
+    <ol class="sol-steps">
+      <li>$$\beta_1=t\,e^{-2t},\qquad \beta_0=(1+2t)e^{-2t}$$</li>
+      <li>$$e^{At}=e^{-2t}\bm{1+2t & t\\ -4t & 1-2t}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$a=2,\ b=1,\ c=-4,\ d=-2$.</p></div>
+    <div class="sol-check"><p>The derivative of $e^{At}$ at $t=0$ must equal $A$:</p>
+      $$-2I+\bm{2 & 1\\ -4 & -2}=\bm{0 & 1\\ -4 & -4}$$
+      <p class="zh-line">自检：$e^{At}$ 在 $t=0$ 处的导数必须等于 $A$。</p></div>
+  </div>
 </div>
 <div class="fill" data-qid="m1-b1c">
   <div class="q-head">B1 (c)</div>
   <div class="row">$x_1(1)=$ <input class="wide" data-ans="0.406" aria-label="x1 at t=1"> (3 decimals) &nbsp; $y(\infty)=$ <input class="wide" data-ans="0.75" aria-label="steady state output"></div>
-  <div class="why">$x_1(t)=e^{-2t}(1+2t)$, so $x_1(1)=3e^{-2}\approx0.406$. The system is BIBO stable, so the step response settles at $\hat g(0)=3/4$.<p class="zh-line">零输入时 x1 取矩阵指数的 (1,1) 元。系统 BIBO 稳定，所以单位阶跃响应的稳态值等于 g(0)=3/4。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>With $u\equiv0$ and $x(0)=[1\;\,0]^T$, $x_1$ is the $(1,1)$ entry of $e^{At}$. The system is BIBO stable, so the step response settles at $\hat g(0)$.</p><p class="zh-line">零输入时 $x_1$ 取 $e^{At}$ 的 $(1,1)$ 元；系统 BIBO 稳定，阶跃响应的稳态值等于 $\hat g(0)$。</p></div>
+    <ol class="sol-steps">
+      <li>$$x_1(t)=e^{-2t}(1+2t),\qquad x_1(1)=3e^{-2}\approx0.406$$</li>
+      <li>$$y(\infty)=\hat g(0)=\frac34$$</li>
+    </ol>
+    <div class="sol-ans"><p>$x_1(1)\approx0.406$, $y(\infty)=0.75$.</p><p class="zh-line">$x_1(1)=3e^{-2}\approx0.406$；稳态值 $\hat g(0)=3/4$。</p></div>
+  </div>
 </div>
 
 <div class="worked">
@@ -313,45 +391,71 @@
   <div class="given">Repeated roots are the classic place to lose marks. Compare carefully.<p class="zh-line">重根是最容易丢分的地方，请仔细对照。</p></div>
   <div class="step">
     <h5>(a) Transfer function and realization, 3 marks</h5>
-    $$\hat g(s)=\frac{s+3}{s^2+4s+4}\qquad \cA{A=\bm{0 & 1\\ -4 & -4}},\ \cB{B=\bm{0\\1}},\ \cC{C=\bm{3 & 1}}$$
+    $$\hat g(s)=\frac{s+3}{s^2+4s+4}$$
+    <div class="result">$$\cA{A=\bm{0 & 1\\ -4 & -4}},\qquad \cB{B=\bm{0\\1}},\qquad \cC{C=\bm{3 & 1}}$$</div>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>(b) Cayley-Hamilton with a repeated root, 4 marks</h5>
     <p class="think">$e^{At}=\beta_0I+\beta_1A$. One eigenvalue gives only one equation, so differentiate it with respect to $\lambda$ for the second.</p>
-    <p class="zh-line">设矩阵指数等于 β0·I+β1·A。重特征值只给出一个方程，第二个方程要对 λ 求导得到。</p>
-    $$\beta_0+\lambda\beta_1=e^{\lambda t},\qquad \beta_1=t\,e^{\lambda t}\qquad\text{at }\lambda=-2:\quad \beta_1=t\,e^{-2t},\ \ \beta_0=(1+2t)e^{-2t}$$
-    $$e^{At}=\beta_0I+\beta_1A=e^{-2t}\bm{1+2t & t\\ -4t & 1-2t}$$
+    <p class="zh-line">设 $e^{At}=\beta_0I+\beta_1A$。重特征值只给出一个方程，第二个方程要对 $\lambda$ 求导得到。</p>
+    $$\begin{aligned}\beta_0+\lambda\beta_1&=e^{\lambda t}\\ \beta_1&=t\,e^{\lambda t}\end{aligned}$$
+    <p>At $\lambda=-2$:</p>
+    $$\beta_1=t\,e^{-2t},\qquad \beta_0=(1+2t)e^{-2t}$$
+    <div class="result">$$\begin{aligned}e^{At}&=\beta_0I+\beta_1A\\ &=e^{-2t}\bm{1+2t & t\\ -4t & 1-2t}\end{aligned}$$</div>
   </div>
   <div class="step">
     <h5>(c) Two numbers, 3 marks</h5>
-    $$x(t)=e^{At}\bm{1\\0}\ \Rightarrow\ x_1(1)=3e^{-2}\approx0.406$$
-    <p>Final value: both poles are at $-2$, so the final value theorem applies: $y(\infty)=\lim_{s\to0}s\,\hat g(s)\frac1s=\hat g(0)=\frac34$.</p>
-    <p class="zh-line">两个极点都在 −2，可以用终值定理，稳态输出等于 g(0)。使用终值定理前一定要先确认稳定。</p>
+    $$x(t)=e^{At}\bm{1\\0}\ \Rightarrow\ x_1(t)=(1+2t)e^{-2t}$$
+    <div class="result">$$x_1(1)=3e^{-2}\approx0.406$$</div>
+    <p>Final value: both poles are at $-2$, so the final value theorem applies:</p>
+    <div class="result">$$\begin{aligned}y(\infty)&=\lim_{s\to0}s\,\hat g(s)\,\frac1s\\ &=\hat g(0)\\ &=\frac34\end{aligned}$$</div>
+    <p class="zh-line">两个极点都在 $-2$，可以用终值定理，稳态输出等于 $\hat g(0)$。使用终值定理前一定要先确认稳定。</p>
   </div>
 </div>
 
 <div class="qbox">
   <span class="marks">10 marks</span>
   <h3>Question B2</h3>
-  <p>Let $A=\bm{0 & 1\\ -2 & -3}$ and $B=\bm{1\\ b}$ with a real parameter $b$.</p>
+  <p>Let</p>
+  $$A=\bm{0 & 1\\ -2 & -3},\qquad B=\bm{1\\ b}$$
+  <p>with a real parameter $b$.</p>
   <ol class="parts">
     <li>Solve the Lyapunov equation $A^TP+PA=-I$ and use $P$ to decide asymptotic stability. <span class="m">5 marks</span></li>
     <li>Find all values of $b$ for which $(A,B)$ is <em>not</em> controllable. <span class="m">3 marks</span></li>
     <li>For the larger of those values, which mode is uncontrollable, and is the pair stabilizable? <span class="m">2 marks</span></li>
   </ol>
-  <p class="zh-line">(a) 解李雅普诺夫方程并据此判断渐近稳定性；(b) 求使系统不能控的所有 b；(c) 取其中较大的 b，指出哪个模态不能控，并判断是否可镇定。</p>
+  <p class="zh-line">(a) 解李雅普诺夫方程并据此判断渐近稳定性；(b) 求使系统不能控的所有 $b$；(c) 取其中较大的 $b$，指出哪个模态不能控，并判断是否可镇定。</p>
 </div>
 
 <p class="enter">Enter your answers for B2</p>
 <div class="fill" data-qid="m1-b2a">
   <div class="q-head">B2 (a)</div>
   <div class="row">$P=$ <span class="mat" style="--cols:2"><input data-ans="1.25" aria-label="p11"><input data-ans="0.25" aria-label="p12"><input data-ans="0.25" aria-label="p21"><input data-ans="0.25" aria-label="p22"></span> &nbsp; $\det P=$ <input data-ans="0.25" aria-label="det P"></div>
-  <div class="why">Leading principal minors $1.25&gt;0$ and $0.25&gt;0$, so $P&gt;0$ and $A$ is Hurwitz. Cross-check: eigenvalues are $-1,-2$.<p class="zh-line">两个顺序主子式都为正，所以 P 正定，系统渐近稳定。可用特征值 −1、−2 交叉验证。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>With a symmetric $P$, $A^TP+PA=-I$ is three linear equations in three unknowns; then test $P&gt;0$ with the leading principal minors.</p><p class="zh-line">取对称 $P$，李雅普诺夫方程就是三个未知数的三个线性方程；再用顺序主子式检验 $P&gt;0$。</p></div>
+    <ol class="sol-steps">
+      <li><p>Match the entries of $-I$, with $P=\bm{p_1 & p_2\\ p_2 & p_3}$:</p>
+        $$\begin{aligned}(1,1):&\ -4p_2=-1\\ (2,2):&\ 2(p_2-3p_3)=-1\\ (1,2):&\ p_1-3p_2-2p_3=0\end{aligned}$$</li>
+      <li><p>Leading principal minors:</p>
+        $$p_1=\tfrac54&gt;0,\qquad \det P=\tfrac14&gt;0$$</li>
+    </ol>
+    <div class="sol-ans">$$P=\bm{1.25 & 0.25\\ 0.25 & 0.25},\qquad \det P=0.25$$<p>$P&gt;0$, so $A$ is Hurwitz: asymptotically stable.</p></div>
+    <div class="sol-check"><p>The eigenvalues of $A$ are $-1,-2$.</p><p class="zh-line">两个顺序主子式都为正，所以 $P$ 正定，系统渐近稳定。可用特征值 $-1$、$-2$ 交叉验证。</p></div>
+  </div>
 </div>
 <div class="fill" data-qid="m1-b2b">
   <div class="q-head">B2 (b) and (c)</div>
   <div class="row">Not controllable for $b=$ <input data-ans="-1" aria-label="larger b"> (larger) and $b=$ <input data-ans="-2" aria-label="smaller b"> (smaller). &nbsp; Uncontrollable mode for the larger $b$: $\lambda=$ <input data-ans="-2" aria-label="uncontrollable mode"></div>
-  <div class="why">$\det[B\;\,AB]=-(b+1)(b+2)$. For $b=-1$, $B=[1\;\,{-1}]^T$ is the eigenvector of $\lambda=-1$, so the input only excites that mode and $\lambda=-2$ is uncontrollable.<p class="zh-line">行列式为零给出 b=−1 和 b=−2。b=−1 时 B 恰好是 λ=−1 的特征向量，输入只能激励这个模态，所以不能控的是 λ=−2。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$(A,B)$ is not controllable exactly when $\det[B\;\,AB]=0$. Then ask which eigenvector $B$ lies on.</p><p class="zh-line">能控性矩阵行列式为零时不能控；再看 $B$ 落在哪个特征向量上。</p></div>
+    <ol class="sol-steps">
+      <li>$$AB=\bm{b\\ -2-3b}$$</li>
+      <li>$$\det\bm{1 & b\\ b & -2-3b}=-(b+1)(b+2)$$</li>
+      <li><p>For $b=-1$, $B=[1\;\,{-1}]^T$ is the eigenvector of $\lambda=-1$:</p>
+        $$A\bm{1\\ -1}=\bm{-1\\ 1}=-1\cdot\bm{1\\ -1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$b=-1$ (larger) and $b=-2$ (smaller). For $b=-1$ the input only excites the mode $-1$, so $\lambda=-2$ is uncontrollable.</p><p class="zh-line">行列式为零给出 $b=-1$ 和 $b=-2$。$b=-1$ 时 $B$ 恰好是 $\lambda=-1$ 的特征向量，输入只能激励这个模态，所以不能控的是 $\lambda=-2$。</p></div>
+  </div>
 </div>
 <div class="quiz" data-qid="m1-b2c">
   <div class="q-head">B2 (c), stabilizable?</div>
@@ -361,7 +465,11 @@
     <li data-ok>not controllable, but stabilizable</li>
     <li>not controllable and not stabilizable</li>
   </ol>
-  <div class="why">Stabilizable means every uncontrollable mode is already stable. The uncontrollable mode is $-2$, which has negative real part.<p class="zh-line">可镇定的含义是：所有不能控的模态本身都是稳定的。这里不能控的模态是 −2，实部为负，所以可镇定。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Stabilizable means every uncontrollable mode is already stable.</p><p class="zh-line">可镇定的含义是：所有不能控的模态本身都是稳定的。</p></div>
+    <div class="sol-ans"><p>Option 2. The uncontrollable mode is $-2$, which has negative real part.</p><p class="zh-line">这里不能控的模态是 $-2$，实部为负，所以可镇定。</p></div>
+    <div class="sol-not"><p>Option 1: $\det[B\;\,AB]=0$ at $b=-1$. Option 3: stabilizability fails only when an uncontrollable mode is unstable.</p><p class="zh-line">选项 1：$b=-1$ 时能控性矩阵行列式为零；选项 3：只有不能控的模态不稳定时才不可镇定。</p></div>
+  </div>
 </div>
 
 <div class="worked">
@@ -369,29 +477,35 @@
   <div class="given">The Lyapunov equation is three linear equations in three unknowns.<p class="zh-line">二阶李雅普诺夫方程就是三个未知数的三个线性方程。</p></div>
   <div class="step">
     <h5>(a) Set up with a symmetric $P$, 2 marks</h5>
-    $$P=\bm{p_1 & p_2\\ p_2 & p_3},\qquad A^TP=\bm{-2p_2 & -2p_3\\ p_1-3p_2 & p_2-3p_3},\qquad PA=(A^TP)^T$$
-    <p class="zh-line">P 取对称矩阵；PA 就是 AᵀP 的转置，不必重新计算。</p>
+    $$P=\bm{p_1 & p_2\\ p_2 & p_3}$$
+    $$A^TP=\bm{-2p_2 & -2p_3\\ p_1-3p_2 & p_2-3p_3},\qquad PA=(A^TP)^T$$
+    <p class="zh-line">$P$ 取对称矩阵；$PA$ 就是 $A^TP$ 的转置，不必重新计算。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>(a) Match the entries of $-I$, 2 marks</h5>
     $$\begin{aligned}(1,1):&\ -4p_2=-1 &&\Rightarrow p_2=\tfrac14\\ (2,2):&\ 2(p_2-3p_3)=-1 &&\Rightarrow p_3=\tfrac14\\ (1,2):&\ p_1-3p_2-2p_3=0 &&\Rightarrow p_1=\tfrac54\end{aligned}$$
   </div>
   <div class="step">
     <h5>(a) Test $P&gt;0$ and conclude, 1 mark</h5>
-    <p>$p_1=\frac54&gt;0$ and $\det P=\frac5{16}-\frac1{16}=\frac14&gt;0$. So $P&gt;0$ and the system is asymptotically stable.</p>
-    <p class="zh-line">顺序主子式全为正，P 正定，结论为渐近稳定。结论这句话不能省。</p>
+    $$p_1=\tfrac54&gt;0,\qquad \det P=\tfrac{5}{16}-\tfrac{1}{16}=\tfrac14&gt;0$$
+    <div class="result">$$P=\bm{\tfrac54 & \tfrac14\\ \tfrac14 & \tfrac14}&gt;0$$</div>
+    <p>So $P&gt;0$ and the system is asymptotically stable.</p>
+    <p class="zh-line">顺序主子式全为正，$P$ 正定，结论为渐近稳定。结论这句话不能省。</p>
   </div>
   <div class="step">
     <h5>(b) Determinant of the controllability matrix, 3 marks</h5>
-    $$AB=\bm{b\\ -2-3b},\qquad \det\bm{1 & b\\ b & -2-3b}=-2-3b-b^2=-(b+1)(b+2)$$
-    <p>Not controllable exactly when $b=-1$ or $b=-2$.</p>
-    <p class="zh-line">能控性矩阵的行列式为零，当且仅当 b=−1 或 b=−2，这两个值下系统不能控。</p>
+    $$AB=\bm{b\\ -2-3b}$$
+    $$\begin{aligned}\det[\,B\;\;AB\,]&=\det\bm{1 & b\\ b & -2-3b}\\ &=-2-3b-b^2\\ &=-(b+1)(b+2)\end{aligned}$$
+    <div class="result">$$\text{not controllable}\iff b=-1\ \text{or}\ b=-2$$</div>
+    <p class="zh-line">能控性矩阵的行列式为零，当且仅当 $b=-1$ 或 $b=-2$，这两个值下系统不能控。</p>
   </div>
   <div class="step">
     <h5>(c) PBH at each eigenvalue, 2 marks</h5>
-    $$b=-1:\quad [\,A+2I\;\;B\,]=\bm{2 & 1 & 1\\ -2 & -1 & -1}\ \text{has rank }1,\qquad [\,A+I\;\;B\,]=\bm{1 & 1 & 1\\ -2 & -2 & -1}\ \text{has rank }2$$
+    <p>With $b=-1$:</p>
+    $$\begin{aligned}\mathrm{rank}[\,A+2I\;\;B\,]&=\mathrm{rank}\bm{2 & 1 & 1\\ -2 & -1 & -1}=1\\ \mathrm{rank}[\,A+I\;\;B\,]&=\mathrm{rank}\bm{1 & 1 & 1\\ -2 & -2 & -1}=2\end{aligned}$$
+    <div class="result">$$\lambda=-2\ \text{uncontrollable and stable}\ \Rightarrow\ \text{stabilizable}$$</div>
     <p>The mode $-2$ is uncontrollable. It is stable, so the pair is stabilizable.</p>
-    <p class="zh-line">对两个特征值分别做 PBH 检验：−2 处降秩，所以 −2 不能控；它是稳定模态，因此系统可镇定。</p>
+    <p class="zh-line">对两个特征值分别做 PBH 检验：$-2$ 处降秩，所以 $-2$ 不能控；它是稳定模态，因此系统可镇定。</p>
   </div>
 </div>
 
@@ -406,20 +520,29 @@
 <div class="qbox">
   <span class="marks">10 marks</span>
   <h3>Question C1</h3>
-  <p>A nonlinear system is given by $\;\dot x_1=x_2,\quad \dot x_2=x_1-x_1^3-x_2+u,\quad y=x_1$.</p>
+  <p>A nonlinear system is given by</p>
+  $$\dot x_1=x_2,\qquad \dot x_2=x_1-x_1^3-x_2+u,\qquad y=x_1.$$
   <ol class="parts">
     <li>With $u_0=0$, find all equilibrium points. <span class="m">2 marks</span></li>
     <li>Find the linearized model $(A,B,C)$ at a general equilibrium $(x_{10},0)$. <span class="m">4 marks</span></li>
     <li>Classify the stability of each equilibrium from the linearization. <span class="m">4 marks</span></li>
   </ol>
-  <p class="zh-line">(a) 令输入为 0，求所有平衡点；(b) 在一般平衡点处写出线性化模型；(c) 用线性化结果判断每个平衡点的稳定性。</p>
+  <p class="zh-line">(a) 令输入 $u_0=0$，求所有平衡点；(b) 在一般平衡点 $(x_{10},0)$ 处写出线性化模型；(c) 用线性化结果判断每个平衡点的稳定性。</p>
 </div>
 
 <p class="enter">Enter your answers for C1</p>
 <div class="fill" data-qid="m1-c1a">
   <div class="q-head">C1 (a) and (b)</div>
   <div class="row">Number of equilibria: <input data-ans="3" aria-label="number of equilibria"> &nbsp; $A_{21}$ at the origin: <input data-ans="1" aria-label="A21 at origin"> &nbsp; $A_{21}$ at $(1,0)$: <input data-ans="-2" aria-label="A21 at (1,0)"> &nbsp; $A_{22}$: <input data-ans="-1" aria-label="A22"></div>
-  <div class="why">$x_2=0$ and $x_1(1-x_1^2)=0$ give $x_1=0,\pm1$. The Jacobian entry is $A_{21}=1-3x_{10}^2$.<p class="zh-line">平衡点要求 x2=0 且 x1(1−x1²)=0，共三个。雅可比矩阵的 (2,1) 元为 1−3·x10²，先求导再代入。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Equilibria: set $\dot x=0$. Linearization: differentiate first, then substitute the equilibrium.</p><p class="zh-line">平衡点令 $\dot x=0$；线性化要先求导，再代入平衡点。</p></div>
+    <ol class="sol-steps">
+      <li>$$x_2=0,\qquad x_1(1-x_1^2)=0\ \Rightarrow\ x_1\in\{0,1,-1\}$$</li>
+      <li>$$A_{21}=\frac{\partial\dot x_2}{\partial x_1}\bigg|_{x_{10}}=1-3x_{10}^2$$</li>
+      <li>$$A_{22}=\frac{\partial\dot x_2}{\partial x_2}=-1$$</li>
+    </ol>
+    <div class="sol-ans"><p>Three equilibria; $A_{21}=1$ at the origin, $A_{21}=-2$ at $(1,0)$, $A_{22}=-1$.</p><p class="zh-line">平衡点要求 $x_2=0$ 且 $x_1(1-x_1^2)=0$，共三个。雅可比矩阵的 $(2,1)$ 元为 $1-3x_{10}^2$，先求导再代入。</p></div>
+  </div>
 </div>
 <div class="quiz" data-qid="m1-c1b">
   <div class="q-head">C1 (c)</div>
@@ -430,7 +553,17 @@
     <li data-ok>The origin is unstable; $(\pm1,0)$ are locally asymptotically stable</li>
     <li>The linearization is inconclusive at all three points</li>
   </ol>
-  <div class="why">Origin: $\lambda^2+\lambda-1=0$ has a positive root $\approx0.618$. At $(\pm1,0)$: $\lambda^2+\lambda+2=0$, roots $-0.5\pm j1.32$, both in the open left half plane. The conclusion is local only.<p class="zh-line">原点处有一个正特征值，不稳定；(±1,0) 处两个特征值实部均为负，局部渐近稳定。线性化只能给出局部结论。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Classify each point from the eigenvalues of its linearization.</p><p class="zh-line">用每个平衡点处线性化矩阵的特征值来判断。</p></div>
+    <ol class="sol-steps">
+      <li><p>Origin ($A_{21}=1$):</p>
+        $$\lambda^2+\lambda-1=0,\qquad \lambda\approx0.618,\ -1.618$$</li>
+      <li><p>Points $(\pm1,0)$ ($A_{21}=-2$):</p>
+        $$\lambda^2+\lambda+2=0,\qquad \lambda=-0.5\pm j1.32$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3. The origin has a positive root, so it is unstable; at $(\pm1,0)$ both roots lie in the open left half plane. The conclusion is local only.</p><p class="zh-line">原点处有一个正特征值，不稳定；$(\pm1,0)$ 处两个特征值实部均为负，局部渐近稳定。线性化只能给出局部结论。</p></div>
+    <div class="sol-not"><p>Options 1 and 2 miss the positive root at the origin. Option 2 also gets $(\pm1,0)$ wrong. Option 4: no eigenvalue lies on the imaginary axis, so the linearization decides at every point.</p><p class="zh-line">选项 1、2 漏掉了原点处的正根；选项 4：没有特征值落在虚轴上，所以线性化在三个点都能下结论。</p></div>
+  </div>
 </div>
 
 <div class="worked">
@@ -438,18 +571,20 @@
   <div class="given">Differentiate first, substitute second.<p class="zh-line">先求导，后代入。</p></div>
   <div class="step">
     <h5>(a) Equilibria, 2 marks</h5>
-    <p>$\dot x_1=0\Rightarrow x_2=0$. Then $\dot x_2=0\Rightarrow x_1-x_1^3=0\Rightarrow x_1\in\{0,1,-1\}$.</p>
-    <p class="zh-line">第一个方程给出 x2=0；代入第二个方程得 x1(1−x1²)=0，所以 x1 取 0、1、−1，共三个平衡点。</p>
+    $$\begin{aligned}\dot x_1=0&\ \Rightarrow\ x_2=0\\ \dot x_2=0&\ \Rightarrow\ x_1-x_1^3=0\ \Rightarrow\ x_1\in\{0,1,-1\}\end{aligned}$$
+    <div class="result">$$(0,0),\qquad (1,0),\qquad (-1,0)$$</div>
+    <p class="zh-line">第一个方程给出 $x_2=0$；代入第二个方程得 $x_1(1-x_1^2)=0$，所以 $x_1$ 取 $0$、$1$、$-1$，共三个平衡点。</p>
   </div>
   <div class="step">
     <h5>(b) Jacobians, 4 marks</h5>
-    $$\cA{A=\frac{\partial f}{\partial x}=\bm{0 & 1\\ 1-3x_{10}^2 & -1}},\qquad \cB{B=\frac{\partial f}{\partial u}=\bm{0\\1}},\qquad \cC{C=\bm{1 & 0}}$$
+    <div class="result">$$\begin{aligned}\cA{A}&=\frac{\partial f}{\partial x}=\cA{\bm{0 & 1\\ 1-3x_{10}^2 & -1}}\\ \cB{B}&=\frac{\partial f}{\partial u}=\cB{\bm{0\\1}}\\ \cC{C}&=\cC{\bm{1 & 0}}\end{aligned}$$</div>
     <p>The linear model is in the deviation variables $\bar x=x-x_0$, $\bar u=u$, $\bar y=y-x_{10}$.</p>
-    <p class="zh-line">线性化模型用的是偏差变量，这句话要写出来。</p>
+    <p class="zh-line">线性化模型用的是偏差变量 $\bar x=x-x_0$，这句话要写出来。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>(c) Eigenvalues at each point, 4 marks</h5>
-    $$x_{10}=0:\ \lambda^2+\lambda-1=0,\ \lambda=\tfrac{-1\pm\sqrt5}{2}\qquad x_{10}=\pm1:\ \lambda^2+\lambda+2=0,\ \lambda=\tfrac{-1\pm j\sqrt7}{2}$$
+    $$\begin{aligned}x_{10}=0:&\quad \lambda^2+\lambda-1=0,\quad \lambda=\tfrac{-1\pm\sqrt5}{2}\\ x_{10}=\pm1:&\quad \lambda^2+\lambda+2=0,\quad \lambda=\tfrac{-1\pm j\sqrt7}{2}\end{aligned}$$
+    <div class="result">$$\text{origin: unstable},\qquad (\pm1,0):\ \text{locally asymptotically stable}$$</div>
     <p>Origin: one eigenvalue in the right half plane, unstable. Points $(\pm1,0)$: Hurwitz, locally asymptotically (exponentially) stable. For a second-order polynomial, all coefficients positive is enough for Hurwitz.</p>
     <p class="zh-line">二阶多项式只要各项系数全为正就是赫尔维茨的，不必真的求根；原点处常数项为负，必有正根。</p>
   </div>
@@ -458,14 +593,15 @@
 <div class="qbox">
   <span class="marks">10 marks</span>
   <h3>Question C2</h3>
-  <p>Consider $\;\dot x=\bm{-1 & 1 & 0\\ 0 & -1 & 0\\ 0 & 0 & -2}x+\bm{0\\1\\1}u,\quad y=\bm{1 & 0 & 1}x$.</p>
+  <p>Consider</p>
+  $$\dot x=\bm{-1 & 1 & 0\\ 0 & -1 & 0\\ 0 & 0 & -2}x+\bm{0\\1\\1}u,\qquad y=\bm{1 & 0 & 1}x.$$
   <ol class="parts">
     <li>Decide controllability and observability by inspection (Jordan-form rule) or by PBH. <span class="m">3 marks</span></li>
     <li>If $B$ is replaced by $[1\;\,0\;\,1]^T$, find the rank of the controllability matrix. <span class="m">2 marks</span></li>
     <li>For the original $B$, find the impulse response $g(t)$ and evaluate $g(1)$. <span class="m">3 marks</span></li>
     <li>Compute $\int_0^\infty|g(t)|\,dt$ and conclude on BIBO stability. <span class="m">2 marks</span></li>
   </ol>
-  <p class="zh-line">(a) 用若尔当型判据直接观察，或用 PBH 判据，判断能控性与能观性；(b) 把 B 换成 [1 0 1]ᵀ 后求能控性矩阵的秩；(c) 求脉冲响应及其在 t=1 的值；(d) 计算脉冲响应绝对值的积分并判断 BIBO 稳定性。</p>
+  <p class="zh-line">(a) 用若尔当型判据直接观察，或用 PBH 判据，判断能控性与能观性；(b) 把 $B$ 换成 $[1\;\,0\;\,1]^T$ 后求能控性矩阵的秩；(c) 求脉冲响应 $g(t)$ 及其在 $t=1$ 的值；(d) 计算 $\int_0^\infty|g(t)|\,dt$ 并判断 BIBO 稳定性。</p>
 </div>
 
 <p class="enter">Enter your answers for C2</p>
@@ -478,41 +614,66 @@
     <li>observable, not controllable</li>
     <li>neither</li>
   </ol>
-  <div class="why">Jordan-form rule with distinct eigenvalues per block: controllable iff the <em>last</em> row of $B$ in each block is non-zero ($b_2=1$, $b_3=1$); observable iff the <em>first</em> column of $C$ in each block is non-zero ($c_1=1$, $c_3=1$).<p class="zh-line">若尔当型判据（各块特征值互不相同时）：每个若尔当块对应的 B 的最后一行非零则能控；对应的 C 的第一列非零则能观。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Jordan-form rule with distinct eigenvalues per block: controllable iff the <em>last</em> row of $B$ in each block is non-zero; observable iff the <em>first</em> column of $C$ in each block is non-zero.</p><p class="zh-line">若尔当型判据（各块特征值互不相同时）：每个若尔当块对应的 $B$ 的最后一行非零则能控；对应的 $C$ 的第一列非零则能观。</p></div>
+    <ol class="sol-steps">
+      <li><p>Last rows of $B$ in the blocks at $-1$ and $-2$:</p>
+        $$b_2=1\ne0,\qquad b_3=1\ne0$$</li>
+      <li><p>First columns of $C$ in the same blocks:</p>
+        $$c_1=1\ne0,\qquad c_3=1\ne0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 1: controllable and observable.</p><p class="zh-line">四个关键元素全部非零，所以既能控又能观。</p></div>
+    <div class="sol-not"><p>Options 2 to 4 would need a zero in one of those four entries.</p><p class="zh-line">其余选项要求上面四个元素中至少有一个为零。</p></div>
+  </div>
 </div>
 <div class="fill" data-qid="m1-c2b">
   <div class="q-head">C2 (b), (c), (d)</div>
   <div class="row">Rank with the new $B$: <input data-ans="2" aria-label="rank"> &nbsp; $g(1)=$ <input class="wide" data-ans="0.503" aria-label="g(1)"> (3 decimals) &nbsp; $\int_0^\infty|g|\,dt=$ <input class="wide" data-ans="1.5" aria-label="integral"></div>
-  <div class="why">New $B$: the last row of the $-1$ block is $b_2=0$, so one state is lost and the rank is 2. $g(t)=t\,e^{-t}+e^{-2t}$, $g(1)=e^{-1}+e^{-2}\approx0.503$. $g\ge0$, so the integral is $1+\frac12=1.5$, finite: BIBO stable.<p class="zh-line">新的 B 在 −1 这个若尔当块的最后一行为 0，丢掉一个状态，秩为 2。脉冲响应恒为非负，积分为 1+1/2=1.5，有限，所以 BIBO 稳定。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>New $B$: the last row of the $-1$ block is $b_2=0$, so one state is lost. Impulse response: $g(t)=Ce^{At}B$ with the block exponentials.</p><p class="zh-line">新的 $B$ 在 $-1$ 这个若尔当块的最后一行为 0，丢掉一个状态；脉冲响应用分块的矩阵指数直接写出。</p></div>
+    <ol class="sol-steps">
+      <li>$$\mathcal C=\bm{1 & -1 & 1\\ 0 & 0 & 0\\ 1 & -2 & 4},\qquad \mathrm{rank}\,\mathcal C=2$$</li>
+      <li>$$g(t)=t\,e^{-t}+e^{-2t},\qquad g(1)=e^{-1}+e^{-2}\approx0.503$$</li>
+      <li><p>$g\ge0$, so $|g|=g$:</p>
+        $$\int_0^\infty\big(t\,e^{-t}+e^{-2t}\big)\,dt=1+\tfrac12$$</li>
+    </ol>
+    <div class="sol-ans"><p>Rank 2; $g(1)\approx0.503$; $\int_0^\infty|g|\,dt=1.5$, finite, so BIBO stable.</p><p class="zh-line">秩为 2。脉冲响应恒为非负，积分为 $1+1/2=1.5$，有限，所以 BIBO 稳定。</p></div>
+  </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Solution C2 <span class="tag src">self-made</span></header>
-  <div class="given">$A$ is already in Jordan form: one $2\times2$ block at $-1$, one $1\times1$ block at $-2$.<p class="zh-line">A 已经是若尔当型：特征值 −1 对应一个二阶块，−2 对应一个一阶块。</p></div>
+  <div class="given">$A$ is already in Jordan form: one $2\times2$ block at $-1$, one $1\times1$ block at $-2$.<p class="zh-line">$A$ 已经是若尔当型：特征值 $-1$ 对应一个二阶块，$-2$ 对应一个一阶块。</p></div>
   <div class="step">
     <h5>(a) Inspection, 3 marks</h5>
     <p>Rows of $B$ at the end of each block: $b_2=1\ne0$, $b_3=1\ne0$: controllable. Columns of $C$ at the start of each block: $c_1=1\ne0$, $c_3=1\ne0$: observable.</p>
-    <p class="zh-line">能控看每块最后一行对应的 B，能观看每块第一列对应的 C，全部非零即成立。</p>
-    <p>By PBH instead: at $\lambda=-1$ and at $\lambda=-2$, both $[\,A-\lambda I\;\;B\,]$ and $\bm{A-\lambda I\\ C}$ have rank 3.</p>
-    <p class="zh-line">也可以用 PBH 判据：在 λ=−1 和 λ=−2 处，两个检验矩阵的秩都等于 3，结论相同。</p>
+    <p class="zh-line">能控看每块最后一行对应的 $B$，能观看每块第一列对应的 $C$，全部非零即成立。</p>
+    <p>By PBH instead: at $\lambda=-1$ and at $\lambda=-2$, both test matrices have rank 3:</p>
+    $$\mathrm{rank}[\,A-\lambda I\;\;B\,]=3,\qquad \mathrm{rank}\bm{A-\lambda I\\ C}=3$$
+    <p class="zh-line">也可以用 PBH 判据：在 $\lambda=-1$ 和 $\lambda=-2$ 处，两个检验矩阵的秩都等于 3，结论相同。</p>
   </div>
   <div class="step">
     <h5>(b) Rank with the new input matrix, 2 marks</h5>
     $$\mathcal C=[\,B\;\;AB\;\;A^2B\,]=\bm{1 & -1 & 1\\ 0 & 0 & 0\\ 1 & -2 & 4}$$
+    <div class="result">$$\mathrm{rank}\,\mathcal C=2$$</div>
     <p>The middle row is zero and the other two rows are independent: rank 2.</p>
     <p class="zh-line">中间一行全为零，另外两行线性无关，所以秩为 2，系统不能控。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>(c) Impulse response from the block exponentials, 3 marks</h5>
     <p class="think">$g(t)=Ce^{At}B$, and $e^{At}$ of a Jordan form is block diagonal.</p>
-    <p class="zh-line">脉冲响应等于 C·e^{At}·B；若尔当型的矩阵指数是分块对角的，可以直接写出。</p>
-    $$e^{At}=\bm{e^{-t} & t\,e^{-t} & 0\\ 0 & e^{-t} & 0\\ 0 & 0 & e^{-2t}},\qquad g(t)=\cC{C}e^{At}\cB{B}=t\,e^{-t}+e^{-2t}$$
-    <p>$g(1)=e^{-1}+e^{-2}\approx0.368+0.135=0.503$. Equivalent: $\hat g(s)=\dfrac{1}{(s+1)^2}+\dfrac{1}{s+2}$.</p>
-    <p class="zh-line">代入 t=1 得 g(1) 约为 0.503；也可以对传递函数逐项做拉普拉斯反变换来核对。</p>
+    <p class="zh-line">脉冲响应 $g(t)=Ce^{At}B$；若尔当型的矩阵指数是分块对角的，可以直接写出。</p>
+    $$e^{At}=\bm{e^{-t} & t\,e^{-t} & 0\\ 0 & e^{-t} & 0\\ 0 & 0 & e^{-2t}}$$
+    <div class="result">$$g(t)=\cC{C}e^{At}\cB{B}=t\,e^{-t}+e^{-2t}$$</div>
+    <p>Evaluate at $t=1$:</p>
+    $$g(1)=e^{-1}+e^{-2}\approx0.368+0.135=0.503$$
+    <p>Equivalent in the $s$-domain:</p>
+    $$\hat g(s)=\frac{1}{(s+1)^2}+\frac{1}{s+2}$$
+    <p class="zh-line">代入 $t=1$ 得 $g(1)\approx0.503$；也可以对传递函数逐项做拉普拉斯反变换来核对。</p>
   </div>
   <div class="step">
     <h5>(d) Absolute integrability, 2 marks</h5>
-    $$\int_0^\infty\!\left(t\,e^{-t}+e^{-2t}\right)dt=1+\tfrac12=\tfrac32&lt;\infty$$
+    <div class="result">$$\begin{aligned}\int_0^\infty\!\left(t\,e^{-t}+e^{-2t}\right)dt&=1+\tfrac12\\ &=\tfrac32&lt;\infty\end{aligned}$$</div>
     <p>The impulse response is absolutely integrable, so the system is BIBO stable. Consistent with all poles ($-1,-1,-2$) in the open left half plane.</p>
     <p class="zh-line">脉冲响应绝对可积，所以 BIBO 稳定；这与所有极点都在左半开平面的结论一致。</p>
   </div>
@@ -639,7 +800,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* Keep anchored headings clear of the sticky timer, whose height changes when it wraps. */
   function padForTimer() {
-    document.documentElement.style.scrollPaddingTop = (box.offsetHeight + 16) + "px";
+    document.documentElement.style.scrollPaddingTop = "calc(var(--top-h) + " + (box.offsetHeight + 16) + "px)";
   }
   padForTimer();
   window.addEventListener("resize", padForTimer);

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="assets/study.css">
 <script defer src="assets/third-party/katex/katex.min.js"></script>
 <script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
 <script defer src="assets/study.js"></script>
 <style>
 /* Page-specific additions for Chapter 6 (shared files stay untouched). */
@@ -31,24 +32,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </head>
 <body data-page="ch06">
 
-<aside class="side">
-  <div>
-    <div class="course">EE7204 Linear Systems</div>
-    <p class="chapter">Ch.6 Time-domain Synthesis</p>
-  </div>
-  <nav id="toc" aria-label="Sections"></nav>
-  <div class="panel score">
-    <div id="score"></div>
-    <div class="bar"><i id="score-bar"></i></div>
-    <button id="reset-score" type="button">Reset my answers</button>
-    <button id="zh-toggle" type="button">Hide Chinese notes</button>
-  </div>
-  <div class="pager">
-    <a href="index.html">All chapters</a>
-    <a href="chapter-05-controllability-and-observability.html">Prev: Ch.5</a>
-    <a href="mock-quiz-1.html">Next: Mock Quiz 1</a>
-  </div>
-</aside>
+<aside class="side"></aside>
 
 <main>
 
@@ -105,7 +89,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
         <text x="640" y="250">gain L: placed with</text><text x="640" y="266">the eigenvalues of A &#8722; LC</text>
       </g>
     </svg>
-    <figcaption>The whole chapter in one loop (Section 7.5 on the slides). Take away the observer and feed $x$ straight into $K$: that is plain state feedback (Section 7.2). Keep the observer and the closed-loop eigenvalues split into those of $A-BK$ and those of $A-LC$: the separation principle. <span class="hl-B">Amber</span> = input side, <span class="hl-C">teal</span> = output side, <span class="hl-X">blue</span> = the estimate.<span class="zh">去掉观测器、直接把 x 送进 K，就是普通状态反馈；保留观测器，闭环特征值就分成 A−BK 和 A−LC 两组，这就是分离原理</span></figcaption>
+    <figcaption>The whole chapter in one loop (Section 7.5 on the slides). Take away the observer and feed $x$ straight into $K$: that is plain state feedback (Section 7.2). Keep the observer and the closed-loop eigenvalues split into those of $A-BK$ and those of $A-LC$: the separation principle. <span class="hl-B">Amber</span> = input side, <span class="hl-C">teal</span> = output side, <span class="hl-X">blue</span> = the estimate.<span class="zh">去掉观测器、直接把 $x$ 送进 $K$，就是普通状态反馈；保留观测器，闭环特征值就分成 $A-BK$ 和 $A-LC$ 两组，这就是分离原理</span></figcaption>
   </figure>
 </section>
 
@@ -119,9 +103,9 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   <a href="#direct"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: pole placement, direct</span><span class="d">Match the coefficients of $\det(sI-A+BK)$ with $\Delta^*(s)$</span><span class="d zh-line">极点配置直接法：令闭环特征多项式与期望多项式系数相等</span></a>
   <a href="#canon"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: canonical form, Ackermann</span><span class="d">$\bar K=[a_i^*-a_i]$, then $K=\bar KP^{-1}$, or $K=[0\cdots1]\,\mathcal{C}^{-1}\Delta^*(A)$</span><span class="d zh-line">能控标准型法与 Ackermann 公式</span></a>
   <a href="#stab"><span class="stars">&#9733;&#9733;</span><span class="t">Type 4: stabilization</span><span class="d">Uncontrollable eigenvalues never move; stabilizable iff they are stable</span><span class="d zh-line">镇定：不能控的特征值无法移动；它们都稳定时系统可镇定</span></a>
-  <a href="#observer"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 5: observer design</span><span class="d">Choose $L$ so that $A-LC$ has the wanted poles; duality turns it into Type 2</span><span class="d zh-line">观测器设计：选 L 配置 A−LC 的极点；用对偶性可以化为题型 2</span></a>
-  <a href="#sep"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 6: separation principle</span><span class="d">Closed-loop matrix in $(x,e)$ coordinates, its eigenvalues, why $K$ and $L$ decouple</span><span class="d zh-line">分离原理：在 (x, e) 坐标下写闭环矩阵、求特征值，说明 K 和 L 可以分开设计</span></a>
-  <a href="#ref"><span class="stars">&#9733;</span><span class="t">Type 7: reference gain</span><span class="d">$u=-Kx+hr$ with $M(0)=1$ for zero steady-state step error (Reading 3.4)</span><span class="d zh-line">参考输入增益：选 h 使闭环直流增益为 1，阶跃稳态误差为零（阅读材料 3.4）</span></a>
+  <a href="#observer"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 5: observer design</span><span class="d">Choose $L$ so that $A-LC$ has the wanted poles; duality turns it into Type 2</span><span class="d zh-line">观测器设计：选 $L$ 配置 $A-LC$ 的极点；用对偶性可以化为题型 2</span></a>
+  <a href="#sep"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 6: separation principle</span><span class="d">Closed-loop matrix in $(x,e)$ coordinates, its eigenvalues, why $K$ and $L$ decouple</span><span class="d zh-line">分离原理：在 $(x,e)$ 坐标下写闭环矩阵、求特征值，说明 $K$ 和 $L$ 可以分开设计</span></a>
+  <a href="#ref"><span class="stars">&#9733;</span><span class="t">Type 7: reference gain</span><span class="d">$u=-Kx+hr$ with $M(0)=1$ for zero steady-state step error (Reading 3.4)</span><span class="d zh-line">参考输入增益：选 $h$ 使闭环直流增益为 1，阶跃稳态误差为零（阅读材料 3.4）</span></a>
   <a href="#practice"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Exam-style question</span><span class="d">One plant, all steps: test, $K$, $L$, closed-loop poles, $h$</span><span class="d zh-line">综合题：一个系统走完全部步骤</span></a>
 </div>
 
@@ -135,25 +119,30 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 <h2 id="defs" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
 <p class="lede">Short-answer material first, then the decision table.</p>
 <p class="zh-line">先是简答题素材，然后是方法选择表。</p>
+<ul class="recall">
+  <li>$u=-Kx+v$ gives $\dot x=(A-BK)x+Bv$: the closed-loop poles are the eigenvalues of $A-BK$.<div class="zh-line">闭环极点就是 $A-BK$ 的特征值</div></li>
+  <li>Arbitrary placement $\iff(A,B)$ controllable; a stable closed loop $\iff(A,B)$ stabilizable.<div class="zh-line">能控等价于极点可任意配置；可镇定等价于能使闭环稳定</div></li>
+  <li>Observer error $\dot e=(A-LC)e$; design it as state feedback for $(A^T,C^T)$, then $L=K^T$.<div class="zh-line">观测器误差由 $A-LC$ 决定；对对偶系统 $(A^T,C^T)$ 设计反馈增益再转置</div></li>
+</ul>
 
 <div class="tbl-wrap">
 <table>
   <tr><th>Term</th><th>Meaning</th><th>Condition (LTI)</th></tr>
   <tr><td><strong>Synthesis</strong><span class="zh">综合</span> vs <strong>design</strong><span class="zh">设计</span></td><td>Synthesis: find a control law that gives the wanted behavior (the opposite of analysis). Design adds engineering constraints: realizability, choice of components.<div class="zh-line">综合是求出满足要求的控制律（与分析相反）；设计还要考虑可实现性、元器件选择等工程约束</div></td><td>slide 2</td></tr>
-  <tr><td><strong>State feedback</strong><span class="zh">状态反馈</span></td><td>$u=-Kx+v$, $K\in\mathbb{R}^{1\times n}$, $v$ the reference input. Closed loop $\dot x=(A-BK)x+Bv$.<div class="zh-line">状态反馈：控制量是状态的线性组合加参考输入，闭环矩阵为 A−BK</div></td><td>all states measured</td></tr>
-  <tr><td><strong>Pole placement</strong><span class="zh">极点配置</span></td><td>Choose $K$ so that $\lambda_i(A-BK)=\lambda_i^*$ for given $\lambda_i^*$.<div class="zh-line">选择 K，使闭环矩阵的特征值等于指定值</div></td><td>arbitrary $\iff(A,B)$ controllable</td></tr>
-  <tr><td><strong>Stabilization</strong><span class="zh">镇定</span></td><td>Only ask for $A-BK$ to be Hurwitz (all $\mathrm{Re}\,\lambda&lt;0$).<div class="zh-line">只要求闭环矩阵所有特征值实部为负</div></td><td>possible $\iff(A,B)$ stabilizable</td></tr>
-  <tr><td><strong>Luenberger observer</strong><span class="zh">龙伯格观测器</span></td><td>A copy of the plant corrected by the output error: $\dot{\hat x}=A\hat x+Bu+L(y-C\hat x)$. Error $e=x-\hat x$ obeys $\dot e=(A-LC)e$.<div class="zh-line">观测器是被输出误差修正的“系统副本”，估计误差满足 e' = (A−LC)e</div></td><td>poles arbitrary $\iff(A,C)$ observable; convergent $\iff$ detectable</td></tr>
-  <tr><td><strong>Separation principle</strong><span class="zh">分离原理</span></td><td>With $u=-K\hat x+v$ the closed-loop eigenvalues are those of $A-BK$ together with those of $A-LC$.<div class="zh-line">用估计状态做反馈时，闭环特征值就是 A−BK 和 A−LC 两组特征值的并集</div></td><td>always (LTI)</td></tr>
+  <tr><td><strong>State feedback</strong><span class="zh">状态反馈</span></td><td>$u=-Kx+v$, $K\in\mathbb{R}^{1\times n}$, $v$ the reference input. Closed loop $\dot x=(A-BK)x+Bv$.<div class="zh-line">状态反馈：控制量是状态的线性组合加参考输入，闭环矩阵为 $A-BK$</div></td><td>all states measured</td></tr>
+  <tr><td><strong>Pole placement</strong><span class="zh">极点配置</span></td><td>Choose $K$ so that $\lambda_i(A-BK)=\lambda_i^*$ for given $\lambda_i^*$.<div class="zh-line">选择 $K$，使闭环矩阵的特征值等于指定值 $\lambda_i^*$</div></td><td>arbitrary $\iff(A,B)$ controllable</td></tr>
+  <tr><td><strong>Stabilization</strong><span class="zh">镇定</span></td><td>Only ask for $A-BK$ to be Hurwitz (all $\mathrm{Re}\,\lambda&lt;0$).<div class="zh-line">只要求闭环矩阵所有特征值实部为负，即 $\mathrm{Re}\,\lambda&lt;0$</div></td><td>possible $\iff(A,B)$ stabilizable</td></tr>
+  <tr><td><strong>Luenberger observer</strong><span class="zh">龙伯格观测器</span></td><td>A copy of the plant corrected by the output error: $\dot{\hat x}=A\hat x+Bu+L(y-C\hat x)$. Error $e=x-\hat x$ obeys $\dot e=(A-LC)e$.<div class="zh-line">观测器是被输出误差修正的“系统副本”，估计误差满足 $\dot e=(A-LC)e$</div></td><td>poles arbitrary $\iff(A,C)$ observable; convergent $\iff$ detectable</td></tr>
+  <tr><td><strong>Separation principle</strong><span class="zh">分离原理</span></td><td>With $u=-K\hat x+v$ the closed-loop eigenvalues are those of $A-BK$ together with those of $A-LC$.<div class="zh-line">用估计状态做反馈时，闭环特征值就是 $A-BK$ 和 $A-LC$ 两组特征值的并集</div></td><td>always (LTI)</td></tr>
 </table>
 </div>
 
 <div class="call key">
   <h4>&#x1F511; Three facts that carry the chapter</h4>
   <ul>
-    <li><mark>Closed-loop poles $=$ eigenvalues of $A-BK$</mark> (slide 4). Everything in Types 1 to 4 is about choosing them.<div class="zh-line">闭环极点就是 A−BK 的特征值，题型 1 到 4 都是在选这些特征值</div></li>
+    <li><mark>Closed-loop poles $=$ eigenvalues of $A-BK$</mark> (slide 4). Everything in Types 1 to 4 is about choosing them.<div class="zh-line">闭环极点就是 $A-BK$ 的特征值，题型 1 到 4 都是在选这些特征值</div></li>
     <li><mark>Controllable $\iff$ every pole can be placed</mark>; stabilizable $\iff$ the closed loop can at least be made stable (slides 9, 15; Reading 3.4).<div class="zh-line">能控等价于极点可以任意配置；可镇定等价于至少能使闭环稳定</div></li>
-    <li><mark>Observer $=$ controller design for the dual pair</mark> $(A^T,C^T)$, then $L=K^T$ (slides 18 and 19).<div class="zh-line">观测器设计就是对偶系统的状态反馈设计，最后把得到的增益转置</div></li>
+    <li><mark>Observer $=$ controller design for the dual pair</mark> $(A^T,C^T)$, then $L=K^T$ (slides 18 and 19).<div class="zh-line">观测器设计就是对偶系统 $(A^T,C^T)$ 的状态反馈设计，最后把得到的增益转置</div></li>
   </ul>
 </div>
 
@@ -162,9 +151,9 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 <table>
   <tr><th>What the question looks like</th><th>Fastest tool</th><th>Go to</th></tr>
   <tr><td>Specifications in words: overshoot, peak time, settling time<div class="zh-line">题目给出超调量、峰值时间、调节时间等指标</div></td><td>$\zeta$ from overshoot, $\omega_n$ from a time, then $s=-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$</td><td><a href="#specs">Type 1</a></td></tr>
-  <tr><td>$n=2$, or $n=3$ with many zeros in $A$<div class="zh-line">二阶系统，或者 A 中零元素很多的三阶系统</div></td><td>Direct coefficient matching</td><td><a href="#direct">Type 2</a></td></tr>
-  <tr><td>$A,B$ already in controllable canonical (companion) form<div class="zh-line">A、B 已经是能控标准型（友矩阵形式）</div></td><td>$k_i=a_{i-1}^*-a_{i-1}$, no algebra at all</td><td><a href="#canon">Type 3</a></td></tr>
-  <tr><td>"Use the transformation $P$" or "use Ackermann's formula"<div class="zh-line">题目指定用变换矩阵 P 或 Ackermann 公式</div></td><td>$K=\bar KP^{-1}$, or $K=[0\cdots0\;1]\,\mathcal{C}^{-1}\Delta^*(A)$</td><td><a href="#canon">Type 3</a></td></tr>
+  <tr><td>$n=2$, or $n=3$ with many zeros in $A$<div class="zh-line">二阶系统，或者 $A$ 中零元素很多的三阶系统</div></td><td>Direct coefficient matching</td><td><a href="#direct">Type 2</a></td></tr>
+  <tr><td>$A,B$ already in controllable canonical (companion) form<div class="zh-line">$A$、$B$ 已经是能控标准型（友矩阵形式）</div></td><td>$k_i=a_{i-1}^*-a_{i-1}$, no algebra at all</td><td><a href="#canon">Type 3</a></td></tr>
+  <tr><td>"Use the transformation $P$" or "use Ackermann's formula"<div class="zh-line">题目指定用变换矩阵 $P$ 或 Ackermann 公式</div></td><td>$K=\bar KP^{-1}$, or $K=[0\cdots0\;1]\,\mathcal{C}^{-1}\Delta^*(A)$</td><td><a href="#canon">Type 3</a></td></tr>
   <tr><td>$(A,B)$ not controllable<div class="zh-line">系统不能控</div></td><td>PBH or Kalman decomposition: which eigenvalues are stuck, are they stable?</td><td><a href="#stab">Type 4</a></td></tr>
   <tr><td>"Design a state observer", "estimate the state"<div class="zh-line">要求设计状态观测器、估计状态</div></td><td>Match $\det(sI-A+LC)$, or apply Type 2 or 3 to $(A^T,C^T)$</td><td><a href="#observer">Type 5</a></td></tr>
   <tr><td>"State is not measurable, design a controller", "closed-loop poles?"<div class="zh-line">状态不可测，要求设计控制器并求闭环极点</div></td><td>Design $K$ and $L$ separately, list both sets of eigenvalues</td><td><a href="#sep">Type 6</a></td></tr>
@@ -181,8 +170,15 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
     <li>$A-KB$</li>
     <li>$A-BKC$</li>
   </ol>
-  <div class="why">Substitute: $\dot x=Ax+B(-Kx+v)=(A-BK)x+Bv$, so $G_c(s)=C(sI-A+BK)^{-1}B$. $KB$ is a scalar for a single input, so $A-KB$ does not even make sense as a matrix; $A-BKC$ would be <em>output</em> feedback $u=-Ky$. Chapter 5 wrote $A+BF$, which is the same thing with $F=-K$. Likewise its observer matrix $A+LC$ is this chapter's $A-LC$ with $L$ replaced by $-L$.
-<p class="zh-line">代入即得闭环矩阵 A−BK。A−BKC 对应的是输出反馈。第 5 章写成 A+BF，只是符号约定不同，F = −K；同理，第 5 章观测器的 A+LC 就是本章的 A−LC，只是 L 换成了 −L。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Substitute the control law into the state equation; the matrix that multiplies $x$ holds the closed-loop poles.</p><p class="zh-line">把控制律代入状态方程，乘在 $x$ 前面的矩阵就决定闭环极点。</p></div>
+    <ol class="sol-steps">
+      <li>$$\dot x=Ax+B(-Kx+v)=(A-BK)x+Bv$$</li>
+      <li>$$G_c(s)=C(sI-A+BK)^{-1}B$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2, $A-BK$. Chapter 5 wrote $A+BF$, which is the same thing with $F=-K$. Likewise its observer matrix $A+LC$ is this chapter's $A-LC$ with $L$ replaced by $-L$.</p><p class="zh-line">闭环矩阵是 $A-BK$。第 5 章写成 $A+BF$，只是符号约定不同，$F=-K$；同理，第 5 章观测器的 $A+LC$ 就是本章的 $A-LC$，只是 $L$ 换成了 $-L$。</p></div>
+    <div class="sol-not"><p>$KB$ is a scalar for a single input, so $A-KB$ does not even make sense as a matrix. $A-BKC$ would be <em>output</em> feedback $u=-Ky$.</p><p class="zh-line">$KB$ 是标量，$A-KB$ 不成立；$A-BKC$ 对应的是输出反馈。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c6-q2">
@@ -194,14 +190,21 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
     <li data-ok>Some $K$ makes $A-BK$ Hurwitz, but some eigenvalues of $A-BK$ are the same for every $K$</li>
     <li>An observer is needed before any feedback can be designed</li>
   </ol>
-  <div class="why">Slide 15: the uncontrollable eigenvalues (those of $\bar A_{22}$ in the Kalman decomposition) stay in $A-BK$ whatever $K$ is. Stabilizable means they are already stable, so the remaining (controllable) ones can be moved into the left half plane.
-<p class="zh-line">不能控部分的特征值对任何 K 都不变；可镇定说明这些特征值本来就稳定，只需把能控部分的特征值移到左半平面即可。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Slide 15: the uncontrollable eigenvalues (those of $\bar A_{22}$ in the Kalman decomposition) stay in $A-BK$ whatever $K$ is.</p><p class="zh-line">不能控部分（卡尔曼分解中的 $\bar A_{22}$）的特征值对任何 $K$ 都不变。</p></div>
+    <div class="sol-ans"><p>Option 3. Stabilizable means the stuck eigenvalues are already stable, so the remaining (controllable) ones can be moved into the left half plane.</p><p class="zh-line">可镇定说明这些特征值本来就稳定，只需把能控部分的特征值移到左半平面即可。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
 <h2 id="specs" data-toc="&#x1F4D0; Type 1: specs to poles">&#x1F4D0; Type 1: from specifications to desired poles</h2>
 <p class="lede">A pole placement question needs a target. When the target is given in words (overshoot, response times), translate it through the standard second-order system<span class="zh">标准二阶系统</span> of slide 5.</p>
 <p class="zh-line">极点配置需要目标极点。如果目标是用文字（超调、响应时间）给出的，就借助标准二阶系统把它翻译成极点位置。</p>
+<ul class="recall">
+  <li>Dominant pair $-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$, quadratic $s^2+2\zeta\omega_ns+\omega_n^2$.<div class="zh-line">主导极点对与对应的二次因式</div></li>
+  <li>Overshoot gives $\zeta$ ($0.5\to16.3\%$, $0.707\to4.3\%$); $t_p$ fixes the imaginary part $\omega_n\sqrt{1-\zeta^2}=\pi/t_p$, $t_s$ the real part $\zeta\omega_n$.<div class="zh-line">超调定 $\zeta$；峰值时间定虚部，调节时间定实部</div></li>
+  <li>Order $n&gt;2$: extra poles at $-m\zeta\omega_n$ with $4\le m\le6$.<div class="zh-line">其余极点放在实部 $\zeta\omega_n$ 的 4 到 6 倍处</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Slides 5 and 6: $T^2\ddot y+2\zeta T\dot y+y=u$, time constant $T$, natural frequency $\omega_n=1/T$, damping ratio $\zeta\le0.707$</div>
@@ -211,19 +214,19 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <ol class="recipe">
-  <li><strong>Overshoot gives $\zeta$.</strong> Overshoot depends on $\zeta$ only. Invert: $\zeta=\dfrac{-\ln\sigma}{\sqrt{\pi^2+\ln^2\sigma}}$. Memorize two anchors: $\zeta=0.5\to16.3\%$, $\zeta=0.707\to4.3\%$.<div class="zh-line">超调只取决于阻尼比，可以反解出 ζ。记住两个锚点：ζ=0.5 对应 16.3%，ζ=0.707 对应 4.3%</div></li>
-  <li><strong>A time gives $\omega_n$.</strong> Peak time fixes the imaginary part $\omega_d=\omega_n\sqrt{1-\zeta^2}=\pi/t_p$; settling time fixes the real part $\zeta\omega_n$.<div class="zh-line">时间指标给出 ωn：峰值时间决定虚部，调节时间决定实部</div></li>
+  <li><strong>Overshoot gives $\zeta$.</strong> Overshoot depends on $\zeta$ only. Invert: $\zeta=\dfrac{-\ln\sigma}{\sqrt{\pi^2+\ln^2\sigma}}$. Memorize two anchors: $\zeta=0.5\to16.3\%$, $\zeta=0.707\to4.3\%$.<div class="zh-line">超调只取决于阻尼比，可以反解出 $\zeta$。记住两个锚点：$\zeta=0.5$ 对应 16.3%，$\zeta=0.707$ 对应 4.3%</div></li>
+  <li><strong>A time gives $\omega_n$.</strong> Peak time fixes the imaginary part $\omega_d=\omega_n\sqrt{1-\zeta^2}=\pi/t_p$; settling time fixes the real part $\zeta\omega_n$.<div class="zh-line">时间指标给出 $\omega_n$：峰值时间决定虚部，调节时间决定实部</div></li>
   <li><strong>Write the dominant pair</strong> $-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$ and the quadratic $s^2+2\zeta\omega_ns+\omega_n^2$.<div class="zh-line">写出主导极点对和对应的二次因式</div></li>
   <li><strong>Higher order:</strong> add the remaining poles at $-m\zeta\omega_n$, $m$ between 4 and 6, so they die out much faster than the dominant pair.<div class="zh-line">高阶系统：其余极点放在主导极点实部的 4 到 6 倍处，让它们衰减得快得多</div></li>
-  <li><strong>Multiply out</strong> $\Delta^*(s)$. This polynomial is the input to Types 2 and 3.<div class="zh-line">把期望特征多项式乘开，它就是题型 2、3 的输入</div></li>
+  <li><strong>Multiply out</strong> $\Delta^*(s)$. This polynomial is the input to Types 2 and 3.<div class="zh-line">把期望特征多项式 $\Delta^*(s)$ 乘开，它就是题型 2、3 的输入</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>Rise time angle.</strong> The slide writes $\arctan\!\big(\sqrt{1-\zeta^2}/(-\zeta)\big)$; the angle lies in the <em>second</em> quadrant, so it equals $\pi-\arccos\zeta$, not a negative number from the calculator.<div class="zh-line">上升时间公式里的反正切角在第二象限，等于 π − arccos ζ，不要直接用计算器给出的负角</div></li>
+    <li><strong>Rise time angle.</strong> The slide writes $\arctan\!\big(\sqrt{1-\zeta^2}/(-\zeta)\big)$; the angle lies in the <em>second</em> quadrant, so it equals $\pi-\arccos\zeta$, not a negative number from the calculator.<div class="zh-line">上升时间公式里的反正切角在第二象限，等于 $\pi-\arccos\zeta$，不要直接用计算器给出的负角</div></li>
     <li><strong>Settling time uses the real part only</strong> ($\zeta\omega_n$); peak time uses the imaginary part only ($\omega_n\sqrt{1-\zeta^2}$). Do not mix them.<div class="zh-line">调节时间只看实部，峰值时间只看虚部，不要混用</div></li>
-    <li><strong>Extra poles go 4 to 6 times farther left</strong>, measured on the real part $\zeta\omega_n$, not on $\omega_n$.<div class="zh-line">其余极点按实部 ζωn 的 4 到 6 倍放置，不是按 ωn</div></li>
+    <li><strong>Extra poles go 4 to 6 times farther left</strong>, measured on the real part $\zeta\omega_n$, not on $\omega_n$.<div class="zh-line">其余极点按实部 $\zeta\omega_n$ 的 4 到 6 倍放置，不是按 $\omega_n$</div></li>
   </ul>
 </div>
 
@@ -231,7 +234,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   <header>&#x1F9EA; Try it: damping ratio and natural frequency, poles and step response</header>
   <div class="body">
     <p>Move $\zeta$ and $\omega_n$. Left: the poles in the $s$-plane, on a ray of constant $\zeta$ and a circle of radius $\omega_n$. Right: the unit step response with the 5% band. The table uses the slide formulas.</p>
-    <p class="zh-line">拖动 ζ 和 ωn。左图：极点位于等阻尼比射线和半径为 ωn 的圆上。右图：单位阶跃响应和 5% 误差带。表格按讲义公式计算。</p>
+    <p class="zh-line">拖动 $\zeta$ 和 $\omega_n$。左图：极点位于等阻尼比射线和半径为 $\omega_n$ 的圆上。右图：单位阶跃响应和 5% 误差带。表格按讲义公式计算。</p>
     <div class="inputs">
       <label>$\zeta$ <input type="range" id="sp-z" min="0.1" max="0.95" step="0.01" value="0.5"></label>
       <span class="readout" id="sp-zv"></span>
@@ -254,22 +257,24 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   <div class="given">A third-order plant must have overshoot about $16\%$ and peak time $t_p=\pi/\sqrt3\approx1.81$ s. Find the desired poles and $\Delta^*(s)$ (take $m=5$).</div>
   <div class="step">
     <h5>$\zeta$ from the overshoot</h5>
-    <p class="think">16% is the anchor value: $\zeta=0.5$. Check: $e^{-\pi\cdot0.5/\sqrt{0.75}}=e^{-1.814}=0.163$.</p>
-    <p class="zh-line">16% 正好是锚点值，对应 ζ=0.5；代入公式验证得 0.163。</p>
+    <p class="think">16% is the anchor value: $\zeta=0.5$. Check with the overshoot formula:</p>
+    <p class="zh-line">16% 正好是锚点值，对应 $\zeta=0.5$；代入公式验证得 0.163。</p>
+    $$\sigma=e^{-\pi\cdot0.5/\sqrt{0.75}}=e^{-1.814}=0.163$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>$\omega_n$ from the peak time</h5>
+    <p class="think">Peak time fixes the imaginary part; divide by $\sqrt{1-\zeta^2}$.</p>
+    <p class="zh-line">峰值时间给出虚部为 $\sqrt3$，再除以 $\sqrt{1-\zeta^2}$ 得 $\omega_n=2$。</p>
     $$\omega_n\sqrt{1-\zeta^2}=\frac{\pi}{t_p}=\sqrt3\quad\Rightarrow\quad\omega_n=\frac{\sqrt3}{\sqrt{0.75}}=2$$
-    <p class="zh-line">峰值时间给出虚部为根号 3，再除以 √(1−ζ²) 得 ωn=2。</p>
   </div>
   <div class="step">
     <h5>Dominant pair and third pole</h5>
     $$s_{1,2}=-1\pm j\sqrt3,\qquad \zeta\omega_n=1,\qquad s_3=-5\cdot1=-5$$
-    <p class="zh-line">主导极点为 −1 ± j√3；实部为 1，第三个极点取 5 倍，即 −5。</p>
+    <p class="zh-line">主导极点为 $-1\pm j\sqrt3$；实部大小 $\zeta\omega_n=1$，第三个极点取 5 倍，即 $s_3=-5$。</p>
   </div>
   <div class="step">
     <h5>Multiply out</h5>
-    $$\Delta^*(s)=(s^2+2s+4)(s+5)=s^3+7s^2+14s+20$$
+    <div class="result">$$\Delta^*(s)=(s^2+2s+4)(s+5)=s^3+7s^2+14s+20$$</div>
     <p>This is the target for $\det(sI-A+BK)$ in Type 2.</p>
     <p class="zh-line">这就是题型 2 中闭环特征多项式要匹配的目标。</p>
   </div>
@@ -279,8 +284,15 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   <div class="q-head">Quick check 3 <span class="tag src">self-made</span></div>
   <p class="q-text">$\zeta=0.5$, $\omega_n=2$. Write $\Delta^*(s)=s^2+a_1^*s+a_0^*$ and give the real part of the poles.</p>
   <div class="row">$a_1^*=$ <input data-ans="2" aria-label="a1 star"> $a_0^*=$ <input data-ans="4" aria-label="a0 star"> real part $=$ <input data-ans="-1" aria-label="real part"></div>
-  <div class="why">$a_1^*=2\zeta\omega_n=2$, $a_0^*=\omega_n^2=4$, real part $-\zeta\omega_n=-1$. The poles are $-1\pm j\sqrt3$.
-<p class="zh-line">一次项系数是 2ζωn，常数项是 ωn 的平方，实部是 −ζωn。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Read the coefficients off $\Delta^*(s)=s^2+2\zeta\omega_ns+\omega_n^2$; the real part of the poles is $-\zeta\omega_n$.</p><p class="zh-line">一次项系数是 $2\zeta\omega_n$，常数项是 $\omega_n^2$，实部是 $-\zeta\omega_n$。</p></div>
+    <ol class="sol-steps">
+      <li>$$a_1^*=2\zeta\omega_n=2\cdot0.5\cdot2=2,\qquad a_0^*=\omega_n^2=4$$</li>
+      <li>$$\mathrm{Re}\,s_{1,2}=-\zeta\omega_n=-1$$</li>
+    </ol>
+    <div class="sol-ans"><p>$a_1^*=2$, $a_0^*=4$, real part $-1$. The poles are $-1\pm j\sqrt3$.</p><p class="zh-line">极点为 $-1\pm j\sqrt3$。</p></div>
+    <div class="sol-check"><p>$(s+1)^2+3=s^2+2s+4$, the same quadratic.</p><p class="zh-line">由极点反乘回去，得到同一个二次式。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c6-q3">
@@ -292,22 +304,42 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
     <li data-ok>$\zeta=0.707$</li>
     <li>$\zeta=0.1$</li>
   </ol>
-  <div class="why">$\zeta=0.707$ gives $e^{-\pi}\approx4.3\%$; exactly 5% needs $\zeta\approx0.69$. Smaller $\zeta$ means more overshoot ($0.5$ gives 16.3%, $0.3$ gives 37%). The poles then sit on the $45^\circ$ lines: equal real and imaginary parts, such as $-2\pm j2$.
-<p class="zh-line">ζ=0.707 时超调约 4.3%；ζ 越小超调越大。此时极点位于 45 度线上，实部与虚部绝对值相等，例如 −2 ± j2。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Overshoot depends on $\zeta$ only, and the anchor $\zeta=0.707$ gives about 4.3%; exactly 5% needs $\zeta\approx0.69$.</p><p class="zh-line">超调只由 $\zeta$ 决定；$\zeta=0.707$ 时超调约 4.3%。</p></div>
+    <ol class="sol-steps">
+      <li><p>At $\zeta=0.707$ the ratio $\zeta/\sqrt{1-\zeta^2}$ is 1:</p>
+        $$\sigma=e^{-\pi}\approx0.043$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3, $\zeta=0.707$. The poles then sit on the $45^\circ$ lines: equal real and imaginary parts, such as $-2\pm j2$.</p><p class="zh-line">此时极点位于 45 度线上，实部与虚部绝对值相等，例如 $-2\pm j2$。</p></div>
+    <div class="sol-not"><p>Smaller $\zeta$ means more overshoot: $0.5$ gives 16.3%, $0.3$ gives 37%, and $0.1$ is worse still.</p><p class="zh-line">$\zeta$ 越小超调越大，其余三项都超过 5%。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c6-f2">
   <div class="q-head">Quick check 5 <span class="tag src">self-made</span></div>
   <p class="q-text">Dominant poles $-2\pm j2$ for a third-order system, third pole at $m=5$. Give the third pole and $\Delta^*(s)=s^3+a_2^*s^2+a_1^*s+a_0^*$.</p>
   <div class="row">$s_3=$ <input data-ans="-10" aria-label="third pole"> $a_2^*=$ <input data-ans="14" aria-label="a2 star"> $a_1^*=$ <input data-ans="48" aria-label="a1 star"> $a_0^*=$ <input data-ans="80" aria-label="a0 star"></div>
-  <div class="why">$\zeta\omega_n=2$, so $s_3=-5\cdot2=-10$. $(s+2)^2+4=s^2+4s+8$, and $(s^2+4s+8)(s+10)=s^3+14s^2+48s+80$.
-<p class="zh-line">实部为 2，第三个极点取 5 倍即 −10；再把二次因式与 (s+10) 相乘。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>The real part of the dominant pair is $\zeta\omega_n=2$; put the third pole 5 times farther left, then multiply the quadratic by $(s+10)$.</p><p class="zh-line">实部为 2，第三个极点取 5 倍即 $-10$；再把二次因式与 $(s+10)$ 相乘。</p></div>
+    <ol class="sol-steps">
+      <li>$$s_3=-5\cdot2=-10$$</li>
+      <li>$$(s+2)^2+4=s^2+4s+8$$</li>
+      <li>$$(s^2+4s+8)(s+10)=s^3+14s^2+48s+80$$</li>
+    </ol>
+    <div class="sol-ans"><p>$s_3=-10$, $a_2^*=14$, $a_1^*=48$, $a_0^*=80$.</p><p class="zh-line">第三个极点 $-10$，期望多项式 $s^3+14s^2+48s+80$。</p></div>
+    <div class="sol-check"><p>The sum of the poles $-2-2-10=-14$ equals $-a_2^*$.</p><p class="zh-line">三个极点之和等于 $-a_2^*$。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
 <h2 id="direct" data-toc="&#x1F3AF; Type 2: direct matching">&#x1F3AF; Type 2: pole placement by direct coefficient matching <span class="tag hot">exam hot</span></h2>
 <p class="lede">The method you will use most by hand: write $A-BK$ with unknown gains, take its characteristic polynomial, and set it equal to $\Delta^*(s)$ coefficient by coefficient (slide 13).</p>
-<p class="zh-line">手算最常用的方法：写出含未知增益的 A−BK，求特征多项式，与期望多项式逐项比较系数。</p>
+<p class="zh-line">手算最常用的方法：写出含未知增益的 $A-BK$，求特征多项式，与期望多项式逐项比较系数。</p>
+<ul class="recall">
+  <li>Solve $\det(sI-A+BK)=\Delta^*(s)$ by matching the coefficients of $s^{n-1},\dots,s^0$.<div class="zh-line">令闭环特征多项式等于期望多项式，逐项比较系数</div></li>
+  <li>With $B=e_j$, $BK$ only changes row $j$ of $A$; a complex pair gives $(s+\alpha)^2+\beta^2$.<div class="zh-line">$B$ 是单位向量时 $BK$ 只改一行；共轭复根写成 $(s+\alpha)^2+\beta^2$</div></li>
+  <li>Check: $\mathrm{tr}(A-BK)=-a_{n-1}^*$, the sum of the desired poles.<div class="zh-line">验算：$A-BK$ 的迹等于期望极点之和</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Slides 4, 10 and 13. $K=[\,k_1\;k_2\;\cdots\;k_n\,]$, single input</div>
@@ -317,17 +349,17 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 
 <ol class="recipe">
   <li><strong>Check controllability</strong> ($\det[\,B\;AB\;\cdots\,]\neq0$). If it fails, go to <a href="#stab">Type 4</a>. Write this line in the exam: it earns marks.<div class="zh-line">先检查能控性（能控性矩阵行列式不为零），不能控则转题型 4。考试时要写出这一步，有分</div></li>
-  <li><strong>Desired polynomial</strong> $\Delta^*(s)$ from the given poles (or from Type 1). Complex pairs: $(s+\alpha)^2+\beta^2$.<div class="zh-line">由给定极点写出期望多项式；共轭复根直接写成 (s+α)²+β²</div></li>
-  <li><strong>Form $A-BK$.</strong> $BK$ is the column $B$ times the row $K$: with $B=e_j$ it only changes row $j$ of $A$.<div class="zh-line">写出 A−BK：BK 是列向量乘行向量；若 B 是单位向量，只改变 A 的对应一行</div></li>
-  <li><strong>Characteristic polynomial</strong> $\det(sI-A+BK)$. Expand along the row that holds the $k$'s, so each $k_i$ appears once.<div class="zh-line">求特征多项式：沿含 k 的那一行展开，每个 k 只出现一次</div></li>
+  <li><strong>Desired polynomial</strong> $\Delta^*(s)$ from the given poles (or from Type 1). Complex pairs: $(s+\alpha)^2+\beta^2$.<div class="zh-line">由给定极点写出期望多项式；共轭复根直接写成 $(s+\alpha)^2+\beta^2$</div></li>
+  <li><strong>Form $A-BK$.</strong> $BK$ is the column $B$ times the row $K$: with $B=e_j$ it only changes row $j$ of $A$.<div class="zh-line">写出 $A-BK$：$BK$ 是列向量乘行向量；若 $B$ 是单位向量，只改变 $A$ 的对应一行</div></li>
+  <li><strong>Characteristic polynomial</strong> $\det(sI-A+BK)$. Expand along the row that holds the $k$'s, so each $k_i$ appears once.<div class="zh-line">求特征多项式：沿含 $k_i$ 的那一行展开，每个 $k_i$ 只出现一次</div></li>
   <li><strong>Match coefficients</strong> of $s^{n-1},\dots,s^0$ and solve, usually top-down: the $s^{n-1}$ equation contains one unknown.<div class="zh-line">逐项比较系数并求解，通常从最高次往下解，第一个方程只含一个未知数</div></li>
-  <li><strong>Check</strong>: $\mathrm{tr}(A-BK)$ must equal $-a_{n-1}^*$ (sum of the desired poles).<div class="zh-line">验算：A−BK 的迹应等于期望极点之和</div></li>
+  <li><strong>Check</strong>: $\mathrm{tr}(A-BK)$ must equal $-a_{n-1}^*$ (sum of the desired poles).<div class="zh-line">验算：$A-BK$ 的迹应等于期望极点之和</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>Sign of $K$.</strong> With $u=-Kx$ the gain enters as $+BK$ inside $sI-A+BK$. A sign slip flips every $k_i$.<div class="zh-line">K 的符号：u = −Kx，所以特征矩阵里是 +BK，一处写错所有增益都反号</div></li>
+    <li><strong>Sign of $K$.</strong> With $u=-Kx$ the gain enters as $+BK$ inside $sI-A+BK$. A sign slip flips every $k_i$.<div class="zh-line">$K$ 的符号：$u=-Kx$，所以特征矩阵里是 $+BK$，一处写错所有增益都反号</div></li>
     <li><strong>Desired polynomial from complex poles.</strong> $(s+1-j)(s+1+j)=s^2+2s+2$, not $s^2+2s+1$.<div class="zh-line">共轭复根相乘时别漏掉虚部的平方</div></li>
     <li><strong>Negative gains are fine.</strong> Example 7.1 gives $K=[-14\;\;186\;\;-1220]$. Do not "fix" signs that look odd.<div class="zh-line">增益为负很正常，不要因为看起来奇怪就去改符号</div></li>
   </ul>
@@ -335,7 +367,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 7.1, direct route <span class="tag">slides 11 to 13</span></header>
-  <div class="given">$$\dot x=\cA{\bm{0 & 0 & 0\\ 1 & -6 & 0\\ 0 & 1 & -12}}x+\cB{\bm{1\\0\\0}}u$$ Find $u=-Kx+v$ that places the closed-loop poles at $-2,\ -1\pm j$.</div>
+  <div class="given">$$\dot x=\cA{\bm{0 & 0 & 0\\ 1 & -6 & 0\\ 0 & 1 & -12}}x+\cB{\bm{1\\0\\0}}u$$<p>Find $u=-Kx+v$ that places the closed-loop poles at $-2,\ -1\pm j$.</p></div>
   <div class="step">
     <h5>Controllability</h5>
     $$\mathcal{C}=[\,b\;\;Ab\;\;A^2b\,]=\bm{1 & 0 & 0\\ 0 & 1 & -6\\ 0 & 0 & 1},\qquad\det\mathcal{C}=1\neq0$$
@@ -344,82 +376,124 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   </div>
   <div class="step">
     <h5>Desired polynomial</h5>
-    $$\Delta^*(s)=(s+2)\big((s+1)^2+1\big)=(s+2)(s^2+2s+2)=s^3+4s^2+6s+4$$
+    $$\begin{aligned}\Delta^*(s)&=(s+2)\big((s+1)^2+1\big)=(s+2)(s^2+2s+2)\\ &=s^3+4s^2+6s+4\end{aligned}$$
+    <p class="zh-line">共轭复根 $-1\pm j$ 给出 $s^2+2s+2$，再乘 $(s+2)$。</p>
   </div>
   <div class="step">
     <h5>$A-BK$: only row 1 changes</h5>
     <p class="think">$B=e_1$, so $BK$ puts $K$ into row 1.</p>
-    <p class="zh-line">B 是第一个单位向量，BK 只把 K 放进第一行。</p>
-    $$A-BK=\bm{-k_1 & -k_2 & -k_3\\ 1 & -6 & 0\\ 0 & 1 & -12},\qquad sI-A+BK=\bm{s+k_1 & k_2 & k_3\\ -1 & s+6 & 0\\ 0 & -1 & s+12}$$
+    <p class="zh-line">$B$ 是第一个单位向量，$BK$ 只把 $K$ 放进第一行。</p>
+    $$\begin{aligned}A-BK&=\bm{-k_1 & -k_2 & -k_3\\ 1 & -6 & 0\\ 0 & 1 & -12}\\[4pt] sI-A+BK&=\bm{s+k_1 & k_2 & k_3\\ -1 & s+6 & 0\\ 0 & -1 & s+12}\end{aligned}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Expand along row 1</h5>
-    $$\det=(s+k_1)(s+6)(s+12)+k_2(s+12)+k_3=s^3+(18+k_1)s^2+(72+18k_1+k_2)s+(72k_1+12k_2+k_3)$$
-    <p class="think">The cofactor of $k_2$ is $-\det\bm{-1 & 0\\ 0 & s+12}=s+12$ and that of $k_3$ is $\det\bm{-1 & s+6\\ 0 & -1}=1$.</p>
-    <p class="zh-line">k2 的代数余子式是 s+12，k3 的代数余子式是 1。</p>
+    <p class="think">Each $k_i$ sits in row 1, so expanding along that row makes each gain appear once. The cofactors of $k_2$ and $k_3$:</p>
+    <p class="zh-line">$k_2$ 的代数余子式是 $s+12$，$k_3$ 的代数余子式是 1。</p>
+    $$-\det\bm{-1 & 0\\ 0 & s+12}=s+12,\qquad \det\bm{-1 & s+6\\ 0 & -1}=1$$
+    $$\begin{aligned}\det(sI-A+BK)&=(s+k_1)(s+6)(s+12)+k_2(s+12)+k_3\\ &=s^3+(18+k_1)s^2+(72+18k_1+k_2)s+(72k_1+12k_2+k_3)\end{aligned}$$
   </div>
   <div class="step">
     <h5>Match and solve top-down</h5>
-    $$18+k_1=4\Rightarrow k_1=-14,\qquad 72-252+k_2=6\Rightarrow k_2=186,\qquad -1008+2232+k_3=4\Rightarrow k_3=-1220$$
-    <p><strong>$K=[\,-14\;\;186\;\;-1220\,]$.</strong> Check: $\mathrm{tr}(A-BK)=14-6-12=-4=-a_2^*$. &#10003;</p>
-    <p class="zh-line">从上往下依次解出三个增益；验算迹为 −4，与期望极点之和一致。</p>
+    $$\begin{aligned}18+k_1&=4 &&\Rightarrow\ k_1=-14\\ 72-252+k_2&=6 &&\Rightarrow\ k_2=186\\ -1008+2232+k_3&=4 &&\Rightarrow\ k_3=-1220\end{aligned}$$
+    <div class="result">$$K=[\,-14\;\;186\;\;-1220\,]$$</div>
+    <p>Check: $\mathrm{tr}(A-BK)=14-6-12=-4=-a_2^*$. &#10003;</p>
+    <p class="zh-line">从上往下依次解出三个增益；验算迹为 $-4$，与期望极点之和一致。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; A non-companion $2\times2$ plant <span class="tag src">self-made</span></header>
-  <div class="given">$\cA{A=\bm{1 & 1\\ 0 & 2}},\ \cB{B=\bm{0\\1}}$ (open-loop poles $1$ and $2$, both unstable). Place the closed-loop poles at $-2\pm j2$.</div>
+  <div class="given"><p>Place the closed-loop poles at $-2\pm j2$ for</p>
+    $$\cA{A=\bm{1 & 1\\ 0 & 2}},\qquad \cB{B=\bm{0\\1}}$$
+    <p>(open-loop poles $1$ and $2$, both unstable).</p></div>
   <div class="step">
     <h5>Controllability and target</h5>
-    $$\mathcal{C}=\bm{0 & 1\\ 1 & 2},\ \det=-1\neq0;\qquad \Delta^*(s)=(s+2)^2+4=s^2+4s+8$$
-    <p class="zh-line">能控性矩阵行列式为 −1，能控；期望多项式为 s²+4s+8。</p>
+    $$\mathcal{C}=\bm{0 & 1\\ 1 & 2},\qquad \det\mathcal{C}=-1\neq0$$
+    $$\Delta^*(s)=(s+2)^2+4=s^2+4s+8$$
+    <p class="zh-line">能控性矩阵行列式为 $-1$，能控；期望多项式为 $s^2+4s+8$。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Closed-loop polynomial</h5>
-    $$A-BK=\bm{1 & 1\\ -k_1 & 2-k_2},\qquad \det\bm{s-1 & -1\\ k_1 & s-2+k_2}=s^2+(k_2-3)s+(2-k_2+k_1)$$
-    <p class="zh-line">B 是第二个单位向量，K 只出现在第二行；展开二阶行列式。</p>
+    <p class="think">$B=e_2$, so $K$ only enters row 2; expand the $2\times2$ determinant.</p>
+    <p class="zh-line">$B$ 是第二个单位向量，$K$ 只出现在第二行；展开二阶行列式。</p>
+    $$A-BK=\bm{1 & 1\\ -k_1 & 2-k_2}$$
+    $$\det\bm{s-1 & -1\\ k_1 & s-2+k_2}=s^2+(k_2-3)s+(2-k_2+k_1)$$
   </div>
   <div class="step">
     <h5>Match</h5>
-    $$k_2-3=4\Rightarrow k_2=7,\qquad 2-7+k_1=8\Rightarrow k_1=13$$
-    <p><strong>$K=[\,13\;\;7\,]$.</strong> Check: $\mathrm{tr}(A-BK)=1+(2-7)=-4$. &#10003; The same answer comes out of the canonical route and Ackermann's formula below.</p>
-    <p class="zh-line">K = [13 7]，迹为 −4 验算通过。下面用标准型法和 Ackermann 公式会得到同样的结果。</p>
+    $$k_2-3=4\ \Rightarrow\ k_2=7,\qquad 2-7+k_1=8\ \Rightarrow\ k_1=13$$
+    <div class="result">$$K=[\,13\;\;7\,]$$</div>
+    <p>Check: $\mathrm{tr}(A-BK)=1+(2-7)=-4$. &#10003; The same answer comes out of the canonical route and Ackermann's formula below.</p>
+    <p class="zh-line">$K=[13\;\;7]$，迹为 $-4$ 验算通过。下面用标准型法和 Ackermann 公式会得到同样的结果。</p>
   </div>
 </div>
 
 <div class="fill" data-qid="c6-f3">
   <div class="q-head">Quick check 6 <span class="tag">Reading Example 3.13, hard disk servo</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ 0 & 0},\ B=\bm{0\\1}$. Place the poles at $-1\pm j$.</p>
+  <div class="q-text"><p>Place the poles at $-1\pm j$ for</p>
+    $$A=\bm{0 & 1\\ 0 & 0},\qquad B=\bm{0\\1}.$$</div>
   <div class="row">$K=$ <span class="mat" style="--cols:2"><input data-ans="2" aria-label="k1"><input data-ans="2" aria-label="k2"></span></div>
-  <div class="why">$A-BK=\bm{0 & 1\\ -k_1 & -k_2}$, so $\det(sI-A+BK)=s^2+k_2s+k_1$. Target $s^2+2s+2$: $k_1=2$, $k_2=2$. A double integrator is a companion form with $a_0=a_1=0$, so the gains simply equal the desired coefficients.
-<p class="zh-line">双积分器本身就是能控标准型且原系数全为零，所以增益直接等于期望多项式的系数。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>A double integrator is a companion form with $a_0=a_1=0$, so the gains simply equal the desired coefficients.</p><p class="zh-line">双积分器本身就是能控标准型且原系数全为零，所以增益直接等于期望多项式的系数。</p></div>
+    <ol class="sol-steps">
+      <li>$$A-BK=\bm{0 & 1\\ -k_1 & -k_2}$$</li>
+      <li>$$\det(sI-A+BK)=s^2+k_2s+k_1$$</li>
+      <li>$$\Delta^*(s)=(s+1)^2+1=s^2+2s+2$$</li>
+    </ol>
+    <div class="sol-ans"><p>$k_1=2$, $k_2=2$:</p>$$K=[\,2\;\;2\,]$$<p class="zh-line">比较系数得 $K=[2\;\;2]$。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c6-q4">
   <div class="q-head">Quick check 7 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ -2 & -3},\ B=\bm{0\\1}$ (so $\Delta(s)=s^2+3s+2$). Desired poles $-2,\,-3$. Then $K=$</p>
+  <div class="q-text"><p>Desired poles $-2,\,-3$ for</p>
+    $$A=\bm{0 & 1\\ -2 & -3},\qquad B=\bm{0\\1}$$
+    <p>(so $\Delta(s)=s^2+3s+2$). Then $K=$</p></div>
   <ol class="opts">
     <li data-ok>$[\,4\;\;2\,]$</li>
     <li>$[\,2\;\;4\,]$</li>
     <li>$[\,6\;\;5\,]$</li>
     <li>$[\,-4\;\;-2\,]$</li>
   </ol>
-  <div class="why">$\Delta^*(s)=(s+2)(s+3)=s^2+5s+6$. In companion form $k_1=a_0^*-a_0=6-2=4$ and $k_2=a_1^*-a_1=5-3=2$. Order: $k_1$ goes with the constant term. $[6\;5]$ forgets to subtract the open-loop coefficients.
-<p class="zh-line">能控标准型下，k1 对应常数项之差，k2 对应一次项之差；[6 5] 是忘了减去原系统系数。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$(A,B)$ is already in companion form: subtract the open-loop coefficients from the desired ones; $k_1$ goes with the constant term.</p><p class="zh-line">能控标准型下，$k_1$ 对应常数项之差，$k_2$ 对应一次项之差。</p></div>
+    <ol class="sol-steps">
+      <li>$$\Delta^*(s)=(s+2)(s+3)=s^2+5s+6$$</li>
+      <li>$$k_1=a_0^*-a_0=6-2=4,\qquad k_2=a_1^*-a_1=5-3=2$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 1, $K=[\,4\;\;2\,]$.</p><p class="zh-line">答案为 $K=[4\;\;2]$。</p></div>
+    <div class="sol-not"><p>$[6\;\;5]$ forgets to subtract the open-loop coefficients; $[2\;\;4]$ swaps the order.</p><p class="zh-line">$[6\;\;5]$ 是忘了减去原系统系数；$[2\;\;4]$ 是顺序弄反了。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c6-f4">
   <div class="q-head">Quick check 8 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ 2 & -1},\ B=\bm{0\\1}$ (open-loop poles $1$ and $-2$). Use the specification of Quick check 3, poles $-1\pm j\sqrt3$.</p>
+  <div class="q-text"><p>Use the specification of Quick check 3, poles $-1\pm j\sqrt3$, for</p>
+    $$A=\bm{0 & 1\\ 2 & -1},\qquad B=\bm{0\\1}$$
+    <p>(open-loop poles $1$ and $-2$).</p></div>
   <div class="row">$K=$ <span class="mat" style="--cols:2"><input data-ans="6" aria-label="k1"><input data-ans="1" aria-label="k2"></span></div>
-  <div class="why">$\Delta(s)=s^2+s-2$, so $a_0=-2$, $a_1=1$. $\Delta^*(s)=s^2+2s+4$. $k_1=4-(-2)=6$, $k_2=2-1=1$. Check by matching: $A-BK=\bm{0 & 1\\ 2-k_1 & -1-k_2}$ gives $s^2+(1+k_2)s+(k_1-2)$. &#10003;
-<p class="zh-line">原多项式常数项为 −2，减负得正：k1 = 4 − (−2) = 6。用直接法验算结果一致。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Companion form again: subtract coefficients. The open-loop constant term is negative, so subtracting it adds.</p><p class="zh-line">原多项式常数项为 $-2$，减负得正。</p></div>
+    <ol class="sol-steps">
+      <li>$$\Delta(s)=s^2+s-2\ \ (a_0=-2,\ a_1=1),\qquad \Delta^*(s)=s^2+2s+4$$</li>
+      <li>$$k_1=4-(-2)=6,\qquad k_2=2-1=1$$</li>
+    </ol>
+    <div class="sol-ans">$$K=[\,6\;\;1\,]$$<p class="zh-line">$K=[6\;\;1]$。</p></div>
+    <div class="sol-check"><p>By matching:</p>
+      $$A-BK=\bm{0 & 1\\ 2-k_1 & -1-k_2}\ \Rightarrow\ s^2+(1+k_2)s+(k_1-2)=s^2+2s+4\ \checkmark$$
+      <p class="zh-line">用直接法验算结果一致。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
 <h2 id="canon" data-toc="&#x1F504; Type 3: canonical, Ackermann">&#x1F504; Type 3: canonical-form route and Ackermann's formula</h2>
 <p class="lede">Direct matching gets messy for $n=3$ with a full $A$. The slides' systematic route moves to controllable canonical coordinates<span class="zh">能控标准型坐标</span>, where the gain can be read off, and moves back with $P$. Reading 3.4 packs the same idea into Ackermann's formula<span class="zh">Ackermann 公式</span>.</p>
-<p class="zh-line">A 是满矩阵时直接法很繁琐。讲义的系统方法是：先变换到能控标准型坐标，在那里直接读出增益，再用 P 变换回来。阅读材料把同一思路写成了 Ackermann 公式。</p>
+<p class="zh-line">$A$ 是满矩阵时直接法很繁琐。讲义的系统方法是：先变换到能控标准型坐标，在那里直接读出增益，再用 $P$ 变换回来。阅读材料把同一思路写成了 Ackermann 公式。</p>
+<ul class="recall">
+  <li>Canonical gain by subtraction, $\bar k_i=a_{i-1}^*-a_{i-1}$, then $K=\bar KP^{-1}$.<div class="zh-line">标准型增益逐项相减，再乘 $P^{-1}$ 变换回来</div></li>
+  <li>$P=[\,A^{n-1}b\;\cdots\;Ab\;\;b\,]$ (reversed $\mathcal{C}$) times the lower triangular Toeplitz matrix of $1,a_{n-1},\dots,a_1$.<div class="zh-line">$P$ 是倒序的能控性矩阵右乘下三角矩阵</div></li>
+  <li>Ackermann: $K=[\,0\;\cdots\;0\;\;1\,]\,\mathcal{C}^{-1}\Delta^*(A)$.<div class="zh-line">Ackermann 公式：$\mathcal{C}^{-1}$ 的最后一行乘 $\Delta^*(A)$</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Slides 7 to 10. Controllable canonical form: last row $[-a_0\;\cdots\;-a_{n-1}]$, $\bar b=e_n$</div>
@@ -430,36 +504,37 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <ol class="recipe">
-  <li><strong>Check controllability</strong>; you need $\mathcal{C}$ anyway.<div class="zh-line">检查能控性，反正后面也要用到能控性矩阵</div></li>
-  <li><strong>Open-loop polynomial</strong> $\Delta(s)=\det(sI-A)=s^n+a_{n-1}s^{n-1}+\dots+a_0$, and the desired $\Delta^*(s)$.<div class="zh-line">求原系统特征多项式和期望特征多项式</div></li>
+  <li><strong>Check controllability</strong>; you need $\mathcal{C}$ anyway.<div class="zh-line">检查能控性，反正后面也要用到能控性矩阵 $\mathcal{C}$</div></li>
+  <li><strong>Open-loop polynomial</strong> $\Delta(s)=\det(sI-A)=s^n+a_{n-1}s^{n-1}+\dots+a_0$, and the desired $\Delta^*(s)$.<div class="zh-line">求原系统特征多项式 $\Delta(s)$ 和期望特征多项式 $\Delta^*(s)$</div></li>
   <li><strong>$\bar K$ by subtraction</strong>: $\bar k_i=a_{i-1}^*-a_{i-1}$, constant terms first.<div class="zh-line">标准型增益直接相减得到，从常数项开始排</div></li>
-  <li><strong>Build $P$</strong>: the columns of $\mathcal{C}$ in <em>reverse</em> order, times the lower triangular Toeplitz matrix of $1,a_{n-1},\dots,a_1$.<div class="zh-line">构造 P：能控性矩阵的列倒序排列，再右乘由 1, a_{n−1}, …, a_1 组成的下三角矩阵</div></li>
-  <li><strong>$K=\bar KP^{-1}$.</strong> Or skip 3 and 4 and use Ackermann: only the <em>last row</em> of $\mathcal{C}^{-1}$ is needed.<div class="zh-line">最后 K = K̄P⁻¹；或者跳过第 3、4 步直接用 Ackermann 公式，只需要能控性矩阵逆的最后一行</div></li>
+  <li><strong>Build $P$</strong>: the columns of $\mathcal{C}$ in <em>reverse</em> order, times the lower triangular Toeplitz matrix of $1,a_{n-1},\dots,a_1$.<div class="zh-line">构造 $P$：能控性矩阵的列倒序排列，再右乘由 $1,a_{n-1},\dots,a_1$ 组成的下三角矩阵</div></li>
+  <li><strong>$K=\bar KP^{-1}$.</strong> Or skip 3 and 4 and use Ackermann: only the <em>last row</em> of $\mathcal{C}^{-1}$ is needed.<div class="zh-line">最后 $K=\bar KP^{-1}$；或者跳过第 3、4 步直接用 Ackermann 公式，只需要 $\mathcal{C}^{-1}$ 的最后一行</div></li>
 </ol>
 
 <div class="call key">
   <h4>&#x1F511; Why the canonical form makes it trivial</h4>
   <p>In canonical coordinates $\bar b=e_n$, so $\bar b\bar K$ only touches the last row, which holds the polynomial coefficients: $\bar A-\bar b\bar K$ has last row $[-(a_0+\bar k_1)\;\cdots\;-(a_{n-1}+\bar k_n)]$. Each gain shifts one coefficient by itself. The coordinate change does not change eigenvalues, so the same poles appear for $K=\bar KP^{-1}$ in the original state.</p>
-  <p class="zh-line">在标准型坐标下 b̄ 是最后一个单位向量，反馈只改变最后一行，而最后一行恰好就是特征多项式的系数，每个增益只改一个系数。坐标变换不改变特征值，所以变换回原坐标后极点不变。</p>
+  <p class="zh-line">在标准型坐标下 $\bar b$ 是最后一个单位向量，反馈只改变最后一行，而最后一行恰好就是特征多项式的系数，每个增益只改一个系数。坐标变换不改变特征值，所以变换回原坐标后极点不变。</p>
 </div>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>Column order in $P$.</strong> It starts with $A^{n-1}b$ and ends with $b$, the reverse of $\mathcal{C}$.<div class="zh-line">P 的列顺序与能控性矩阵相反：从 A^{n−1}b 开始，以 b 结束</div></li>
-    <li><strong>$K=\bar KP^{-1}$, not $\bar KP$.</strong> From $u=-\bar K\bar x$ and $\bar x=P^{-1}x$.<div class="zh-line">因为 x̄ = P⁻¹x，所以 K = K̄P⁻¹，不是 K̄P</div></li>
-    <li><strong>Order of $\bar K$.</strong> $\bar k_1$ pairs with the constant term $a_0$; the last entry pairs with $a_{n-1}$.<div class="zh-line">K̄ 的第一个元素对应常数项，最后一个元素对应最高次以下的那一项</div></li>
-    <li><strong>Ackermann uses $\Delta^*$, the desired polynomial</strong>, evaluated at the <em>open-loop</em> $A$.<div class="zh-line">Ackermann 公式里是把开环矩阵 A 代入期望多项式</div></li>
+    <li><strong>Column order in $P$.</strong> It starts with $A^{n-1}b$ and ends with $b$, the reverse of $\mathcal{C}$.<div class="zh-line">$P$ 的列顺序与能控性矩阵相反：从 $A^{n-1}b$ 开始，以 $b$ 结束</div></li>
+    <li><strong>$K=\bar KP^{-1}$, not $\bar KP$.</strong> From $u=-\bar K\bar x$ and $\bar x=P^{-1}x$.<div class="zh-line">因为 $\bar x=P^{-1}x$，所以 $K=\bar KP^{-1}$，不是 $\bar KP$</div></li>
+    <li><strong>Order of $\bar K$.</strong> $\bar k_1$ pairs with the constant term $a_0$; the last entry pairs with $a_{n-1}$.<div class="zh-line">$\bar K$ 的第一个元素对应常数项 $a_0$，最后一个元素对应 $a_{n-1}$</div></li>
+    <li><strong>Ackermann uses $\Delta^*$, the desired polynomial</strong>, evaluated at the <em>open-loop</em> $A$.<div class="zh-line">Ackermann 公式里是把开环矩阵 $A$ 代入期望多项式 $\Delta^*$</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 7.1, canonical route <span class="tag">slides 11 and 12</span></header>
-  <div class="given">Same system as in Type 2: $\cA{A=\bm{0 & 0 & 0\\ 1 & -6 & 0\\ 0 & 1 & -12}},\ \cB{b=\bm{1\\0\\0}}$, desired poles $-2,\,-1\pm j$.</div>
+  <div class="given"><p>Same system as in Type 2, desired poles $-2,\,-1\pm j$:</p>
+    $$\cA{A=\bm{0 & 0 & 0\\ 1 & -6 & 0\\ 0 & 1 & -12}},\qquad \cB{b=\bm{1\\0\\0}}$$</div>
   <div class="step">
     <h5>Both polynomials</h5>
     <p class="think">$A$ is lower triangular, so $\Delta(s)=s(s+6)(s+12)$.</p>
-    <p class="zh-line">A 是下三角阵，特征多项式直接由对角元相乘。</p>
+    <p class="zh-line">$A$ 是下三角阵，特征多项式直接由对角元相乘。</p>
     $$\Delta(s)=s^3+18s^2+72s+0,\qquad \Delta^*(s)=s^3+4s^2+6s+4$$
   </div>
   <div class="step">
@@ -467,15 +542,17 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
     $$\bar K=[\,4-0\;\;\;6-72\;\;\;4-18\,]=[\,4\;\;-66\;\;-14\,]$$
     <p class="zh-line">逐项相减：常数项、一次项、二次项。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Build $P$</h5>
     <p class="think">$Ab=[0\;1\;0]^T$, $A^2b=[0\;{-6}\;1]^T$. Reverse order, then the Toeplitz matrix of $1,a_2=18,a_1=72$.</p>
-    <p class="zh-line">先算 Ab 和 A²b，按倒序排列，再右乘由 1、18、72 组成的下三角矩阵。</p>
-    $$P=\bm{0 & 0 & 1\\ -6 & 1 & 0\\ 1 & 0 & 0}\bm{1 & 0 & 0\\ 18 & 1 & 0\\ 72 & 18 & 1}=\bm{72 & 18 & 1\\ 12 & 1 & 0\\ 1 & 0 & 0}$$
+    <p class="zh-line">先算 $Ab$ 和 $A^2b$，按倒序排列，再右乘由 1、18、72 组成的下三角矩阵。</p>
+    $$\begin{aligned}P&=\bm{0 & 0 & 1\\ -6 & 1 & 0\\ 1 & 0 & 0}\bm{1 & 0 & 0\\ 18 & 1 & 0\\ 72 & 18 & 1}\\[4pt] &=\bm{72 & 18 & 1\\ 12 & 1 & 0\\ 1 & 0 & 0}\end{aligned}$$
   </div>
   <div class="step">
     <h5>Invert and multiply</h5>
-    $$P^{-1}=\bm{0 & 0 & 1\\ 0 & 1 & -12\\ 1 & -18 & 144},\qquad K=\bar KP^{-1}=[\,4\;\;-66\;\;-14\,]P^{-1}=[\,-14\;\;186\;\;-1220\,]$$
+    $$P^{-1}=\bm{0 & 0 & 1\\ 0 & 1 & -12\\ 1 & -18 & 144}$$
+    $$K=\bar KP^{-1}=[\,4\;\;-66\;\;-14\,]\,P^{-1}$$
+    <div class="result">$$K=[\,-14\;\;186\;\;-1220\,]$$</div>
     <p>Same $K$ as the direct route. For this $A$ the direct route was shorter; the canonical route pays off when $\det(sI-A+BK)$ is hard to expand.</p>
     <p class="zh-line">结果与直接法相同。这道题直接法更快；当闭环行列式难以展开时，标准型法才更有优势。</p>
   </div>
@@ -483,21 +560,24 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Ackermann's formula on the Type 2 plant <span class="tag src">self-made</span></header>
-  <div class="given">$\cA{A=\bm{1 & 1\\ 0 & 2}},\ \cB{b=\bm{0\\1}}$, $\Delta^*(s)=s^2+4s+8$. Confirm $K=[13\;\;7]$.</div>
-  <div class="step">
+  <div class="given"><p>Confirm $K=[13\;\;7]$ for $\Delta^*(s)=s^2+4s+8$ and</p>
+    $$\cA{A=\bm{1 & 1\\ 0 & 2}},\qquad \cB{b=\bm{0\\1}}$$</div>
+  <div class="step pivot">
     <h5>Last row of $\mathcal{C}^{-1}$</h5>
-    $$\mathcal{C}=\bm{0 & 1\\ 1 & 2},\qquad \mathcal{C}^{-1}=\frac{1}{-1}\bm{2 & -1\\ -1 & 0}=\bm{-2 & 1\\ 1 & 0}\qquad\Rightarrow\qquad[\,0\;\;1\,]\,\mathcal{C}^{-1}=[\,1\;\;0\,]$$
+    <p class="think">Ackermann only needs the last row of $\mathcal{C}^{-1}$.</p>
     <p class="zh-line">只需要能控性矩阵逆的最后一行。</p>
+    $$\begin{aligned}\mathcal{C}&=\bm{0 & 1\\ 1 & 2},\qquad \mathcal{C}^{-1}=\frac{1}{-1}\bm{2 & -1\\ -1 & 0}=\bm{-2 & 1\\ 1 & 0}\\[4pt] [\,0\;\;1\,]\,\mathcal{C}^{-1}&=[\,1\;\;0\,]\end{aligned}$$
   </div>
   <div class="step">
     <h5>$\Delta^*(A)$</h5>
     $$A^2=\bm{1 & 3\\ 0 & 4},\qquad \Delta^*(A)=A^2+4A+8I=\bm{13 & 7\\ 0 & 20}$$
-    <p class="zh-line">把 A 代入期望多项式，常数项要乘单位阵。</p>
+    <p class="zh-line">把 $A$ 代入期望多项式，常数项要乘单位阵 $I$。</p>
   </div>
   <div class="step">
     <h5>Multiply</h5>
-    $$K=[\,1\;\;0\,]\bm{13 & 7\\ 0 & 20}=[\,13\;\;7\,]\ \checkmark$$
-    <p class="think">Canonical route for comparison: $\Delta(s)=s^2-3s+2$, $\bar K=[8-2\;\;4+3]=[6\;\;7]$, $P=\bm{1 & 0\\ 2 & 1}\bm{1 & 0\\ -3 & 1}=\bm{1 & 0\\ -1 & 1}$, $P^{-1}=\bm{1 & 0\\ 1 & 1}$, $\bar KP^{-1}=[13\;\;7]$.</p>
+    <div class="result">$$K=[\,1\;\;0\,]\bm{13 & 7\\ 0 & 20}=[\,13\;\;7\,]\ \checkmark$$</div>
+    <p class="think">Canonical route for comparison: $\Delta(s)=s^2-3s+2$, $\bar K=[8-2\;\;4+3]=[6\;\;7]$, and</p>
+    $$\begin{aligned}P&=\bm{1 & 0\\ 2 & 1}\bm{1 & 0\\ -3 & 1}=\bm{1 & 0\\ -1 & 1},\qquad P^{-1}=\bm{1 & 0\\ 1 & 1}\\[4pt] \bar KP^{-1}&=[\,13\;\;7\,]\end{aligned}$$
     <p class="zh-line">用标准型法对照：结果完全一致。三种方法殊途同归。</p>
   </div>
 </div>
@@ -506,7 +586,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   <header>&#x1F9EA; Try it: pole placement calculator (SISO, $n=2$ or $3$)</header>
   <div class="body">
     <p>Pick the design, type the plant and the desired poles (for example <code>-2, -1+1j, -1-1j</code>, <code>-1&#177;1j</code>, or the slide style <code>-1&#177;j1</code>). The page computes $\Delta$, $\Delta^*$, $\bar K$, $P$ and the gain, then checks the closed-loop polynomial. The observer mode applies the same algorithm to $(A^T,C^T)$ and transposes, exactly as slides 18 and 19 say.</p>
-    <p class="zh-line">选择设计类型，输入系统和期望极点（复数写成 -1+1j、-1±1j，或讲义写法 -1±j1）。页面依次算出原特征多项式、期望多项式、标准型增益、变换矩阵 P 和最终增益，并验算闭环多项式。观测器模式对 (Aᵀ, Cᵀ) 用同一算法再转置，与讲义第 18、19 页一致。</p>
+    <p class="zh-line">选择设计类型，输入系统和期望极点（复数写成 <code>-1+1j</code>、<code>-1&#177;1j</code>，或讲义写法 <code>-1&#177;j1</code>）。页面依次算出 $\Delta$、$\Delta^*$、$\bar K$、变换矩阵 $P$ 和最终增益，并验算闭环多项式。观测器模式对 $(A^T,C^T)$ 用同一算法再转置，与讲义第 18、19 页一致。</p>
     <div class="inputs">
       <strong>Design</strong>
       <button class="btn on" type="button" data-mode="K">state feedback $K$</button>
@@ -543,21 +623,41 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 
 <div class="fill" data-qid="c6-f5">
   <div class="q-head">Quick check 9 <span class="tag src">self-made</span></div>
-  <p class="q-text">For $A=\bm{1 & 1\\ 0 & 2},\ b=\bm{0\\1}$ ($\Delta(s)=s^2-3s+2$), fill in $P=[\,Ab\;\;b\,]\bm{1 & 0\\ a_1 & 1}$.</p>
+  <div class="q-text"><p>For the plant</p>
+    $$A=\bm{1 & 1\\ 0 & 2},\qquad b=\bm{0\\1}\qquad(\Delta(s)=s^2-3s+2),$$
+    <p>fill in</p>
+    $$P=[\,Ab\;\;b\,]\bm{1 & 0\\ a_1 & 1}.$$</div>
   <div class="row">$P=$ <span class="mat" style="--cols:2"><input data-ans="1" aria-label="P11"><input data-ans="0" aria-label="P12"><input data-ans="-1" aria-label="P21"><input data-ans="1" aria-label="P22"></span></div>
-  <div class="why">$Ab=[1\;\;2]^T$, so $[Ab\;\;b]=\bm{1 & 0\\ 2 & 1}$, and $a_1=-3$: $\bm{1 & 0\\ 2 & 1}\bm{1 & 0\\ -3 & 1}=\bm{1 & 0\\ -1 & 1}$. Check: $P^{-1}AP=\bm{0 & 1\\ -2 & 3}$, the companion form of $s^2-3s+2$.
-<p class="zh-line">a1 是原多项式一次项系数 −3。验算 P⁻¹AP 确实是对应的友矩阵。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Reverse the columns of $\mathcal{C}$ to $[\,Ab\;\;b\,]$, then multiply by the Toeplitz matrix with $a_1=-3$, the $s$ coefficient of $\Delta(s)$.</p><p class="zh-line">$a_1$ 是原多项式一次项系数 $-3$。</p></div>
+    <ol class="sol-steps">
+      <li>$$Ab=\bm{1\\2},\qquad [\,Ab\;\;b\,]=\bm{1 & 0\\ 2 & 1}$$</li>
+      <li>$$P=\bm{1 & 0\\ 2 & 1}\bm{1 & 0\\ -3 & 1}=\bm{1 & 0\\ -1 & 1}$$</li>
+    </ol>
+    <div class="sol-ans">$$P=\bm{1 & 0\\ -1 & 1}$$<p class="zh-line">答案如上。</p></div>
+    <div class="sol-check"><p>$P^{-1}AP$ must be the companion form of $s^2-3s+2$:</p>
+      $$P^{-1}AP=\bm{0 & 1\\ -2 & 3}$$
+      <p class="zh-line">验算 $P^{-1}AP$ 确实是对应的友矩阵。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c6-f6">
   <div class="q-head">Quick check 10 <span class="tag">Reading Example 3.15</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ 0 & 0},\ B=\bm{0\\1}$, $\Delta^*(s)=s^2+2s+2$. Fill in $\Delta^*(A)$ and Ackermann's $K$.</p>
+  <div class="q-text"><p>Fill in $\Delta^*(A)$ and Ackermann's $K$ for $\Delta^*(s)=s^2+2s+2$ and</p>
+    $$A=\bm{0 & 1\\ 0 & 0},\qquad B=\bm{0\\1}.$$</div>
   <div class="row">
     $\Delta^*(A)=$ <span class="mat" style="--cols:2"><input data-ans="2" aria-label="alpha A 11"><input data-ans="2" aria-label="alpha A 12"><input data-ans="0" aria-label="alpha A 21"><input data-ans="2" aria-label="alpha A 22"></span>
     $K=$ <span class="mat" style="--cols:2"><input data-ans="2" aria-label="k1"><input data-ans="2" aria-label="k2"></span>
   </div>
-  <div class="why">$A^2=0$, so $\Delta^*(A)=2A+2I=\bm{2 & 2\\ 0 & 2}$. $\mathcal{C}=\bm{0 & 1\\ 1 & 0}$ is its own inverse; its last row is $[1\;\;0]$, so $K=[1\;\;0]\Delta^*(A)=[2\;\;2]$, the same as Quick check 6.
-<p class="zh-line">A 的平方为零；能控性矩阵的逆等于它自己，最后一行是 [1 0]，所以 K 就是 Δ*(A) 的第一行。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$A^2=0$, so $\Delta^*(A)$ is linear in $A$; $\mathcal{C}$ is its own inverse, so its last row picks the first row of $\Delta^*(A)$.</p><p class="zh-line">$A^2=0$；能控性矩阵的逆等于它自己，最后一行是 $[1\;\;0]$，所以 $K$ 就是 $\Delta^*(A)$ 的第一行。</p></div>
+    <ol class="sol-steps">
+      <li>$$\Delta^*(A)=A^2+2A+2I=2A+2I=\bm{2 & 2\\ 0 & 2}$$</li>
+      <li>$$\mathcal{C}=\bm{0 & 1\\ 1 & 0}=\mathcal{C}^{-1},\qquad [\,0\;\;1\,]\,\mathcal{C}^{-1}=[\,1\;\;0\,]$$</li>
+    </ol>
+    <div class="sol-ans">$$\Delta^*(A)=\bm{2 & 2\\ 0 & 2},\qquad K=[\,1\;\;0\,]\,\Delta^*(A)=[\,2\;\;2\,]$$<p class="zh-line">$K$ 就是 $\Delta^*(A)$ 的第一行，$K=[2\;\;2]$。</p></div>
+    <div class="sol-check"><p>The same $K$ as Quick check 6, found there by matching.</p><p class="zh-line">与小测 6 用直接法得到的结果相同。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c6-q5">
@@ -569,14 +669,25 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
     <li>$P^{-1}\bar KP$</li>
     <li>$\bar K$, gains do not depend on coordinates</li>
   </ol>
-  <div class="why">$u=-\bar K\bar x=-\bar KP^{-1}x$, so $K=\bar KP^{-1}$. Eigenvalues do not depend on coordinates, gains do.
-<p class="zh-line">特征值与坐标无关，但增益与坐标有关；由 x̄ = P⁻¹x 得 K = K̄P⁻¹。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Write the control law in canonical coordinates and substitute $\bar x=P^{-1}x$.</p><p class="zh-line">由 $\bar x=P^{-1}x$ 代入控制律。</p></div>
+    <ol class="sol-steps">
+      <li>$$u=-\bar K\bar x=-\bar KP^{-1}x$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2, $K=\bar KP^{-1}$.</p><p class="zh-line">$K=\bar KP^{-1}$。</p></div>
+    <div class="sol-not"><p>Eigenvalues do not depend on coordinates, gains do, so option 4 fails.</p><p class="zh-line">特征值与坐标无关，但增益与坐标有关。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
 <h2 id="stab" data-toc="&#x1F6DF; Type 4: stabilization">&#x1F6DF; Type 4: stabilization of an uncontrollable system</h2>
 <p class="lede">If $(A,B)$ is not controllable, some eigenvalues are glued in place. Feedback can still stabilize the system exactly when those glued eigenvalues are already stable (slides 14 and 15).</p>
 <p class="zh-line">系统不能控时，有些特征值是“钉死”的。只有当这些钉死的特征值本来就稳定时，反馈才能使系统稳定。</p>
+<ul class="recall">
+  <li>The uncontrollable eigenvalues (those of $\bar A_{22}$) stay in $A-BK$ for every $K$.<div class="zh-line">不能控部分 $\bar A_{22}$ 的特征值对任何 $K$ 都不变</div></li>
+  <li>Find them with PBH, $\mathrm{rank}[\,A-\lambda I\;\;B\,]&lt;n$; stabilizable $\iff$ all of them have $\mathrm{Re}\,\lambda&lt;0$.<div class="zh-line">用 PBH 找出钉死的特征值；它们都稳定时系统可镇定</div></li>
+  <li>Every achievable closed-loop pole set contains the stuck eigenvalues.<div class="zh-line">任何可实现的极点集合都必须包含钉死的特征值</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Slides 14 and 15. Kalman decomposition, then $u=-[K_1\;\;K_2]z+v$</div>
@@ -585,30 +696,32 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <ol class="recipe">
-  <li><strong>Find the stuck eigenvalues.</strong> PBH: $\lambda$ with $\mathrm{rank}[A-\lambda I\;\;B]&lt;n$. Or read $\bar A_{22}$ from a Kalman decomposition (Chapter 5, Type 6).<div class="zh-line">先找出钉死的特征值：用 PBH 判据，或者从卡尔曼分解读出 Ā22</div></li>
-  <li><strong>Are they all in the open left half plane?</strong> Yes: stabilizable. No: no $K$ helps; say so and stop.<div class="zh-line">它们是否都在开左半平面？是则可镇定；否则任何 K 都无济于事，写明结论即可</div></li>
+  <li><strong>Find the stuck eigenvalues.</strong> PBH: $\lambda$ with $\mathrm{rank}[A-\lambda I\;\;B]&lt;n$. Or read $\bar A_{22}$ from a Kalman decomposition (Chapter 5, Type 6).<div class="zh-line">先找出钉死的特征值：用 PBH 判据，或者从卡尔曼分解读出 $\bar A_{22}$</div></li>
+  <li><strong>Are they all in the open left half plane?</strong> Yes: stabilizable. No: no $K$ helps; say so and stop.<div class="zh-line">它们是否都在开左半平面？是则可镇定；否则任何 $K$ 都无济于事，写明结论即可</div></li>
   <li><strong>Place the others</strong> by Type 2 on the controllable part. The desired pole list must <em>contain</em> the stuck eigenvalues.<div class="zh-line">对能控部分按题型 2 配置其余极点；期望极点集合里必须包含那些钉死的特征值</div></li>
 </ol>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; One pole stuck, the other free <span class="tag src">self-made</span></header>
-  <div class="given">$\cA{A=\bm{2 & 1\\ 0 & -1}},\ \cB{B=\bm{1\\0}}$. Can the system be stabilized? Find a $K$ that gives closed-loop poles $-3$ and $-1$.</div>
-  <div class="step">
+  <div class="given"><p>Can the system be stabilized? Find a $K$ that gives closed-loop poles $-3$ and $-1$ for</p>
+    $$\cA{A=\bm{2 & 1\\ 0 & -1}},\qquad \cB{B=\bm{1\\0}}$$</div>
+  <div class="step pivot">
     <h5>Controllability</h5>
     $$\mathcal{C}=[\,B\;\;AB\,]=\bm{1 & 2\\ 0 & 0},\qquad\mathrm{rank}\,\mathcal{C}=1&lt;2$$
     <p class="think">Zero second row: the input never reaches $x_2$, and $\dot x_2=-x_2$ is untouched. This is already the Kalman form with $\bar A_{22}=-1$.</p>
-    <p class="zh-line">第二行全为零：输入到不了 x2，而 x2 的方程是 x2' = −x2。这本身就是卡尔曼分解的形式，Ā22 = −1。</p>
+    <p class="zh-line">第二行全为零：输入到不了 $x_2$，而 $x_2$ 的方程是 $\dot x_2=-x_2$。这本身就是卡尔曼分解的形式，$\bar A_{22}=-1$。</p>
   </div>
   <div class="step">
     <h5>Stuck eigenvalue and verdict</h5>
     <p>The uncontrollable eigenvalue is $-1$, stable. <strong>Stabilizable</strong>, but $-1$ will be a closed-loop pole for every $K$.</p>
-    <p class="zh-line">不能控的特征值是 −1，稳定，所以系统可镇定；但无论 K 取什么，−1 都是闭环极点。</p>
+    <p class="zh-line">不能控的特征值是 $-1$，稳定，所以系统可镇定；但无论 $K$ 取什么，$-1$ 都是闭环极点。</p>
   </div>
   <div class="step">
     <h5>Place the free pole</h5>
     $$A-BK=\bm{2-k_1 & 1-k_2\\ 0 & -1}\qquad\Rightarrow\qquad\lambda=2-k_1,\ -1$$
-    <p>$2-k_1=-3$ gives $k_1=5$; $k_2$ is free (it only changes the coupling $\bar A_{12}-\bar B_1K_2$). For example $K=[5\;\;1]$: $\det(sI-A+BK)=s^2+4s+3=(s+3)(s+1)$. &#10003;</p>
-    <p class="zh-line">k1=5 把可动的极点移到 −3；k2 只影响耦合项，可以任取，例如取 1。</p>
+    <p>$2-k_1=-3$ gives $k_1=5$; $k_2$ is free (it only changes the coupling $\bar A_{12}-\bar B_1K_2$). For example $K=[5\;\;1]$:</p>
+    <div class="result">$$\det(sI-A+BK)=s^2+4s+3=(s+3)(s+1)\ \checkmark$$</div>
+    <p class="zh-line">$k_1=5$ 把可动的极点移到 $-3$；$k_2$ 只影响耦合项，可以任取，例如取 1。</p>
   </div>
 </div>
 
@@ -621,27 +734,47 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
     <li data-ok>$\{-5,\,-1\}$</li>
     <li>$\{-4,\,-5\}$</li>
   </ol>
-  <div class="why">Every achievable set contains the stuck eigenvalue $-1$. Only $\{-5,-1\}$ does (take $k_1=7$). A complex pair would need both poles to move.
-<p class="zh-line">可实现的极点集合必须包含钉死的 −1，只有这一项满足（k1 取 7）。共轭复根要求两个极点都能移动，做不到。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Every achievable set contains the stuck eigenvalue $-1$; only the other pole moves.</p><p class="zh-line">可实现的极点集合必须包含钉死的 $-1$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\lambda(A-BK)=\{\,2-k_1,\ -1\,\}$$</li>
+      <li>$$2-k_1=-5\ \Rightarrow\ k_1=7$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3, $\{-5,-1\}$ (take $k_1=7$).</p><p class="zh-line">只有这一项满足，$k_1$ 取 7。</p></div>
+    <div class="sol-not"><p>$\{-2,-2\}$ and $\{-4,-5\}$ do not contain $-1$. A complex pair would need both poles to move.</p><p class="zh-line">其余两项不含 $-1$；共轭复根要求两个极点都能移动，做不到。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c6-q7">
   <div class="q-head">Quick check 13 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{1 & 0\\ 0 & -2},\ B=\bm{0\\1}$. Which statement is correct?</p>
+  <div class="q-text"><p>Which statement is correct for</p>
+    $$A=\bm{1 & 0\\ 0 & -2},\qquad B=\bm{0\\1}?$$</div>
   <ol class="opts">
     <li>Choose $K$ large enough and both poles move left</li>
     <li>Stabilizable, because one mode is stable</li>
     <li data-ok>Not stabilizable: the eigenvalue $1$ is uncontrollable and stays in $A-BK$</li>
     <li>Stabilizable after adding an observer</li>
   </ol>
-  <div class="why">$b_1=0$ for the mode $1$ (diagonal $A$, distinct eigenvalues), so $\dot x_1=x_1$ for every input. $A-BK=\bm{1 & 0\\ -k_1 & -2-k_2}$ always has eigenvalue $1$. An observer only estimates the state; it cannot create a path from $u$ to $x_1$.
-<p class="zh-line">模态 1 对应的 b 为零，x1 永远按 e^t 增长；闭环矩阵始终保留特征值 1。观测器只负责估计状态，不能创造输入到 x1 的通路。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Diagonal $A$ with distinct eigenvalues: $b_1=0$ for the mode $1$, so that mode is uncontrollable, and it is unstable.</p><p class="zh-line">模态 1 对应的 $b_1=0$，不能控且不稳定。</p></div>
+    <ol class="sol-steps">
+      <li><p>The first state ignores the input:</p>$$\dot x_1=x_1\quad\text{for every input}$$</li>
+      <li><p>The eigenvalue $1$ stays for every $K$:</p>$$A-BK=\bm{1 & 0\\ -k_1 & -2-k_2}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3: not stabilizable.</p><p class="zh-line">$x_1$ 永远按 $e^t$ 增长；闭环矩阵始终保留特征值 1。</p></div>
+    <div class="sol-not"><p>An observer only estimates the state; it cannot create a path from $u$ to $x_1$. A large $K$ moves only the controllable pole.</p><p class="zh-line">观测器只负责估计状态，不能创造输入到 $x_1$ 的通路。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
 <h2 id="observer" data-toc="&#x1F52D; Type 5: observer">&#x1F52D; Type 5: state observer (Luenberger) <span class="tag hot">exam hot</span></h2>
 <p class="lede">When $x$ cannot be measured, run a copy of the plant and correct it with the output error $y-C\hat x$. The gain $L$ is chosen so that the estimation error dies out fast (slides 16 to 21).</p>
-<p class="zh-line">状态测不到时，就运行一个系统副本，并用输出误差去修正它。选择增益 L，使估计误差快速衰减到零。</p>
+<p class="zh-line">状态测不到时，就运行一个系统副本，并用输出误差 $y-C\hat x$ 去修正它。选择增益 $L$，使估计误差快速衰减到零。</p>
+<ul class="recall">
+  <li>$\dot e=(A-LC)e$: choose $L$ so that $\det(sI-A+LC)=\prod(s-\mu_i^*)$.<div class="zh-line">误差动态由 $A-LC$ 决定，令其特征多项式等于期望多项式</div></li>
+  <li>Duality: place $K_d$ for $(A^T,C^T)$, then $L=K_d^T$.<div class="zh-line">对偶法：对 $(A^T,C^T)$ 求反馈增益再转置</div></li>
+  <li>$L$ is a column; with $C=e_1^T$, $LC$ fills column 1. The test is observability of $(A,C)$.<div class="zh-line">$L$ 是列向量，$LC$ 占 $C$ 非零的列；要检查 $(A,C)$ 的能观性</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Slides 16 to 18. $L\in\mathbb{R}^{n\times1}$ is a column</div>
@@ -652,28 +785,28 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 
 <ol class="recipe">
   <li><strong>Check observability</strong>: $\det\mathcal{O}\neq0$ with $\mathcal{O}=[C;\,CA;\,\dots]$.<div class="zh-line">检查能观性：能观性矩阵行列式不为零</div></li>
-  <li><strong>Desired observer polynomial</strong> from the given $\mu_i^*$.<div class="zh-line">由给定的观测器极点写出期望多项式</div></li>
-  <li><strong>Direct route:</strong> $L=[l_1\;\cdots\;l_n]^T$. $LC$ with $C=e_1^T$ puts $L$ into <em>column</em> 1. Expand $\det(sI-A+LC)$ along that column and match.<div class="zh-line">直接法：设 L 为列向量；C 是第一个单位行向量时，LC 只占第一列，沿这一列展开再比较系数</div></li>
-  <li><strong>Duality route:</strong> set $\bar A=A^T$, $\bar B=C^T$, run Type 2 or 3 to get $K_d$, then $L=K_d^T$.<div class="zh-line">对偶法：令 Ā = Aᵀ、B̄ = Cᵀ，按题型 2 或 3 求出增益，再转置得到 L</div></li>
-  <li><strong>Check</strong>: $\mathrm{tr}(A-LC)=$ sum of the observer poles.<div class="zh-line">验算：A−LC 的迹等于观测器极点之和</div></li>
+  <li><strong>Desired observer polynomial</strong> from the given $\mu_i^*$.<div class="zh-line">由给定的观测器极点 $\mu_i^*$ 写出期望多项式</div></li>
+  <li><strong>Direct route:</strong> $L=[l_1\;\cdots\;l_n]^T$. $LC$ with $C=e_1^T$ puts $L$ into <em>column</em> 1. Expand $\det(sI-A+LC)$ along that column and match.<div class="zh-line">直接法：设 $L$ 为列向量；$C$ 是第一个单位行向量时，$LC$ 只占第一列，沿这一列展开再比较系数</div></li>
+  <li><strong>Duality route:</strong> set $\bar A=A^T$, $\bar B=C^T$, run Type 2 or 3 to get $K_d$, then $L=K_d^T$.<div class="zh-line">对偶法：令 $\bar A=A^T$、$\bar B=C^T$，按题型 2 或 3 求出 $K_d$，再转置得到 $L$</div></li>
+  <li><strong>Check</strong>: $\mathrm{tr}(A-LC)=$ sum of the observer poles.<div class="zh-line">验算：$A-LC$ 的迹等于观测器极点之和</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>$L$ is a column, $K$ is a row.</strong> $LC$ is $n\times n$ with $L$ in the columns where $C$ is non-zero; $BK$ has $K$ in the rows where $B$ is non-zero.<div class="zh-line">L 是列向量，K 是行向量。LC 把 L 放进 C 非零的列，BK 把 K 放进 B 非零的行</div></li>
-    <li><strong>The test is observability</strong> of $(A,C)$, not controllability of $(A,B)$. $B$ plays no role in choosing $L$.<div class="zh-line">观测器要检查的是 (A, C) 的能观性，与 B 无关</div></li>
-    <li><strong>Open-loop copy does not work</strong> for an unstable plant: with $L=0$ the error obeys $\dot e=Ae$ (slide 18).<div class="zh-line">没有输出修正的开环副本对不稳定系统无效：此时误差按 e' = Ae 发散</div></li>
-    <li><strong>Slide 20 misprints $A-LC$</strong>: the matrix shown contains $s$ and the signs of $sI-(A-LC)$. The determinant on the same slide is right.<div class="zh-line">讲义第 20 页的 A−LC 印错了（里面出现了 s，符号也是 sI−(A−LC) 的），但同页的行列式是对的</div></li>
+    <li><strong>$L$ is a column, $K$ is a row.</strong> $LC$ is $n\times n$ with $L$ in the columns where $C$ is non-zero; $BK$ has $K$ in the rows where $B$ is non-zero.<div class="zh-line">$L$ 是列向量，$K$ 是行向量。$LC$ 把 $L$ 放进 $C$ 非零的列，$BK$ 把 $K$ 放进 $B$ 非零的行</div></li>
+    <li><strong>The test is observability</strong> of $(A,C)$, not controllability of $(A,B)$. $B$ plays no role in choosing $L$.<div class="zh-line">观测器要检查的是 $(A,C)$ 的能观性，与 $B$ 无关</div></li>
+    <li><strong>Open-loop copy does not work</strong> for an unstable plant: with $L=0$ the error obeys $\dot e=Ae$ (slide 18).<div class="zh-line">没有输出修正的开环副本对不稳定系统无效：此时误差按 $\dot e=Ae$ 发散</div></li>
+    <li><strong>Slide 20 misprints $A-LC$</strong>: the matrix shown contains $s$ and the signs of $sI-(A-LC)$. The determinant on the same slide is right.<div class="zh-line">讲义第 20 页的 $A-LC$ 印错了（里面出现了 $s$，符号也是 $sI-(A-LC)$ 的），但同页的行列式是对的</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 7.2 <span class="tag">slides 19 to 21</span></header>
-  <div class="given">$$\dot x=\cA{\bm{1 & -1 & 0\\ 0 & -2 & 1\\ 0 & 0 & 1}}x+\cB{\bm{0\\1\\1}}u,\qquad y=\cC{\bm{1 & 0 & 0}}x$$ Design an observer with poles $-1\pm j$ and $-2$.</div>
+  <div class="given">$$\dot x=\cA{\bm{1 & -1 & 0\\ 0 & -2 & 1\\ 0 & 0 & 1}}x+\cB{\bm{0\\1\\1}}u,\qquad y=\cC{\bm{1 & 0 & 0}}x$$<p>Design an observer with poles $-1\pm j$ and $-2$.</p></div>
   <div class="step">
     <h5>Observability, row by row</h5>
-    $$C=[1\;\;0\;\;0],\quad CA=\text{row}_1(A)=[1\;\;-1\;\;0],\quad CA^2=(CA)A=[1\;\;1\;\;-1]$$
+    $$\begin{aligned}C&=[1\;\;0\;\;0]\\ CA&=\text{row}_1(A)=[1\;\;-1\;\;0]\\ CA^2&=(CA)A=[1\;\;1\;\;-1]\end{aligned}$$
     $$\mathcal{O}=\bm{1 & 0 & 0\\ 1 & -1 & 0\\ 1 & 1 & -1},\qquad\det\mathcal{O}=1\neq0$$
     <p class="zh-line">逐行构造能观性矩阵；下三角且对角元非零，行列式为 1，系统能观。</p>
   </div>
@@ -681,48 +814,59 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
     <h5>$sI-(A-LC)$: $L$ fills column 1</h5>
     $$sI-(A-LC)=\bm{s-1+l_1 & 1 & 0\\ l_2 & s+2 & -1\\ l_3 & 0 & s-1}$$
     <p class="think">$LC=[L\;\;0\;\;0]$ because $C=e_1^T$. So only the first column of $sI-A$ gains $+l_i$.</p>
-    <p class="zh-line">C 是第一个单位行向量，LC 只占第一列，所以只有第一列多出 l_i。</p>
+    <p class="zh-line">$C$ 是第一个单位行向量，$LC$ 只占第一列，所以只有第一列多出 $l_i$。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Expand along row 1</h5>
-    $$\det=(s-1+l_1)(s+2)(s-1)-\big(l_2(s-1)+l_3\big)=s^3+l_1s^2+(l_1-l_2-3)s+(2-2l_1+l_2-l_3)$$
+    <p class="think">Row 1 has only two non-zero entries, and the gains $l_2,l_3$ enter through the cofactor of the $(1,2)$ entry.</p>
+    <p class="zh-line">沿第一行展开，$l_2$、$l_3$ 通过 $(1,2)$ 元的余子式进入。</p>
+    $$\begin{aligned}\det&=(s-1+l_1)(s+2)(s-1)-\big(l_2(s-1)+l_3\big)\\ &=s^3+l_1s^2+(l_1-l_2-3)s+(2-2l_1+l_2-l_3)\end{aligned}$$
   </div>
   <div class="step">
     <h5>Match with $(s^2+2s+2)(s+2)=s^3+4s^2+6s+4$</h5>
-    $$l_1=4,\qquad 4-l_2-3=6\Rightarrow l_2=-5,\qquad 2-8-5-l_3=4\Rightarrow l_3=-15$$
-    <p><strong>$L=[\,4\;\;-5\;\;-15\,]^T$.</strong> Check: $\mathrm{tr}(A-LC)=(1-4)-2+1=-4$, the sum of $-1\pm j$ and $-2$. &#10003;</p>
-    <p class="zh-line">从上往下解出 L；验算迹为 −4，等于三个观测器极点之和。</p>
+    $$\begin{aligned}l_1&=4\\ 4-l_2-3&=6 &&\Rightarrow\ l_2=-5\\ 2-8-5-l_3&=4 &&\Rightarrow\ l_3=-15\end{aligned}$$
+    <div class="result">$$L=[\,4\;\;-5\;\;-15\,]^T$$</div>
+    <p>Check: $\mathrm{tr}(A-LC)=(1-4)-2+1=-4$, the sum of $-1\pm j$ and $-2$. &#10003;</p>
+    <p class="zh-line">从上往下解出 $L$；验算迹为 $-4$，等于三个观测器极点之和。</p>
     <p class="think">Note $A$ has eigenvalues $1,\,-2,\,1$: the plant is unstable, so an open-loop copy would diverge.</p>
-    <p class="zh-line">A 的特征值有 1，系统不稳定，如果不加输出修正，估计误差会发散。</p>
+    <p class="zh-line">$A$ 的特征值有 $1$，系统不稳定，如果不加输出修正，估计误差会发散。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Duality route on a $2\times2$ plant <span class="tag src">self-made</span></header>
-  <div class="given">$\cA{A=\bm{0 & 1\\ -2 & -3}},\ \cC{C=\bm{1 & 0}}$. Observer poles at $-5,\,-5$.</div>
-  <div class="step">
+  <div class="given"><p>Observer poles at $-5,\,-5$ for</p>
+    $$\cA{A=\bm{0 & 1\\ -2 & -3}},\qquad \cC{C=\bm{1 & 0}}$$</div>
+  <div class="step pivot">
     <h5>Dual pair</h5>
-    $$\bar A=A^T=\bm{0 & -2\\ 1 & -3},\qquad\bar B=C^T=\bm{1\\0},\qquad[\,\bar B\;\;\bar A\bar B\,]=\bm{1 & 0\\ 0 & 1}\ \Rightarrow\ \text{observable}$$
+    <p class="think">Transpose: the observer problem for $(A,C)$ becomes a state feedback problem for $(A^T,C^T)$.</p>
     <p class="zh-line">构造对偶系统；它的能控性矩阵是单位阵，所以原系统能观。</p>
+    $$\bar A=A^T=\bm{0 & -2\\ 1 & -3},\qquad\bar B=C^T=\bm{1\\0}$$
+    $$[\,\bar B\;\;\bar A\bar B\,]=\bm{1 & 0\\ 0 & 1}\ \Rightarrow\ \text{observable}$$
   </div>
   <div class="step">
     <h5>State feedback for the dual pair</h5>
-    $$\bar A-\bar BK_d=\bm{-k_1 & -2-k_2\\ 1 & -3},\qquad \det(sI-\bar A+\bar BK_d)=s^2+(3+k_1)s+(3k_1+2+k_2)$$
-    <p class="zh-line">对对偶系统做状态反馈，K_d 出现在第一行。</p>
+    $$\bar A-\bar BK_d=\bm{-k_1 & -2-k_2\\ 1 & -3}$$
+    $$\det(sI-\bar A+\bar BK_d)=s^2+(3+k_1)s+(3k_1+2+k_2)$$
+    <p class="zh-line">对对偶系统做状态反馈，$K_d$ 出现在第一行。</p>
   </div>
   <div class="step">
     <h5>Match $(s+5)^2=s^2+10s+25$ and transpose</h5>
-    $$k_1=7,\quad 21+2+k_2=25\Rightarrow k_2=2\qquad\Rightarrow\qquad L=K_d^T=\bm{7\\2}$$
-    <p class="think">Direct check: $sI-(A-LC)=\bm{s+7 & -1\\ 4 & s+3}$, determinant $s^2+10s+25$. &#10003;</p>
-    <p class="zh-line">直接验算：A−LC 的特征多项式确实是 (s+5)²。</p>
+    $$k_1=7,\qquad 21+2+k_2=25\ \Rightarrow\ k_2=2$$
+    <div class="result">$$L=K_d^T=\bm{7\\2}$$</div>
+    <p class="think">Direct check of the observer polynomial:</p>
+    $$sI-(A-LC)=\bm{s+7 & -1\\ 4 & s+3},\qquad\det=s^2+10s+25\ \checkmark$$
+    <p class="zh-line">直接验算：$A-LC$ 的特征多项式确实是 $(s+5)^2$。</p>
   </div>
 </div>
 
 <div class="widget" id="obs-widget">
   <header>&#x1F9EA; See it: why the correction term $L(y-C\hat x)$ matters</header>
   <div class="body">
-    <p>Plant $A=\bm{0 & 1\\ 2 & -1}$ (eigenvalues $1$ and $-2$, unstable), $C=[1\;\;0]$, initial error $e(0)=[1\;\;0]^T$. Both observer poles sit at $-p$, which gives $L=[\,2p-1\;\;\;p^2-2p+3\,]^T$. Plotted: the error $e_1$ (solid) and $e_2$ (dashed).</p>
-    <p class="zh-line">对象不稳定（特征值 1 和 −2）。两个观测器极点都放在 −p 处，图中实线为 e1，虚线为 e2。勾选“去掉修正项”可以看到开环副本的误差发散。</p>
+    <p>Plant (eigenvalues $1$ and $-2$, unstable), output matrix and initial error:</p>
+    $$A=\bm{0 & 1\\ 2 & -1},\qquad C=[1\;\;0],\qquad e(0)=[1\;\;0]^T$$
+    <p>Both observer poles sit at $-p$, which gives $L=[\,2p-1\;\;\;p^2-2p+3\,]^T$. Plotted: the error $e_1$ (solid) and $e_2$ (dashed).</p>
+    <p class="zh-line">对象不稳定（特征值 $1$ 和 $-2$）。两个观测器极点都放在 $-p$ 处，图中实线为 $e_1$，虚线为 $e_2$。勾选“去掉修正项”可以看到开环副本的误差发散。</p>
     <div class="inputs">
       <label>$p$ <input type="range" id="ob-p" min="0.5" max="8" step="0.5" value="3"></label>
       <span class="readout" id="ob-pv"></span>
@@ -735,10 +879,18 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 
 <div class="fill" data-qid="c6-f7">
   <div class="q-head">Quick check 14 <span class="tag src">self-made</span></div>
-  <p class="q-text">Double integrator $A=\bm{0 & 1\\ 0 & 0}$, $C=\bm{1 & 0}$ (position measured). Observer poles at $-3,\,-3$.</p>
+  <div class="q-text"><p>Double integrator with the position measured. Observer poles at $-3,\,-3$:</p>
+    $$A=\bm{0 & 1\\ 0 & 0},\qquad C=\bm{1 & 0}.$$</div>
   <div class="row">$L=$ <span class="mat" style="--cols:1"><input data-ans="6" aria-label="l1"><input data-ans="9" aria-label="l2"></span></div>
-  <div class="why">$A-LC=\bm{-l_1 & 1\\ -l_2 & 0}$, so $\det(sI-A+LC)=s(s+l_1)+l_2=s^2+l_1s+l_2$. Target $s^2+6s+9$: $l_1=6$, $l_2=9$. The observer estimates the velocity from position measurements alone.
-<p class="zh-line">只测位置，观测器就能估计出速度。闭环多项式的系数直接等于 l1、l2。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$C=e_1^T$, so $L$ fills column 1; the coefficients of the observer polynomial are $l_1$ and $l_2$ themselves.</p><p class="zh-line">闭环多项式的系数直接等于 $l_1$、$l_2$。</p></div>
+    <ol class="sol-steps">
+      <li>$$A-LC=\bm{-l_1 & 1\\ -l_2 & 0}$$</li>
+      <li>$$\det(sI-A+LC)=s(s+l_1)+l_2=s^2+l_1s+l_2$$</li>
+      <li>$$(s+3)^2=s^2+6s+9$$</li>
+    </ol>
+    <div class="sol-ans">$$L=\bm{6\\9}$$<p>The observer estimates the velocity from position measurements alone.</p><p class="zh-line">只测位置，观测器就能估计出速度。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c6-q8">
@@ -750,27 +902,45 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
     <li>It would make the plant itself unstable</li>
     <li>It only works for discrete-time systems</li>
   </ol>
-  <div class="why">Subtract the two equations: $\dot e=Ae$ with $e(0)=x_0-\hat x_0$, and $x_0$ is unknown. Feeding back $y-C\hat x$ changes the error dynamics to $A-LC$, whose poles you choose. The estimator never acts on the plant, so it cannot destabilize it.
-<p class="zh-line">两式相减得 e' = Ae，初始误差未知时无法消除，A 不稳定时误差发散。加入输出修正后误差动态变为 A−LC，其极点由设计者决定。观测器不作用于对象，不会使对象失稳。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Subtract the copy from the plant: the error follows the plant's own dynamics, and $x_0$ is unknown.</p><p class="zh-line">两式相减，初始误差未知时无法消除，$A$ 不稳定时误差发散。</p></div>
+    <ol class="sol-steps">
+      <li><p>Without correction:</p>$$\dot e=Ae,\qquad e(0)=x_0-\hat x_0$$</li>
+      <li><p>Feeding back $y-C\hat x$ changes the error dynamics to a matrix whose poles you choose:</p>$$\dot e=(A-LC)e$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2.</p><p class="zh-line">加入输出修正后误差动态变为 $A-LC$，其极点由设计者决定。</p></div>
+    <div class="sol-not"><p>The estimator never acts on the plant, so it cannot destabilize it (option 3).</p><p class="zh-line">观测器不作用于对象，不会使对象失稳。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c6-q9">
   <div class="q-head">Quick check 16 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{-1 & 0\\ 0 & 2},\ C=\bm{1 & 0}$. Can an observer with $\hat x\to x$ be built?</p>
+  <div class="q-text"><p>Can an observer with $\hat x\to x$ be built for</p>
+    $$A=\bm{-1 & 0\\ 0 & 2},\qquad C=\bm{1 & 0}?$$</div>
   <ol class="opts">
     <li>Yes, with any observer poles</li>
     <li>Yes, but only with observer poles left of $-2$</li>
     <li data-ok>No: mode $2$ is unobservable and unstable, so the pair is not detectable</li>
     <li>No, because $A$ is diagonal</li>
   </ol>
-  <div class="why">$c_2=0$, so $x_2$ never reaches $y$ and $A-LC=\bm{-1-l_1 & 0\\ -l_2 & 2}$ keeps the eigenvalue $2$ for every $L$. Its error component grows like $e^{2t}$. Slide 18: convergence needs detectability.
-<p class="zh-line">C 的第二个元素为零，x2 看不见；无论 L 取什么，A−LC 都保留特征值 2，误差按 e^{2t} 增长。观测器收敛要求系统可检测。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$c_2=0$, so $x_2$ never reaches $y$; slide 18: convergence needs detectability.</p><p class="zh-line">$C$ 的第二个元素为零，$x_2$ 看不见；观测器收敛要求系统可检测。</p></div>
+    <ol class="sol-steps">
+      <li><p>The eigenvalue $2$ stays for every $L$:</p>$$A-LC=\bm{-1-l_1 & 0\\ -l_2 & 2}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3. The error component of mode $2$ grows like $e^{2t}$.</p><p class="zh-line">无论 $L$ 取什么，$A-LC$ 都保留特征值 2，误差按 $e^{2t}$ 增长。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
 <h2 id="sep" data-toc="&#x1F517; Type 6: separation">&#x1F517; Type 6: observer-based feedback and the separation principle <span class="tag hot">exam hot</span></h2>
 <p class="lede">Feed the estimate instead of the state: $u=-K\hat x+v$. Writing the loop in the coordinates $(x,e)$ makes the closed-loop matrix block triangular, so its eigenvalues split (slides 22 and 23).</p>
-<p class="zh-line">用估计状态代替真实状态做反馈。在 (x, e) 坐标下闭环矩阵是分块上三角的，所以特征值自然分成两组。</p>
+<p class="zh-line">用估计状态代替真实状态做反馈。在 $(x,e)$ 坐标下闭环矩阵是分块上三角的，所以特征值自然分成两组。</p>
+<ul class="recall">
+  <li>$\lambda(A_c)=\lambda(A-BK)\cup\lambda(A-LC)$, $2n$ eigenvalues: design $K$ and $L$ separately.<div class="zh-line">闭环特征值是两组之并，共 $2n$ 个；$K$ 和 $L$ 分开设计</div></li>
+  <li>Derivation: substitute $\hat x=x-e$; in $\dot e$ the input $u$ cancels, leaving $\dot e=(A-LC)e$.<div class="zh-line">推导：代入 $\hat x=x-e$；误差方程中 $u$ 被消掉</div></li>
+  <li>From $v$ to $y$: $C(sI-A+BK)^{-1}B$, the observer poles cancel.<div class="zh-line">从 $v$ 到 $y$ 的传递函数里看不到观测器极点</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Slides 22 and 23. $\xi=[\,x^T\;\;e^T\,]^T$, $e=x-\hat x$</div>
@@ -779,10 +949,10 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <ol class="recipe">
-  <li><strong>Design $K$</strong> as if $x$ were measured (Types 1 to 3). Needs $(A,B)$ controllable.<div class="zh-line">先假装状态可测，按题型 1 到 3 设计 K；要求 (A, B) 能控</div></li>
-  <li><strong>Design $L$</strong> as in Type 5. Needs $(A,C)$ observable.<div class="zh-line">再按题型 5 设计 L；要求 (A, C) 能观</div></li>
-  <li><strong>Closed-loop eigenvalues</strong>: list both sets. There are $2n$ of them; the characteristic polynomial is the product of the two.<div class="zh-line">闭环特征值：把两组都列出来，共 2n 个；闭环特征多项式就是两个多项式的乘积</div></li>
-  <li><strong>If asked to show it</strong>, derive the block matrix: substitute $\hat x=x-e$ into $\dot x$, subtract the observer equation from the plant equation to get $\dot e$.<div class="zh-line">如果要求证明：把 x̂ = x − e 代入状态方程，再用对象方程减去观测器方程得到误差方程，写成分块矩阵</div></li>
+  <li><strong>Design $K$</strong> as if $x$ were measured (Types 1 to 3). Needs $(A,B)$ controllable.<div class="zh-line">先假装状态可测，按题型 1 到 3 设计 $K$；要求 $(A,B)$ 能控</div></li>
+  <li><strong>Design $L$</strong> as in Type 5. Needs $(A,C)$ observable.<div class="zh-line">再按题型 5 设计 $L$；要求 $(A,C)$ 能观</div></li>
+  <li><strong>Closed-loop eigenvalues</strong>: list both sets. There are $2n$ of them; the characteristic polynomial is the product of the two.<div class="zh-line">闭环特征值：把两组都列出来，共 $2n$ 个；闭环特征多项式就是两个多项式的乘积</div></li>
+  <li><strong>If asked to show it</strong>, derive the block matrix: substitute $\hat x=x-e$ into $\dot x$, subtract the observer equation from the plant equation to get $\dot e$.<div class="zh-line">如果要求证明：把 $\hat x=x-e$ 代入状态方程，再用对象方程减去观测器方程得到误差方程，写成分块矩阵</div></li>
 </ol>
 
 <div class="worked">
@@ -790,18 +960,18 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   <div class="given">Plant $\dot x=Ax+Bu$, $y=Cx$; observer $\dot{\hat x}=A\hat x+L(y-C\hat x)+Bu$; control $u=-K\hat x+v$. Show the separation property.</div>
   <div class="step">
     <h5>Plant equation in $x$ and $e$</h5>
-    $$\dot x=Ax-BK\hat x+Bv=Ax-BK(x-e)+Bv=(A-BK)x+BKe+Bv$$
-    <p class="zh-line">把 x̂ = x − e 代入，得到 x 的方程，其中出现耦合项 BKe。</p>
+    $$\begin{aligned}\dot x&=Ax-BK\hat x+Bv=Ax-BK(x-e)+Bv\\ &=(A-BK)x+BKe+Bv\end{aligned}$$
+    <p class="zh-line">把 $\hat x=x-e$ 代入，得到 $x$ 的方程，其中出现耦合项 $BKe$。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Error equation</h5>
-    $$\dot e=\dot x-\dot{\hat x}=Ax+Bu-A\hat x-LC(x-\hat x)-Bu=(A-LC)e$$
+    $$\begin{aligned}\dot e&=\dot x-\dot{\hat x}\\ &=Ax+Bu-A\hat x-LC(x-\hat x)-Bu\\ &=(A-LC)e\end{aligned}$$
     <p class="think">$u$ cancels: plant and observer receive the same input. That is why $v$ does not appear in $\dot e$.</p>
-    <p class="zh-line">u 被消掉了：对象和观测器接收同一个输入，所以误差方程里没有 v。</p>
+    <p class="zh-line">$u$ 被消掉了：对象和观测器接收同一个输入，所以误差方程里没有 $v$。</p>
   </div>
   <div class="step">
     <h5>Stack and read the eigenvalues</h5>
-    $$\dot\xi=\bm{A-BK & BK\\ 0 & A-LC}\xi+\bm{B\\0}v$$
+    <div class="result">$$\dot\xi=\bm{A-BK & BK\\ 0 & A-LC}\xi+\bm{B\\0}v$$</div>
     <p>Block upper triangular, so $\det(sI-A_c)=\det(sI-A+BK)\cdot\det(sI-A+LC)$. The coupling block $BK$ does not affect the eigenvalues.</p>
     <p class="zh-line">分块上三角矩阵的特征多项式等于两个对角块特征多项式的乘积，右上角的耦合块不影响特征值。</p>
   </div>
@@ -810,8 +980,8 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 <div class="call key">
   <h4>&#x1F511; Two consequences worth a sentence in an answer</h4>
   <ul>
-    <li><mark>The observer poles are invisible from $v$ to $y$.</mark> The input matrix $[B;\,0]$ never reaches $e$, so the $e$-block is uncontrollable from $v$ (Chapter 5). The transfer function is $C(sI-A+BK)^{-1}B$, the same as with measured states. <span class="tag src">self-made</span><div class="zh-line">从 v 到 y 的传递函数里看不到观测器极点：输入矩阵的下半部分为零，误差子系统对 v 不能控，所以传递函数与直接状态反馈时相同</div></li>
-    <li><mark>The observer poles still matter for initial errors</mark>: $e(0)\neq0$ excites them, and $BKe$ disturbs $x$ until $e$ has decayed. That is why the observer is usually made faster than the controller (common engineering practice, not stated on the slides).<div class="zh-line">观测器极点对初始误差仍然重要：误差通过 BKe 扰动状态，直到误差衰减完毕。所以工程上通常让观测器比控制器更快（这是常见做法，讲义未提）</div></li>
+    <li><mark>The observer poles are invisible from $v$ to $y$.</mark> The input matrix $[B;\,0]$ never reaches $e$, so the $e$-block is uncontrollable from $v$ (Chapter 5). The transfer function is $C(sI-A+BK)^{-1}B$, the same as with measured states. <span class="tag src">self-made</span><div class="zh-line">从 $v$ 到 $y$ 的传递函数里看不到观测器极点：输入矩阵的下半部分为零，误差子系统对 $v$ 不能控，所以传递函数与直接状态反馈时相同</div></li>
+    <li><mark>The observer poles still matter for initial errors</mark>: $e(0)\neq0$ excites them, and $BKe$ disturbs $x$ until $e$ has decayed. That is why the observer is usually made faster than the controller (common engineering practice, not stated on the slides).<div class="zh-line">观测器极点对初始误差仍然重要：误差通过 $BKe$ 扰动状态，直到误差衰减完毕。所以工程上通常让观测器比控制器更快（这是常见做法，讲义未提）</div></li>
   </ul>
 </div>
 
@@ -819,8 +989,14 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   <div class="q-head">Quick check 17 <span class="tag src">self-made</span></div>
   <p class="q-text">A 2-state plant: $K$ places $-1\pm j2$, $L$ places $-4,\,-5$. The closed-loop characteristic polynomial is $s^m+c_{m-1}s^{m-1}+\dots+c_0$. Give $m$, $c_{m-1}$ and $c_0$.</p>
   <div class="row">$m=$ <input data-ans="4" aria-label="order m"> $c_{m-1}=$ <input data-ans="11" aria-label="c m-1"> $c_0=$ <input data-ans="100" aria-label="c0"></div>
-  <div class="why">$(s^2+2s+5)(s^2+9s+20)$: order $2n=4$, $s^3$ coefficient $2+9=11$, constant $5\cdot20=100$. You never need $K$ or $L$ themselves for this.
-<p class="zh-line">闭环多项式是两个二次式的乘积，阶数 4，三次项系数 11，常数项 100；求这些量根本不需要知道 K 和 L 的具体值。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Separation: the closed-loop polynomial is the product of the controller and observer polynomials. You never need $K$ or $L$ themselves for this.</p><p class="zh-line">闭环多项式是两个二次式的乘积，求这些量根本不需要知道 $K$ 和 $L$ 的具体值。</p></div>
+    <ol class="sol-steps">
+      <li>$$(s+1)^2+4=s^2+2s+5,\qquad (s+4)(s+5)=s^2+9s+20$$</li>
+      <li>$$(s^2+2s+5)(s^2+9s+20)=s^4+11s^3+43s^2+85s+100$$</li>
+    </ol>
+    <div class="sol-ans"><p>Order $m=2n=4$, $c_3=2+9=11$, $c_0=5\cdot20=100$.</p><p class="zh-line">阶数 4，三次项系数 11，常数项 100。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c6-q10">
@@ -832,14 +1008,24 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
     <li>3, the eigenvalues of $A-LC$</li>
     <li>3, the eigenvalues of $A$</li>
   </ol>
-  <div class="why">$[C\;\;0](sI-A_c)^{-1}[B;\,0]=C(sI-A+BK)^{-1}B$, because the inverse of a block triangular matrix keeps the block structure and only the top-left block is picked. The three observer poles cancel: they are uncontrollable from $v$.
-<p class="zh-line">分块三角矩阵求逆后仍是分块三角，左乘 [C 0]、右乘 [B; 0] 只取出左上块，所以只剩 A−BK 的三个极点；观测器极点对 v 不能控，被对消掉。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>The inverse of a block triangular matrix keeps the block structure, and $[C\;\;0]$ and $[B;\,0]$ pick only its top-left block.</p><p class="zh-line">分块三角矩阵求逆后仍是分块三角，左乘 $[C\;\;0]$、右乘 $[B;\,0]$ 只取出左上块。</p></div>
+    <ol class="sol-steps">
+      <li>$$[\,C\;\;0\,](sI-A_c)^{-1}\bm{B\\0}=C(sI-A+BK)^{-1}B$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2: three poles, the eigenvalues of $A-BK$.</p><p class="zh-line">只剩 $A-BK$ 的三个极点。</p></div>
+    <div class="sol-not"><p>Option 1 counts the three observer poles, but they cancel: they are uncontrollable from $v$.</p><p class="zh-line">观测器极点对 $v$ 不能控，被对消掉。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 7 ============================ -->
 <h2 id="ref" data-toc="&#x1F3C1; Type 7: reference gain">&#x1F3C1; Type 7: reference gain for zero steady-state error</h2>
 <p class="lede">Pole placement fixes the transient, not the final value. Reading 3.4 adds a scalar gain on the reference, $u=-Kx+hr$, and picks $h$ so that a unit step gives $y(\infty)=1$.</p>
-<p class="zh-line">极点配置只决定动态过程，不决定终值。阅读材料在参考输入前加一个标量增益 h，使单位阶跃输入的稳态输出等于 1。</p>
+<p class="zh-line">极点配置只决定动态过程，不决定终值。阅读材料在参考输入前加一个标量增益 $h$，使单位阶跃输入的稳态输出等于 1。</p>
+<ul class="recall">
+  <li>$u=-Kx+hr$ with $h=1/M_0(0)$, where $M_0(0)=C(BK-A)^{-1}B$ is the DC gain for $h=1$.<div class="zh-line">$h$ 取 $h=1$ 时直流增益的倒数</div></li>
+  <li>$h$ moves no pole. Companion closed loop with $C=[1\;0\;\cdots]$: $M_0(0)=1/a_0^*$.<div class="zh-line">$h$ 不改变极点；友矩阵闭环且输出取第一个状态时，直流增益为 $1/a_0^*$</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Reading 3.4, Remark after (3.15)</div>
@@ -847,33 +1033,42 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <ol class="recipe">
-  <li><strong>Find $K$ first</strong>; $h$ does not move any pole.<div class="zh-line">先求 K；h 不改变任何极点</div></li>
-  <li><strong>Compute $M_0(0)=C(BK-A)^{-1}B$</strong>, the DC gain with $h=1$. For a companion closed loop with $C=[1\;0\;\cdots]$ it is $1/a_0^*$.<div class="zh-line">计算 h=1 时的直流增益；闭环为友矩阵且 C 取第一个状态时，它就是 1 除以期望多项式的常数项</div></li>
-  <li><strong>$h=1/M_0(0)$.</strong> If $M_0(0)=0$ (a zero at $s=0$), no $h$ can fix it.<div class="zh-line">h 取直流增益的倒数；若直流增益为零（原点处有零点），则无法用 h 补偿</div></li>
+  <li><strong>Find $K$ first</strong>; $h$ does not move any pole.<div class="zh-line">先求 $K$；$h$ 不改变任何极点</div></li>
+  <li><strong>Compute $M_0(0)=C(BK-A)^{-1}B$</strong>, the DC gain with $h=1$. For a companion closed loop with $C=[1\;0\;\cdots]$ it is $1/a_0^*$.<div class="zh-line">计算 $h=1$ 时的直流增益；闭环为友矩阵且 $C$ 取第一个状态时，它就是 $1/a_0^*$</div></li>
+  <li><strong>$h=1/M_0(0)$.</strong> If $M_0(0)=0$ (a zero at $s=0$), no $h$ can fix it.<div class="zh-line">$h$ 取直流增益的倒数；若直流增益为零（原点处有零点），则无法用 $h$ 补偿</div></li>
 </ol>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Reading Example 3.13 <span class="tag">hard disk servo, continued</span></header>
-  <div class="given">$A=\bm{0 & 1\\ 0 & 0},\ B=\bm{0\\1},\ C=\bm{1 & 0}$, $K=[2\;\;2]$ (Quick check 6). Choose $h$ for zero steady-state error to a unit step.</div>
-  <div class="step">
+  <div class="given"><p>With $K=[2\;\;2]$ (Quick check 6), choose $h$ for zero steady-state error to a unit step:</p>
+    $$A=\bm{0 & 1\\ 0 & 0},\qquad B=\bm{0\\1},\qquad C=\bm{1 & 0}$$</div>
+  <div class="step pivot">
     <h5>Closed-loop transfer function</h5>
-    $$M(s)=\bm{1 & 0}\bm{s & -1\\ 2 & s+2}^{-1}\bm{0\\1}h=\frac{h}{s^2+2s+2}$$
-    <p class="think">Only the $(1,2)$ entry of the inverse is needed: $\dfrac{1}{s^2+2s+2}$.</p>
-    <p class="zh-line">只需要逆矩阵的 (1,2) 元素。</p>
+    <p class="think">Only the $(1,2)$ entry of the inverse is needed, $1/(s^2+2s+2)$.</p>
+    <p class="zh-line">只需要逆矩阵的 $(1,2)$ 元素。</p>
+    $$\begin{aligned}M(s)&=\bm{1 & 0}\bm{s & -1\\ 2 & s+2}^{-1}\bm{0\\1}h\\[4pt] &=\frac{h}{s^2+2s+2}\end{aligned}$$
   </div>
   <div class="step">
     <h5>DC gain equals one</h5>
-    $$M(0)=\frac h2=1\quad\Rightarrow\quad h=2$$
-    <p class="zh-line">令直流增益为 1，得 h = 2。</p>
+    <div class="result">$$M(0)=\frac h2=1\quad\Rightarrow\quad h=2$$</div>
+    <p class="zh-line">令直流增益为 1，得 $h=2$。</p>
   </div>
 </div>
 
 <div class="fill" data-qid="c6-f9">
   <div class="q-head">Quick check 19 <span class="tag src">self-made</span></div>
-  <p class="q-text">The Type 2 plant $A=\bm{1 & 1\\ 0 & 2},\ B=\bm{0\\1},\ C=\bm{1 & 0}$ with $K=[13\;\;7]$. Find $h$.</p>
+  <div class="q-text"><p>The Type 2 plant with $K=[13\;\;7]$. Find $h$.</p>
+    $$A=\bm{1 & 1\\ 0 & 2},\qquad B=\bm{0\\1},\qquad C=\bm{1 & 0}$$</div>
   <div class="row">$h=$ <input data-ans="8" aria-label="h"></div>
-  <div class="why">$A-BK=\bm{1 & 1\\ -13 & -5}$, $sI-A+BK=\bm{s-1 & -1\\ 13 & s+5}$. Its inverse has $(1,2)$ entry $\dfrac{1}{s^2+4s+8}$, so $M(s)=\dfrac{h}{s^2+4s+8}$ and $h=8$.
-<p class="zh-line">闭环传递函数的分子是 h，分母常数项是 8，所以 h = 8。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>The numerator of $M(s)$ is $h$, so $h$ must equal the constant term of the closed-loop denominator.</p><p class="zh-line">闭环传递函数的分子是 $h$，分母常数项是 8，所以 $h=8$。</p></div>
+    <ol class="sol-steps">
+      <li>$$A-BK=\bm{1 & 1\\ -13 & -5},\qquad sI-A+BK=\bm{s-1 & -1\\ 13 & s+5}$$</li>
+      <li><p>The $(1,2)$ entry of the inverse:</p>$$\big[(sI-A+BK)^{-1}\big]_{12}=\frac{1}{s^2+4s+8}$$</li>
+      <li>$$M(s)=\frac{h}{s^2+4s+8},\qquad M(0)=\frac h8=1$$</li>
+    </ol>
+    <div class="sol-ans">$$h=8$$<p class="zh-line">$h=8$。</p></div>
+  </div>
 </div>
 
 <!-- ============================ PRACTICE ============================ -->
@@ -883,13 +1078,14 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 
 <div class="card">
   <h4>Question</h4>
-  <p>A DC motor with position output: $\dot x=\cA{\bm{0 & 1\\ 0 & -1}}x+\cB{\bm{0\\1}}u,\ y=\cC{\bm{1 & 0}}x$.</p>
+  <p>A DC motor with position output:</p>
+  $$\dot x=\cA{\bm{0 & 1\\ 0 & -1}}x+\cB{\bm{0\\1}}u,\qquad y=\cC{\bm{1 & 0}}x$$
   <ol>
     <li>Check controllability and observability. Is the open loop asymptotically stable?<div class="zh-line">检查能控性和能观性；开环系统是否渐近稳定？</div></li>
-    <li>The closed loop must have damping ratio $\zeta=0.707$ (overshoot about 4.3%, poles on the $45^\circ$ lines) and $\zeta\omega_n=2$. Find the desired poles and a state feedback gain $K$.<div class="zh-line">闭环要求阻尼比 ζ = 0.707（超调约 4.3%，极点在 45 度线上），且 ζωn = 2，求期望极点和状态反馈增益 K</div></li>
-    <li>Only $y$ is measured. Design an observer with both poles at $-6$.<div class="zh-line">只能测量 y，设计观测器，两个极点都放在 −6</div></li>
+    <li>The closed loop must have damping ratio $\zeta=0.707$ (overshoot about 4.3%, poles on the $45^\circ$ lines) and $\zeta\omega_n=2$. Find the desired poles and a state feedback gain $K$.<div class="zh-line">闭环要求阻尼比 $\zeta=0.707$（超调约 4.3%，极点在 45 度线上），且 $\zeta\omega_n=2$，求期望极点和状态反馈增益 $K$</div></li>
+    <li>Only $y$ is measured. Design an observer with both poles at $-6$.<div class="zh-line">只能测量 $y$，设计观测器，两个极点都放在 $-6$</div></li>
     <li>Give all closed-loop eigenvalues of the observer-based loop.<div class="zh-line">写出基于观测器的闭环系统的全部特征值</div></li>
-    <li>Choose $h$ in $u=-K\hat x+hr$ for zero steady-state error to a unit step.<div class="zh-line">选择 h，使单位阶跃输入下稳态误差为零</div></li>
+    <li>Choose $h$ in $u=-K\hat x+hr$ for zero steady-state error to a unit step.<div class="zh-line">选择 $h$，使单位阶跃输入下稳态误差为零</div></li>
   </ol>
 </div>
 
@@ -898,8 +1094,11 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   <div class="row">$K=$ <span class="mat" style="--cols:2"><input data-ans="8" aria-label="k1"><input data-ans="3" aria-label="k2"></span>
     $L=$ <span class="mat" style="--cols:1"><input data-ans="11" aria-label="l1"><input data-ans="25" aria-label="l2"></span>
     $h=$ <input data-ans="8" aria-label="h"></div>
-  <div class="why">Full solution below. $K=[8\;\;3]$, $L=[11\;\;25]^T$, $h=8$.
-<p class="zh-line">完整解答见下方。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Tests first, then $K$ by companion subtraction, $L$ by matching $(s+6)^2$, and $h$ from the DC gain. The full solution with marks is below.</p><p class="zh-line">先写判据，再用标准型相减求 $K$，比较系数求 $L$，由直流增益求 $h$；完整解答见下方。</p></div>
+    <div class="sol-ans">$$K=[\,8\;\;3\,],\qquad L=\bm{11\\25},\qquad h=8$$<p class="zh-line">三个答案如上。</p></div>
+    <div class="sol-check"><p>$\mathrm{tr}(A-BK)=-4$ is the sum of $-2\pm j2$, and $\mathrm{tr}(A-LC)=-12$ is the sum of $-6,-6$.</p><p class="zh-line">两个闭环矩阵的迹分别等于对应极点之和。</p></div>
+  </div>
 </div>
 
 <div class="worked">
@@ -909,32 +1108,35 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
     <h5>(a) Tests and open-loop stability</h5>
     $$\mathcal{C}=\bm{0 & 1\\ 1 & -1},\ \det=-1\neq0;\qquad\mathcal{O}=\bm{1 & 0\\ 0 & 1},\ \det=1\neq0$$
     <p>Controllable and observable. Eigenvalues $0$ and $-1$: <strong>not</strong> asymptotically stable (the integrator mode at $0$).</p>
-    <p class="zh-line">能控且能观。特征值 0 和 −1，原点处的积分模态使开环系统不是渐近稳定的。</p>
+    <p class="zh-line">能控且能观。特征值 $0$ 和 $-1$，原点处的积分模态使开环系统不是渐近稳定的。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>(b) Specs and $K$</h5>
     <p class="think">$\zeta=0.707$ (overshoot $e^{-\pi}\approx4.3\%$) puts the poles on the $45^\circ$ lines; real part $2$, so imaginary part $2$ as well. Inverting an exact 4% would give $\zeta\approx0.716$ and slightly different numbers, which is why the question fixes $\zeta$.</p>
-    <p class="zh-line">ζ=0.707（超调约 4.3%）使极点落在 45 度线上；实部为 2，虚部也为 2。若按超调恰好 4% 反解，ζ 约为 0.716，结果会略有不同，所以题目直接给定 ζ。</p>
+    <p class="zh-line">$\zeta=0.707$（超调约 4.3%）使极点落在 45 度线上；实部为 2，虚部也为 2。若按超调恰好 4% 反解，$\zeta\approx0.716$，结果会略有不同，所以题目直接给定 $\zeta$。</p>
     $$\lambda^*=-2\pm j2,\qquad\Delta^*(s)=s^2+4s+8,\qquad\Delta(s)=s^2+s\ (a_0=0,\ a_1=1)$$
-    <p class="think">$A,B$ are already a companion form, so $K=[\,8-0\;\;\;4-1\,]=[\,8\;\;3\,]$. Check: $A-BK=\bm{0 & 1\\ -8 & -4}$. &#10003;</p>
-    <p class="zh-line">A、B 已经是能控标准型，增益直接相减得到 K = [8 3]。</p>
+    <p class="think">$A,B$ are already a companion form, so the gains are differences of coefficients:</p>
+    <p class="zh-line">$A$、$B$ 已经是能控标准型，增益直接相减得到 $K=[8\;\;3]$。</p>
+    $$K=[\,8-0\;\;\;4-1\,]=[\,8\;\;3\,],\qquad A-BK=\bm{0 & 1\\ -8 & -4}\ \checkmark$$
   </div>
   <div class="step">
     <h5>(c) Observer</h5>
-    $$A-LC=\bm{-l_1 & 1\\ -l_2 & -1},\qquad\det(sI-A+LC)=(s+l_1)(s+1)+l_2=s^2+(1+l_1)s+(l_1+l_2)$$
+    $$A-LC=\bm{-l_1 & 1\\ -l_2 & -1}$$
+    $$\det(sI-A+LC)=(s+l_1)(s+1)+l_2=s^2+(1+l_1)s+(l_1+l_2)$$
     $$\text{match }(s+6)^2=s^2+12s+36:\qquad l_1=11,\quad l_2=25$$
-    <p class="zh-line">L 放进第一列，展开后与 (s+6)² 比较系数。</p>
+    <p class="zh-line">$L$ 放进第一列，展开后与 $(s+6)^2$ 比较系数。</p>
   </div>
   <div class="step">
     <h5>(d) Separation principle</h5>
-    <p>Closed-loop eigenvalues: $-2\pm j2$ (from $A-BK$) and $-6,\,-6$ (from $A-LC$). Closed-loop polynomial $(s^2+4s+8)(s+6)^2=s^4+16s^3+92s^2+240s+288$, checked against the full $4\times4$ matrix for this guide.</p>
-    <p class="zh-line">闭环特征值为 −2 ± j2 和 −6、−6；四阶闭环多项式已用完整的 4×4 矩阵数值验证。</p>
+    <p>Closed-loop eigenvalues: $-2\pm j2$ (from $A-BK$) and $-6,\,-6$ (from $A-LC$). Closed-loop polynomial, checked against the full $4\times4$ matrix for this guide:</p>
+    $$(s^2+4s+8)(s+6)^2=s^4+16s^3+92s^2+240s+288$$
+    <p class="zh-line">闭环特征值为 $-2\pm j2$ 和 $-6,-6$；四阶闭环多项式已用完整的 $4\times4$ 矩阵数值验证。</p>
   </div>
   <div class="step">
     <h5>(e) Reference gain</h5>
-    <p class="think">From $v$ to $y$ the loop behaves like $C(sI-A+BK)^{-1}B$ (Type 6), here $\dfrac{1}{s^2+4s+8}$.</p>
+    <p class="think">From $v$ to $y$ the loop behaves like $C(sI-A+BK)^{-1}B$ (Type 6), here $1/(s^2+4s+8)$.</p>
     <p class="zh-line">由分离原理，从参考输入到输出的传递函数与直接状态反馈时相同。</p>
-    $$M(s)=\frac{h}{s^2+4s+8},\qquad M(0)=\frac h8=1\ \Rightarrow\ h=8$$
+    <div class="result">$$M(s)=\frac{h}{s^2+4s+8},\qquad M(0)=\frac h8=1\ \Rightarrow\ h=8$$</div>
     <p>Settling time estimate from slide 6: $t_s\approx(3-\ln0.707)/2\approx1.67$ s.</p>
     <p class="zh-line">按讲义公式估算调节时间约 1.67 秒。</p>
   </div>
@@ -970,7 +1172,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 <details class="note">
   <summary>Frequency-domain specifications (slides 5 and 6)</summary>
   <p>For the same second-order prototype: resonance peak $M_r=\dfrac{1}{2\zeta\sqrt{1-\zeta^2}}$ at $\omega_r=\omega_n\sqrt{1-2\zeta^2}$ (only for $\zeta&lt;0.707$; above that there is no peak), and bandwidth $\omega_{cc}=\omega_n\sqrt{1-2\zeta^2+\sqrt{4\zeta^4-4\zeta^2+2}}$. At $\zeta=0.5$: $M_r=1.155$, $\omega_r=0.707\,\omega_n$, $\omega_{cc}=1.27\,\omega_n$. The spec widget in Type 1 shows them too. Delay time $t_d$ (time to 50%) appears in the figure but has no formula on the slides.</p>
-  <p class="zh-line">频域指标：谐振峰值、谐振频率（只在 ζ 小于 0.707 时存在）、带宽。ζ=0.5 时的数值如上。延迟时间只出现在图中，讲义没有给公式。</p>
+  <p class="zh-line">频域指标：谐振峰值 $M_r$、谐振频率 $\omega_r$（只在 $\zeta&lt;0.707$ 时存在）、带宽 $\omega_{cc}$。$\zeta=0.5$ 时的数值如上。延迟时间只出现在图中，讲义没有给公式。</p>
 </details>
 
 <details class="note">
@@ -983,13 +1185,13 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   <summary>Corrections to Reading Examples 3.14 and 3.16</summary>
   <p><strong>Example 3.14</strong> (inverted pendulum, $K=[-2.038\;\;-0.22775\;\;-0.68]$): equation (3.18) prints the constant term as $-6400(k_3+1)$, but expanding the determinant gives $-6440(k_3+1)$ (from $64.4\times100$); the next line uses 6440 and prints $100(k_2+1)$ where $100(k_3+1)$ is meant. The final $K$ is right; checked numerically for this guide.</p>
   <p><strong>Example 3.16</strong> (rotary pendulum, $K=[-10.58\;\;4.83\;\;36.57]$): with the printed $A_{23}=-44.5746$ and $B_2=-3.0056$, the open-loop eigenvalues are not the printed $-6.8978,\,-1.3435,\,6.4584$ and Ackermann's formula does not give the printed $K$. With $A_{23}=+44.5746$ and $B_2=+3.0056$ (the sign the printed $\mathcal{C}$ already uses) the eigenvalues, $\mathcal{C}^{-1}$, $\alpha(A)$ and $K$ all agree. One more misprint remains: the $(1,3)$ entry of the printed $\mathcal{C}$ should be $-0.8751$, not $0.8751$ (the printed $\mathcal{C}^{-1}$ is the inverse of the $-0.8751$ version). The calculator's preset uses the corrected signs.</p>
-  <p class="zh-line">阅读材料例 3.14：式 (3.18) 常数项应为 6440(k3+1)，下一行的 k2 应为 k3，最终 K 正确。例 3.16：A 的 (2,3) 元素和 B 的第二个元素应为正号，改正后特征值、能控性矩阵的逆、α(A) 和 K 都与书中一致；另外书中能控性矩阵的 (1,3) 元素应为 −0.8751（书中的逆矩阵正是按负号算出的）。计算器预设已按改正后的符号输入。</p>
+  <p class="zh-line">阅读材料例 3.14：式 (3.18) 常数项应为 $-6440(k_3+1)$，下一行的 $100(k_2+1)$ 应为 $100(k_3+1)$，最终 $K$ 正确。例 3.16：$A$ 的 $(2,3)$ 元素和 $B$ 的第二个元素应为正号，改正后特征值、$\mathcal{C}^{-1}$、$\alpha(A)$ 和 $K$ 都与书中一致；另外书中 $\mathcal{C}$ 的 $(1,3)$ 元素应为 $-0.8751$（书中的逆矩阵正是按负号算出的）。计算器预设已按改正后的符号输入。</p>
 </details>
 
 <details class="note">
   <summary>MATLAB and multi-input systems</summary>
   <p><code>acker(A,B,p)</code> implements Ackermann's formula (single input); <code>place(A,B,p)</code> is numerically safer and also handles several inputs. For an observer use <code>L = place(A',C',p)'</code>, which is the duality step of slide 18. With several inputs the gain that places a given set of poles is not unique; the slides treat only the SISO case.</p>
-  <p class="zh-line">MATLAB 中 acker 对应 Ackermann 公式，place 数值上更稳定且支持多输入；观测器用转置调用即可。多输入时配置同一组极点的增益不唯一，讲义只讨论单输入情形。</p>
+  <p class="zh-line">MATLAB 中 <code>acker</code> 对应 Ackermann 公式，<code>place</code> 数值上更稳定且支持多输入；观测器用转置调用即可。多输入时配置同一组极点的增益不唯一，讲义只讨论单输入情形。</p>
 </details>
 
 <!-- ============================ CHEAT SHEET ============================ -->
@@ -1000,28 +1202,29 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 <div class="sheet">
   <h3>Formulas<span class="zh">公式</span></h3>
   <ul>
-    <li>State feedback $u=-Kx+v$: $\dot x=(\cA{A}-\cB{B}K)x+\cB{B}v$, $G_c(s)=\cC{C}(sI-\cA{A}+\cB{B}K)^{-1}\cB{B}$.<div class="zh-line">状态反馈后的闭环矩阵为 A−BK，闭环传递函数如上</div></li>
+    <li>State feedback $u=-Kx+v$: $\dot x=(\cA{A}-\cB{B}K)x+\cB{B}v$, $G_c(s)=\cC{C}(sI-\cA{A}+\cB{B}K)^{-1}\cB{B}$.<div class="zh-line">状态反馈后的闭环矩阵为 $A-BK$，闭环传递函数如上</div></li>
     <li>Pole placement: $\det(sI-A+BK)=\Delta^*(s)$; arbitrary placement $\iff(A,B)$ controllable.<div class="zh-line">极点配置：令闭环特征多项式等于期望多项式；能任意配置当且仅当能控</div></li>
-    <li>Canonical route: $\bar k_i=a_{i-1}^*-a_{i-1}$, $P=[A^{n-1}b\cdots b]\,T(1,a_{n-1},\dots,a_1)$, $K=\bar KP^{-1}$.<div class="zh-line">标准型法：增益逐项相减，P 由倒序的能控性矩阵乘下三角矩阵得到，K = K̄P⁻¹</div></li>
-    <li>Ackermann: $K=[0\cdots0\;1]\,\mathcal{C}^{-1}\Delta^*(A)$.<div class="zh-line">Ackermann 公式：能控性矩阵逆的最后一行乘以 Δ*(A)</div></li>
+    <li>Canonical route: $\bar k_i=a_{i-1}^*-a_{i-1}$, $P=[A^{n-1}b\cdots b]\,T(1,a_{n-1},\dots,a_1)$, $K=\bar KP^{-1}$.<div class="zh-line">标准型法：增益逐项相减，$P$ 由倒序的能控性矩阵乘下三角矩阵得到，$K=\bar KP^{-1}$</div></li>
+    <li>Ackermann: $K=[0\cdots0\;1]\,\mathcal{C}^{-1}\Delta^*(A)$.<div class="zh-line">Ackermann 公式：能控性矩阵逆的最后一行乘以 $\Delta^*(A)$</div></li>
     <li>Specs: $\sigma=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, $t_p=\pi/(\omega_n\sqrt{1-\zeta^2})$, $t_s\approx(3-\ln\sqrt{1-\zeta^2})/(\zeta\omega_n)$; extra poles at $-m\zeta\omega_n$, $4\le m\le6$.<div class="zh-line">性能指标：超调、峰值时间、调节时间公式；其余极点放在实部的 4 到 6 倍处</div></li>
     <li>Stabilization: eigenvalues of $\bar A_{22}$ (uncontrollable) never move; stabilizable $\iff$ they are stable.<div class="zh-line">镇定：不能控部分的特征值不会移动；它们都稳定时系统可镇定</div></li>
-    <li>Observer: $\dot{\hat x}=A\hat x+Bu+L(y-C\hat x)$, $\dot e=(A-LC)e$; placement $\iff(A,C)$ observable; convergence $\iff$ detectable; $L=K_d^T$ for the pair $(A^T,C^T)$.<div class="zh-line">观测器：误差动态由 A−LC 决定；能任意配置当且仅当能观，能收敛当且仅当可检测；可用对偶系统求增益再转置</div></li>
-    <li>Separation: $A_c=\bm{A-BK & BK\\ 0 & A-LC}$, eigenvalues of both blocks, $2n$ in total.<div class="zh-line">分离原理：闭环矩阵分块上三角，特征值为两组之并，共 2n 个</div></li>
+    <li>Observer: $\dot{\hat x}=A\hat x+Bu+L(y-C\hat x)$, $\dot e=(A-LC)e$; placement $\iff(A,C)$ observable; convergence $\iff$ detectable; $L=K_d^T$ for the pair $(A^T,C^T)$.<div class="zh-line">观测器：误差动态由 $A-LC$ 决定；能任意配置当且仅当能观，能收敛当且仅当可检测；可用对偶系统求增益再转置</div></li>
+    <li>Separation: eigenvalues of both diagonal blocks, $2n$ in total:
+      $$A_c=\bm{A-BK & BK\\ 0 & A-LC}$$<div class="zh-line">分离原理：闭环矩阵分块上三角，特征值为两组之并，共 $2n$ 个</div></li>
     <li>Reference gain: $h=1/\big(C(BK-A)^{-1}B\big)$ gives zero steady-state step error.<div class="zh-line">参考增益：取闭环直流增益的倒数，阶跃稳态误差为零</div></li>
   </ul>
   <h3>Decision flow<span class="zh">拿到题目如何选方法</span></h3>
   <ol>
-    <li>Specs in words? Convert to $\zeta,\omega_n$ and $\Delta^*(s)$ first.<div class="zh-line">指标是文字形式：先换算成 ζ、ωn 和期望多项式</div></li>
+    <li>Specs in words? Convert to $\zeta,\omega_n$ and $\Delta^*(s)$ first.<div class="zh-line">指标是文字形式：先换算成 $\zeta$、$\omega_n$ 和期望多项式 $\Delta^*(s)$</div></li>
     <li>Test controllability (observability for an observer) and write the result.<div class="zh-line">检查能控性（观测器则检查能观性），并写出结论</div></li>
-    <li>Companion form? Subtract coefficients. $n=2$ or sparse $A$? Direct matching. Otherwise Ackermann or the $P$ route.<div class="zh-line">友矩阵形式直接相减；二阶或稀疏矩阵用直接法；否则用 Ackermann 或 P 变换</div></li>
+    <li>Companion form? Subtract coefficients. $n=2$ or sparse $A$? Direct matching. Otherwise Ackermann or the $P$ route.<div class="zh-line">友矩阵形式直接相减；二阶或稀疏矩阵用直接法；否则用 Ackermann 或 $P$ 变换</div></li>
     <li>Not controllable? Find the stuck eigenvalues and judge stabilizability.<div class="zh-line">不能控：找出钉死的特征值，判断是否可镇定</div></li>
-    <li>State not measured? Design $L$ separately and list both pole sets.<div class="zh-line">状态不可测：单独设计 L，并列出两组极点</div></li>
+    <li>State not measured? Design $L$ separately and list both pole sets.<div class="zh-line">状态不可测：单独设计 $L$，并列出两组极点</div></li>
   </ol>
   <h3>Self-checks that cost ten seconds<span class="zh">十秒钟自检</span></h3>
   <ul>
     <li>$\mathrm{tr}(A-BK)=\sum\lambda_i^*$ and $\mathrm{tr}(A-LC)=\sum\mu_i^*$.<div class="zh-line">闭环矩阵的迹等于期望极点之和</div></li>
-    <li>$K$ is $1\times n$ (a row), $L$ is $n\times1$ (a column).<div class="zh-line">K 是行向量，L 是列向量</div></li>
+    <li>$K$ is $1\times n$ (a row), $L$ is $n\times1$ (a column).<div class="zh-line">$K$ 是行向量，$L$ 是列向量</div></li>
     <li>Complex desired poles always come in conjugate pairs, so $\Delta^*(s)$ has real coefficients.<div class="zh-line">期望的复数极点必须成共轭对出现，期望多项式的系数才是实数</div></li>
     <li>A stuck (uncontrollable) eigenvalue must appear in every achievable pole set.<div class="zh-line">钉死的特征值必然出现在任何可实现的极点集合中</div></li>
   </ul>
@@ -1163,8 +1366,8 @@ document.addEventListener("DOMContentLoaded", function () {
     function draw() {
       var z = Number(zIn.value), wn = Number(wIn.value), sq = Math.sqrt(1 - z * z);
       var sig = -z * wn, wd = wn * sq;
-      el("sp-zv").textContent = "zeta = " + z.toFixed(2);
-      el("sp-wv").textContent = "omega_n = " + wn.toFixed(1) + " rad/s";
+      window.Study.renderTex("\\zeta=" + z.toFixed(2), el("sp-zv"), false);
+      window.Study.renderTex("\\omega_n=" + wn.toFixed(1) + "\\ \\text{rad/s}", el("sp-wv"), false);
 
       /* s-plane: origin at (250, 120); the scale shrinks so that both poles stay in view */
       clear(plane);
@@ -1217,11 +1420,13 @@ document.addEventListener("DOMContentLoaded", function () {
       var Mr = z < Math.SQRT1_2 ? 1 / (2 * z * sq) : null;
       var wr = z < Math.SQRT1_2 ? wn * Math.sqrt(1 - 2 * z * z) : null;
       var wcc = wn * Math.sqrt(1 - 2 * z * z + Math.sqrt(4 * Math.pow(z, 4) - 4 * z * z + 2));
-      el("sp-table").innerHTML = "<table class=\"specs\"><tr><th>poles</th><th>overshoot</th><th>t_r</th><th>t_p</th><th>t_s (5%)</th><th>M_r</th><th>omega_r</th><th>omega_cc</th></tr><tr><td>" +
+      el("sp-table").innerHTML = "<table class=\"specs\"><tr><th>poles</th><th>overshoot</th><th>$t_r$</th><th>$t_p$</th><th>$t_s$ (5%)</th><th>$M_r$</th><th>$\\omega_r$</th><th>$\\omega_{cc}$</th></tr><tr><td>" +
         fmt(sig) + " &plusmn; j" + fmt(wd) + "</td><td>" + (100 * os).toFixed(1) + "%</td><td>" + tr0.toFixed(2) + " s</td><td>" + tp.toFixed(2) + " s</td><td>" + ts.toFixed(2) + " s</td><td>" +
         (Mr === null ? "no peak" : Mr.toFixed(3)) + "</td><td>" + (wr === null ? "none" : wr.toFixed(2)) + "</td><td>" + wcc.toFixed(2) + "</td></tr></table>";
-      el("sp-note").textContent = "Desired quadratic: s^2 + " + fmt(2 * z * wn) + " s + " + fmt(wn * wn) +
-        ". Extra poles for n > 2: between " + fmt(4 * sig) + " and " + fmt(6 * sig) + ".";
+      window.Study.renderMath(el("sp-table"));
+      el("sp-note").innerHTML = "Desired quadratic: $" + texPoly([1, 2 * z * wn, wn * wn]) +
+        "$. Extra poles for $n>2$: between $" + fmt(4 * sig) + "$ and $" + fmt(6 * sig) + "$.";
+      window.Study.renderMath(el("sp-note"));
     }
     zIn.addEventListener("input", draw);
     wIn.addEventListener("input", draw);
@@ -1337,7 +1542,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function compute() {
       var A0 = readGrid(hostA, n, n), B0 = readGrid(hostB, n, 1), C0 = readGrid(hostC, 1, n);
       var A = mode === "K" ? A0 : tr(A0), b = mode === "K" ? B0 : tr(C0);
-      var g = mode === "K" ? "K" : "K_d", what = mode === "K" ? "(A,B)" : "(A^T,C^T)";
+      var g = mode === "K" ? "$K$" : "$K_d$", what = mode === "K" ? "$(A,B)$" : "$(A^T,C^T)$";
       var cols = [b], k;
       for (k = 1; k < n; k += 1) { cols.push(mul(A, cols[k - 1])); }
       var Cm = A.map(function (_, i) { return cols.map(function (c) { return c[i][0]; }); });
@@ -1403,10 +1608,12 @@ document.addEventListener("DOMContentLoaded", function () {
       verdict.innerHTML = pill("ok", mode === "K" ? "controllable" : "observable") +
         pill(match ? "ok" : "bad", match ? "closed-loop polynomial matches" : "check failed") +
         pill(agree ? "info" : "bad", agree ? "Ackermann gives the same " + g : "Ackermann differs");
+      window.Study.renderMath(verdict);
       var openUnstable = roots(dOpen).some(function (e) { return e.re > -1e-7; });
-      note.textContent = (mode === "K" ? "Open-loop A is " : "Plant A is ") + (openUnstable ? "not asymptotically stable" : "stable") +
-        "; the " + (mode === "K" ? "closed loop A - BK" : "error dynamics A - LC") + " now has exactly the requested poles. " +
+      note.innerHTML = (mode === "K" ? "Open-loop $A$ is " : "Plant $A$ is ") + (openUnstable ? "not asymptotically stable" : "stable") +
+        "; the " + (mode === "K" ? "closed loop $A-BK$" : "error dynamics $A-LC$") + " now has exactly the requested poles. " +
         "Algorithm applied to " + what + (mode === "K" ? " as in slides 9 and 10." : ", then transposed, as in slides 18 and 19.");
+      window.Study.renderMath(note);
     }
 
     document.querySelectorAll("#pp-widget [data-preset]").forEach(function (btn) {
@@ -1447,7 +1654,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var p = Number(pIn.value), l1 = 2 * p - 1, l2 = p * p - 2 * p + 3;
       var L = off.checked ? [0, 0] : [l1, l2];
       var M = [[A[0][0] - L[0], A[0][1]], [A[1][0] - L[1], A[1][1]]];
-      el("ob-pv").textContent = off.checked ? "L = 0" : "L = [" + fmt(l1) + ", " + fmt(l2) + "]^T, poles at -" + fmt(p);
+      window.Study.renderTex(off.checked ? "L=0" : "L=[\\," + fmt(l1) + "\\;\\;" + fmt(l2) + "\\,]^T,\\ \\text{poles at }-" + fmt(p), el("ob-pv"), false);
       var tmax = 4, steps = 800, traj = simulate(M, tmax, steps);
       var peak = Math.max.apply(null, traj.map(function (e) { return Math.max(Math.abs(e[0]), Math.abs(e[1])); }));
       var peak2 = Math.max.apply(null, traj.map(function (e) { return Math.abs(e[1]); }));
@@ -1466,10 +1673,12 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       plot.appendChild(svgEl("text", { x: x1 - 150, y: 26, "font-size": 12, fill: "#5b6b84" }, "solid e1, dashed e2"));
       var last = traj[traj.length - 1];
-      el("ob-note").textContent = off.checked
-        ? "Without correction the error obeys e' = Ae and grows like e^t: after 4 s it is about " + fmt(Math.abs(last[0])) + " (off the chart)."
-        : "With L the error obeys e' = (A - LC)e; the double pole at -" + fmt(p) + " gives modes e^(-" + fmt(p) + " t) and t e^(-" + fmt(p) + " t), so the error dies out like t e^(-" + fmt(p) + " t). Largest |e2| on the way: " + fmt(peak2) +
-          ". Faster poles need a larger L, which in practice amplifies measurement noise.";
+      var ex = "e^{-" + fmt(p) + "t}";
+      el("ob-note").innerHTML = off.checked
+        ? "Without correction the error obeys $\\dot e=Ae$ and grows like $e^{t}$: after 4 s it is about " + fmt(Math.abs(last[0])) + " (off the chart)."
+        : "With $L$ the error obeys $\\dot e=(A-LC)e$; the double pole at $-" + fmt(p) + "$ gives modes $" + ex + "$ and $t" + ex + "$, so the error dies out like $t" + ex + "$. Largest $|e_2|$ on the way: " + fmt(peak2) +
+          ". Faster poles need a larger $L$, which in practice amplifies measurement noise.";
+      window.Study.renderMath(el("ob-note"));
     }
     pIn.addEventListener("input", draw);
     off.addEventListener("change", draw);
