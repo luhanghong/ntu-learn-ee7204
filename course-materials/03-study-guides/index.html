@@ -8,19 +8,12 @@
 <link rel="stylesheet" href="assets/study.css">
 <script defer src="assets/third-party/katex/katex.min.js"></script>
 <script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
 <script defer src="assets/study.js"></script>
 </head>
 <body data-page="index">
 
-<aside class="side">
-  <div>
-    <div class="course">EE7204 Linear Systems</div>
-    <p class="chapter">Speed guides, Part I</p>
-  </div>
-  <div class="panel">
-    <button id="zh-toggle" type="button">Hide Chinese notes</button>
-  </div>
-</aside>
+<aside class="side"></aside>
 
 <main>
 <section class="hero">
@@ -49,13 +42,25 @@
   <div class="card">
     <h4>Matrix color code</h4>
     <p>$\cA{A}$ dynamics &nbsp; $\cB{B}$ input &nbsp; $\cC{C}$ output &nbsp; $\cD{D}$ feedthrough. The same colors are used in every formula on every page.</p>
-    <p class="zh-line">矩阵配色：A 系统动态，B 输入，C 输出，D 直通。所有页面的公式都使用同一套颜色。</p>
+    <p class="zh-line">矩阵配色：$A$ 系统动态，$B$ 输入，$C$ 输出，$D$ 直通。所有页面的公式都使用同一套颜色。</p>
   </div>
   <div class="card">
     <h4>Tags</h4>
     <p><span class="tag hot">exam hot</span> <span class="tag must">must know</span> <span class="tag skim">skim</span> <span class="tag src">self-made</span></p>
     <p>"self-made" marks questions written for these guides rather than taken from the slides.</p>
     <p class="zh-line">标签含义：考试热点、必须掌握、略读、自编题（非讲义原题）。</p>
+  </div>
+</div>
+<div class="cols">
+  <div class="card">
+    <h4>&#x1F9E9; How answers are laid out</h4>
+    <p>Every answer follows the same order (steps and check appear when needed): <strong>&#x1F4A1; Key idea</strong> &rarr; <strong>&#x1F4DD; Solution</strong> (numbered steps) &rarr; <strong>&#x2705; Answer</strong> (boxed) &rarr; <strong>&#x1F50D; Check</strong>. Multiple choice may add <strong>&#x2718; Why not the others</strong>. In worked examples the yellow bar is the idea of that step, and the "Key step" badge marks the step that decides the problem.</p>
+    <p class="zh-line">每道题的解答顺序固定：思路、解法（编号步骤）、答案（方框）、自检，其中解法和自检只在需要时出现；选择题可能另附排除理由。例题中的黄色条是该步的思路，“关键一步”标记决定成败的那一步。</p>
+  </div>
+  <div class="card">
+    <h4>&#x1F9ED; Finding your way</h4>
+    <p>Left: every guide at the top, then the sections of the current page with how many checks you have answered. Right (wide screens, or the &#x1F4CD; button): what the current section contains, its &#x2B50; Remember items, your progress and the questions you missed.</p>
+    <p class="zh-line">左栏顶部可切换所有章节，下方是本页各节及小测完成数；右栏（宽屏常驻，窄屏点 &#x1F4CD; 打开）显示本节内容导览、必记要点、进度和错题。</p>
   </div>
 </div>
 <div class="call key"><h4>&#x1F511; Key</h4><p>Facts to memorize for a closed-book quiz.</p><p class="zh-line">闭卷考试必须记住的结论。</p></div>

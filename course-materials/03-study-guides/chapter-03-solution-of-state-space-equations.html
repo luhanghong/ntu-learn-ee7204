@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="assets/study.css">
 <script defer src="assets/third-party/katex/katex.min.js"></script>
 <script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
 <script defer src="assets/study.js"></script>
 <style>
 /* Page-specific helpers for Chapter 3: one color per method of computing exp(At). */
@@ -39,24 +40,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </head>
 <body data-page="ch03">
 
-<aside class="side">
-  <div>
-    <div class="course">EE7204 Linear Systems</div>
-    <p class="chapter">Ch.3 Solution of State-space Equations</p>
-  </div>
-  <nav id="toc" aria-label="Sections"></nav>
-  <div class="panel score">
-    <div id="score"></div>
-    <div class="bar"><i id="score-bar"></i></div>
-    <button id="reset-score" type="button">Reset my answers</button>
-    <button id="zh-toggle" type="button">Hide Chinese notes</button>
-  </div>
-  <div class="pager">
-    <a href="index.html">All chapters</a>
-    <a href="chapter-02-basics-of-linear-algebra.html">Prev: Ch.2</a>
-    <a href="chapter-04-stability.html">Next: Ch.4</a>
-  </div>
-</aside>
+<aside class="side"></aside>
 
 <main>
 
@@ -66,7 +50,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <h1>One matrix exponential, every answer</h1>
   <div class="hero-eq">$\cX{x(t)}=e^{\cA{A}t}x_0+\displaystyle\int_0^t e^{\cA{A}(t-\tau)}\cB{B}\,u(\tau)\,d\tau$</div>
   <p class="sub">Every question in this chapter follows one pattern: <strong>compute $e^{At}$, then plug it into one formula</strong>. Learn three ways to get $e^{At}$ and you can solve, discretize and transform any LTI model.</p>
-  <p class="zh-line">本章所有题目都是同一个套路：先求矩阵指数 e^(At)，再代入一个公式。学会三种求 e^(At) 的方法，就能求解、离散化、变换任何线性时不变模型。</p>
+  <p class="zh-line">本章所有题目都是同一个套路：先求矩阵指数 $e^{At}$，再代入一个公式。学会三种求 $e^{At}$ 的方法，就能求解、离散化、变换任何线性时不变模型。</p>
 
   <figure>
     <svg viewBox="0 0 860 330" role="img" aria-label="The state response is the sum of two parts. The initial state passes through the matrix exponential to give the zero-input response. The input passes through a convolution integral to give the zero-state response. Their sum is x of t, which passes through C, and D feeds the input forward, to give the output y.">
@@ -118,9 +102,9 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <div class="map">
   <a href="#pick"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 1: compute $e^{At}$</span><span class="d">Laplace, polynomial matching, or Jordan form. Same answer, different effort.</span><span class="d zh-line">求矩阵指数：拉普拉斯法、多项式匹配法、若尔当型法，答案相同，工作量不同</span></a>
   <a href="#sol"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: full response $x(t)$, $y(t)$</span><span class="d">Zero-input part + convolution part, step response</span><span class="d zh-line">求完整响应：零输入部分加卷积部分，阶跃响应</span></a>
-  <a href="#prop"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: properties of $\Phi(t)$</span><span class="d">Is this a valid $\Phi$? Recover $A$ from $\Phi$. Invert it.</span><span class="d zh-line">状态转移矩阵的性质：判断合法性、由它反求 A、求逆</span></a>
-  <a href="#disc"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 4: discretization</span><span class="d">$A_d=e^{AT}$ and $B_d$ under a zero-order hold</span><span class="d zh-line">离散化：零阶保持下的 Ad 和 Bd</span></a>
-  <a href="#dt"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: discrete-time solution</span><span class="d">$x(k)=A^kx(0)+\sum\cdots$, computing $A^k$</span><span class="d zh-line">离散时间方程的解：求 A 的 k 次幂</span></a>
+  <a href="#prop"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: properties of $\Phi(t)$</span><span class="d">Is this a valid $\Phi$? Recover $A$ from $\Phi$. Invert it.</span><span class="d zh-line">状态转移矩阵的性质：判断合法性、由它反求 $A$、求逆</span></a>
+  <a href="#disc"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 4: discretization</span><span class="d">$A_d=e^{AT}$ and $B_d$ under a zero-order hold</span><span class="d zh-line">离散化：零阶保持下的 $A_d$ 和 $B_d$</span></a>
+  <a href="#dt"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: discrete-time solution</span><span class="d">$x(k)=A^kx(0)+\sum\cdots$, computing $A^k$</span><span class="d zh-line">离散时间方程的解：求 $A^k$</span></a>
   <a href="#equiv"><span class="stars">&#9733;&#9733;</span><span class="t">Type 6: equivalence transformations</span><span class="d">$\bar x=Px$, companion form, modal form</span><span class="d zh-line">等价变换：友矩阵形式、模态型</span></a>
   <a href="#ltv"><span class="stars">&#9733;&#9733;</span><span class="t">Type 7: time-varying systems</span><span class="d">Fundamental matrix, then $\Phi(t,t_0)$</span><span class="d zh-line">时变系统：先求基本解矩阵，再求状态转移矩阵</span></a>
   <a href="#skim"><span class="stars">&#9733;</span><span class="t">Skim only</span><span class="d">Existence, equivalent LTV equations, periodic systems (Floquet)</span><span class="d zh-line">略读：存在唯一性、时变等价变换、周期系统</span></a>
@@ -129,13 +113,18 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <div class="call tip">
   <h4>&#x1F3AF; How to use this page</h4>
   <p>Read the recipe, try the worked example <em>before</em> revealing each step, then answer the quick checks. The three methods for $e^{At}$ are color coded on the whole page: <span class="chip L">Laplace</span><span class="chip P">Polynomial</span><span class="chip J">Jordan</span>. Questions marked <span class="tag src">self-made</span> were written for this guide; the others come from the lecture slides.</p>
-  <p class="zh-line">先看解题套路，再自己动手做例题（逐步揭示答案），最后做小测。三种求 e^(At) 的方法在全页用固定颜色区分：蓝色拉普拉斯法、紫色多项式法、绿色若尔当法。标注 self-made 的题目为本指南自编，其余来自讲义。</p>
+  <p class="zh-line">先看解题套路，再自己动手做例题（逐步揭示答案），最后做小测。三种求 $e^{At}$ 的方法在全页用固定颜色区分：蓝色拉普拉斯法、紫色多项式法、绿色若尔当法。标注 self-made 的题目为本指南自编，其余来自讲义。</p>
 </div>
 
 <!-- ============================ TYPE 1: PICK A METHOD ============================ -->
-<h2 id="pick" data-toc="&#x1F9EE; Type 1: e^At, pick a method">&#x1F9EE; Type 1: compute $e^{At}$, first pick a method <span class="tag hot">exam hot</span></h2>
+<h2 id="pick" data-toc="&#x1F9EE; Type 1: $e^{At}$, pick a method">&#x1F9EE; Type 1: compute $e^{At}$, first pick a method <span class="tag hot">exam hot</span></h2>
 <p class="lede">$e^{At}$ is the state transition matrix<span class="zh">状态转移矩阵</span> of an LTI system. The slides give three methods. They always agree, so pick by the shape of $A$.</p>
-<p class="zh-line">e^(At) 就是线性时不变系统的状态转移矩阵。讲义给出三种求法，结果必然一致，根据 A 的形状挑最省事的一种。</p>
+<p class="zh-line">$e^{At}$ 就是线性时不变系统的状态转移矩阵。讲义给出三种求法，结果必然一致，根据 $A$ 的形状挑最省事的一种。</p>
+<ul class="recall">
+  <li>$2\times2$: Laplace. $3\times3$ with easy eigenvalues: polynomial. Eigenvectors known: Jordan.<div class="zh-line">二阶用拉普拉斯法；三阶且特征值好求用多项式法；已知特征向量用若尔当法</div></li>
+  <li>Modes: real $\lambda$ gives $e^{\lambda t}$; a Jordan block of size $m$ adds $te^{\lambda t},\dots,t^{m-1}e^{\lambda t}$; $\alpha\pm j\beta$ gives $e^{\alpha t}\cos\beta t,\ e^{\alpha t}\sin\beta t$.<div class="zh-line">先预判答案里有哪些模态，再动手计算</div></li>
+  <li>Nilpotent: $A^2=0\Rightarrow e^{At}=I+At$ exactly.<div class="zh-line">幂零矩阵的级数有限，直接截断</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Definition<span class="zh">定义：幂级数</span>. Only used by hand when the series stops, that is when $A^k=0$ for a small $k$ (nilpotent<span class="zh">幂零</span>).</div>
@@ -146,8 +135,8 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <table>
   <tr><th>What $A$ looks like</th><th>Use</th><th>Why</th></tr>
   <tr><td>Any $2\times2$ matrix</td><td><span class="chip L">Laplace</span></td><td>One $2\times2$ inverse plus partial fractions. Repeated and complex eigenvalues need no special treatment.<div class="zh-line">二阶矩阵首选：只需一次二阶求逆加部分分式，重根和复根都不用特殊处理</div></td></tr>
-  <tr><td>$3\times3$, eigenvalues easy to find, no eigenvectors given</td><td><span class="chip P">Polynomial</span></td><td>No symbolic inverse and no eigenvectors. Solve $n$ linear equations for $\beta_i(t)$.<div class="zh-line">三阶且特征值好求：不用对含 s 的矩阵求逆，也不用求特征向量，只解 n 个线性方程</div></td></tr>
-  <tr><td>Eigenvectors given or obvious, or the question says "diagonalize", "modes", "Jordan form"</td><td><span class="chip J">Jordan</span></td><td>$e^{At}=Te^{Jt}T^{-1}$, and $e^{Jt}$ is written down by inspection.<div class="zh-line">已知特征向量，或题目要求对角化 / 模态 / 若尔当型：e^(Jt) 可以直接写出</div></td></tr>
+  <tr><td>$3\times3$, eigenvalues easy to find, no eigenvectors given</td><td><span class="chip P">Polynomial</span></td><td>No symbolic inverse and no eigenvectors. Solve $n$ linear equations for $\beta_i(t)$.<div class="zh-line">三阶且特征值好求：不用对含 $s$ 的矩阵求逆，也不用求特征向量，只解 $n$ 个线性方程</div></td></tr>
+  <tr><td>Eigenvectors given or obvious, or the question says "diagonalize", "modes", "Jordan form"</td><td><span class="chip J">Jordan</span></td><td>$e^{At}=Te^{Jt}T^{-1}$, and $e^{Jt}$ is written down by inspection.<div class="zh-line">已知特征向量，或题目要求对角化 / 模态 / 若尔当型：$e^{Jt}$ 可以直接写出</div></td></tr>
   <tr><td>Already diagonal, a Jordan block, or $\bm{\alpha & \beta\\ -\beta & \alpha}$</td><td>read off</td><td>$\mathrm{diag}(e^{\lambda_it})$, &nbsp; $e^{\lambda t}\bm{1 & t\\ 0 & 1}$, &nbsp; $e^{\alpha t}\bm{\cos\beta t & \sin\beta t\\ -\sin\beta t & \cos\beta t}$<div class="zh-line">对角阵、若尔当块、旋转型矩阵：直接写答案</div></td></tr>
   <tr><td>Nilpotent, for example $\bm{0 & 1\\ 0 & 0}$</td><td>series</td><td>$A^2=0$, so $e^{At}=I+At$ exactly.<div class="zh-line">幂零矩阵：级数只有有限项</div></td></tr>
 </table>
@@ -158,17 +147,17 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <p>Every entry of $e^{At}$ is a linear combination of the <strong>modes</strong><span class="zh">模态</span> of $A$:</p>
   <ul>
     <li>distinct real $\lambda_i$ &rarr; $e^{\lambda_it}$<div class="zh-line">互异实特征值：每个特征值贡献一个指数函数</div></li>
-    <li>repeated $\lambda$ with a Jordan block of size $m$ &rarr; $e^{\lambda t},\ te^{\lambda t},\dots,t^{m-1}e^{\lambda t}$<div class="zh-line">重特征值且有 m 阶若尔当块：还会出现 t 的幂次乘指数函数</div></li>
+    <li>repeated $\lambda$ with a Jordan block of size $m$ &rarr; $e^{\lambda t},\ te^{\lambda t},\dots,t^{m-1}e^{\lambda t}$<div class="zh-line">重特征值且有 $m$ 阶若尔当块：还会出现 $t^ke^{\lambda t}$ 项</div></li>
     <li>complex pair $\alpha\pm j\beta$ &rarr; $e^{\alpha t}\cos\beta t$ and $e^{\alpha t}\sin\beta t$<div class="zh-line">共轭复特征值：衰减或发散的正弦、余弦</div></li>
   </ul>
   <p>So all $\mathrm{Re}\,\lambda_i&lt;0$ means every zero-input response decays to 0. A positive real part means growth. An eigenvalue on the imaginary axis stays bounded only if it has no Jordan block of size 2 or more: eigenvalue 0 with a size 2 block gives the modes $\{1,\ t\}$, which grow (slide 9). Chapter 4 builds on exactly this.</p>
-  <p class="zh-line">特征值实部全为负，零输入响应必然衰减到 0；有正实部就会发散；虚轴上的特征值只有在没有 2 阶及以上若尔当块时才有界，例如特征值 0 带 2 阶块会出现 1 和 t，随时间增长。第 4 章稳定性就建立在这一点上。</p>
+  <p class="zh-line">特征值实部全为负，零输入响应必然衰减到 0；有正实部就会发散；虚轴上的特征值只有在没有 2 阶及以上若尔当块时才有界，例如特征值 0 带 2 阶块会出现 $1$ 和 $t$，随时间增长。第 4 章稳定性就建立在这一点上。</p>
 </div>
 
 <div class="widget" id="exp-widget">
   <header>&#x1F9EA; Try it: $e^{At}$ explorer for any $2\times2$ matrix</header>
   <div class="body">
-    <p>Type $A$ and $x(0)$. The widget classifies the eigenvalues, lists the modes, builds the closed form of $e^{At}$, and plots the zero-input response. Press Play to watch the state move.<span class="zh">输入 A 和初始状态，观察特征值类型、模态、e^(At) 的闭式解，以及零输入响应的轨迹</span></p>
+    <p>Type $A$ and $x(0)$. The widget classifies the eigenvalues, lists the modes, builds the closed form of $e^{At}$, and plots the zero-input response. Press Play to watch the state move.<span class="zh">输入 $A$ 和初始状态，观察特征值类型、模态、$e^{At}$ 的闭式解，以及零输入响应的轨迹</span></p>
     <div class="inputs" aria-label="Matrix A and initial state">
       <strong>$A=$</strong>
       <span class="mat" style="--cols:2">
@@ -214,14 +203,23 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li>$\bm{e^{t} & te^{t}\\ 0 & e^{t}}$</li>
     <li>$\bm{1 & 0\\ t & 1}$</li>
   </ol>
-  <div class="why">$A^2=0$, so the series stops: $e^{At}=I+At$. Equivalently, $A$ is a Jordan block with $\lambda=0$, so $e^{At}=e^{0t}\bm{1 & t\\ 0 & 1}$. The third option would need $\lambda=1$.
-<p class="zh-line">A 的平方为零，级数只剩前两项。也可以把 A 看成特征值为 0 的若尔当块。第三个选项对应的特征值是 1，不是 0。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$A^2=0$ (nilpotent), so the power series stops after two terms.</p><p class="zh-line">$A^2=0$，$A$ 是幂零矩阵，幂级数只剩前两项。</p></div>
+    <div class="sol-ans">$$e^{At}=I+At=\bm{1 & t\\ 0 & 1}$$</div>
+    <div class="sol-check"><p>Jordan view: $A$ is a Jordan block with $\lambda=0$, so $e^{At}=e^{0\cdot t}\bm{1 & t\\ 0 & 1}$, the same matrix.</p><p class="zh-line">换个角度：$A$ 是特征值为 0 的若尔当块，结果相同。</p></div>
+    <div class="sol-not"><p>Option 3 needs $\lambda=1$. Option 4 is $e^{A^Tt}$ (the transpose). Option 2 puts $e^t$ where only polynomials in $t$ can appear.</p><p class="zh-line">选项 3 对应特征值 1；选项 4 是转置矩阵的指数；选项 2 出现了不可能的 $e^t$。</p></div>
+  </div>
 </div>
 
 <!-- ============================ METHOD: LAPLACE ============================ -->
 <h2 id="m-lap" data-toc="&#x1F7E6; Method: Laplace">&#x1F7E6; <span class="chip L">Laplace</span> $e^{At}=\mathcal L^{-1}\big[(sI-A)^{-1}\big]$ <span class="tag must">default for 2&times;2</span></h2>
 <p class="lede">The safest route for a $2\times2$ matrix. You already know $(sI-A)^{-1}$ from Chapter 1. (The slides call this Method 3.)</p>
-<p class="zh-line">二阶矩阵最稳妥的方法。(sI−A) 的逆在第 1 章已经练过。讲义里把它称为方法 3。</p>
+<p class="zh-line">二阶矩阵最稳妥的方法。$(sI-A)^{-1}$ 在第 1 章已经练过。讲义里把它称为方法 3。</p>
+<ul class="recall">
+  <li>$e^{At}=\mathcal L^{-1}\big[(sI-A)^{-1}\big]$; for $2\times2$: swap the diagonal, negate the off-diagonal, divide by $\det$.<div class="zh-line">二阶求逆：主对角互换，副对角变号，除以行列式</div></li>
+  <li>Repeated root: split $\dfrac{s+c}{(s+1)^2}$ into $\dfrac{1}{s+1}+\dfrac{c-1}{(s+1)^2}$ before using the table.<div class="zh-line">重根分式先把分子凑成 $(s+1)$ 再拆开</div></li>
+  <li>Check: $e^{A\cdot0}=I$ and $\frac{d}{dt}e^{At}\big|_{0}=A$.<div class="zh-line">十秒自检：$t=0$ 得单位阵，导数在 0 处得 $A$</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Resolvent<span class="zh">预解矩阵</span>, then inverse Laplace transform<span class="zh">拉普拉斯反变换</span> entry by entry</div>
@@ -237,19 +235,19 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <p class="zh-line">上表是本章用得到的全部拉普拉斯变换对，必须背熟。</p>
 
 <ol class="recipe L">
-  <li><strong>Form $sI-A$</strong> ($s$ on the diagonal, every entry of $A$ changes sign) and compute $\Delta(s)=\det(sI-A)$.<div class="zh-line">写出 sI−A（对角线放 s，A 的每个元素变号），求行列式</div></li>
+  <li><strong>Form $sI-A$</strong> ($s$ on the diagonal, every entry of $A$ changes sign) and compute $\Delta(s)=\det(sI-A)$.<div class="zh-line">写出 $sI-A$（对角线放 $s$，$A$ 的每个元素变号），求行列式</div></li>
   <li><strong>Invert.</strong> For $2\times2$: swap the diagonal, negate the off-diagonal, divide by $\Delta(s)$.<div class="zh-line">二阶求逆：主对角互换，副对角变号，除以行列式</div></li>
   <li><strong>Factor $\Delta(s)$</strong> and expand <em>each entry</em> in partial fractions<span class="zh">部分分式</span>. Repeated root: you need both $\frac{1}{s-\lambda}$ and $\frac{1}{(s-\lambda)^2}$. Complex roots: complete the square<span class="zh">配方</span>.<div class="zh-line">分解分母，逐个元素做部分分式；重根要同时写一次项和二次项，复根要先配方</div></li>
   <li><strong>Transform back</strong> with the table.<div class="zh-line">查表逐项反变换</div></li>
-  <li><strong>Check in ten seconds:</strong> $t=0$ must give $I$, and the derivative at $t=0$ must give $A$.<div class="zh-line">十秒自检：t=0 时应为单位阵，t=0 处的导数应等于 A</div></li>
+  <li><strong>Check in ten seconds:</strong> $t=0$ must give $I$, and the derivative at $t=0$ must give $A$.<div class="zh-line">十秒自检：$t=0$ 时应为单位阵，$t=0$ 处的导数应等于 $A$</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>Writing $sI+A$, or forgetting that the off-diagonal entries of $A$ change sign <em>twice</em> (once in $sI-A$, once in the adjugate).<div class="zh-line">写成 sI+A；或忘了副对角元素先后变号两次（构造 sI−A 一次，求伴随矩阵又一次）</div></li>
-    <li>Treating $\dfrac{s+2}{(s+1)^2}$ as a single table entry. Split it: $\dfrac{(s+1)+1}{(s+1)^2}=\dfrac{1}{s+1}+\dfrac{1}{(s+1)^2}$.<div class="zh-line">重根分式不能直接查表，要先把分子凑成 (s+1) 的形式再拆开</div></li>
-    <li>Complex poles: write the numerator as $c_1(s-\alpha)+c_2\beta$ so that it matches the cosine and sine pairs.<div class="zh-line">复极点：把分子写成 (s−α) 的倍数加 β 的倍数，分别对应余弦项和正弦项</div></li>
+    <li>Writing $sI+A$, or forgetting that the off-diagonal entries of $A$ change sign <em>twice</em> (once in $sI-A$, once in the adjugate).<div class="zh-line">写成 $sI+A$；或忘了副对角元素先后变号两次（构造 $sI-A$ 一次，求伴随矩阵又一次）</div></li>
+    <li>Treating $\dfrac{s+2}{(s+1)^2}$ as a single table entry. Split it: $\dfrac{(s+1)+1}{(s+1)^2}=\dfrac{1}{s+1}+\dfrac{1}{(s+1)^2}$.<div class="zh-line">重根分式不能直接查表，要先把分子凑成 $(s+1)$ 的形式再拆开</div></li>
+    <li>Complex poles: write the numerator as $c_1(s-\alpha)+c_2\beta$ so that it matches the cosine and sine pairs.<div class="zh-line">复极点：把分子写成 $(s-\alpha)$ 的倍数加 $\beta$ 的倍数，分别对应余弦项和正弦项</div></li>
   </ul>
 </div>
 
@@ -260,75 +258,100 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <h5>Form $sI-A$ and its determinant</h5>
     $$sI-A=\bm{s & 1\\ -1 & s+2},\qquad \Delta(s)=s(s+2)+1=(s+1)^2$$
     <p class="think">A double root at $-1$: expect the modes $e^{-t}$ and $te^{-t}$ in the answer.</p>
-<p class="zh-line">特征值 −1 是二重根，预计答案里会出现 e^(−t) 和 t·e^(−t) 两种模态。</p>
+<p class="zh-line">特征值 $-1$ 是二重根，预计答案里会出现 $e^{-t}$ 和 $te^{-t}$ 两种模态。</p>
   </div>
   <div class="step">
     <h5>Invert the $2\times2$ matrix</h5>
     <p class="think">Swap $s$ and $s+2$, negate $1$ and $-1$, divide by $\Delta(s)$.</p>
-<p class="zh-line">主对角线上的 s 和 s+2 互换，副对角线上的 1 和 −1 变号，再除以行列式。</p>
+<p class="zh-line">主对角线上的 $s$ 和 $s+2$ 互换，副对角线上的 $1$ 和 $-1$ 变号，再除以行列式。</p>
     $$(sI-A)^{-1}=\frac{1}{(s+1)^2}\bm{s+2 & -1\\ 1 & s}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Partial fractions, entry by entry</h5>
-    <p class="think">Rewrite each numerator in powers of $(s+1)$.</p>
-<p class="zh-line">把每个分子改写成 (s+1) 的多项式，就能直接拆开。</p>
-    $$\frac{s+2}{(s+1)^2}=\frac{1}{s+1}+\frac{1}{(s+1)^2},\qquad \frac{s}{(s+1)^2}=\frac{1}{s+1}-\frac{1}{(s+1)^2}$$
+    <p class="think">Rewrite each numerator in powers of $(s+1)$; then every piece is a table entry.</p>
+<p class="zh-line">把每个分子改写成 $(s+1)$ 的多项式，拆开后每一项都能直接查表。</p>
+    $$\frac{s+2}{(s+1)^2}=\frac{(s+1)+1}{(s+1)^2}=\frac{1}{s+1}+\frac{1}{(s+1)^2}$$
+    $$\frac{s}{(s+1)^2}=\frac{(s+1)-1}{(s+1)^2}=\frac{1}{s+1}-\frac{1}{(s+1)^2}$$
   </div>
   <div class="step">
     <h5>Transform back</h5>
-    $$e^{\cA{A}t}=\bm{(1+t)e^{-t} & -te^{-t}\\ te^{-t} & (1-t)e^{-t}}$$
+    <p>Use $\frac{1}{s+1}\to e^{-t}$ and $\frac{1}{(s+1)^2}\to te^{-t}$ in every entry.</p>
+    <div class="result">$$e^{\cA{A}t}=\bm{(1+t)e^{-t} & -te^{-t}\\ te^{-t} & (1-t)e^{-t}}$$</div>
   </div>
   <div class="step">
     <h5>Ten-second check</h5>
-    <p>At $t=0$: $\bm{1 & 0\\ 0 & 1}$. Derivative at $t=0$: $\frac{d}{dt}(1+t)e^{-t}=-te^{-t}\to0$, &nbsp; $\frac{d}{dt}(-te^{-t})\to-1$, &nbsp; $\frac{d}{dt}te^{-t}\to1$, &nbsp; $\frac{d}{dt}(1-t)e^{-t}\to-2$. That is $A$.</p>
-<p class="zh-line">t=0 时得到单位阵；对每个元素求导再代入 t=0，正好得到 A。两项检验都通过。</p>
+    <p>At $t=0$ the matrix is $I$. Differentiate each entry and set $t=0$:</p>
+    $$\frac{d}{dt}\bm{(1+t)e^{-t} & -te^{-t}\\ te^{-t} & (1-t)e^{-t}}\bigg|_{t=0}=\bm{-te^{-t} & (t-1)e^{-t}\\ (1-t)e^{-t} & (t-2)e^{-t}}\bigg|_{t=0}=\bm{0 & -1\\ 1 & -2}=A\ \checkmark$$
+<p class="zh-line">$t=0$ 时得到单位阵；对每个元素求导再代入 $t=0$，正好得到 $A$。两项检验都通过。</p>
   </div>
 </div>
 
 <div class="fill" data-qid="c3-f1">
   <div class="q-head">Quick check 2 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ -6 & -5}$. Then $e^{At}=\bm{a\,e^{-2t}+b\,e^{-3t} & \ast\\ \ast & c\,e^{-2t}+d\,e^{-3t}}$. Fill in the four coefficients.</p>
+  <div class="q-text"><p>$A=\bm{0 & 1\\ -6 & -5}$, and the diagonal of $e^{At}$ has the form</p>
+  $$e^{At}=\bm{a\,e^{-2t}+b\,e^{-3t} & \ast\\ \ast & c\,e^{-2t}+d\,e^{-3t}}.$$
+  <p>Fill in the four coefficients.</p></div>
   <div class="row">$a=$ <input data-ans="3" aria-label="a"> $b=$ <input data-ans="-2" aria-label="b"> $c=$ <input data-ans="-2" aria-label="c"> $d=$ <input data-ans="3" aria-label="d"></div>
-  <div class="why">$(sI-A)^{-1}=\dfrac{1}{(s+2)(s+3)}\bm{s+5 & 1\\ -6 & s}$. Cover-up rule: $\dfrac{s+5}{(s+2)(s+3)}=\dfrac{3}{s+2}-\dfrac{2}{s+3}$ and $\dfrac{s}{(s+2)(s+3)}=\dfrac{-2}{s+2}+\dfrac{3}{s+3}$. Full answer: $e^{At}=\bm{3e^{-2t}-2e^{-3t} & e^{-2t}-e^{-3t}\\ -6e^{-2t}+6e^{-3t} & -2e^{-2t}+3e^{-3t}}$. Check: the diagonal entries give $a+b=1$ and $c+d=1$ at $t=0$.
-<p class="zh-line">先求 (sI−A) 的逆，再用遮盖法对每个元素做部分分式。自检：t=0 时对角元必须等于 1。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Laplace method: invert $sI-A$, then split each diagonal entry with the cover-up rule.</p><p class="zh-line">拉普拉斯法：先求 $(sI-A)^{-1}$，再用遮盖法对对角元做部分分式。</p></div>
+    <ol class="sol-steps">
+      <li><p>Resolvent ($\Delta(s)=s^2+5s+6=(s+2)(s+3)$):</p>
+        $$(sI-A)^{-1}=\frac{1}{(s+2)(s+3)}\bm{s+5 & 1\\ -6 & s}$$</li>
+      <li><p>Cover-up rule on the $(1,1)$ entry: at $s=-2$ the residue is $\frac{3}{1}$, at $s=-3$ it is $\frac{2}{-1}$.</p>
+        $$\frac{s+5}{(s+2)(s+3)}=\frac{3}{s+2}-\frac{2}{s+3}$$</li>
+      <li><p>Same for the $(2,2)$ entry:</p>
+        $$\frac{s}{(s+2)(s+3)}=\frac{-2}{s+2}+\frac{3}{s+3}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$a=3,\ b=-2,\ c=-2,\ d=3$. The full matrix is</p>
+      $$e^{At}=\bm{3e^{-2t}-2e^{-3t} & e^{-2t}-e^{-3t}\\ -6e^{-2t}+6e^{-3t} & -2e^{-2t}+3e^{-3t}}$$</div>
+    <div class="sol-check"><p>At $t=0$ each diagonal entry must be 1: $a+b=1$ and $c+d=1$.</p><p class="zh-line">自检：$t=0$ 时对角元必须等于 1。</p></div>
+  </div>
 </div>
 
 <!-- ============================ METHOD: POLYNOMIAL ============================ -->
 <h2 id="m-poly" data-toc="&#x1F7EA; Method: polynomial">&#x1F7EA; <span class="chip P">Polynomial</span> matching on the spectrum (Cayley-Hamilton)</h2>
 <p class="lede">By the Cayley-Hamilton theorem<span class="zh">凯莱-哈密顿定理</span>, any function of an $n\times n$ matrix equals a polynomial in $A$ of degree $n-1$. Find its coefficients from the eigenvalues only. (The slides call this Method 1; it is the Chapter 2 technique applied to $f(\lambda)=e^{\lambda t}$.)</p>
-<p class="zh-line">由凯莱-哈密顿定理，n 阶矩阵的任何函数都能写成 A 的 n−1 次多项式，系数只靠特征值就能确定。讲义称之为方法 1，其实就是第 2 章的矩阵函数求法，取 f(λ)=e^(λt)。</p>
+<p class="zh-line">由凯莱-哈密顿定理，$n$ 阶矩阵的任何函数都能写成 $A$ 的 $n-1$ 次多项式，系数只靠特征值就能确定。讲义称之为方法 1，其实就是第 2 章的矩阵函数求法，取 $f(\lambda)=e^{\lambda t}$。</p>
+<ul class="recall">
+  <li>$e^{At}=\beta_0I+\beta_1A+\dots+\beta_{n-1}A^{n-1}$, with one equation $h(\lambda_i)=e^{\lambda_it}$ per eigenvalue.<div class="zh-line">每个特征值列一个匹配方程，共 $n$ 个</div></li>
+  <li>Repeated $\lambda$: add $h'(\lambda)=t\,e^{\lambda t}$, a derivative in $\lambda$, not in $t$.<div class="zh-line">重特征值补一个对 $\lambda$ 求导的方程，右边是 $te^{\lambda t}$</div></li>
+  <li>$2\times2$, repeated $\lambda$: $e^{At}=e^{\lambda t}\,[\,I+t(A-\lambda I)\,]$.<div class="zh-line">二阶二重特征值的速算公式，可以跳过解方程</div></li>
+</ul>
 
 <div class="formula">
-  <div class="name">Match $h(\lambda)=\beta_0+\beta_1\lambda+\dots+\beta_{n-1}\lambda^{n-1}$ to $f(\lambda)=e^{\lambda t}$ on the spectrum of $A$<span class="zh">在 A 的谱上匹配</span></div>
+  <div class="name">Match $h(\lambda)=\beta_0+\beta_1\lambda+\dots+\beta_{n-1}\lambda^{n-1}$ to $f(\lambda)=e^{\lambda t}$ on the spectrum of $A$<span class="zh">在 $A$ 的谱上匹配</span></div>
   $$e^{\cA{A}t}=\beta_0(t)\,I+\beta_1(t)\,\cA{A}+\dots+\beta_{n-1}(t)\,\cA{A}^{n-1}$$
   $$\text{distinct }\lambda_i:\ \ h(\lambda_i)=e^{\lambda_it}\qquad\qquad \text{repeated }\lambda_i\ (m\text{ times}):\ \ \frac{d^kh}{d\lambda^k}\bigg|_{\lambda_i}=t^ke^{\lambda_it},\ \ k=0,\dots,m-1$$
 </div>
 
 <ol class="recipe P">
-  <li><strong>Eigenvalues</strong> of $A$ with their multiplicities<span class="zh">重数</span>.<div class="zh-line">求 A 的特征值及其重数</div></li>
+  <li><strong>Eigenvalues</strong> of $A$ with their multiplicities<span class="zh">重数</span>.<div class="zh-line">求 $A$ 的特征值及其重数</div></li>
   <li><strong>Write</strong> $h(\lambda)=\beta_0+\beta_1\lambda$ for $n=2$, or $\beta_0+\beta_1\lambda+\beta_2\lambda^2$ for $n=3$.<div class="zh-line">写出待定多项式：二阶用一次式，三阶用二次式</div></li>
-  <li><strong>One equation per eigenvalue:</strong> $h(\lambda_i)=e^{\lambda_it}$. For a repeated eigenvalue add the derivative with respect to $\lambda$: $h'(\lambda_i)=\beta_1+2\beta_2\lambda_i=t\,e^{\lambda_it}$.<div class="zh-line">每个特征值列一个方程；重特征值要再补上对 λ 求导后的方程，右边是 t 乘指数</div></li>
-  <li><strong>Solve</strong> the $n$ linear equations. The unknowns $\beta_i$ are functions of $t$.<div class="zh-line">解 n 个线性方程，未知数 β 是 t 的函数</div></li>
-  <li><strong>Assemble</strong> $e^{At}=\beta_0I+\beta_1A\,(+\beta_2A^2)$ and check $t=0$.<div class="zh-line">代回多项式得到结果，并用 t=0 检验</div></li>
+  <li><strong>One equation per eigenvalue:</strong> $h(\lambda_i)=e^{\lambda_it}$. For a repeated eigenvalue add the derivative with respect to $\lambda$: $h'(\lambda_i)=\beta_1+2\beta_2\lambda_i=t\,e^{\lambda_it}$.<div class="zh-line">每个特征值列一个方程；重特征值要再补上对 $\lambda$ 求导后的方程，右边是 $t$ 乘指数</div></li>
+  <li><strong>Solve</strong> the $n$ linear equations. The unknowns $\beta_i$ are functions of $t$.<div class="zh-line">解 $n$ 个线性方程，未知数 $\beta_i$ 是 $t$ 的函数</div></li>
+  <li><strong>Assemble</strong> $e^{At}=\beta_0I+\beta_1A\,(+\beta_2A^2)$ and check $t=0$.<div class="zh-line">代回多项式得到结果，并用 $t=0$ 检验</div></li>
 </ol>
 
 <div class="call key">
   <h4>&#x1F511; $2\times2$ shortcuts that come out of this method<span class="zh">由此法导出的二阶速算公式</span></h4>
   <ul>
-    <li>Distinct $\lambda_1\ne\lambda_2$: $\;e^{At}=\dfrac{e^{\lambda_1t}(A-\lambda_2I)-e^{\lambda_2t}(A-\lambda_1I)}{\lambda_1-\lambda_2}$<div class="zh-line">互异特征值：两个指数分别乘以“A 减去另一个特征值”</div></li>
-    <li>Repeated $\lambda$: $\;e^{At}=e^{\lambda t}\,[\,I+t\,(A-\lambda I)\,]$<div class="zh-line">二重特征值：指数乘以（单位阵加 t 倍的 A−λI）</div></li>
-    <li>Complex $\alpha\pm j\beta$: $\;e^{At}=e^{\alpha t}\Big[\cos\beta t\;I+\dfrac{\sin\beta t}{\beta}(A-\alpha I)\Big]$<div class="zh-line">共轭复特征值：余弦乘单位阵，加上正弦乘 (A−αI)/β</div></li>
+    <li>Distinct $\lambda_1\ne\lambda_2$:
+      $$e^{At}=\frac{e^{\lambda_1t}(A-\lambda_2I)-e^{\lambda_2t}(A-\lambda_1I)}{\lambda_1-\lambda_2}$$<div class="zh-line">互异特征值：两个指数分别乘以“$A$ 减去另一个特征值”</div></li>
+    <li>Repeated $\lambda$:
+      $$e^{At}=e^{\lambda t}\,[\,I+t\,(A-\lambda I)\,]$$<div class="zh-line">二重特征值：$e^{\lambda t}$ 乘以 $I+t(A-\lambda I)$</div></li>
+    <li>Complex $\alpha\pm j\beta$:
+      $$e^{At}=e^{\alpha t}\Big[\cos\beta t\;I+\frac{\sin\beta t}{\beta}(A-\alpha I)\Big]$$<div class="zh-line">共轭复特征值：余弦乘单位阵，加上正弦乘 $(A-\alpha I)/\beta$</div></li>
   </ul>
   <p>The explorer widget above uses exactly these three formulas.</p>
-  <p class="zh-line">上面的 e^(At) 演示工具用的正是这三个公式。</p>
+  <p class="zh-line">上面的 $e^{At}$ 演示工具用的正是这三个公式。</p>
 </div>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>The extra equation is a derivative in <mark>$\lambda$, not in $t$</mark>: $\frac{d}{d\lambda}e^{\lambda t}=t\,e^{\lambda t}$. Writing $\lambda e^{\lambda t}$ is the classic slip.<div class="zh-line">补充方程是对 λ 求导，不是对 t 求导：结果是 t 乘指数，不是 λ 乘指数</div></li>
-    <li>Number of equations must equal $n$. A double eigenvalue gives two equations, even when $A$ happens to be diagonalizable.<div class="zh-line">方程个数必须等于 n；二重特征值一定列两个方程，即使 A 可对角化也一样</div></li>
-    <li>Forgetting $\beta_0 I$: the constant term multiplies the identity, not the number 1.<div class="zh-line">常数项 β0 要乘单位阵，不是乘数字 1</div></li>
+    <li>The extra equation is a derivative in <mark>$\lambda$, not in $t$</mark>: $\frac{d}{d\lambda}e^{\lambda t}=t\,e^{\lambda t}$. Writing $\lambda e^{\lambda t}$ is the classic slip.<div class="zh-line">补充方程是对 $\lambda$ 求导，不是对 $t$ 求导：结果是 $te^{\lambda t}$，不是 $\lambda e^{\lambda t}$</div></li>
+    <li>Number of equations must equal $n$. A double eigenvalue gives two equations, even when $A$ happens to be diagonalizable.<div class="zh-line">方程个数必须等于 $n$；二重特征值一定列两个方程，即使 $A$ 可对角化也一样</div></li>
+    <li>Forgetting $\beta_0 I$: the constant term multiplies the identity, not the number 1.<div class="zh-line">常数项 $\beta_0$ 要乘单位阵 $I$，不是乘数字 1</div></li>
   </ul>
 </div>
 
@@ -338,35 +361,38 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <div class="step">
     <h5>Eigenvalues</h5>
     <p class="think">Companion matrix: read $\Delta(\lambda)=\lambda^2+3\lambda+2$ from the last row.</p>
-<p class="zh-line">A 是友矩阵，特征多项式直接从最后一行读出。</p>
+<p class="zh-line">$A$ 是友矩阵，特征多项式直接从最后一行读出。</p>
     $$\Delta(\lambda)=(\lambda+1)(\lambda+2)\ \Rightarrow\ \lambda_1=-1,\ \lambda_2=-2$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Two matching equations for $h(\lambda)=\beta_0+\beta_1\lambda$</h5>
-    $$\beta_0-\beta_1=e^{-t},\qquad \beta_0-2\beta_1=e^{-2t}$$
+    <p class="think">Substitute each eigenvalue into $h(\lambda)=e^{\lambda t}$.</p>
+<p class="zh-line">把两个特征值分别代入 $h(\lambda)=e^{\lambda t}$。</p>
+    $$\begin{aligned} h(-1)&:\ \ \beta_0-\beta_1=e^{-t}\\ h(-2)&:\ \ \beta_0-2\beta_1=e^{-2t}\end{aligned}$$
   </div>
   <div class="step">
     <h5>Solve</h5>
     <p class="think">Subtract the equations to get $\beta_1$, then back-substitute.</p>
-<p class="zh-line">两式相减先得 β1，再回代求 β0。</p>
+<p class="zh-line">两式相减先得 $\beta_1$，再回代求 $\beta_0$。</p>
     $$\beta_1=e^{-t}-e^{-2t},\qquad \beta_0=2e^{-t}-e^{-2t}$$
   </div>
   <div class="step">
     <h5>Assemble $\beta_0I+\beta_1A$</h5>
-    $$e^{\cA{A}t}=\bm{\beta_0 & \beta_1\\ -2\beta_1 & \beta_0-3\beta_1}=\bm{2e^{-t}-e^{-2t} & e^{-t}-e^{-2t}\\ -2e^{-t}+2e^{-2t} & -e^{-t}+2e^{-2t}}$$
-    <p>Check: $t=0$ gives $\beta_0=1,\ \beta_1=0$, so $e^{A0}=I$.</p>
-<p class="zh-line">检验：t=0 时 β0=1、β1=0，结果为单位阵。</p>
+    $$e^{\cA{A}t}=\bm{\beta_0 & \beta_1\\ -2\beta_1 & \beta_0-3\beta_1}$$
+    <div class="result">$$e^{\cA{A}t}=\bm{2e^{-t}-e^{-2t} & e^{-t}-e^{-2t}\\ -2e^{-t}+2e^{-2t} & -e^{-t}+2e^{-2t}}$$</div>
+    <p>Check: $t=0$ gives $\beta_0=1,\ \beta_1=0$, so $e^{A\cdot0}=I$.</p>
+<p class="zh-line">检验：$t=0$ 时 $\beta_0=1$、$\beta_1=0$，结果为单位阵。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 3.1 again <span class="tag">repeated eigenvalue, polynomial method</span></header>
   <div class="given">$\cA{A=\bm{0 & -1\\ 1 & -2}}$ has $\lambda_1=\lambda_2=-1$. Recompute $e^{At}$ and compare with the Laplace result.</div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Two conditions at the same eigenvalue</h5>
     <p class="think">Value and first derivative in $\lambda$, both at $\lambda=-1$. Note $h'(\lambda)=\beta_1$.</p>
-<p class="zh-line">同一个特征值 −1 处要同时匹配函数值和对 λ 的一阶导数；h 的导数就是 β1。</p>
-    $$h(-1)=\beta_0-\beta_1=e^{-t},\qquad h'(-1)=\beta_1=t\,e^{-t}$$
+<p class="zh-line">同一个特征值 $-1$ 处要同时匹配函数值和对 $\lambda$ 的一阶导数；$h'(\lambda)=\beta_1$。</p>
+    $$\begin{aligned} h(-1)&=\beta_0-\beta_1=e^{-t}\\ h'(-1)&=\beta_1=t\,e^{-t}\end{aligned}$$
   </div>
   <div class="step">
     <h5>Solve</h5>
@@ -374,7 +400,8 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   </div>
   <div class="step">
     <h5>Assemble</h5>
-    $$e^{\cA{A}t}=\beta_0I+\beta_1A=\bm{(1+t)e^{-t} & -te^{-t}\\ te^{-t} & (1+t)e^{-t}-2te^{-t}}=\bm{(1+t)e^{-t} & -te^{-t}\\ te^{-t} & (1-t)e^{-t}}$$
+    $$e^{\cA{A}t}=\beta_0I+\beta_1A=\bm{(1+t)e^{-t} & -te^{-t}\\ te^{-t} & (1+t)e^{-t}-2te^{-t}}$$
+    <div class="result">$$e^{\cA{A}t}=\bm{(1+t)e^{-t} & -te^{-t}\\ te^{-t} & (1-t)e^{-t}}$$</div>
     <p>Same matrix as the Laplace method, with no partial fractions.</p>
 <p class="zh-line">与拉普拉斯法的结果完全一致，而且不需要做部分分式。</p>
   </div>
@@ -389,22 +416,41 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li>$h(\lambda_1)=t\,e^{\lambda_1t}$</li>
     <li>$h'(\lambda_1)=e^{\lambda_1t}$</li>
   </ol>
-  <div class="why">Differentiate both sides of $h(\lambda)=e^{\lambda t}$ with respect to $\lambda$: the right side becomes $t\,e^{\lambda t}$. The variable $t$ is only a parameter here.
-<p class="zh-line">两边对 λ 求导，右边得到 t 乘指数。这里 t 只是一个参数，不是求导变量。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Differentiate both sides of $h(\lambda)=e^{\lambda t}$ with respect to $\lambda$. Here $t$ is only a parameter.</p><p class="zh-line">两边对 $\lambda$ 求导，$t$ 只是参数，不是求导变量。</p></div>
+    <div class="sol-ans">$$\frac{d}{d\lambda}e^{\lambda t}=t\,e^{\lambda t}\quad\Rightarrow\quad h'(\lambda_1)=t\,e^{\lambda_1t}$$</div>
+    <div class="sol-not"><p>Option 1 differentiates in $t$. Option 3 forgets to differentiate $h$. Option 4 drops the factor $t$ from the chain rule.</p><p class="zh-line">选项 1 是对 $t$ 求导；选项 3 没有求导；选项 4 漏了链式法则带出的 $t$。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c3-f2">
   <div class="q-head">Quick check 4 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ -4 & -4}$ has $\lambda_1=\lambda_2=-2$. Then $e^{At}=e^{-2t}\bm{1+a\,t & b\,t\\ c\,t & 1+d\,t}$. Fill in $a,b,c,d$.</p>
+  <div class="q-text"><p>$A=\bm{0 & 1\\ -4 & -4}$ has $\lambda_1=\lambda_2=-2$, and</p>
+  $$e^{At}=e^{-2t}\bm{1+a\,t & b\,t\\ c\,t & 1+d\,t}.$$
+  <p>Fill in $a,b,c,d$.</p></div>
   <div class="row">$a=$ <input data-ans="2" aria-label="a"> $b=$ <input data-ans="1" aria-label="b"> $c=$ <input data-ans="-4" aria-label="c"> $d=$ <input data-ans="-2" aria-label="d"></div>
-  <div class="why">Shortcut: $e^{At}=e^{\lambda t}[I+t(A-\lambda I)]$ with $A+2I=\bm{2 & 1\\ -4 & -2}$. By the long way: $\beta_1=te^{-2t}$, $\beta_0=(1+2t)e^{-2t}$. Check with the derivative at 0: $\frac{d}{dt}(1+2t)e^{-2t}\big|_0=0=A_{11}$ and $\frac{d}{dt}(1-2t)e^{-2t}\big|_0=-4=A_{22}$.
-<p class="zh-line">用二重特征值速算公式最快：先算 A+2I，再乘 t 加单位阵。用 t=0 处的导数等于 A 来检验。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Double eigenvalue: use the shortcut $e^{At}=e^{\lambda t}[\,I+t(A-\lambda I)\,]$ with $\lambda=-2$.</p><p class="zh-line">二重特征值直接套速算公式：先算 $A+2I$，再乘 $t$ 加单位阵。</p></div>
+    <ol class="sol-steps">
+      <li>$$A-\lambda I=A+2I=\bm{2 & 1\\ -4 & -2}$$</li>
+      <li>$$e^{At}=e^{-2t}\left(I+t\bm{2 & 1\\ -4 & -2}\right)=e^{-2t}\bm{1+2t & t\\ -4t & 1-2t}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$a=2,\ b=1,\ c=-4,\ d=-2$.</p></div>
+    <div class="sol-check"><p>The long way agrees: $\beta_1=te^{-2t}$, $\beta_0=(1+2t)e^{-2t}$. The derivative at $t=0$ must give $A$:</p>
+      $$\frac{d}{dt}(1+2t)e^{-2t}\Big|_0=2-2=0=A_{11},\qquad \frac{d}{dt}(1-2t)e^{-2t}\Big|_0=-2-2=-4=A_{22}$$
+      <p class="zh-line">用 $t=0$ 处的导数等于 $A$ 来检验。</p></div>
+  </div>
 </div>
 
 <!-- ============================ METHOD: JORDAN ============================ -->
 <h2 id="m-jor" data-toc="&#x1F7E9; Method: Jordan form">&#x1F7E9; <span class="chip J">Jordan</span> diagonalize, or use the Jordan form</h2>
 <p class="lede">Change to eigenvector coordinates, where the exponential is written by inspection, then change back. (The slides call this Method 2.)</p>
 <p class="zh-line">换到特征向量坐标系，在那里矩阵指数可以直接写出，然后再换回来。讲义称之为方法 2。</p>
+<ul class="recall">
+  <li>$A=TJT^{-1}\Rightarrow e^{At}=Te^{Jt}T^{-1}$; columns of $T$ in the same order as the $\lambda_i$ in $J$.<div class="zh-line">$T$ 的列顺序必须与 $J$ 中特征值的顺序一致</div></li>
+  <li>Number of Jordan blocks for $\lambda$ $=n-\mathrm{rank}(A-\lambda I)$. A repeated $\lambda$ does not always mean a block.<div class="zh-line">若尔当块个数由秩决定；重特征值不一定有若尔当块</div></li>
+  <li>Size-$m$ block: the $k$-th superdiagonal of $e^{Jt}$ is $\dfrac{t^k}{k!}e^{\lambda t}$.<div class="zh-line">第 $k$ 条上对角线是 $\frac{t^k}{k!}e^{\lambda t}$</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">$T=[\,v_1\ v_2\ \cdots\,]$ holds the (generalized) eigenvectors<span class="zh">（广义）特征向量</span> as columns</div>
@@ -414,18 +460,18 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 
 <ol class="recipe J">
   <li><strong>Eigenvalues</strong> from $\det(\lambda I-A)=0$.<div class="zh-line">由特征方程求特征值</div></li>
-  <li><strong>Eigenvectors</strong> from $(A-\lambda_iI)v=0$. For a repeated $\lambda$: the number of independent eigenvectors is $n-\mathrm{rank}(A-\lambda I)$, which is also the number of Jordan blocks<span class="zh">若尔当块</span>.<div class="zh-line">求特征向量；重特征值的独立特征向量个数等于 n 减去 (A−λI) 的秩，也就是若尔当块的个数</div></li>
+  <li><strong>Eigenvectors</strong> from $(A-\lambda_iI)v=0$. For a repeated $\lambda$: the number of independent eigenvectors is $n-\mathrm{rank}(A-\lambda I)$, which is also the number of Jordan blocks<span class="zh">若尔当块</span>.<div class="zh-line">求特征向量；重特征值的独立特征向量个数等于 $n-\mathrm{rank}(A-\lambda I)$，也就是若尔当块的个数</div></li>
   <li><strong>Too few eigenvectors?</strong> Build a chain of generalized eigenvectors: $(A-\lambda I)v_2=v_1$, then $(A-\lambda I)v_3=v_2$.<div class="zh-line">特征向量不够时，用链式方程求广义特征向量：右边放上一个向量，而不是 0</div></li>
-  <li><strong>Stack</strong> $T=[v_1\ v_2\ \cdots]$ in the same order as the diagonal of $J$, and compute $T^{-1}$.<div class="zh-line">按 J 对角线的顺序把向量排成 T 的列，再求 T 的逆</div></li>
-  <li><strong>Multiply</strong> $T\,e^{Jt}\,T^{-1}$. Check that $t=0$ gives $I$.<div class="zh-line">三个矩阵相乘，并用 t=0 检验</div></li>
+  <li><strong>Stack</strong> $T=[v_1\ v_2\ \cdots]$ in the same order as the diagonal of $J$, and compute $T^{-1}$.<div class="zh-line">按 $J$ 对角线的顺序把向量排成 $T$ 的列，再求 $T^{-1}$</div></li>
+  <li><strong>Multiply</strong> $T\,e^{Jt}\,T^{-1}$. Check that $t=0$ gives $I$.<div class="zh-line">三个矩阵相乘，并用 $t=0$ 检验</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>Column order of $T$ not matching the order of the $\lambda_i$ in $J$.<div class="zh-line">T 的列顺序与 J 中特征值的顺序不一致</div></li>
-    <li>A repeated eigenvalue does <strong>not</strong> always mean a Jordan block. Check the rank first (see Exercise 3b below: $\lambda=2$ twice, yet diagonalizable, so no $te^{2t}$ term).<div class="zh-line">重特征值不一定有若尔当块，要先看秩。后面的练习 3b 中 λ=2 是二重的，但矩阵可对角化，所以没有 t·e^(2t) 项</div></li>
-    <li>Letters clash. In Example 3.2 and on slide 8 the slides call the eigenvector matrix $P$ (so $A=P\Sigma P^{-1}$, $P^{-1}AP=J$), the same role as $T$ here. Only in the equivalence section (slide 19) does $\bar x=Px$ mean $P=T^{-1}$.<div class="zh-line">字母容易混淆：例 3.2 和讲义第 8 页把特征向量矩阵叫 P，作用与这里的 T 相同；只有等价变换一节（第 19 页）写 x̄=Px，那里的 P 才等于 T 的逆</div></li>
+    <li>Column order of $T$ not matching the order of the $\lambda_i$ in $J$.<div class="zh-line">$T$ 的列顺序与 $J$ 中特征值的顺序不一致</div></li>
+    <li>A repeated eigenvalue does <strong>not</strong> always mean a Jordan block. Check the rank first (see Exercise 3b below: $\lambda=2$ twice, yet diagonalizable, so no $te^{2t}$ term).<div class="zh-line">重特征值不一定有若尔当块，要先看秩。后面的练习 3b 中 $\lambda=2$ 是二重的，但矩阵可对角化，所以没有 $te^{2t}$ 项</div></li>
+    <li>Letters clash. In Example 3.2 and on slide 8 the slides call the eigenvector matrix $P$ (so $A=P\Sigma P^{-1}$, $P^{-1}AP=J$), the same role as $T$ here. Only in the equivalence section (slide 19) does $\bar x=Px$ mean $P=T^{-1}$.<div class="zh-line">字母容易混淆：例 3.2 和讲义第 8 页把特征向量矩阵叫 $P$，作用与这里的 $T$ 相同；只有等价变换一节（第 19 页）写 $\bar x=Px$，那里的 $P$ 才等于 $T^{-1}$</div></li>
   </ul>
 </div>
 
@@ -435,34 +481,35 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <div class="step">
     <h5>Eigenvalues</h5>
     <p class="think">The first column is $[2\;0\;0]^T$, so expand along it: $(\lambda-2)$ times the lower-right $2\times2$ determinant.</p>
-<p class="zh-line">第一列只有一个非零元素，沿第一列展开：(λ−2) 乘以右下角二阶行列式。</p>
+<p class="zh-line">第一列只有一个非零元素，沿第一列展开：$(\lambda-2)$ 乘以右下角二阶行列式。</p>
     $$|\lambda I-A|=(\lambda-2)(\lambda+1)(\lambda-1)\ \Rightarrow\ \lambda_1=2,\ \lambda_2=1,\ \lambda_3=-1$$
   </div>
   <div class="step">
     <h5>Eigenvectors from $(A-\lambda_iI)v_i=0$</h5>
     $$v_1=\bm{1\\0\\0},\qquad v_2=\bm{1\\0\\1},\qquad v_3=\bm{0\\1\\-1}$$
     <p class="think">Verify one: $Av_3=[\,-1+1,\ -1,\ 2-1\,]^T=[0,\,-1,\,1]^T=-v_3$.</p>
-<p class="zh-line">随手验证一个：A 乘 v3 等于 −v3，对应特征值 −1。</p>
+<p class="zh-line">随手验证一个：$Av_3=-v_3$，对应特征值 $-1$。</p>
   </div>
   <div class="step">
     <h5>Build $P$ and $P^{-1}$</h5>
     $$P=\bm{1 & 1 & 0\\ 0 & 0 & 1\\ 0 & 1 & -1},\qquad P^{-1}=\bm{1 & -1 & -1\\ 0 & 1 & 1\\ 0 & 1 & 0},\qquad \Sigma=\mathrm{diag}\{2,\,1,\,-1\}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Multiply $P\,e^{\Sigma t}\,P^{-1}$</h5>
     <p class="think">Do $e^{\Sigma t}P^{-1}$ first: it just scales row $i$ of $P^{-1}$ by $e^{\lambda_it}$.</p>
-<p class="zh-line">先算后两个矩阵的乘积：对角阵左乘，相当于把 P 逆的第 i 行乘上对应的指数。</p>
-    $$e^{\cA{A}t}=\bm{1 & 1 & 0\\ 0 & 0 & 1\\ 0 & 1 & -1}\bm{e^{2t} & -e^{2t} & -e^{2t}\\ 0 & e^{t} & e^{t}\\ 0 & e^{-t} & 0}=\bm{e^{2t} & -e^{2t}+e^{t} & -e^{2t}+e^{t}\\ 0 & e^{-t} & 0\\ 0 & e^{t}-e^{-t} & e^{t}}$$
+<p class="zh-line">先算后两个矩阵的乘积：对角阵左乘，相当于把 $P^{-1}$ 的第 $i$ 行乘上对应的指数。</p>
+    $$e^{\Sigma t}P^{-1}=\bm{e^{2t} & -e^{2t} & -e^{2t}\\ 0 & e^{t} & e^{t}\\ 0 & e^{-t} & 0}$$
+    <div class="result">$$e^{\cA{A}t}=P\,\big(e^{\Sigma t}P^{-1}\big)=\bm{e^{2t} & -e^{2t}+e^{t} & -e^{2t}+e^{t}\\ 0 & e^{-t} & 0\\ 0 & e^{t}-e^{-t} & e^{t}}$$</div>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 4.3 (older deck) <span class="tag">one eigenvector only, Jordan block</span></header>
   <div class="given">Find $e^{At}$ for $\;\cA{A=\bm{-1 & 1\\ -1 & 1}}$.</div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Eigenvalues and eigenvector count</h5>
     <p class="think">$\det(\lambda I-A)=\lambda^2$, so $\lambda_1=\lambda_2=0$. $\mathrm{rank}(A-0I)=1$, so only $2-1=1$ independent eigenvector: one Jordan block of size 2.</p>
-<p class="zh-line">特征值 0 是二重的，而 A 的秩为 1，只有一个独立特征向量，所以是一个 2 阶若尔当块。</p>
+<p class="zh-line">特征值 0 是二重的，而 $A$ 的秩为 1，只有一个独立特征向量，所以是一个 2 阶若尔当块。</p>
     $$Av_1=0\ \Rightarrow\ v_1=\bm{1\\1}$$
   </div>
   <div class="step">
@@ -471,9 +518,10 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   </div>
   <div class="step">
     <h5>Assemble</h5>
-    $$T=\bm{1 & 0\\ 1 & 1},\quad T^{-1}=\bm{1 & 0\\ -1 & 1},\quad J=\bm{0 & 1\\ 0 & 0},\qquad e^{\cA{A}t}=T\bm{1 & t\\ 0 & 1}T^{-1}=\bm{1-t & t\\ -t & 1+t}$$
+    $$T=\bm{1 & 0\\ 1 & 1},\qquad T^{-1}=\bm{1 & 0\\ -1 & 1},\qquad J=\bm{0 & 1\\ 0 & 0}$$
+    <div class="result">$$e^{\cA{A}t}=T\bm{1 & t\\ 0 & 1}T^{-1}=\bm{1-t & t\\ -t & 1+t}$$</div>
     <p>The entries grow like $t$: eigenvalue 0 with a size 2 block is <strong>not</strong> bounded. Faster here: $A^2=0$, so $e^{At}=I+At$.</p>
-<p class="zh-line">结果中含有 t，会无限增长：特征值 0 带 2 阶若尔当块的系统不是有界的。本题更快的做法：A 的平方为零，所以直接得 I+At。</p>
+<p class="zh-line">结果中含有 $t$，会无限增长：特征值 0 带 2 阶若尔当块的系统不是有界的。本题更快的做法：$A^2=0$，所以直接得 $I+At$。</p>
   </div>
 </div>
 
@@ -492,22 +540,40 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li data-ok>$\tfrac12t^2e^{\lambda t}$</li>
     <li>$\tfrac16t^3e^{\lambda t}$</li>
   </ol>
-  <div class="why">Along the $k$-th superdiagonal the entry is $\dfrac{t^k}{k!}e^{\lambda t}$. For $k=2$ that is $\tfrac{1}{2!}t^2e^{\lambda t}$. The $t^3/3!$ term first appears in a $4\times4$ block.
-<p class="zh-line">第 k 条上对角线上的元素是 t 的 k 次方除以 k 的阶乘，再乘指数；三阶块最高只到 t 的平方除以 2。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Along the $k$-th superdiagonal of $e^{Jt}$ the entry is $\dfrac{t^k}{k!}e^{\lambda t}$. Entry $(1,3)$ sits on the second superdiagonal.</p><p class="zh-line">第 $k$ 条上对角线上的元素是 $\frac{t^k}{k!}e^{\lambda t}$；$(1,3)$ 位于第 2 条上对角线。</p></div>
+    <div class="sol-ans">$$k=2:\qquad \frac{t^2}{2!}e^{\lambda t}=\tfrac12t^2e^{\lambda t}$$</div>
+    <div class="sol-not"><p>$te^{\lambda t}$ is entry $(1,2)$. $t^2e^{\lambda t}$ forgets the $2!$. The $t^3/3!$ term first appears in a $4\times4$ block.</p><p class="zh-line">$te^{\lambda t}$ 是 $(1,2)$ 元；$t^2e^{\lambda t}$ 漏了阶乘；三次项要到 4 阶块才出现。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c3-f3">
   <div class="q-head">Quick check 6 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{-1 & 2\\ -2 & -1}$ is already in modal form, and $x(0)=\bm{1\\0}$, $u=0$. Give $x(\pi/2)$ to 3 decimals.</p>
+  <div class="q-text"><p>$A$ is already in modal form, $u=0$:</p>
+  $$A=\bm{-1 & 2\\ -2 & -1},\qquad x(0)=\bm{1\\0}.$$
+  <p>Give $x(\pi/2)$ to 3 decimals.</p></div>
   <div class="row">$x_1(\pi/2)=$ <input class="wide" data-ans="-0.2079" aria-label="x1 at pi over 2"> $x_2(\pi/2)=$ <input class="wide" data-ans="0" aria-label="x2 at pi over 2"></div>
-  <div class="why">$\alpha=-1,\ \beta=2$: $e^{At}=e^{-t}\bm{\cos2t & \sin2t\\ -\sin2t & \cos2t}$, so $x(t)=e^{-t}\bm{\cos2t\\ -\sin2t}$. At $t=\pi/2$: $\cos\pi=-1,\ \sin\pi=0$, giving $x=\bm{-e^{-\pi/2}\\ 0}=\bm{-0.208\\ 0}$.
-<p class="zh-line">模态型矩阵的指数可以直接写出：衰减因子乘旋转矩阵。初始状态为第一个单位向量，所以解就是矩阵指数的第一列。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Modal form $\bm{\alpha & \beta\\ -\beta & \alpha}$: the exponential is a decay factor times a rotation, written by inspection. With $x(0)=e_1$ the answer is its first column.</p><p class="zh-line">模态型矩阵的指数可以直接写出：衰减因子乘旋转矩阵。初始状态为第一个单位向量，解就是矩阵指数的第一列。</p></div>
+    <ol class="sol-steps">
+      <li><p>$\alpha=-1,\ \beta=2$:</p>
+        $$e^{At}=e^{-t}\bm{\cos2t & \sin2t\\ -\sin2t & \cos2t}$$</li>
+      <li>$$x(t)=e^{At}x(0)=e^{-t}\bm{\cos2t\\ -\sin2t}$$</li>
+      <li><p>At $t=\pi/2$: $\cos\pi=-1$, $\sin\pi=0$.</p></li>
+    </ol>
+    <div class="sol-ans">$$x(\pi/2)=\bm{-e^{-\pi/2}\\ 0}=\bm{-0.208\\ 0}$$</div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 2: FULL RESPONSE ============================ -->
 <h2 id="sol" data-toc="&#x1F4C8; Type 2: full response">&#x1F4C8; Type 2: the full response $x(t)$ and $y(t)$ <span class="tag hot">exam hot</span></h2>
 <p class="lede">Once $e^{At}$ is known, the solution is one formula: a zero-input part<span class="zh">零输入响应</span> driven by $x(t_0)$ plus a zero-state part<span class="zh">零状态响应</span> driven by $u$.</p>
-<p class="zh-line">求出 e^(At) 之后，解就是一个公式：由初始状态引起的零输入响应，加上由输入引起的零状态响应。</p>
+<p class="zh-line">求出 $e^{At}$ 之后，解就是一个公式：由初始状态引起的零输入响应，加上由输入引起的零状态响应。</p>
+<ul class="recall">
+  <li>$x(t)=e^{A(t-t_0)}x(t_0)+\int_{t_0}^{t}e^{A(t-\tau)}Bu(\tau)\,d\tau$, then $y=Cx+Du$.<div class="zh-line">全响应 = 零输入 + 零状态（卷积），输出别漏 $Du$</div></li>
+  <li>Integrate the vector $e^{A\sigma}B$, never the whole matrix; $x(0)=e_i$ picks column $i$ of $e^{At}$.<div class="zh-line">先乘 $B$ 成向量再积分；初值为单位向量时直接取一列</div></li>
+  <li>Stable $A$, step input $\bar u$: $x(\infty)=-A^{-1}B\bar u$. Use it to check every answer.<div class="zh-line">稳态值 $-A^{-1}B\bar u$ 是最快的自检</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Solution of $\dot x=\cA{A}x+\cB{B}u,\ x(t_0)=x_0$ (slides 3 and 4, equations (4) and (5))</div>
@@ -519,69 +585,76 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <h4>&#x23F1;&#xFE0F; Route T: time domain</h4>
     <p>For a <strong>constant input</strong> $u(t)=\bar u$ from $t_0=0$, substitute $\sigma=t-\tau$:</p>
     $$x_{zs}(t)=\Big(\int_0^te^{\cA{A}\sigma}d\sigma\Big)\cB{B}\,\bar u$$
-    <p>If $A$ is invertible this is $\;A^{-1}(e^{At}-I)B\,\bar u$, and for a stable $A$ the state settles at $x(\infty)=-A^{-1}B\,\bar u$.</p>
-    <p class="zh-line">常值输入时做变量代换，卷积变成对 e^(Aσ) 的普通积分。A 可逆时有闭式公式；A 稳定时稳态值为 −A 的逆乘 B 再乘输入幅值。</p>
+    <p>If $A$ is invertible this is</p>
+    $$x_{zs}(t)=A^{-1}(e^{At}-I)B\,\bar u,$$
+    <p>and for a stable $A$ the state settles at $x(\infty)=-A^{-1}B\,\bar u$.</p>
+    <p class="zh-line">常值输入时做变量代换，卷积变成对 $e^{A\sigma}$ 的普通积分。$A$ 可逆时有闭式公式；$A$ 稳定时稳态值为 $-A^{-1}B\bar u$。</p>
   </div>
   <div class="card">
     <h4>&#x1F4E1; Route S: Laplace domain</h4>
     $$\hat x(s)=(sI-\cA{A})^{-1}\big[x(0)+\cB{B}\,\hat u(s)\big]$$
     $$\hat y(s)=\cC{C}\hat x(s)+\cD{D}\hat u(s)$$
     <p>With $x(0)=0$ this is $\hat y=\hat G(s)\hat u$. Best when only $y(t)$ is asked: one scalar partial fraction instead of a matrix integral.</p>
-    <p class="zh-line">拉普拉斯域解法：初始状态和输入一起乘以 (sI−A) 的逆。只求输出且初始状态为零时，用传递函数最快，只需做一次标量部分分式。</p>
+    <p class="zh-line">拉普拉斯域解法：初始状态和输入一起乘以 $(sI-A)^{-1}$。只求输出且初始状态为零时，用传递函数最快，只需做一次标量部分分式。</p>
   </div>
 </div>
 
 <ol class="recipe">
-  <li><strong>Get $e^{At}$</strong> (Type 1).<div class="zh-line">先求 e^(At)</div></li>
-  <li><strong>Zero-input part:</strong> $e^{At}x(0)$. If $x(0)$ is a unit vector this is just one column of $e^{At}$.<div class="zh-line">零输入部分：e^(At) 乘初始状态；初始状态是单位向量时就是其中一列</div></li>
-  <li><strong>Zero-state part:</strong> first form the <em>vector</em> $e^{A\sigma}B$, then integrate it entry by entry. Never integrate the whole matrix.<div class="zh-line">零状态部分：先把 e^(Aσ) 乘 B 得到一个向量，再逐个元素积分，不要对整个矩阵积分</div></li>
-  <li><strong>Add</strong> the two parts. Then $y=Cx+Du$.<div class="zh-line">两部分相加，再由输出方程得到 y</div></li>
-  <li><strong>Check:</strong> $x(0)$ reproduces the given initial state; for a stable system and unit step, $x(\infty)=-A^{-1}B$.<div class="zh-line">检验：t=0 时应还原初始状态；稳定系统单位阶跃下的稳态值应等于 −A 的逆乘 B</div></li>
+  <li><strong>Get $e^{At}$</strong> (Type 1).<div class="zh-line">先求 $e^{At}$</div></li>
+  <li><strong>Zero-input part:</strong> $e^{At}x(0)$. If $x(0)$ is a unit vector this is just one column of $e^{At}$.<div class="zh-line">零输入部分：$e^{At}x(0)$；初始状态是单位向量时就是其中一列</div></li>
+  <li><strong>Zero-state part:</strong> first form the <em>vector</em> $e^{A\sigma}B$, then integrate it entry by entry. Never integrate the whole matrix.<div class="zh-line">零状态部分：先算向量 $e^{A\sigma}B$，再逐个元素积分，不要对整个矩阵积分</div></li>
+  <li><strong>Add</strong> the two parts. Then $y=Cx+Du$.<div class="zh-line">两部分相加，再由输出方程得到 $y$</div></li>
+  <li><strong>Check:</strong> $x(0)$ reproduces the given initial state; for a stable system and unit step, $x(\infty)=-A^{-1}B$.<div class="zh-line">检验：$t=0$ 时应还原初始状态；稳定系统单位阶跃下的稳态值应等于 $-A^{-1}B$</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>Inside the integral the pairing is $e^{A(t-\tau)}$ with $u(\tau)$. Only for a constant input may you swap to $\int_0^te^{A\sigma}d\sigma$.<div class="zh-line">积分号内 e^(A(t−τ)) 与 u(τ) 配对；只有常值输入才能换元成对 e^(Aσ) 的积分</div></li>
-    <li>A transfer function gives <strong>only the zero-state response</strong>. With $x(0)\ne0$ you must add $Ce^{At}x(0)$.<div class="zh-line">传递函数只给出零状态响应；初始状态非零时必须另外加上零输入部分</div></li>
-    <li>Order matters: $e^{At}B$, never $Be^{At}$. And do not forget the $Du$ term in $y$.<div class="zh-line">矩阵乘法顺序不能换；求输出时别漏掉 Du 项</div></li>
-    <li>$A^{-1}(e^{At}-I)B$ is illegal when $A$ is singular (an eigenvalue at 0, such as an integrator). Integrate directly instead.<div class="zh-line">A 奇异（有零特征值，例如含积分器）时不能用带 A 逆的公式，只能直接积分</div></li>
+    <li>Inside the integral the pairing is $e^{A(t-\tau)}$ with $u(\tau)$. Only for a constant input may you swap to $\int_0^te^{A\sigma}d\sigma$.<div class="zh-line">积分号内 $e^{A(t-\tau)}$ 与 $u(\tau)$ 配对；只有常值输入才能换元成对 $e^{A\sigma}$ 的积分</div></li>
+    <li>A transfer function gives <strong>only the zero-state response</strong>. With $x(0)\ne0$ you must add $Ce^{At}x(0)$.<div class="zh-line">传递函数只给出零状态响应；初始状态非零时必须另外加上零输入部分 $Ce^{At}x(0)$</div></li>
+    <li>Order matters: $e^{At}B$, never $Be^{At}$. And do not forget the $Du$ term in $y$.<div class="zh-line">矩阵乘法顺序不能换；求输出时别漏掉 $Du$ 项</div></li>
+    <li>$A^{-1}(e^{At}-I)B$ is illegal when $A$ is singular (an eigenvalue at 0, such as an integrator). Integrate directly instead.<div class="zh-line">$A$ 奇异（有零特征值，例如含积分器）时不能用带 $A^{-1}$ 的公式，只能直接积分</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 3.1, completed with numbers <span class="tag">slide 5, step input added</span></header>
-  <div class="given">$\dot x=\cA{\bm{0 & -1\\ 1 & -2}}x+\cB{\bm{0\\1}}u$, &nbsp; $x(0)=\bm{1\\0}$, &nbsp; $u(t)=1$ for $t\ge0$. Find $x(t)$. (The slide stops at the convolution integrals; here they are evaluated for a unit step.)
+  <div class="given"><p>Find $x(t)$ for a unit step $u(t)=1,\ t\ge0$:</p>
+    $$\dot x=\cA{\bm{0 & -1\\ 1 & -2}}x+\cB{\bm{0\\1}}u,\qquad x(0)=\bm{1\\0}$$
+    <p>(The slide stops at the convolution integrals; here they are evaluated for a unit step.)</p>
 <p class="zh-line">讲义的例 3.1 只写到卷积积分为止；这里取单位阶跃输入，把积分算出来。</p></div>
   <div class="step">
     <h5>Zero-input part</h5>
     <p class="think">$x(0)=e_1$, so the answer is the first column of $e^{At}$ found earlier.</p>
-<p class="zh-line">初始状态是第一个单位向量，所以零输入响应就是 e^(At) 的第一列。</p>
+<p class="zh-line">初始状态是第一个单位向量，所以零输入响应就是 $e^{At}$ 的第一列。</p>
     $$x_{zi}(t)=e^{At}\bm{1\\0}=\bm{(1+t)e^{-t}\\ te^{-t}}$$
   </div>
   <div class="step">
     <h5>Form the vector $e^{A\sigma}B$</h5>
     <p class="think">$B=e_2$ picks the second column.</p>
-<p class="zh-line">B 是第二个单位向量，乘出来就是 e^(Aσ) 的第二列。</p>
+<p class="zh-line">$B$ 是第二个单位向量，乘出来就是 $e^{A\sigma}$ 的第二列。</p>
     $$e^{A\sigma}B=\bm{-\sigma e^{-\sigma}\\ (1-\sigma)e^{-\sigma}}$$
   </div>
-  <div class="step">
-    <h5>Integrate from 0 to $t$</h5>
-    <p class="think">Integration by parts: $\int_0^t\sigma e^{-\sigma}d\sigma=1-(1+t)e^{-t}$. And $(1-\sigma)e^{-\sigma}$ is the derivative of $\sigma e^{-\sigma}$.</p>
-<p class="zh-line">第一个积分用分部积分；第二个被积函数恰好是 σ·e^(−σ) 的导数，可以直接写出原函数。</p>
+  <div class="step pivot">
+    <h5>Integrate from 0 to $t$, entry by entry</h5>
+    <p class="think">First entry by parts. The second integrand $(1-\sigma)e^{-\sigma}$ is the derivative of $\sigma e^{-\sigma}$.</p>
+<p class="zh-line">第一个积分用分部积分；第二个被积函数恰好是 $\sigma e^{-\sigma}$ 的导数，可以直接写出原函数。</p>
+    $$\begin{aligned}\int_0^t-\sigma e^{-\sigma}\,d\sigma&=-\big[1-(1+t)e^{-t}\big]=-1+(1+t)e^{-t}\\ \int_0^t(1-\sigma)e^{-\sigma}\,d\sigma&=\big[\sigma e^{-\sigma}\big]_0^t=te^{-t}\end{aligned}$$
     $$x_{zs}(t)=\bm{-1+(1+t)e^{-t}\\ te^{-t}}$$
   </div>
   <div class="step">
     <h5>Add, then check</h5>
-    $$\cX{x(t)}=x_{zi}+x_{zs}=\bm{-1+2(1+t)e^{-t}\\ 2te^{-t}}$$
-    <p>$x(0)=[1\;\,0]^T$ as given. $x(\infty)=[-1\;\,0]^T$, and indeed $-A^{-1}B=-\bm{-2 & 1\\ -1 & 0}\bm{0\\1}=\bm{-1\\0}$.</p>
-<p class="zh-line">t=0 时还原初始状态；t→∞ 时趋于稳态值，与 −A 的逆乘 B 一致，检验通过。</p>
+    <div class="result">$$\cX{x(t)}=x_{zi}+x_{zs}=\bm{-1+2(1+t)e^{-t}\\ 2te^{-t}}$$</div>
+    <p>$x(0)=[1\;\,0]^T$ as given. $x(\infty)=[-1\;\,0]^T$, and indeed</p>
+    $$-A^{-1}B=-\bm{-2 & 1\\ -1 & 0}\bm{0\\1}=\bm{-1\\0}\ \checkmark$$
+<p class="zh-line">$t=0$ 时还原初始状态；$t\to\infty$ 时趋于稳态值，与 $-A^{-1}B$ 一致，检验通过。</p>
   </div>
   <div class="step">
     <h5>Cross-check by Route S</h5>
     <p class="think">$x(0)+B/s=[\,1,\ 1/s\,]^T$. First row of $(sI-A)^{-1}$ is $\frac{1}{(s+1)^2}[\,s+2,\ -1\,]$.</p>
 <p class="zh-line">用拉普拉斯域解法复核第一个状态分量，结果一致。</p>
-    $$\hat x_1(s)=\frac{s^2+2s-1}{s(s+1)^2}=-\frac1s+\frac{2}{s+1}+\frac{2}{(s+1)^2}\ \Rightarrow\ x_1(t)=-1+2e^{-t}+2te^{-t}$$
+    $$\hat x_1(s)=\frac{s^2+2s-1}{s(s+1)^2}=-\frac1s+\frac{2}{s+1}+\frac{2}{(s+1)^2}$$
+    $$x_1(t)=-1+2e^{-t}+2te^{-t}\ \checkmark$$
   </div>
 </div>
 
@@ -594,39 +667,65 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li>twice the old zero-input part plus the old zero-state part</li>
     <li>unchanged</li>
   </ol>
-  <div class="why">Superposition applies to each part separately: $x=e^{At}x(0)+\int e^{A(t-\tau)}Bu\,d\tau$. Only the integral scales with $u$. The total doubles only if $x(0)$ doubles too.
-<p class="zh-line">叠加原理分别作用于两个部分：只有卷积部分随输入成比例变化。要让总响应翻倍，初始状态也得同时翻倍。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Superposition acts on each part separately. Only the convolution integral is linear in $u$.</p><p class="zh-line">叠加原理分别作用于两个部分：只有卷积部分随输入成比例变化。</p></div>
+    <div class="sol-ans">$$x_{\text{new}}=\underbrace{e^{At}x(0)}_{\text{unchanged}}+\underbrace{\int_0^te^{A(t-\tau)}B\,(2u)\,d\tau}_{\text{doubled}}$$</div>
+    <div class="sol-not"><p>The total doubles only if $x(0)$ doubles too.</p><p class="zh-line">要让总响应翻倍，初始状态也得同时翻倍。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c3-f4">
   <div class="q-head">Quick check 8 <span class="tag src">self-made</span></div>
   <p class="q-text">Scalar warm-up: $\dot x=-2x+4u$, $x(0)=3$, unit step input. The solution has the form $x(t)=a+b\,e^{-2t}$.</p>
   <div class="row">$a=$ <input data-ans="2" aria-label="a"> $b=$ <input data-ans="1" aria-label="b"></div>
-  <div class="why">Zero-input: $3e^{-2t}$. Zero-state: $\int_0^te^{-2\sigma}d\sigma\cdot4=2(1-e^{-2t})$. Sum: $2+e^{-2t}$. Check: $x(0)=3$ and $x(\infty)=-A^{-1}B=2$.
-<p class="zh-line">零输入部分加零状态部分；用初值和稳态值两头检验。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Zero-input part plus zero-state part, with $A=-2$, $B=4$.</p><p class="zh-line">零输入部分加零状态部分。</p></div>
+    <ol class="sol-steps">
+      <li><p>Zero-input: $x_{zi}=3e^{-2t}$.</p></li>
+      <li>$$x_{zs}=4\int_0^te^{-2\sigma}d\sigma=2(1-e^{-2t})$$</li>
+    </ol>
+    <div class="sol-ans">$$x(t)=2+e^{-2t}\qquad a=2,\ b=1$$</div>
+    <div class="sol-check"><p>$x(0)=3$ and $x(\infty)=-A^{-1}B=-\frac{4}{-2}=2$.</p><p class="zh-line">用初值和稳态值两头检验。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c3-f11">
   <div class="q-head">Reading check <span class="tag">Reading 3.2, Example 3.8</span></div>
-  <p class="q-text">$\dot x=\bm{0 & 1\\ -2 & -3}x+\bm{0\\1}u,\ y=\bm{1 & 0}x$, zero initial state, unit step. $e^{At}$ is the one from the "Distinct eigenvalues" example above. Write $y(t)=a+b\,e^{-t}+c\,e^{-2t}$.</p>
+  <div class="q-text"><p>Zero initial state, unit step input:</p>
+  $$\dot x=\bm{0 & 1\\ -2 & -3}x+\bm{0\\1}u,\qquad y=\bm{1 & 0}x.$$
+  <p>$e^{At}$ is the one from the "Distinct eigenvalues" example above. Write $y(t)=a+b\,e^{-t}+c\,e^{-2t}$.</p></div>
   <div class="row">$a=$ <input data-ans="0.5" aria-label="a"> $b=$ <input data-ans="-1" aria-label="b"> $c=$ <input data-ans="0.5" aria-label="c"></div>
-  <div class="why">$e^{A\sigma}B$ is the second column of $e^{A\sigma}$: $\bm{e^{-\sigma}-e^{-2\sigma}\\ -e^{-\sigma}+2e^{-2\sigma}}$. With $C=[1\;\,0]$ only the first entry matters: $y(t)=\int_0^t(e^{-\sigma}-e^{-2\sigma})d\sigma=(1-e^{-t})-\tfrac12(1-e^{-2t})=\tfrac12-e^{-t}+\tfrac12e^{-2t}$. Check: $y(0)=0$, and $y(\infty)=-CA^{-1}B=\tfrac12$. Route S agrees: $\dfrac{1}{s(s+1)(s+2)}=\dfrac{1/2}{s}-\dfrac{1}{s+1}+\dfrac{1/2}{s+2}$.
-<p class="zh-line">B 是第二个单位向量，取 e^(Aσ) 的第二列；C 只取第一个分量，所以只需积分一个标量函数。用初值 0 和稳态值 1/2 检验，再用传递函数加部分分式复核。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$B=e_2$ picks the second column of $e^{A\sigma}$, and $C=[1\;\,0]$ keeps only its first entry. One scalar integral is enough.</p><p class="zh-line">$B$ 取 $e^{A\sigma}$ 的第二列，$C$ 只取第一个分量，所以只需积分一个标量函数。</p></div>
+    <ol class="sol-steps">
+      <li>$$e^{A\sigma}B=\bm{e^{-\sigma}-e^{-2\sigma}\\ -e^{-\sigma}+2e^{-2\sigma}}$$</li>
+      <li>$$y(t)=\int_0^t\big(e^{-\sigma}-e^{-2\sigma}\big)d\sigma=(1-e^{-t})-\tfrac12(1-e^{-2t})$$</li>
+    </ol>
+    <div class="sol-ans">$$y(t)=\tfrac12-e^{-t}+\tfrac12e^{-2t}\qquad a=\tfrac12,\ b=-1,\ c=\tfrac12$$</div>
+    <div class="sol-check"><p>$y(0)=0$ and $y(\infty)=-CA^{-1}B=\tfrac12$. Route S agrees:</p>
+      $$\frac{1}{s(s+1)(s+2)}=\frac{1/2}{s}-\frac{1}{s+1}+\frac{1/2}{s+2}$$
+      <p class="zh-line">用初值 0 和稳态值 $\frac12$ 检验，再用传递函数加部分分式复核。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 3: PROPERTIES ============================ -->
-<h2 id="prop" data-toc="&#x1F9F7; Type 3: properties of &#934;">&#x1F9F7; Type 3: properties of the state transition matrix</h2>
+<h2 id="prop" data-toc="&#x1F9F7; Type 3: properties of $\Phi$">&#x1F9F7; Type 3: properties of the state transition matrix</h2>
 <p class="lede">For an LTI system $\Phi(t-t_0)=e^{A(t-t_0)}$. Its properties are short-answer material and free self-checks.</p>
-<p class="zh-line">线性时不变系统的状态转移矩阵就是 e^(A(t−t0))。它的性质既是简答题考点，也是免费的自检工具。</p>
+<p class="zh-line">线性时不变系统的状态转移矩阵就是 $e^{A(t-t_0)}$。它的性质既是简答题考点，也是免费的自检工具。</p>
+<ul class="recall">
+  <li>$\Phi(0)=I$, and $A=\dot\Phi(0)$ recovers $A$ from a given $\Phi$.<div class="zh-line">已知 $\Phi$ 求 $A$：求导后代入 $t=0$</div></li>
+  <li>$\Phi^{-1}(t)=\Phi(-t)$, so $\Phi$ is never singular.<div class="zh-line">求逆只需把 $t$ 换成 $-t$；行列式某处为 0 的矩阵一定不合法</div></li>
+  <li>$e^{(A_1+A_2)t}=e^{A_1t}e^{A_2t}$ only if $A_1A_2=A_2A_1$.<div class="zh-line">只有可交换时，和的指数才等于指数的乘积</div></li>
+</ul>
 
 <div class="tbl-wrap">
 <table>
   <tr><th>Property (slide 13)</th><th>What you use it for</th></tr>
-  <tr><td>$\Phi(0)=I$</td><td>First check of any computed $e^{At}$.<div class="zh-line">任何算出来的 e^(At) 都先代 t=0 检查</div></td></tr>
-  <tr><td>$\dot\Phi(t)=\cA{A}\Phi(t)=\Phi(t)\cA{A}$</td><td><mark>Recover $A=\dot\Phi(0)$</mark> when a question gives $\Phi(t)$ and asks for $A$.<div class="zh-line">已知状态转移矩阵求 A：对它求导再代入 t=0</div></td></tr>
-  <tr><td>$\Phi^{-1}(t)=\Phi(-t)$</td><td>Invert by replacing $t$ with $-t$. $\Phi$ is never singular.<div class="zh-line">求逆只需把 t 换成 −t；状态转移矩阵永远可逆</div></td></tr>
+  <tr><td>$\Phi(0)=I$</td><td>First check of any computed $e^{At}$.<div class="zh-line">任何算出来的 $e^{At}$ 都先代 $t=0$ 检查</div></td></tr>
+  <tr><td>$\dot\Phi(t)=\cA{A}\Phi(t)=\Phi(t)\cA{A}$</td><td><mark>Recover $A=\dot\Phi(0)$</mark> when a question gives $\Phi(t)$ and asks for $A$.<div class="zh-line">已知状态转移矩阵求 $A$：对它求导再代入 $t=0$</div></td></tr>
+  <tr><td>$\Phi^{-1}(t)=\Phi(-t)$</td><td>Invert by replacing $t$ with $-t$. $\Phi$ is never singular.<div class="zh-line">求逆只需把 $t$ 换成 $-t$；状态转移矩阵永远可逆</div></td></tr>
   <tr><td>$\Phi(t_2-t_1)\,\Phi(t_1-t_0)=\Phi(t_2-t_0)$, &nbsp; $\Phi(t_1+t_2)=\Phi(t_1)\Phi(t_2)$</td><td>Move the state in stages, for example restart from $x(t_1)$.<div class="zh-line">分段转移：可以从中间时刻的状态重新出发</div></td></tr>
-  <tr><td>$[\Phi(t)]^m=\Phi(mt)$</td><td>Powers of $A_d=e^{AT}$: $A_d^k=e^{AkT}$.<div class="zh-line">离散化矩阵的 k 次幂等于把时间换成 kT</div></td></tr>
+  <tr><td>$[\Phi(t)]^m=\Phi(mt)$</td><td>Powers of $A_d=e^{AT}$: $A_d^k=e^{AkT}$.<div class="zh-line">离散化矩阵的 $k$ 次幂等于把时间换成 $kT$</div></td></tr>
   <tr><td>$\frac{d}{dt}\Phi^{-1}(t-t_0)=-\cA{A}\,\Phi(t_0-t)$</td><td>Rarely needed; appears in proofs.<div class="zh-line">很少用到，主要出现在证明里</div></td></tr>
 </table>
 </div>
@@ -634,32 +733,35 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <div class="call key">
   <h4>&#x1F511; Fundamental matrix<span class="zh">基本解矩阵</span> versus state transition matrix</h4>
   <p>A fundamental matrix $\Psi(t)$ has $n$ linearly independent solutions of $\dot x=Ax$ as columns. It is <strong>not unique</strong> (any nonsingular $\Psi(t_0)=H$ works; $e^{At}$ is one choice). The state transition matrix $\Phi(t-t_0)=\Psi(t)\Psi^{-1}(t_0)$ <strong>is unique</strong>, whichever $\Psi$ you start from.</p>
-  <p class="zh-line">基本解矩阵的各列是 n 个线性无关的解，不唯一；e^(At) 是其中一个。状态转移矩阵等于 Ψ(t) 乘 Ψ(t0) 的逆，它是唯一的，与选哪个 Ψ 无关。</p>
+  <p class="zh-line">基本解矩阵的各列是 $n$ 个线性无关的解，不唯一；$e^{At}$ 是其中一个。状态转移矩阵 $\Phi(t-t_0)=\Psi(t)\Psi^{-1}(t_0)$ 是唯一的，与选哪个 $\Psi$ 无关。</p>
 </div>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Classic traps</h4>
   <ul>
     <li>$e^{(A_1+A_2)t}=e^{A_1t}e^{A_2t}$ holds <strong>only if</strong> $A_1A_2=A_2A_1$.<div class="zh-line">和的指数等于指数的乘积，仅当两个矩阵可交换时成立</div></li>
-    <li>$e^{At}$ is <strong>not</strong> the matrix of entrywise exponentials $[e^{a_{ij}t}]$, unless $A$ is diagonal.<div class="zh-line">矩阵指数不是对每个元素分别取指数，除非 A 是对角阵</div></li>
-    <li>A matrix that satisfies $\Phi(0)=I$ can still be invalid. It must also satisfy $\dot\Phi=A\Phi$ with a <em>constant</em> $A=\dot\Phi(0)$, and must be invertible for all $t$.<div class="zh-line">满足 t=0 时为单位阵还不够：还必须满足微分方程，并且对所有 t 都可逆</div></li>
+    <li>$e^{At}$ is <strong>not</strong> the matrix of entrywise exponentials $[e^{a_{ij}t}]$, unless $A$ is diagonal.<div class="zh-line">矩阵指数不是对每个元素分别取指数，除非 $A$ 是对角阵</div></li>
+    <li>A matrix that satisfies $\Phi(0)=I$ can still be invalid. It must also satisfy $\dot\Phi=A\Phi$ with a <em>constant</em> $A=\dot\Phi(0)$, and must be invertible for all $t$.<div class="zh-line">满足 $\Phi(0)=I$ 还不够：还必须满足微分方程，并且对所有 $t$ 都可逆</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Reading Example 3.3 backwards <span class="tag">recover $A$, invert $\Phi$</span></header>
-  <div class="given">Given $\;\Phi(t)=\bm{1 & 0.5(1-e^{-2t})\\ 0 & e^{-2t}}$ (the $e^{At}$ of Example 3.3). Find $A$ and $\Phi^{-1}(t)$.</div>
-  <div class="step">
+  <div class="given"><p>Given the $e^{At}$ of Example 3.3, find $A$ and $\Phi^{-1}(t)$:</p>
+    $$\Phi(t)=\bm{1 & 0.5(1-e^{-2t})\\ 0 & e^{-2t}}$$</div>
+  <div class="step pivot">
     <h5>Differentiate and set $t=0$</h5>
     <p class="think">$A=\dot\Phi(0)$ because $\dot\Phi=A\Phi$ and $\Phi(0)=I$.</p>
-<p class="zh-line">由微分方程和 t=0 时为单位阵这两条，立刻得到 A 等于导数在 0 处的值。</p>
-    $$\dot\Phi(t)=\bm{0 & e^{-2t}\\ 0 & -2e^{-2t}}\quad\Rightarrow\quad \cA{A}=\dot\Phi(0)=\cA{\bm{0 & 1\\ 0 & -2}}$$
+<p class="zh-line">由微分方程和 $\Phi(0)=I$ 这两条，立刻得到 $A=\dot\Phi(0)$。</p>
+    $$\dot\Phi(t)=\bm{0 & e^{-2t}\\ 0 & -2e^{-2t}}$$
+    <div class="result">$$\cA{A}=\dot\Phi(0)=\cA{\bm{0 & 1\\ 0 & -2}}$$</div>
   </div>
   <div class="step">
     <h5>Invert by flipping the sign of $t$</h5>
-    $$\Phi^{-1}(t)=\Phi(-t)=\bm{1 & 0.5(1-e^{2t})\\ 0 & e^{2t}}$$
-    <p class="think">Check the $(1,2)$ entry of $\Phi(t)\Phi(-t)$: $0.5(1-e^{2t})+0.5(1-e^{-2t})e^{2t}=0$.</p>
+    <div class="result">$$\Phi^{-1}(t)=\Phi(-t)=\bm{1 & 0.5(1-e^{2t})\\ 0 & e^{2t}}$$</div>
+    <p class="think">Check the $(1,2)$ entry of $\Phi(t)\Phi(-t)$:</p>
 <p class="zh-line">把两个矩阵相乘验证：右上角元素为 0，乘积确实是单位阵。</p>
+    $$1\cdot0.5(1-e^{2t})+0.5(1-e^{-2t})\cdot e^{2t}=0.5-0.5e^{2t}+0.5e^{2t}-0.5=0\ \checkmark$$
   </div>
 </div>
 
@@ -672,22 +774,42 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li>$\bm{\cos t & \sin t\\ \sin t & \cos t}$</li>
     <li>$\bm{1-e^{-t} & 0\\ 0 & e^{-t}}$</li>
   </ol>
-  <div class="why">Options 1 and 4 fail $\Phi(0)=I$. Option 3 passes $\Phi(0)=I$ but its determinant $\cos^2t-\sin^2t=\cos2t$ reaches 0, and a transition matrix is never singular (the true answer for $A=\dot\Phi(0)=\bm{0 & 1\\ 1 & 0}$ uses $\cosh$ and $\sinh$). Option 2 is the Jordan block with $\lambda=-1$.
-<p class="zh-line">第 1、4 项在 t=0 时不是单位阵。第 3 项的行列式会变成 0，而状态转移矩阵永远可逆，所以也不行。第 2 项是特征值为 −1 的若尔当块的指数。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Run the two tests in order: $\Phi(0)=I$, then $\det\Phi(t)\ne0$ for every $t$.</p><p class="zh-line">依次检查两条：$\Phi(0)=I$；行列式对所有 $t$ 都不为零。</p></div>
+    <ol class="sol-steps">
+      <li><p>Options 1 and 4 fail $\Phi(0)=I$ (entry $(1,2)$ is 1, entry $(1,1)$ is 0).</p></li>
+      <li><p>Option 3 passes $\Phi(0)=I$, but $\det=\cos^2t-\sin^2t=\cos2t$ vanishes at $t=\pi/4$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 2, the exponential of a Jordan block with $\lambda=-1$:</p>$$e^{-t}\bm{1 & t\\ 0 & 1}$$</div>
+    <div class="sol-check"><p>For option 3, $A=\dot\Phi(0)=\bm{0 & 1\\ 1 & 0}$ would give the true answer with $\cosh t$ and $\sinh t$, whose determinant is $\cosh^2t-\sinh^2t=1$.</p><p class="zh-line">第 3 项对应的真正答案用的是双曲函数，行列式恒为 1。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c3-f5">
   <div class="q-head">Quick check 10 <span class="tag src">self-made</span></div>
-  <p class="q-text">$\Phi(t)=\bm{e^{-t} & \tfrac12(e^{-t}-e^{-3t})\\ 0 & e^{-3t}}$. Find $A$.</p>
+  <div class="q-text"><p>Find $A$ from</p>
+  $$\Phi(t)=\bm{e^{-t} & \tfrac12(e^{-t}-e^{-3t})\\ 0 & e^{-3t}}.$$</div>
   <div class="row">$A=$ <span class="mat" style="--cols:2"><input data-ans="-1" aria-label="A11"><input data-ans="1" aria-label="A12"><input data-ans="0" aria-label="A21"><input data-ans="-3" aria-label="A22"></span></div>
-  <div class="why">$A=\dot\Phi(0)$: &nbsp; $\frac{d}{dt}e^{-t}\to-1$, &nbsp; $\frac{d}{dt}\tfrac12(e^{-t}-e^{-3t})=\tfrac12(-e^{-t}+3e^{-3t})\to1$, &nbsp; $\frac{d}{dt}e^{-3t}\to-3$. The eigenvalues $-1,-3$ are visible as the exponents.
-<p class="zh-line">对每个元素求导后代入 t=0。指数里出现的 −1 和 −3 就是 A 的特征值，可以顺便核对。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$A=\dot\Phi(0)$: differentiate each entry, then set $t=0$.</p><p class="zh-line">对每个元素求导后代入 $t=0$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\frac{d}{dt}e^{-t}\Big|_0=-1,\qquad \frac{d}{dt}e^{-3t}\Big|_0=-3$$</li>
+      <li>$$\frac{d}{dt}\tfrac12(e^{-t}-e^{-3t})\Big|_0=\tfrac12(-1+3)=1$$</li>
+    </ol>
+    <div class="sol-ans">$$A=\bm{-1 & 1\\ 0 & -3}$$</div>
+    <div class="sol-check"><p>The exponents $-1,-3$ in $\Phi$ are the eigenvalues, and they sit on the diagonal of the triangular $A$.</p><p class="zh-line">指数里出现的 $-1$ 和 $-3$ 就是 $A$ 的特征值，可以顺便核对。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 4: DISCRETIZATION ============================ -->
 <h2 id="disc" data-toc="&#x23F2;&#xFE0F; Type 4: discretization">&#x23F2;&#xFE0F; Type 4: discretization <span class="tag hot">exam hot</span></h2>
 <p class="lede">Sample every $T$ seconds and hold the input constant in between (zero-order hold<span class="zh">零阶保持</span>). The solution formula over one period gives an exact discrete-time model.</p>
-<p class="zh-line">每隔 T 秒采样一次，输入在采样间隔内保持不变（零阶保持）。把解的公式用在一个采样周期上，就得到精确的离散时间模型。</p>
+<p class="zh-line">每隔 $T$ 秒采样一次，输入在采样间隔内保持不变（零阶保持）。把解的公式用在一个采样周期上，就得到精确的离散时间模型。</p>
+<ul class="recall">
+  <li>$A_d=e^{AT}$, $B_d=\int_0^Te^{A\tau}d\tau\,B$; $C$ and $D$ unchanged.<div class="zh-line">离散化三件套：$A_d$、$B_d$，$C$、$D$ 不变</div></li>
+  <li>$B_d=A^{-1}(A_d-I)B$ only when $\det A\ne0$; otherwise integrate the vector $e^{A\tau}B$.<div class="zh-line">$A$ 奇异时不能用带 $A^{-1}$ 的公式</div></li>
+  <li>Eigenvalues of $A_d$ are $e^{\lambda_iT}$. The model is exact at the samples for any $T$.<div class="zh-line">$A_d$ 的特征值是 $e^{\lambda_iT}$；零阶保持模型在采样点上是精确的</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Discretized model<span class="zh">离散化模型</span> with $x(k)=x(kT)$, $u(t)=u(k)$ for $kT\le t&lt;(k+1)T$ (slides 14 and 15)</div>
@@ -696,48 +818,49 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <ol class="recipe">
-  <li><strong>Find $e^{At}$</strong> symbolically (Type 1).<div class="zh-line">先求出含 t 的 e^(At)</div></li>
-  <li><strong>$A_d$:</strong> substitute $t=T$.<div class="zh-line">把 t 换成采样周期 T，得到 Ad</div></li>
-  <li><strong>$B_d$:</strong> is $\det A\ne0$? Then use $A^{-1}(A_d-I)B$. Otherwise integrate the vector $e^{A\tau}B$ from 0 to $T$.<div class="zh-line">求 Bd：A 可逆时用闭式公式，否则把向量 e^(Aτ)B 从 0 积到 T</div></li>
-  <li><strong>$C$ and $D$ do not change.</strong><div class="zh-line">C 和 D 保持不变</div></li>
-  <li><strong>Check:</strong> eigenvalues of $A_d$ are $e^{\lambda_iT}$; for small $T$, $A_d\approx I+AT$ and $B_d\approx BT$.<div class="zh-line">检验：Ad 的特征值应为 e^(λT)；T 很小时 Ad 约等于 I+AT，Bd 约等于 BT</div></li>
+  <li><strong>Find $e^{At}$</strong> symbolically (Type 1).<div class="zh-line">先求出含 $t$ 的 $e^{At}$</div></li>
+  <li><strong>$A_d$:</strong> substitute $t=T$.<div class="zh-line">把 $t$ 换成采样周期 $T$，得到 $A_d$</div></li>
+  <li><strong>$B_d$:</strong> is $\det A\ne0$? Then use $A^{-1}(A_d-I)B$. Otherwise integrate the vector $e^{A\tau}B$ from 0 to $T$.<div class="zh-line">求 $B_d$：$A$ 可逆时用闭式公式，否则把向量 $e^{A\tau}B$ 从 0 积到 $T$</div></li>
+  <li><strong>$C$ and $D$ do not change.</strong><div class="zh-line">$C$ 和 $D$ 保持不变</div></li>
+  <li><strong>Check:</strong> eigenvalues of $A_d$ are $e^{\lambda_iT}$; for small $T$, $A_d\approx I+AT$ and $B_d\approx BT$.<div class="zh-line">检验：$A_d$ 的特征值应为 $e^{\lambda_iT}$；$T$ 很小时 $A_d\approx I+AT$，$B_d\approx BT$</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>Using $A^{-1}(A_d-I)B$ when $A$ is singular. Example 3.3 has an eigenvalue at 0, which is why the slide integrates.<div class="zh-line">A 奇异时误用带逆的公式。例 3.3 的 A 有零特征值，所以讲义用的是直接积分</div></li>
-    <li>$B_d=BT$ is the Euler approximation<span class="zh">欧拉近似</span>, not the answer. The exact $B_d$ needs the integral.<div class="zh-line">Bd=BT 只是欧拉近似，不是精确答案</div></li>
-    <li>The zero-order-hold model is <strong>exact</strong> at the sampling instants, for any $T$. It is not a small-$T$ approximation.<div class="zh-line">零阶保持离散化在采样时刻是精确的，对任意 T 都成立，并不是小步长近似</div></li>
+    <li>Using $A^{-1}(A_d-I)B$ when $A$ is singular. Example 3.3 has an eigenvalue at 0, which is why the slide integrates.<div class="zh-line">$A$ 奇异时误用带逆的公式。例 3.3 的 $A$ 有零特征值，所以讲义用的是直接积分</div></li>
+    <li>$B_d=BT$ is the Euler approximation<span class="zh">欧拉近似</span>, not the answer. The exact $B_d$ needs the integral.<div class="zh-line">$B_d=BT$ 只是欧拉近似，不是精确答案</div></li>
+    <li>The zero-order-hold model is <strong>exact</strong> at the sampling instants, for any $T$. It is not a small-$T$ approximation.<div class="zh-line">零阶保持离散化在采样时刻是精确的，对任意 $T$ 都成立，并不是小步长近似</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 3.3 <span class="tag">singular $A$, $T=0.1$ s</span></header>
-  <div class="given">$\dot x=\cA{\bm{0 & 1\\ 0 & -2}}x+\cB{\bm{0\\1}}u$. Find the discretized model for $T=0.1$ s.</div>
+  <div class="given"><p>Find the discretized model for $T=0.1$ s:</p>
+    $$\dot x=\cA{\bm{0 & 1\\ 0 & -2}}x+\cB{\bm{0\\1}}u$$</div>
   <div class="step">
     <h5>$e^{At}$ by the Laplace method</h5>
-    <p class="think">$A$ is triangular, so $\Delta(s)=s(s+2)$ at a glance. Partial fraction: $\frac{1}{s(s+2)}=\frac{0.5}{s}-\frac{0.5}{s+2}$.</p>
-<p class="zh-line">A 是上三角阵，特征多项式一眼看出；右上角元素做一次部分分式即可。</p>
+    <p class="think">$A$ is triangular, so $\Delta(s)=s(s+2)$ at a glance. One partial fraction: $\frac{1}{s(s+2)}=\frac{0.5}{s}-\frac{0.5}{s+2}$.</p>
+<p class="zh-line">$A$ 是上三角阵，特征多项式一眼看出；右上角元素做一次部分分式即可。</p>
     $$(sI-A)^{-1}=\bm{\dfrac1s & \dfrac{1}{s(s+2)}\\ 0 & \dfrac{1}{s+2}}\quad\Rightarrow\quad e^{At}=\bm{1 & 0.5(1-e^{-2t})\\ 0 & e^{-2t}}$$
   </div>
   <div class="step">
     <h5>$A_d$: substitute $T=0.1$</h5>
     <p class="think">$e^{-0.2}=0.8187$.</p>
-<p class="zh-line">先算出 e^(−0.2)，再代入 e^(At) 的各个元素。</p>
+<p class="zh-line">先算出 $e^{-0.2}$，再代入 $e^{At}$ 的各个元素。</p>
     $$A_d=\bm{1 & 0.5(1-e^{-0.2})\\ 0 & e^{-0.2}}=\bm{1 & 0.091\\ 0 & 0.819}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>$B_d$: $A$ is singular, so integrate</h5>
-    <p class="think">$\det A=0$, the shortcut is not allowed. $e^{A\tau}B$ is the second column of $e^{A\tau}$.</p>
-<p class="zh-line">A 的行列式为 0，不能用带逆的公式。B 是第二个单位向量，所以只需积分第二列。</p>
+    <p class="think">$\det A=0$, so the shortcut is not allowed. $e^{A\tau}B$ is the second column of $e^{A\tau}$.</p>
+<p class="zh-line">$\det A=0$，不能用带逆的公式。$B$ 是第二个单位向量，所以只需积分第二列。</p>
     $$B_d=\int_0^T\bm{0.5(1-e^{-2\tau})\\ e^{-2\tau}}d\tau=\bm{0.5T-0.25(1-e^{-2T})\\ 0.5(1-e^{-2T})}=\bm{0.005\\ 0.091}$$
   </div>
   <div class="step">
     <h5>Result and sanity check</h5>
-    $$x(k+1)=\bm{1 & 0.091\\ 0 & 0.819}x(k)+\bm{0.005\\ 0.091}u(k)$$
+    <div class="result">$$x(k+1)=\bm{1 & 0.091\\ 0 & 0.819}x(k)+\bm{0.005\\ 0.091}u(k)$$</div>
     <p>Eigenvalues of $A_d$: $1=e^{0\cdot T}$ and $0.819=e^{-2T}$. Small-$T$ check: $BT=[0\;\,0.1]^T$ is close to $B_d$ but not equal; to 4 decimals $B_d=[0.0047\;\,0.0906]^T$.</p>
-<p class="zh-line">Ad 的特征值正好是 e^(λT)。欧拉近似 BT 与精确的 Bd 接近但不相等。</p>
+<p class="zh-line">$A_d$ 的特征值正好是 $e^{\lambda T}$。欧拉近似 $BT$ 与精确的 $B_d$ 接近但不相等。</p>
   </div>
 </div>
 
@@ -745,7 +868,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <header>&#x1F9EA; See it: sampling a step response</header>
   <div class="body">
     <p>Pick a system and slide the sampling period $T$. The blue curve is the continuous unit-step response $y(t)$. The dots come from the discrete model $x(k+1)=A_dx(k)+B_du(k)$: they sit <strong>exactly</strong> on the curve for every $T$. Turn on the Euler model $A_d\approx I+AT,\ B_d\approx BT$ to see an approximation drift away.</p>
-    <p class="zh-line">选择系统并拖动采样周期 T。蓝色曲线是连续系统的单位阶跃响应，圆点来自离散模型：不论 T 多大，圆点都精确落在曲线上。打开欧拉近似可以看到近似模型如何逐渐偏离。</p>
+    <p class="zh-line">选择系统并拖动采样周期 $T$。蓝色曲线是连续系统的单位阶跃响应，圆点来自离散模型：不论 $T$ 多大，圆点都精确落在曲线上。打开欧拉近似可以看到近似模型如何逐渐偏离。</p>
     <div class="inputs">
       <button class="btn" type="button" data-sys="ex33">Example 3.3</button>
       <button class="btn" type="button" data-sys="exer3">Exercise 3 system</button>
@@ -768,12 +891,24 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 
 <div class="fill" data-qid="c3-f6">
   <div class="q-head">Quick check 11 <span class="tag src">self-made</span></div>
-  <p class="q-text">(a) $\dot x=-x+u$ with $T=\ln2\approx0.693$. (b) Double integrator $A=\bm{0 & 1\\ 0 & 0},\ B=\bm{0\\1}$ with $T=0.2$. Fill in the discrete models.</p>
+  <div class="q-text"><p>Fill in the discrete models.</p>
+  <p>(a) $\dot x=-x+u$ with $T=\ln2\approx0.693$.</p>
+  <p>(b) Double integrator with $T=0.2$:</p>
+  $$A=\bm{0 & 1\\ 0 & 0},\qquad B=\bm{0\\1}.$$</div>
   <div class="row">(a) &nbsp; $A_d=$ <input data-ans="0.5" aria-label="Ad scalar"> $B_d=$ <input data-ans="0.5" aria-label="Bd scalar"></div>
   <div class="row">(b) &nbsp; $A_d=$ <span class="mat" style="--cols:2"><input data-ans="1" aria-label="Ad11"><input data-ans="0.2" aria-label="Ad12"><input data-ans="0" aria-label="Ad21"><input data-ans="1" aria-label="Ad22"></span>
     $B_d=$ <span class="mat" style="--cols:1"><input data-ans="0.02" aria-label="Bd1"><input data-ans="0.2" aria-label="Bd2"></span></div>
-  <div class="why">(a) $A_d=e^{-\ln2}=\tfrac12$ and $B_d=A^{-1}(A_d-1)B=(-1)(-\tfrac12)(1)=\tfrac12$. (b) $A$ is singular and nilpotent: $e^{A\tau}=\bm{1 & \tau\\ 0 & 1}$, so $A_d=\bm{1 & T\\ 0 & 1}$ and $B_d=\int_0^T\bm{\tau\\1}d\tau=\bm{T^2/2\\ T}=\bm{0.02\\0.2}$.
-<p class="zh-line">(a) 标量情形直接套公式。(b) A 奇异，不能用带逆的公式；A 是幂零阵，e^(Aτ) 只有两项，对第二列积分即可。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>(a) is scalar with $A\ne0$: use the closed form. (b) has a singular, nilpotent $A$: the series for $e^{A\tau}$ stops, and $B_d$ must be integrated.</p><p class="zh-line">(a) 标量且可逆，直接套公式；(b) 的 $A$ 奇异且幂零，$e^{A\tau}$ 只有两项，必须积分。</p></div>
+    <ol class="sol-steps">
+      <li><p>(a)</p>
+        $$A_d=e^{-\ln2}=\tfrac12,\qquad B_d=A^{-1}(A_d-1)B=(-1)\big(-\tfrac12\big)(1)=\tfrac12$$</li>
+      <li><p>(b) $A^2=0$, so $e^{A\tau}=I+A\tau=\bm{1 & \tau\\ 0 & 1}$ and $A_d=\bm{1 & T\\ 0 & 1}$.</p></li>
+      <li>$$B_d=\int_0^T\bm{\tau\\1}d\tau=\bm{T^2/2\\ T}$$</li>
+    </ol>
+    <div class="sol-ans"><p>(a) $A_d=0.5$, $B_d=0.5$. &nbsp; (b) with $T=0.2$:</p>
+      $$A_d=\bm{1 & 0.2\\ 0 & 1},\qquad B_d=\bm{0.02\\ 0.2}$$</div>
+  </div>
 </div>
 
 <details class="note">
@@ -785,7 +920,12 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <!-- ============================ TYPE 5: DISCRETE-TIME SOLUTION ============================ -->
 <h2 id="dt" data-toc="&#x1F522; Type 5: discrete solution">&#x1F522; Type 5: solution of the discrete-time equation</h2>
 <p class="lede">Iterate $x(k+1)=Ax(k)+Bu(k)$ and a pattern appears. $A^k$ plays the role of $e^{At}$.</p>
-<p class="zh-line">把差分方程逐步迭代就能看出规律。A 的 k 次幂扮演的角色与连续时间里的 e^(At) 相同。</p>
+<p class="zh-line">把差分方程逐步迭代就能看出规律。$A^k$ 扮演的角色与连续时间里的 $e^{At}$ 相同。</p>
+<ul class="recall">
+  <li>$x(k)=A^kx(0)+\sum_{m=0}^{k-1}A^{k-1-m}Bu(m)$: the sum stops at $k-1$.<div class="zh-line">求和上限是 $k-1$，幂次是 $k-1-m$</div></li>
+  <li>Polynomial matching works with $\lambda^k$ in place of $e^{\lambda t}$; the extra equation is $h'(\lambda)=k\lambda^{k-1}$.<div class="zh-line">把 $e^{\lambda t}$ 换成 $\lambda^k$，导数方程右边是 $k\lambda^{k-1}$</div></li>
+  <li>Decay needs all $|\lambda_i|&lt;1$ (unit circle, not the imaginary axis).<div class="zh-line">离散时间看模是否小于 1</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Slide 17, equation (16)</div>
@@ -807,18 +947,18 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 
 <ol class="recipe">
   <li><strong>Small $k$ asked (say $k\le4$)?</strong> Just iterate the recursion by hand.<div class="zh-line">只问前几步：直接手动迭代</div></li>
-  <li><strong>General $k$:</strong> compute $A^k$ with polynomial matching (replace $e^{\lambda t}$ by $\lambda^k$) or $A^k=TJ^kT^{-1}$.<div class="zh-line">要求一般的 k：用多项式匹配法（把 e^(λt) 换成 λ 的 k 次方），或者用对角化 / 若尔当型</div></li>
-  <li><strong>Zero-state part:</strong> for a constant input it is a geometric sum; when $I-A$ is invertible, $\sum_{m=0}^{k-1}A^m=(I-A)^{-1}(I-A^k)$.<div class="zh-line">常值输入时零状态部分是矩阵等比级数，I−A 可逆时有求和公式</div></li>
-  <li><strong>Check</strong> with $k=0$ ($A^0=I$) and $k=1$ (must give $A$).<div class="zh-line">用 k=0 和 k=1 检验：分别应得到单位阵和 A 本身</div></li>
+  <li><strong>General $k$:</strong> compute $A^k$ with polynomial matching (replace $e^{\lambda t}$ by $\lambda^k$) or $A^k=TJ^kT^{-1}$.<div class="zh-line">要求一般的 $k$：用多项式匹配法（把 $e^{\lambda t}$ 换成 $\lambda^k$），或者用对角化 / 若尔当型</div></li>
+  <li><strong>Zero-state part:</strong> for a constant input it is a geometric sum; when $I-A$ is invertible, $\sum_{m=0}^{k-1}A^m=(I-A)^{-1}(I-A^k)$.<div class="zh-line">常值输入时零状态部分是矩阵等比级数，$I-A$ 可逆时有求和公式</div></li>
+  <li><strong>Check</strong> with $k=0$ ($A^0=I$) and $k=1$ (must give $A$).<div class="zh-line">用 $k=0$ 和 $k=1$ 检验：分别应得到单位阵和 $A$ 本身</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>The sum stops at $m=k-1$: the input $u(k)$ cannot influence $x(k)$ yet. The power is $k-1-m$.<div class="zh-line">求和上限是 k−1：当前时刻的输入还来不及影响当前状态；幂次是 k−1−m</div></li>
-    <li>Jordan block: the off-diagonal entry is $k\lambda^{k-1}$, not $k\lambda^k$.<div class="zh-line">若尔当块的幂：右上角是 k 乘 λ 的 k−1 次方</div></li>
-    <li>Stability boundary is the unit circle<span class="zh">单位圆</span>, not the imaginary axis. $\lambda=-2$ is stable in continuous time and unstable in discrete time.<div class="zh-line">离散时间的稳定边界是单位圆而不是虚轴：特征值 −2 在连续时间稳定，在离散时间却不稳定</div></li>
-    <li>On the unit circle ($|\lambda|=1$), index 1 keeps every zero-input response bounded, but index 2 or more can make it grow: eigenvalue 1 with index 2 gives the modes $\{1,\ k\}$ (slide 18).<div class="zh-line">单位圆上的特征值：指数为 1 时零输入响应有界；指数为 2 及以上时可能发散，例如特征值 1 的指数为 2 时会出现 1 和 k 两种模态（讲义第 18 页）</div></li>
+    <li>The sum stops at $m=k-1$: the input $u(k)$ cannot influence $x(k)$ yet. The power is $k-1-m$.<div class="zh-line">求和上限是 $k-1$：当前时刻的输入还来不及影响当前状态；幂次是 $k-1-m$</div></li>
+    <li>Jordan block: the off-diagonal entry is $k\lambda^{k-1}$, not $k\lambda^k$.<div class="zh-line">若尔当块的幂：右上角是 $k\lambda^{k-1}$</div></li>
+    <li>Stability boundary is the unit circle<span class="zh">单位圆</span>, not the imaginary axis. $\lambda=-2$ is stable in continuous time and unstable in discrete time.<div class="zh-line">离散时间的稳定边界是单位圆而不是虚轴：特征值 $-2$ 在连续时间稳定，在离散时间却不稳定</div></li>
+    <li>On the unit circle ($|\lambda|=1$), index 1 keeps every zero-input response bounded, but index 2 or more can make it grow: eigenvalue 1 with index 2 gives the modes $\{1,\ k\}$ (slide 18).<div class="zh-line">单位圆上的特征值：指数为 1 时零输入响应有界；指数为 2 及以上时可能发散，例如特征值 1 的指数为 2 时会出现 $1$ 和 $k$ 两种模态（讲义第 18 页）</div></li>
   </ul>
 </div>
 
@@ -829,11 +969,13 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <h5>Eigenvalues</h5>
     $$\Delta(\lambda)=\lambda^2-\tfrac34\lambda+\tfrac18=(\lambda-\tfrac12)(\lambda-\tfrac14)$$
     <p class="think">Both inside the unit circle, so expect $A^k\to0$.</p>
-<p class="zh-line">两个特征值都在单位圆内，预计 A 的 k 次幂趋于零。</p>
+<p class="zh-line">两个特征值都在单位圆内，预计 $A^k\to0$。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Match $h(\lambda)=\beta_0+\beta_1\lambda$ to $\lambda^k$</h5>
-    $$\beta_0+\tfrac12\beta_1=(\tfrac12)^k,\qquad \beta_0+\tfrac14\beta_1=(\tfrac14)^k$$
+    <p class="think">Same method as for $e^{At}$, with $\lambda^k$ on the right.</p>
+<p class="zh-line">与求 $e^{At}$ 的方法相同，只是右边换成 $\lambda^k$。</p>
+    $$\begin{aligned} h(\tfrac12)&:\ \ \beta_0+\tfrac12\beta_1=(\tfrac12)^k\\ h(\tfrac14)&:\ \ \beta_0+\tfrac14\beta_1=(\tfrac14)^k\end{aligned}$$
   </div>
   <div class="step">
     <h5>Solve</h5>
@@ -841,9 +983,9 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   </div>
   <div class="step">
     <h5>Assemble $\beta_0I+\beta_1A$ and check</h5>
-    $$\cA{A}^k=\bm{-(\tfrac12)^k+2(\tfrac14)^k & 4(\tfrac12)^k-4(\tfrac14)^k\\[3pt] -\tfrac12(\tfrac12)^k+\tfrac12(\tfrac14)^k & 2(\tfrac12)^k-(\tfrac14)^k}$$
-    <p>$k=0$: $\bm{1 & 0\\ 0 & 1}$. &nbsp; $k=1$: $\bm{0 & 1\\ -\frac18 & \frac34}=A$. Both pass.</p>
-<p class="zh-line">k=0 得单位阵，k=1 得 A 本身，两项检验都通过。</p>
+    <div class="result">$$\cA{A}^k=\bm{-(\tfrac12)^k+2(\tfrac14)^k & 4(\tfrac12)^k-4(\tfrac14)^k\\[3pt] -\tfrac12(\tfrac12)^k+\tfrac12(\tfrac14)^k & 2(\tfrac12)^k-(\tfrac14)^k}$$</div>
+    <p>$k=0$ gives $I$, and $k=1$ gives $\bm{0 & 1\\ -\frac18 & \frac34}=A$. Both pass.</p>
+<p class="zh-line">$k=0$ 得单位阵，$k=1$ 得 $A$ 本身，两项检验都通过。</p>
   </div>
 </div>
 
@@ -851,8 +993,16 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <div class="q-head">Quick check 12 <span class="tag src">self-made</span></div>
   <p class="q-text">$x(k+1)=0.5\,x(k)+u(k)$ with $x(0)=4$ and $u(k)=1$ for all $k$. Find $x(3)$ and the limit $x(\infty)$.</p>
   <div class="row">$x(3)=$ <input class="wide" data-ans="2.25" aria-label="x at 3"> $x(\infty)=$ <input data-ans="2" aria-label="x at infinity"></div>
-  <div class="why">Iterate: $x(1)=3,\ x(2)=2.5,\ x(3)=2.25$. By the formula: $0.5^3\cdot4+(0.25+0.5+1)=0.5+1.75$. Steady state: $x=0.5x+1\Rightarrow x=2$, that is $(I-A)^{-1}B$.
-<p class="zh-line">k 很小时直接迭代最快。稳态值令 x(k+1)=x(k) 即可解出，对应公式是 I−A 的逆乘 B。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Small $k$: just iterate. Steady state: set $x(k+1)=x(k)$.</p><p class="zh-line">$k$ 很小时直接迭代最快；稳态值令 $x(k+1)=x(k)$ 即可解出。</p></div>
+    <ol class="sol-steps">
+      <li>$$x(1)=0.5\cdot4+1=3,\quad x(2)=0.5\cdot3+1=2.5,\quad x(3)=0.5\cdot2.5+1=2.25$$</li>
+      <li><p>Steady state: $x=0.5x+1\Rightarrow x=2$, which is $(I-A)^{-1}B$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>$x(3)=2.25$, &nbsp; $x(\infty)=2$.</p></div>
+    <div class="sol-check"><p>The closed form agrees:</p>
+      $$x(3)=0.5^3\cdot4+(0.5^2+0.5+1)\cdot1=0.5+1.75=2.25$$</div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c3-q6">
@@ -864,14 +1014,23 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li data-ok>$\bm{0.5^k & k\,0.5^{k-1}\\ 0 & 0.5^k}$</li>
     <li>$\bm{0.5^k & 0.5^{k-1}\\ 0 & 0.5^k}$</li>
   </ol>
-  <div class="why">Jordan block: $h(\lambda)=\lambda^k$ on the diagonal and $h'(\lambda)=k\lambda^{k-1}$ next to it. Test with $k=1$: the entry must be 1, and $1\cdot0.5^0=1$. Option 2 would give 0.5.
-<p class="zh-line">若尔当块的函数：对角线上是函数值，旁边是一阶导数。用 k=1 检验最快：右上角必须等于 1。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>A Jordan block: $h(\lambda)=\lambda^k$ on the diagonal and $h'(\lambda)=k\lambda^{k-1}$ next to it.</p><p class="zh-line">若尔当块的函数：对角线上是函数值，旁边是一阶导数。</p></div>
+    <div class="sol-ans">$$A^k=\bm{0.5^k & k\,0.5^{k-1}\\ 0 & 0.5^k}$$</div>
+    <div class="sol-check"><p>Test $k=1$: the corner entry must be 1, and $1\cdot0.5^0=1$.</p><p class="zh-line">用 $k=1$ 检验最快：右上角必须等于 1。</p></div>
+    <div class="sol-not"><p>At $k=0$ the corner must be 0 because $A^0=I$: options 1 and 4 give 1 and 2. At $k=1$ it must be 1: option 2 gives 0.5.</p><p class="zh-line">代入 $k=0$ 和 $k=1$ 即可排除其余三项。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 6: EQUIVALENCE ============================ -->
 <h2 id="equiv" data-toc="&#x1F500; Type 6: equivalence">&#x1F500; Type 6: equivalence transformations and canonical forms</h2>
 <p class="lede">A change of state coordinates $\bar x=Px$ gives a different-looking model of the <em>same</em> system. Canonical forms<span class="zh">标准型</span> are just convenient choices of $P$.</p>
-<p class="zh-line">状态坐标变换 x̄=Px 得到的是同一个系统的另一种写法。各种标准型只不过是 P 的几种方便选法。</p>
+<p class="zh-line">状态坐标变换 $\bar x=Px$ 得到的是同一个系统的另一种写法。各种标准型只不过是 $P$ 的几种方便选法。</p>
+<ul class="recall">
+  <li>$\bar x=Px$: $\bar A=PAP^{-1}$, $\bar B=PB$, $\bar C=CP^{-1}$, $\bar D=D$. Given a basis $Q$ ($x=Q\bar x$): $P=Q^{-1}$.<div class="zh-line">$P$ 的位置：$PAP^{-1}$、$PB$、$CP^{-1}$；给的是基矩阵 $Q$ 时 $P=Q^{-1}$</div></li>
+  <li>Invariant: eigenvalues, characteristic polynomial, transfer matrix, $D$.<div class="zh-line">特征值和传递函数不变，可用于自检</div></li>
+  <li>Companion form in the basis $\{b,Ab,\dots\}$: last column $\beta_i=-a_{i-1}$ from $\Delta(\lambda)$.<div class="zh-line">最后一列是特征多项式系数取负，按升幂排列</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Algebraic equivalence<span class="zh">代数等价</span>, $P$ nonsingular (slide 19)</div>
@@ -884,13 +1043,13 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <ul>
       <li>Characteristic polynomial and eigenvalues: $\det(\lambda I-\bar A)=\det(\lambda I-A)$<div class="zh-line">特征多项式和特征值不变</div></li>
       <li>Transfer matrix: $\bar C(sI-\bar A)^{-1}\bar B+\bar D=\hat G(s)$<div class="zh-line">传递函数矩阵不变</div></li>
-      <li>$D$, the direct transmission part<span class="zh">直接传输项</span><div class="zh-line">直接传输项 D 不随坐标变换改变</div></li>
+      <li>$D$, the direct transmission part<span class="zh">直接传输项</span><div class="zh-line">直接传输项 $D$ 不随坐标变换改变</div></li>
     </ul>
   </div>
   <div class="card">
     <h4>&#x1F504; Does change</h4>
     <ul>
-      <li>The entries of $A,B,C$ and the meaning of each state variable<div class="zh-line">A、B、C 的具体数值以及每个状态变量的物理含义会变</div></li>
+      <li>The entries of $A,B,C$ and the meaning of each state variable<div class="zh-line">$A$、$B$、$C$ 的具体数值以及每个状态变量的物理含义会变</div></li>
       <li>The transition matrix, in a predictable way: $e^{\bar At}=Pe^{At}P^{-1}$<div class="zh-line">状态转移矩阵按同样的相似变换改变</div></li>
     </ul>
   </div>
@@ -906,83 +1065,108 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <ol class="recipe">
-  <li><strong>Companion form, step 1:</strong> compute $b,\ Ab,\ A^2b,\dots$ by repeated multiplication (each new vector is $A$ times the previous one).<div class="zh-line">依次计算 b、Ab、A²b：每次用 A 乘上一个向量</div></li>
-  <li><strong>Check independence:</strong> $\det Q\ne0$.<div class="zh-line">检查这些向量线性无关，即 Q 的行列式不为零</div></li>
-  <li><strong>Last column:</strong> write $A^nb=\beta_1b+\beta_2Ab+\dots+\beta_nA^{n-1}b$. Shortcut by Cayley-Hamilton: if $\Delta(\lambda)=\lambda^n+a_{n-1}\lambda^{n-1}+\dots+a_0$ then $\beta_i=-a_{i-1}$.<div class="zh-line">最后一列：把 A 的 n 次方乘 b 用前面的向量线性表示。捷径：系数就是特征多项式系数取负号，按升幂排列</div></li>
-  <li><strong>Write the result:</strong> columns $e_2,e_3,\dots,e_n$, then $[\beta_1\cdots\beta_n]^T$. No matrix inversion is needed.<div class="zh-line">直接写出结果：前几列是单位向量，最后一列是 β，全程不需要求逆</div></li>
+  <li><strong>Companion form, step 1:</strong> compute $b,\ Ab,\ A^2b,\dots$ by repeated multiplication (each new vector is $A$ times the previous one).<div class="zh-line">依次计算 $b$、$Ab$、$A^2b$：每次用 $A$ 乘上一个向量</div></li>
+  <li><strong>Check independence:</strong> $\det Q\ne0$.<div class="zh-line">检查这些向量线性无关，即 $\det Q\ne0$</div></li>
+  <li><strong>Last column:</strong> write $A^nb=\beta_1b+\beta_2Ab+\dots+\beta_nA^{n-1}b$. Shortcut by Cayley-Hamilton: if $\Delta(\lambda)=\lambda^n+a_{n-1}\lambda^{n-1}+\dots+a_0$ then $\beta_i=-a_{i-1}$.<div class="zh-line">最后一列：把 $A^nb$ 用前面的向量线性表示。捷径：系数就是特征多项式系数取负号，按升幂排列</div></li>
+  <li><strong>Write the result:</strong> columns $e_2,e_3,\dots,e_n$, then $[\beta_1\cdots\beta_n]^T$. No matrix inversion is needed.<div class="zh-line">直接写出结果：前几列是单位向量，最后一列是 $\beta$，全程不需要求逆</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>$P$ on the wrong side. With $\bar x=Px$ it is $PAP^{-1}$, $PB$, $CP^{-1}$. If you are given the basis matrix $Q$ (columns are new basis vectors, $x=Q\bar x$), then $P=Q^{-1}$ and $\bar A=Q^{-1}AQ$.<div class="zh-line">P 放错边。讲义约定 x̄=Px，所以是 P·A·P 逆；如果给的是基向量矩阵 Q（x=Qx̄），那么 P 等于 Q 的逆</div></li>
-    <li>This companion form has the coefficients in the <strong>last column</strong> with <strong>no sign flip</strong> on $\beta_i$. Chapter 1's form had $-a_i$ in the last row. Same family, different layout.<div class="zh-line">这里的友矩阵系数在最后一列，β 本身不再变号；第 1 章的形式是最后一行放 −a。两者同属友矩阵，只是排法不同</div></li>
+    <li>$P$ on the wrong side. With $\bar x=Px$ it is $PAP^{-1}$, $PB$, $CP^{-1}$. If you are given the basis matrix $Q$ (columns are new basis vectors, $x=Q\bar x$), then $P=Q^{-1}$ and $\bar A=Q^{-1}AQ$.<div class="zh-line">$P$ 放错边。讲义约定 $\bar x=Px$，所以是 $PAP^{-1}$；如果给的是基向量矩阵 $Q$（$x=Q\bar x$），那么 $P=Q^{-1}$</div></li>
+    <li>This companion form has the coefficients in the <strong>last column</strong> with <strong>no sign flip</strong> on $\beta_i$. Chapter 1's form had $-a_i$ in the last row. Same family, different layout.<div class="zh-line">这里的友矩阵系数在最后一列，$\beta_i$ 本身不再变号；第 1 章的形式是最后一行放 $-a_i$。两者同属友矩阵，只是排法不同</div></li>
     <li>Same transfer function does <strong>not</strong> imply algebraic equivalence (see the key box).<div class="zh-line">传递函数相同并不意味着代数等价，见下面的要点框</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 3.4 <span class="tag">companion form from $b,\ Ab,\ A^2b$</span></header>
-  <div class="given">$\cA{A=\bm{3 & 2 & -1\\ -2 & 1 & 0\\ 4 & 3 & 1}},\quad \cB{b=\bm{0\\0\\1}}$. Find the companion form of $A$ with respect to the basis $\{b,Ab,A^2b\}$.</div>
+  <div class="given"><p>Find the companion form of $A$ with respect to the basis $\{b,Ab,A^2b\}$:</p>
+    $$\cA{A=\bm{3 & 2 & -1\\ -2 & 1 & 0\\ 4 & 3 & 1}},\qquad \cB{b=\bm{0\\0\\1}}$$</div>
   <div class="step">
     <h5>Build the basis vectors</h5>
     <p class="think">$Ab$ is the third column of $A$ because $b=e_3$. Then multiply again.</p>
-<p class="zh-line">b 是第三个单位向量，所以 Ab 就是 A 的第三列；再乘一次 A 得到下一个向量。</p>
+<p class="zh-line">$b$ 是第三个单位向量，所以 $Ab$ 就是 $A$ 的第三列；再乘一次 $A$ 得到下一个向量。</p>
     $$Ab=\bm{-1\\0\\1},\qquad A^2b=A\bm{-1\\0\\1}=\bm{-4\\2\\-3},\qquad A^3b=A\bm{-4\\2\\-3}=\bm{-5\\10\\-13}$$
   </div>
   <div class="step">
     <h5>Independence</h5>
     $$Q=\bm{0 & -1 & -4\\ 0 & 0 & 2\\ 1 & 1 & -3},\qquad \det Q=-2\ne0$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Express $A^3b$ in the basis</h5>
     <p class="think">Shortcut: $\Delta(\lambda)=\lambda^3-5\lambda^2+15\lambda-17$ (trace 5, sum of principal $2\times2$ minors 15, determinant 17), so $A^3=5A^2-15A+17I$.</p>
 <p class="zh-line">捷径：先求特征多项式，再由凯莱-哈密顿定理直接读出系数。</p>
-    $$A^3b=\cA{17}\,b\;\cA{-\,15}\,Ab\;\cA{+\,5}\,A^2b\qquad\text{check row 2: }0+0+5\cdot2=10$$
+    $$A^3b=\cA{17}\,b\;\cA{-\,15}\,Ab\;\cA{+\,5}\,A^2b$$
+    <p>Check row 2: $0+0+5\cdot2=10$. &#x2714;</p>
   </div>
   <div class="step">
     <h5>Write the companion form</h5>
     <p class="think">$A$ maps basis vector 1 to basis vector 2, vector 2 to vector 3, and vector 3 to the combination above.</p>
-<p class="zh-line">A 把第 1 个基向量变成第 2 个，第 2 个变成第 3 个，第 3 个变成上面那个线性组合，所以各列可以直接写出。</p>
-    $$\cA{\bar A}=Q^{-1}AQ=\cA{\bm{0 & 0 & 17\\ 1 & 0 & -15\\ 0 & 1 & 5}},\qquad \cB{\bar b}=Q^{-1}b=\cB{\bm{1\\0\\0}}$$
+<p class="zh-line">$A$ 把第 1 个基向量变成第 2 个，第 2 个变成第 3 个，第 3 个变成上面那个线性组合，所以各列可以直接写出。</p>
+    <div class="result">$$\cA{\bar A}=Q^{-1}AQ=\cA{\bm{0 & 0 & 17\\ 1 & 0 & -15\\ 0 & 1 & 5}},\qquad \cB{\bar b}=Q^{-1}b=\cB{\bm{1\\0\\0}}$$</div>
   </div>
 </div>
 
 <div class="call key">
   <h4>&#x1F511; Two kinds of "equivalent"<span class="zh">两种“等价”</span></h4>
   <p><strong>Zero-state equivalent</strong><span class="zh">零状态等价</span> means same transfer matrix. Test (Theorem 3.1): $D=\bar D$ and $CA^mB=\bar C\bar A^m\bar B$ for $m=0,1,2,\dots$ (the Markov parameters<span class="zh">马尔可夫参数</span>). <mark>Algebraic equivalence implies zero-state equivalence, not the other way round.</mark> Slide 20: $\dot x=0,\ y=0.5u$ and $\dot x=x,\ y=0.5x+0.5u$ both have $\hat g(s)=0.5$, yet their $A$ matrices have different eigenvalues, so no $P$ connects them.</p>
-  <p class="zh-line">零状态等价指传递函数相同，判据是 D 相同且所有马尔可夫参数相同。代数等价一定零状态等价，反过来不成立：讲义第 20 页的两个系统传递函数都是 0.5，但特征值不同，不可能通过坐标变换互相得到。</p>
+  <p class="zh-line">零状态等价指传递函数相同，判据是 $D$ 相同且所有马尔可夫参数相同。代数等价一定零状态等价，反过来不成立：讲义第 20 页的两个系统传递函数都是 0.5，但特征值不同，不可能通过坐标变换互相得到。</p>
 </div>
 
 <div class="fill" data-qid="c3-f8">
   <div class="q-head">Quick check 14 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ -2 & -3},\ B=\bm{0\\1},\ C=\bm{1 & 0}$ and $\bar x=Px$ with $P=\bm{1 & 1\\ 0 & 1}$. Fill in $\bar A$ and $\bar C$.</p>
+  <div class="q-text"><p>With $\bar x=Px$, fill in $\bar A$ and $\bar C$:</p>
+  $$A=\bm{0 & 1\\ -2 & -3},\quad B=\bm{0\\1},\quad C=\bm{1 & 0},\qquad P=\bm{1 & 1\\ 0 & 1}.$$</div>
   <div class="row">
     $\bar A=$ <span class="mat" style="--cols:2"><input data-ans="-2" aria-label="Abar11"><input data-ans="0" aria-label="Abar12"><input data-ans="-2" aria-label="Abar21"><input data-ans="-1" aria-label="Abar22"></span>
     $\bar C=$ <span class="mat" style="--cols:2"><input data-ans="1" aria-label="Cbar1"><input data-ans="-1" aria-label="Cbar2"></span>
   </div>
-  <div class="why">$P^{-1}=\bm{1 & -1\\ 0 & 1}$. $PA=\bm{-2 & -2\\ -2 & -3}$, then $PAP^{-1}=\bm{-2 & 0\\ -2 & -1}$. $\bar C=CP^{-1}=[1\;\,{-1}]$ and $\bar B=PB=[1\;\,1]^T$. Check: $\bar A$ is triangular with eigenvalues $-2,-1$, the same as $A$; and $\bar C\bar B=0=CB$.
-<p class="zh-line">先求 P 的逆，再按 P·A·P 逆的顺序相乘。检验：变换后的特征值仍是 −1 和 −2，第一个马尔可夫参数 CB 也不变。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Invert $P$ first, then multiply in the order $P\cdot A\cdot P^{-1}$.</p><p class="zh-line">先求 $P^{-1}$，再按 $PAP^{-1}$ 的顺序相乘。</p></div>
+    <ol class="sol-steps">
+      <li>$$P^{-1}=\bm{1 & -1\\ 0 & 1},\qquad PA=\bm{-2 & -2\\ -2 & -3}$$</li>
+      <li>$$\bar A=(PA)P^{-1}=\bm{-2 & 0\\ -2 & -1}$$</li>
+      <li>$$\bar C=CP^{-1}=\bm{1 & -1},\qquad \bar B=PB=\bm{1\\1}$$</li>
+    </ol>
+    <div class="sol-ans">$$\bar A=\bm{-2 & 0\\ -2 & -1},\qquad \bar C=\bm{1 & -1}$$</div>
+    <div class="sol-check"><p>$\bar A$ is triangular with eigenvalues $-2,-1$, the same as $A$. The first Markov parameter is unchanged: $\bar C\bar B=0=CB$.</p><p class="zh-line">变换后特征值仍是 $-1$ 和 $-2$，第一个马尔可夫参数 $CB$ 也不变。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c3-f9">
   <div class="q-head">Quick check 15 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{1 & 2\\ 3 & 4},\ b=\bm{1\\0}$. In the basis $\{b,\,Ab\}$ the companion form is $\bar A=\bm{0 & \beta_1\\ 1 & \beta_2}$. Fill in $\beta_1,\beta_2$.</p>
+  <div class="q-text"><p>In the basis $\{b,\,Ab\}$ the companion form is $\bar A=\bm{0 & \beta_1\\ 1 & \beta_2}$. Fill in $\beta_1,\beta_2$ for</p>
+  $$A=\bm{1 & 2\\ 3 & 4},\qquad b=\bm{1\\0}.$$</div>
   <div class="row">$\beta_1=$ <input data-ans="2" aria-label="beta1"> $\beta_2=$ <input data-ans="5" aria-label="beta2"></div>
-  <div class="why">$\Delta(\lambda)=\lambda^2-5\lambda-2$, so $A^2=5A+2I$ and $A^2b=2\,b+5\,Ab$. Direct check: $Ab=[1\;\,3]^T$, $A^2b=[7\;\,15]^T=2[1\;\,0]^T+5[1\;\,3]^T$.
-<p class="zh-line">用迹和行列式写出特征多项式，再由凯莱-哈密顿定理读出系数，比直接解方程更快。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Cayley-Hamilton: read the last column from $\Delta(\lambda)$, with $\beta_i=-a_{i-1}$. No equations to solve.</p><p class="zh-line">用迹和行列式写出特征多项式，再由凯莱-哈密顿定理读出系数，比直接解方程更快。</p></div>
+    <ol class="sol-steps">
+      <li><p>$\mathrm{tr}A=5$, $\det A=-2$:</p>
+        $$\Delta(\lambda)=\lambda^2-5\lambda-2\quad\Rightarrow\quad A^2=5A+2I$$</li>
+      <li>$$A^2b=2\,b+5\,Ab$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\beta_1=2,\ \beta_2=5$.</p></div>
+    <div class="sol-check"><p>Direct check: $Ab=[1\;\,3]^T$, $A^2b=[7\;\,15]^T=2[1\;\,0]^T+5[1\;\,3]^T$.</p></div>
+  </div>
 </div>
 
 <details class="note">
   <summary>Side note: the matrices behind the modal form (slide 23)</summary>
   <p>With $J=\mathrm{diag}(\lambda_1,\lambda_2,\alpha+j\beta,\alpha-j\beta)$, the slide uses $T_1^{-1}=\mathrm{diag}\Big(1,1,\bm{1 & 1\\ j & -j}\Big)$ and $T_1=\mathrm{diag}\Big(1,1,\bm{0.5 & -0.5j\\ 0.5 & 0.5j}\Big)$ to get $T_1^{-1}JT_1=\mathrm{diag}\Big(\lambda_1,\lambda_2,\bm{\alpha & \beta\\ -\beta & \alpha}\Big)$. (On the slide the $(3,3)$ entry of $J$ is printed as $\alpha+\beta$; it should read $\alpha+j\beta$.) MATLAB: <code>canon(a,b,c,d,'modal')</code>.</p>
-  <p class="zh-line">模态型背后的变换矩阵。讲义该页 J 的第 (3,3) 个元素漏印了 j。手算时只需记住结论：共轭复特征值 α±jβ 对应实数二阶块。</p>
+  <p class="zh-line">模态型背后的变换矩阵。讲义该页 $J$ 的第 $(3,3)$ 个元素漏印了 $j$。手算时只需记住结论：共轭复特征值 $\alpha\pm j\beta$ 对应实数二阶块。</p>
 </details>
 
 <!-- ============================ TYPE 7: LTV ============================ -->
 <h2 id="ltv" data-toc="&#x1F300; Type 7: time-varying">&#x1F300; Type 7: linear time-varying systems</h2>
 <p class="lede">When $A$ depends on $t$ there is no $e^{At}$. Solve the scalar equations one at a time, collect the solutions into a fundamental matrix<span class="zh">基本解矩阵</span>, then form $\Phi(t,t_0)$.</p>
-<p class="zh-line">A 随时间变化时没有 e^(At) 可用。做法是逐个解标量方程，把解排成基本解矩阵，再由它得到状态转移矩阵。</p>
+<p class="zh-line">$A$ 随时间变化时没有 $e^{At}$ 可用。做法是逐个解标量方程，把解排成基本解矩阵，再由它得到状态转移矩阵。</p>
+<ul class="recall">
+  <li>$\Phi(t,t_0)=X(t)X^{-1}(t_0)$: unique, even though $X$ is not.<div class="zh-line">基本解矩阵不唯一，状态转移矩阵唯一</div></li>
+  <li>Scalar rule: $\dot x=a(t)x\Rightarrow x(t)=e^{\int_0^ta(\tau)d\tau}x(0)$.<div class="zh-line">标量时变方程：指数上放 $a$ 的积分</div></li>
+  <li>$\Phi=\exp\int A$ is guaranteed when $A(t)$ commutes with $\int A$ (diagonal, or $a(t)M$).<div class="zh-line">$A(t)$ 与其积分可交换时，积分的指数一定成立（这是充分条件，不是必要条件）</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">$X(t)$: columns are $n$ solutions of $\dot x=\cA{A(t)}x$ with independent initial states (slides 26 to 30)</div>
@@ -992,17 +1176,17 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 
 <ol class="recipe">
   <li><strong>Write out the scalar equations</strong> and look for a triangular structure: one equation that does not involve the other states.<div class="zh-line">写出各个标量方程，找三角结构：先找不含其他状态的那个方程</div></li>
-  <li><strong>Solve that one first.</strong> Scalar rule: $\dot x=a(t)x\Rightarrow x(t)=e^{\int_{0}^{t}a(\tau)d\tau}x(0)$.<div class="zh-line">先解这个独立方程；标量时变方程的解是“指数上放 a 的积分”</div></li>
+  <li><strong>Solve that one first.</strong> Scalar rule: $\dot x=a(t)x\Rightarrow x(t)=e^{\int_{0}^{t}a(\tau)d\tau}x(0)$.<div class="zh-line">先解这个独立方程；标量时变方程的解是“指数上放 $a$ 的积分”</div></li>
   <li><strong>Substitute</strong> into the next equation and integrate.<div class="zh-line">把已解出的分量代入下一个方程，再积分</div></li>
-  <li><strong>Pick $n$ independent initial states</strong> (the easiest are $e_1,e_2$) and stack the solutions as columns of $X(t)$.<div class="zh-line">取 n 个线性无关的初始状态（最简单取单位向量），把对应的解排成 X(t) 的各列</div></li>
-  <li><strong>$\Phi(t,t_0)=X(t)X^{-1}(t_0)$.</strong> Check $\Phi(t_0,t_0)=I$.<div class="zh-line">计算 X(t) 乘 X(t0) 的逆，并检验两个时间相等时得到单位阵</div></li>
+  <li><strong>Pick $n$ independent initial states</strong> (the easiest are $e_1,e_2$) and stack the solutions as columns of $X(t)$.<div class="zh-line">取 $n$ 个线性无关的初始状态（最简单取单位向量），把对应的解排成 $X(t)$ 的各列</div></li>
+  <li><strong>$\Phi(t,t_0)=X(t)X^{-1}(t_0)$.</strong> Check $\Phi(t_0,t_0)=I$.<div class="zh-line">计算 $X(t)X^{-1}(t_0)$，并检验 $\Phi(t_0,t_0)=I$</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>$\Phi(t,t_0)=e^{\int_{t_0}^tA(\tau)d\tau}$ is <mark>wrong in general</mark>. It is guaranteed when $A(t)$ commutes with $\int A$ for all $t$ (constant $A$, diagonal $A(t)$, or $A(t)=a(t)M$ with constant $M$); slide 34 states this as a sufficient condition.<div class="zh-line">把矩阵积分放到指数上一般是错的。当 A(t) 与它的积分可交换时公式一定成立：常数阵、对角阵，或标量函数乘常数阵；讲义第 34 页给出的是充分条件</div></li>
-    <li>$\Phi(t,t_0)$ depends on $t$ and $t_0$ <strong>separately</strong>, not only on $t-t_0$.<div class="zh-line">时变系统的状态转移矩阵分别依赖 t 和 t0，不只是依赖它们的差</div></li>
+    <li>$\Phi(t,t_0)=e^{\int_{t_0}^tA(\tau)d\tau}$ is <mark>wrong in general</mark>. It is guaranteed when $A(t)$ commutes with $\int A$ for all $t$ (constant $A$, diagonal $A(t)$, or $A(t)=a(t)M$ with constant $M$); slide 34 states this as a sufficient condition.<div class="zh-line">把矩阵积分放到指数上一般是错的。当 $A(t)$ 与它的积分可交换时公式一定成立：常数阵、对角阵，或标量函数乘常数阵；讲义第 34 页给出的是充分条件</div></li>
+    <li>$\Phi(t,t_0)$ depends on $t$ and $t_0$ <strong>separately</strong>, not only on $t-t_0$.<div class="zh-line">时变系统的状态转移矩阵分别依赖 $t$ 和 $t_0$，不只是依赖它们的差</div></li>
     <li>$X(t)$ is not unique, so different students get different $X$. Everyone must get the same $\Phi$.<div class="zh-line">基本解矩阵不唯一，但由它算出的状态转移矩阵必须相同</div></li>
   </ul>
 </div>
@@ -1010,7 +1194,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <div class="worked">
   <header>&#x270D;&#xFE0F; Examples 3.5 and 3.6 <span class="tag">fundamental matrix, then $\Phi(t,t_0)$</span></header>
   <div class="given">$\dot x=\cA{\bm{0 & 0\\ t & 0}}x$. Find a fundamental matrix and the state transition matrix.</div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Scalar equations, easiest first</h5>
     <p class="think">$\dot x_1=0$ stands alone. Then $\dot x_2=t\,x_1$ is a plain integral.</p>
 <p class="zh-line">第一个方程不含其他变量，先解它；第二个方程代入后只是一次普通积分。</p>
@@ -1020,19 +1204,20 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <h5>Two independent initial states</h5>
     <p class="think">The slide picks $[1\;0]^T$ and $[1\;2]^T$. Any independent pair works.</p>
 <p class="zh-line">讲义选了两个线性无关的初始状态；任选一对线性无关的都可以。</p>
-    $$x(0)=\bm{1\\0}\Rightarrow x(t)=\bm{1\\0.5t^2}\qquad x(0)=\bm{1\\2}\Rightarrow x(t)=\bm{1\\0.5t^2+2}\qquad X(t)=\bm{1 & 1\\ 0.5t^2 & 0.5t^2+2}$$
+    $$x(0)=\bm{1\\0}\Rightarrow x(t)=\bm{1\\0.5t^2},\qquad x(0)=\bm{1\\2}\Rightarrow x(t)=\bm{1\\0.5t^2+2}$$
+    $$X(t)=\bm{1 & 1\\ 0.5t^2 & 0.5t^2+2}$$
   </div>
   <div class="step">
     <h5>Invert $X$ at $t_0$</h5>
     <p class="think">$\det X=2$ for every $t$: a fundamental matrix is never singular.</p>
-<p class="zh-line">X 的行列式恒为 2：基本解矩阵在任何时刻都可逆。</p>
+<p class="zh-line">$\det X=2$ 恒成立：基本解矩阵在任何时刻都可逆。</p>
     $$X^{-1}(t_0)=\frac12\bm{0.5t_0^2+2 & -1\\ -0.5t_0^2 & 1}=\bm{0.25t_0^2+1 & -0.5\\ -0.25t_0^2 & 0.5}$$
   </div>
   <div class="step">
     <h5>Multiply</h5>
-    $$\Phi(t,t_0)=X(t)X^{-1}(t_0)=\bm{1 & 0\\ 0.5(t^2-t_0^2) & 1}$$
+    <div class="result">$$\Phi(t,t_0)=X(t)X^{-1}(t_0)=\bm{1 & 0\\ 0.5(t^2-t_0^2) & 1}$$</div>
     <p>Check: $\Phi(t_0,t_0)=I$. The entry $0.5(t^2-t_0^2)$ is not a function of $t-t_0$ alone. With the simpler choice $x(0)=e_1,e_2$ you get $X(t)=\bm{1 & 0\\ 0.5t^2 & 1}$ and the same $\Phi$.</p>
-<p class="zh-line">检验：两个时间相等时为单位阵。左下角元素不是 t−t0 的函数，这正是时变系统的特征。若初始状态取单位向量，X 更简单，算出的状态转移矩阵相同。</p>
+<p class="zh-line">检验：$\Phi(t_0,t_0)=I$。左下角元素不是 $t-t_0$ 的函数，这正是时变系统的特征。若初始状态取单位向量，$X$ 更简单，算出的状态转移矩阵相同。</p>
   </div>
 </div>
 
@@ -1041,7 +1226,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <p>If $A(t)\int_{t_0}^tA=\int_{t_0}^tA\;A(t)$ then $\Phi(t,t_0)=\exp\!\big(\int_{t_0}^tA(\tau)d\tau\big)$. Example 3.8: $A(t)=a(t)\bm{1 & 1\\ 0 & 0}$ gives, with $g=\int_\tau^ta(\sigma)d\sigma$,</p>
   $$\Phi(t,\tau)=\bm{e^{g} & e^{g}-1\\ 0 & 1}\qquad\text{and for }a(t)=2:\ \ \bm{e^{2(t-\tau)} & e^{2(t-\tau)}-1\\ 0 & 1}$$
   <p>For constant $A$ everything collapses to $\Phi(t,\tau)=e^{A(t-\tau)}$.</p>
-  <p class="zh-line">可交换情形下，状态转移矩阵才等于“积分的指数”。例 3.8 的 A(t) 是标量函数乘常数阵，满足条件。A 为常数时退化为熟悉的 e^(A(t−τ))。</p>
+  <p class="zh-line">可交换情形下，状态转移矩阵才等于“积分的指数”。例 3.8 的 $A(t)$ 是标量函数乘常数阵，满足条件。$A$ 为常数时退化为熟悉的 $e^{A(t-\tau)}$。</p>
 </div>
 
 <div class="quiz" data-qid="c3-q7">
@@ -1053,22 +1238,39 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li data-ok>$\bm{0 & 1\\ 0 & t}$</li>
     <li>$\bm{\cos t & \cos t\\ 0 & 0}$</li>
   </ol>
-  <div class="why">Option 1 is diagonal. Options 2 and 4 have the form $a(t)M$ with a constant $M$, so they commute with their own integral. For option 3: $\int_0^tA=\bm{0 & t\\ 0 & t^2/2}$, and $A\int A=\bm{0 & t^2/2\\ 0 & t^3/2}$ while $\int A\;A=\bm{0 & t^2\\ 0 & t^3/2}$. They differ, so the formula is not guaranteed (commuting is sufficient, not necessary), and here it really fails: at $t=1$ the exponential gives the $(1,2)$ entry $2(e^{0.5}-1)=1.297$, while the true $\Phi_{12}(1,0)=\int_0^1e^{\tau^2/2}d\tau=1.195$. This is the matrix of lecture Exercise 4.
-<p class="zh-line">第 1 项是对角阵；第 2、4 项是标量函数乘常数阵，都与自身的积分可交换。第 3 项两种顺序相乘结果不同，指数公式就失去了保证（可交换只是充分条件）；实际算一下，t=1 时指数公式的右上角为 1.297，而真实值为 1.195，确实不成立。它正是讲义练习 4 的矩阵。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Test whether $A(t)$ commutes with $\int_0^tA$. Diagonal matrices and $a(t)M$ with a constant $M$ always do.</p><p class="zh-line">检查 $A(t)$ 是否与自身的积分可交换；对角阵和“标量函数乘常数阵”一定可交换。</p></div>
+    <ol class="sol-steps">
+      <li><p>Option 1 is diagonal. Options 2 and 4 are $t\bm{0 & 0\\ 1 & 0}$ and $\cos t\bm{1 & 1\\ 0 & 0}$: all three commute.</p></li>
+      <li><p>Option 3: $\int_0^tA=\bm{0 & t\\ 0 & t^2/2}$, and the two products differ:</p>
+        $$A\!\int\!A=\bm{0 & t^2/2\\ 0 & t^3/2},\qquad \int\!A\;A=\bm{0 & t^2\\ 0 & t^3/2}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3. Commuting is only sufficient, but here the formula really fails: at $t=1$ the exponential gives $\Phi_{12}=2(e^{0.5}-1)=1.297$, while the true value is $\int_0^1e^{\tau^2/2}d\tau=1.195$.</p></div>
+    <div class="sol-check"><p>This is the matrix of lecture Exercise 4.</p><p class="zh-line">它正是讲义练习 4 的矩阵。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c3-f10">
   <div class="q-head">Quick check 17 <span class="tag">Example 3.6</span></div>
-  <p class="q-text">Use $\Phi(t,t_0)=\bm{1 & 0\\ 0.5(t^2-t_0^2) & 1}$. (a) Give the $(2,1)$ entries of $\Phi(1,0)$ and $\Phi(2,1)$. (b) With $x(0)=\bm{2\\1}$, find $x_2(2)$.</p>
+  <div class="q-text"><p>Use</p>
+  $$\Phi(t,t_0)=\bm{1 & 0\\ 0.5(t^2-t_0^2) & 1}.$$
+  <p>(a) Give the $(2,1)$ entries of $\Phi(1,0)$ and $\Phi(2,1)$. (b) With $x(0)=\bm{2\\1}$, find $x_2(2)$.</p></div>
   <div class="row">$\Phi_{21}(1,0)=$ <input data-ans="0.5" aria-label="Phi21 of 1 and 0"> $\Phi_{21}(2,1)=$ <input data-ans="1.5" aria-label="Phi21 of 2 and 1"> $x_2(2)=$ <input data-ans="5" aria-label="x2 at 2"></div>
-  <div class="why">$0.5(1-0)=0.5$ and $0.5(4-1)=1.5$: the same elapsed time of 1 gives different transitions, which cannot happen in an LTI system. $x_2(2)=0.5(4-0)\cdot2+1=5$.
-<p class="zh-line">经过的时间同样是 1，但转移矩阵不同，这在时不变系统里不可能发生。第二问直接用矩阵乘初始状态。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Substitute the two times into the entry; then $x(2)=\Phi(2,0)\,x(0)$.</p><p class="zh-line">把两个时刻代入元素；第二问直接用矩阵乘初始状态。</p></div>
+    <ol class="sol-steps">
+      <li>$$\Phi_{21}(1,0)=0.5(1-0)=0.5,\qquad \Phi_{21}(2,1)=0.5(4-1)=1.5$$</li>
+      <li>$$x_2(2)=\Phi_{21}(2,0)\,x_1(0)+x_2(0)=0.5(4-0)\cdot2+1=5$$</li>
+    </ol>
+    <div class="sol-ans"><p>$0.5$, &nbsp; $1.5$, &nbsp; $x_2(2)=5$.</p></div>
+    <div class="sol-check"><p>The same elapsed time of 1 gives different transitions, which cannot happen in an LTI system.</p><p class="zh-line">经过的时间同样是 1，但转移矩阵不同，这在时不变系统里不可能发生。</p></div>
+  </div>
 </div>
 
 <details class="note">
   <summary>Side note: the rocket, Example 3.7 &#x1F680; (method worth knowing, algebra not worth memorizing)</summary>
   <p>$A=\bm{0 & 1\\ 0 & 0}$ is constant, so $\Phi(t,\tau)=\bm{1 & t-\tau\\ 0 & 1}$; the time-varying part is the forcing term $-g+v_eu_0/(m_0+u_0t)$. With $x(0)=0$ the state is the convolution of $\Phi(t,\sigma)$ with that vector, which produces the logarithms on slide 32. The reusable idea is the <strong>restart trick</strong>: when the model changes at $t_e$ (fuel exhausted), take $x(t_e)$ as a new initial state and apply $x(t)=\Phi(t,t_e)x(t_e)+\int_{t_e}^t\Phi(t,\sigma)[0\;\,{-g}]^Td\sigma$.</p>
-  <p class="zh-line">火箭例题：A 是常数阵，时变的只是强迫项。值得记住的是“重新出发”的技巧：模型在燃料耗尽时刻发生变化，就把该时刻的状态当作新的初始状态，再用一次解的公式。对数表达式不必背。</p>
+  <p class="zh-line">火箭例题：$A$ 是常数阵，时变的只是强迫项。值得记住的是“重新出发”的技巧：模型在燃料耗尽时刻发生变化，就把该时刻的状态当作新的初始状态，再用一次解的公式。对数表达式不必背。</p>
 </details>
 
 <!-- ============================ SKIM ============================ -->
@@ -1085,13 +1287,13 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 <details class="note">
   <summary>Equivalent time-varying equations (slides 36 to 38)</summary>
   <p>With $\bar x=P(t)x$: $\bar A=[PA+\dot P]P^{-1}$, $\bar B=PB$, $\bar C=CP^{-1}$, $\bar D=D$. If $X(t)$ is a fundamental matrix of the original system then $P(t)X(t)$ is one for the new system. Theorem 3.2: choosing $P(t)=e^{A_0t}X^{-1}(t)$ turns $A(t)$ into <em>any</em> constant $A_0$; with $A_0=0$, $P=X^{-1}$ and $\bar A=0$. Consequence: time-varying transformations do not preserve eigenvalues or stability in general.</p>
-  <p class="zh-line">时变坐标变换多出一项 P 的导数。利用基本解矩阵可以把任何 A(t) 变成任意常数阵，甚至零矩阵，所以时变变换一般不保持特征值和稳定性。</p>
+  <p class="zh-line">时变坐标变换多出一项 $\dot P$。利用基本解矩阵可以把任何 $A(t)$ 变成任意常数阵，甚至零矩阵，所以时变变换一般不保持特征值和稳定性。</p>
 </details>
 
 <details class="note">
   <summary>Periodic systems and the Floquet decomposition (slides 39 to 42)</summary>
   <p>If $A(t+T)=A(t)$ then $\Phi(t,\tau)=P(t)e^{R(t-\tau)}P^{-1}(\tau)$ with a constant $R$ defined by $e^{RT}=\Phi(T,0)$ and a $T$-periodic $P(t)=\Phi(t,0)e^{-Rt}$. Also $\Phi(t+T,T)=\Phi(t,0)$. Stability: $x(t)\to0$ for every $x_0$ if and only if all eigenvalues of $\Phi(T,0)=e^{RT}$ lie inside the unit circle. Think of it as "sample once per period, then apply the discrete-time rule".</p>
-  <p class="zh-line">周期系统：状态转移矩阵可分解成周期部分和常数阵指数部分。稳定的充要条件是一个周期的转移矩阵的特征值全在单位圆内，相当于每个周期采样一次，再用离散时间的判据。</p>
+  <p class="zh-line">周期系统：状态转移矩阵可分解成周期部分和常数阵指数部分。稳定的充要条件是 $\Phi(T,0)$ 的特征值全在单位圆内，相当于每个周期采样一次，再用离散时间的判据。</p>
 </details>
 
 <div class="quiz" data-qid="c3-q8">
@@ -1103,8 +1305,14 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li>$\bar\Phi(t,\tau)=P^{-1}(t)\,\Phi(t,\tau)\,P(\tau)$</li>
     <li>$\bar\Phi(t,\tau)=\Phi(t,\tau)$</li>
   </ol>
-  <div class="why">By Lemma 3.5, $\bar X(t)=P(t)X(t)$, so $\bar\Phi(t,\tau)=\bar X(t)\bar X^{-1}(\tau)=P(t)X(t)X^{-1}(\tau)P^{-1}(\tau)$. Then $\bar C(t)\bar\Phi(t,\tau)\bar B(\tau)=C(t)P^{-1}(t)\,P(t)\Phi(t,\tau)P^{-1}(\tau)\,P(\tau)B(\tau)=C(t)\Phi(t,\tau)B(\tau)$, and $\bar D=D$. Hence $\bar G=G$: the input-output behavior does not depend on the coordinates.
-<p class="zh-line">新基本解矩阵等于 P(t) 乘旧的，由此得到新的状态转移矩阵：左边乘 t 时刻的 P，右边乘 τ 时刻的 P 逆。代入脉冲响应后 P 全部消掉，说明输入输出关系与坐标选择无关。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>The new fundamental matrix is $\bar X(t)=P(t)X(t)$ (Lemma 3.5). Build $\bar\Phi$ from it, then watch every $P$ cancel in $\bar G$.</p><p class="zh-line">新基本解矩阵等于 $P(t)X(t)$，由此得到新的状态转移矩阵，代入后 $P$ 全部消掉。</p></div>
+    <ol class="sol-steps">
+      <li>$$\bar\Phi(t,\tau)=\bar X(t)\bar X^{-1}(\tau)=P(t)X(t)X^{-1}(\tau)P^{-1}(\tau)=P(t)\Phi(t,\tau)P^{-1}(\tau)$$</li>
+      <li>$$\bar C(t)\bar\Phi(t,\tau)\bar B(\tau)=C(t)P^{-1}(t)\,P(t)\Phi(t,\tau)P^{-1}(\tau)\,P(\tau)B(\tau)=C(t)\Phi(t,\tau)B(\tau)$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. With $\bar D=D$ this gives $\bar G=G$: the input-output behavior does not depend on the coordinates.</p><p class="zh-line">左边乘 $t$ 时刻的 $P$，右边乘 $\tau$ 时刻的 $P^{-1}$；输入输出关系与坐标选择无关。</p></div>
+  </div>
 </div>
 
 <!-- ============================ EXERCISES ============================ -->
@@ -1114,24 +1322,38 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 
 <div class="fill" data-qid="c3-e1">
   <div class="q-head">Exercise 1 <span class="tag">oscillator</span></div>
-  <p class="q-text">$\dot x=\bm{0 & 1\\ -1 & 0}x$. Show that $x(t)=\bm{\cos t & \sin t\\ -\sin t & \cos t}x(0)$, then use it: for $x(0)=\bm{1\\2}$ find $x(\pi/2)$.</p>
+  <div class="q-text"><p>Show that the solution of $\dot x=\bm{0 & 1\\ -1 & 0}x$ is</p>
+  $$x(t)=\bm{\cos t & \sin t\\ -\sin t & \cos t}x(0),$$
+  <p>then use it: for $x(0)=\bm{1\\2}$ find $x(\pi/2)$.</p></div>
   <div class="row">$x_1(\pi/2)=$ <input data-ans="2" aria-label="x1 at pi over 2"> $x_2(\pi/2)=$ <input data-ans="-1" aria-label="x2 at pi over 2"></div>
   <div class="why">
-    <p><span class="chip L">Laplace</span> $(sI-A)^{-1}=\dfrac{1}{s^2+1}\bm{s & 1\\ -1 & s}$, and $\dfrac{s}{s^2+1}\leftrightarrow\cos t$, $\dfrac{1}{s^2+1}\leftrightarrow\sin t$. Or read it off: $A$ is the modal block with $\alpha=0,\ \beta=1$. Or verify: the given matrix equals $I$ at $t=0$ and its derivative $\bm{-\sin t & \cos t\\ -\cos t & -\sin t}$ equals $A$ times it.</p>
-    <p>At $t=\pi/2$: $\bm{0 & 1\\ -1 & 0}\bm{1\\2}=\bm{2\\-1}$. The state moves clockwise on a circle of radius $\sqrt5$.</p>
-    <p class="zh-line">三种证法：拉普拉斯法；直接认出模态型（α=0，β=1）；或验证它在 t=0 时为单位阵且满足微分方程。代入 t=π/2 即得数值，状态在半径为根号 5 的圆上顺时针转动。</p>
+    <div class="sol-idea"><p>$A$ is the modal block with $\alpha=0,\ \beta=1$, so $e^{At}$ is a pure rotation. Any of the three methods proves it.</p><p class="zh-line">直接认出模态型（$\alpha=0$，$\beta=1$）：矩阵指数就是旋转矩阵。</p></div>
+    <ol class="sol-steps">
+      <li><p><span class="chip L">Laplace</span> with $\frac{s}{s^2+1}\leftrightarrow\cos t$ and $\frac{1}{s^2+1}\leftrightarrow\sin t$:</p>
+        $$(sI-A)^{-1}=\frac{1}{s^2+1}\bm{s & 1\\ -1 & s}\ \Rightarrow\ e^{At}=\bm{\cos t & \sin t\\ -\sin t & \cos t}$$</li>
+      <li><p>Or verify directly: the matrix is $I$ at $t=0$, and its derivative $\bm{-\sin t & \cos t\\ -\cos t & -\sin t}$ equals $A$ times it.</p></li>
+      <li>$$x(\pi/2)=\bm{0 & 1\\ -1 & 0}\bm{1\\2}=\bm{2\\-1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$x(\pi/2)=[2\;\,{-1}]^T$.</p></div>
+    <div class="sol-check"><p>The state moves clockwise on a circle of radius $\sqrt5$: $|x(\pi/2)|^2=4+1=5=|x(0)|^2$.</p><p class="zh-line">状态在半径为 $\sqrt5$ 的圆上顺时针转动，模长不变。</p></div>
   </div>
 </div>
 
 <div class="fill" data-qid="c3-e2a">
   <div class="q-head">Exercise 2, method one <span class="tag">Route S, transfer function</span></div>
-  <p class="q-text">$\dot x=\bm{0 & 1\\ -2 & -2}x+\bm{1\\1}u,\ \ y=[2\;\;3]x$, zero initial state, unit step. Write $\hat g(s)=\dfrac{n_1s+n_0}{s^2+2s+2}$ and $y(t)=K\,e^{-t}\sin t$. Give $y(1)$ to 3 decimals.</p>
+  <div class="q-text"><p>Zero initial state, unit step:</p>
+  $$\dot x=\bm{0 & 1\\ -2 & -2}x+\bm{1\\1}u,\qquad y=[2\;\;3]x.$$
+  <p>Write $\hat g(s)=\dfrac{n_1s+n_0}{s^2+2s+2}$ and $y(t)=K\,e^{-t}\sin t$. Give $y(1)$ to 3 decimals.</p></div>
   <div class="row">$n_1=$ <input data-ans="5" aria-label="n1"> $n_0=$ <input data-ans="0" aria-label="n0"> $K=$ <input data-ans="5" aria-label="K"> $y(1)=$ <input class="wide" data-ans="1.5478" aria-label="y at 1"></div>
   <div class="why">
-    <p>$\mathrm{adj}(sI-A)\,B=\bm{s+2 & 1\\ -2 & s}\bm{1\\1}=\bm{s+3\\ s-2}$, so $C\,\mathrm{adj}\,B=2(s+3)+3(s-2)=5s$. Check: $CB=5$.</p>
-    $$\hat y(s)=\frac{5s}{s^2+2s+2}\cdot\frac1s=\frac{5}{(s+1)^2+1}\quad\Rightarrow\quad y(t)=5e^{-t}\sin t,\qquad y(1)=5(0.3679)(0.8415)=1.548$$
-    <p>The zero of $\hat g$ at $s=0$ cancels the step's pole, so $y(\infty)=0$.</p>
-    <p class="zh-line">先求传递函数：分子正好是 5s，与阶跃输入的 1/s 相消，只剩一个标准的衰减正弦，稳态输出为 0。</p>
+    <div class="sol-idea"><p>Only $y$ is asked and $x(0)=0$: go through the transfer function. Its numerator turns out to be $5s$, which cancels the step's $1/s$.</p><p class="zh-line">只求输出且零初值，走传递函数；分子正好是 $5s$，与阶跃的 $1/s$ 相消。</p></div>
+    <ol class="sol-steps">
+      <li>$$\mathrm{adj}(sI-A)\,B=\bm{s+2 & 1\\ -2 & s}\bm{1\\1}=\bm{s+3\\ s-2}$$</li>
+      <li><p>$C\,\mathrm{adj}(sI-A)\,B=2(s+3)+3(s-2)=5s$. Check: $CB=5$ is the leading coefficient.</p></li>
+      <li>$$\hat y(s)=\frac{5s}{s^2+2s+2}\cdot\frac1s=\frac{5}{(s+1)^2+1}$$</li>
+    </ol>
+    <div class="sol-ans">$$y(t)=5e^{-t}\sin t,\qquad y(1)=5(0.3679)(0.8415)=1.548$$<p>$n_1=5,\ n_0=0,\ K=5$.</p></div>
+    <div class="sol-check"><p>The zero of $\hat g$ at $s=0$ cancels the step's pole, so $y(\infty)=0$.</p><p class="zh-line">稳态输出为 0，与 $\hat g(0)=0$ 一致。</p></div>
   </div>
 </div>
 
@@ -1141,11 +1363,17 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <div class="row">$x_1(\infty)=$ <input data-ans="1.5" aria-label="x1 at infinity"> $x_2(\infty)=$ <input data-ans="-1" aria-label="x2 at infinity"></div>
   <div class="row">$p=$ <input data-ans="1" aria-label="p"> $q=$ <input data-ans="2" aria-label="q"> $r=$ <input data-ans="-1" aria-label="r"></div>
   <div class="why">
-    <p>Eigenvalues $-1\pm j$. Complex shortcut with $A+I=\bm{1 & 1\\ -2 & -1}$:</p>
-    $$e^{At}=e^{-t}\bm{\cos t+\sin t & \sin t\\ -2\sin t & \cos t-\sin t},\qquad e^{At}B=e^{-t}\bm{\cos t+2\sin t\\ \cos t-3\sin t},\qquad A^{-1}=\bm{-1 & -0.5\\ 1 & 0}$$
-    $$x(t)=A^{-1}\big(e^{At}B-B\big)=\bm{1.5-e^{-t}(1.5\cos t+0.5\sin t)\\ e^{-t}(\cos t+2\sin t)-1}$$
-    <p>Then $y=2x_1+3x_2=e^{-t}(-3\cos t-\sin t+3\cos t+6\sin t)+3-3=5e^{-t}\sin t$, the same as method one.</p>
-    <p class="zh-line">用复特征值速算公式求 e^(At)，再用 A 可逆时的阶跃响应公式。最后由输出方程合成 y，与方法一完全一致，两种方法互相验证。</p>
+    <div class="sol-idea"><p>Eigenvalues $-1\pm j$: use the complex $2\times2$ shortcut for $e^{At}$, then the step-response formula for an invertible $A$.</p><p class="zh-line">用复特征值速算公式求 $e^{At}$，再用 $A$ 可逆时的阶跃响应公式。</p></div>
+    <ol class="sol-steps">
+      <li><p>$\alpha=-1,\ \beta=1$, $A+I=\bm{1 & 1\\ -2 & -1}$:</p>
+        $$e^{At}=e^{-t}\bm{\cos t+\sin t & \sin t\\ -2\sin t & \cos t-\sin t}$$</li>
+      <li>$$e^{At}B=e^{-t}\bm{\cos t+2\sin t\\ \cos t-3\sin t},\qquad A^{-1}=\bm{-1 & -0.5\\ 1 & 0}$$</li>
+      <li>$$x(t)=A^{-1}\big(e^{At}B-B\big)=\bm{1.5-e^{-t}(1.5\cos t+0.5\sin t)\\ e^{-t}(\cos t+2\sin t)-1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$x(\infty)=[1.5\;\,{-1}]^T$; &nbsp; $p=1,\ q=2,\ r=-1$.</p></div>
+    <div class="sol-check"><p>Method one agrees:</p>
+      $$y=2x_1+3x_2=e^{-t}(-3\cos t-\sin t+3\cos t+6\sin t)+3-3=5e^{-t}\sin t$$
+      <p class="zh-line">由输出方程合成 $y$，与方法一完全一致，两种方法互相验证。</p></div>
   </div>
 </div>
 
@@ -1157,10 +1385,13 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     $B_d=$ <span class="mat" style="--cols:1"><input class="wide" data-ans="1.0471" aria-label="Bd1"><input class="wide" data-ans="-0.1821" aria-label="Bd2"></span>
   </div>
   <div class="why">
-    <p>$A_d=e^{A}$ with $e^{-1}=0.3679,\ \cos1=0.5403,\ \sin1=0.8415$ (radians):</p>
-    $$A_d=0.3679\bm{1.3818 & 0.8415\\ -1.6829 & -0.3012}=\bm{0.508 & 0.310\\ -0.619 & -0.111}$$
-    <p>$A$ is invertible, so $B_d=A^{-1}(A_d-I)B$, which is exactly the step response $x(1)$ of Exercise 2: $B_d=\bm{1.5-0.3679(0.8105+0.4207)\\ 0.3679(0.5403+1.6829)-1}=\bm{1.047\\ -0.182}$. $C_d=[2\;\,3]$, $D_d=0$.</p>
-    <p class="zh-line">Ad 就是把 T=1 代入 e^(At)，注意角度用弧度。A 可逆，Bd 可用闭式公式；它恰好等于练习 2 中阶跃响应在 t=1 时的状态。C、D 不变。</p>
+    <div class="sol-idea"><p>$A_d$ is $e^{At}$ from Exercise 2 at $t=1$ (radians). Since $A$ is invertible, $B_d=A^{-1}(A_d-I)B$, which is exactly the step response $x(1)$ found above.</p><p class="zh-line">$A_d$ 就是把 $T=1$ 代入 $e^{At}$；$B_d$ 恰好等于练习 2 中阶跃响应在 $t=1$ 时的状态。</p></div>
+    <ol class="sol-steps">
+      <li><p>$e^{-1}=0.3679,\ \cos1=0.5403,\ \sin1=0.8415$:</p>
+        $$A_d=0.3679\bm{1.3818 & 0.8415\\ -1.6829 & -0.3012}$$</li>
+      <li>$$B_d=x(1)=\bm{1.5-0.3679(0.8105+0.4207)\\ 0.3679(0.5403+1.6829)-1}$$</li>
+    </ol>
+    <div class="sol-ans">$$A_d=\bm{0.508 & 0.310\\ -0.619 & -0.111},\qquad B_d=\bm{1.047\\ -0.182},\qquad C_d=[2\;\,3],\ D_d=0$$</div>
   </div>
 </div>
 
@@ -1172,35 +1403,49 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     $B_d=$ <span class="mat" style="--cols:1"><input class="wide" data-ans="1.5648" aria-label="Bd1"><input class="wide" data-ans="-1.0432" aria-label="Bd2"></span>
   </div>
   <div class="why">
-    <p>$\cos\pi=-1,\ \sin\pi=0$, so $A_d=-e^{-\pi}I=-0.0432\,I$. Then $B_d=A^{-1}(A_d-I)B=-(1+e^{-\pi})A^{-1}B=1.0432\bm{1.5\\-1}=\bm{1.565\\-1.043}$.</p>
-    <p>The sampling period is half the oscillation period $2\pi/\beta=2\pi$, so the samples no longer show the oscillation: $A_d$ is a multiple of the identity. Try it in the discretization widget above.</p>
-    <p class="zh-line">T=π 时余弦为 −1、正弦为 0，Ad 变成单位阵的倍数。采样周期正好是振荡周期的一半，采样点上完全看不出振荡。可以在上面的离散化演示里试一下。</p>
+    <div class="sol-idea"><p>At $T=\pi$: $\cos\pi=-1$ and $\sin\pi=0$, so every sine term vanishes and $A_d$ becomes a multiple of $I$.</p><p class="zh-line">$T=\pi$ 时余弦为 $-1$、正弦为 0，$A_d$ 变成单位阵的倍数。</p></div>
+    <ol class="sol-steps">
+      <li>$$A_d=e^{-\pi}\bm{-1 & 0\\ 0 & -1}=-0.0432\,I$$</li>
+      <li>$$B_d=A^{-1}(A_d-I)B=-(1+e^{-\pi})A^{-1}B=1.0432\bm{1.5\\-1}$$</li>
+    </ol>
+    <div class="sol-ans">$$A_d=\bm{-0.043 & 0\\ 0 & -0.043},\qquad B_d=\bm{1.565\\ -1.043}$$</div>
+    <div class="sol-check"><p>The sampling period is half the oscillation period $2\pi/\beta=2\pi$, so the samples no longer show the oscillation. Try it in the discretization widget above.</p><p class="zh-line">采样周期正好是振荡周期的一半，采样点上完全看不出振荡。可以在上面的离散化演示里试一下。</p></div>
   </div>
 </div>
 
 <div class="fill" data-qid="c3-e4a">
   <div class="q-head">Exercise 3a of the older deck <span class="tag">$3\times3$ companion matrix</span></div>
-  <p class="q-text">$A=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ -6 & -11 & -6}$ has eigenvalues $-1,-2,-3$. Write the $(1,1)$ entry of $e^{At}$ as $a_1e^{-t}+a_2e^{-2t}+a_3e^{-3t}$ and the $(1,3)$ entry as $c_1e^{-t}+c_2e^{-2t}+c_3e^{-3t}$.</p>
+  <div class="q-text"><p>$A$ has eigenvalues $-1,-2,-3$:</p>
+  $$A=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ -6 & -11 & -6}.$$
+  <p>Write the $(1,1)$ entry of $e^{At}$ as $a_1e^{-t}+a_2e^{-2t}+a_3e^{-3t}$ and the $(1,3)$ entry as $c_1e^{-t}+c_2e^{-2t}+c_3e^{-3t}$.</p></div>
   <div class="row">$(1,1)$: &nbsp; $a_1=$ <input data-ans="3" aria-label="a1"> $a_2=$ <input data-ans="-3" aria-label="a2"> $a_3=$ <input data-ans="1" aria-label="a3"></div>
   <div class="row">$(1,3)$: &nbsp; $c_1=$ <input data-ans="0.5" aria-label="c1"> $c_2=$ <input data-ans="-1" aria-label="c2"> $c_3=$ <input data-ans="0.5" aria-label="c3"></div>
   <div class="why">
-    <p><span class="chip P">Polynomial</span> $e^{At}=\beta_0I+\beta_1A+\beta_2A^2$. The first rows of $I,A,A^2$ are $[1\;0\;0],\ [0\;1\;0],\ [0\;0\;1]$, so the first row of $e^{At}$ is simply $[\beta_0\;\beta_1\;\beta_2]$. Solve $\beta_0+\beta_1\lambda+\beta_2\lambda^2=e^{\lambda t}$ at $\lambda=-1,-2,-3$:</p>
-    $$\beta_0=3e^{-t}-3e^{-2t}+e^{-3t},\qquad \beta_1=2.5e^{-t}-4e^{-2t}+1.5e^{-3t},\qquad \beta_2=0.5e^{-t}-e^{-2t}+0.5e^{-3t}$$
-    <p>For a companion matrix each further row is the derivative of the row above:</p>
-    $$e^{At}=\bm{\beta_0 & \beta_1 & \beta_2\\ \dot\beta_0 & \dot\beta_1 & \dot\beta_2\\ \ddot\beta_0 & \ddot\beta_1 & \ddot\beta_2},\qquad \text{for example }\dot\beta_0=-3e^{-t}+6e^{-2t}-3e^{-3t}$$
-    <p>Checks: $\beta_0(0)=1,\ \beta_1(0)=\beta_2(0)=0$, and $\dot\beta_1(0)=1$.</p>
-    <p class="zh-line">用多项式法。I、A、A² 的第一行恰好是三个单位行向量，所以 e^(At) 的第一行就是三个 β。友矩阵还有一个规律：下一行等于上一行对 t 的导数，整个矩阵由第一行就能写出。</p>
+    <div class="sol-idea"><p><span class="chip P">Polynomial</span> method. The first rows of $I,A,A^2$ are $e_1^T,e_2^T,e_3^T$, so the first row of $e^{At}=\beta_0I+\beta_1A+\beta_2A^2$ is simply $[\beta_0\;\beta_1\;\beta_2]$.</p><p class="zh-line">用多项式法。$I$、$A$、$A^2$ 的第一行恰好是三个单位行向量，所以 $e^{At}$ 的第一行就是三个 $\beta$。</p></div>
+    <ol class="sol-steps">
+      <li><p>Solve $\beta_0+\beta_1\lambda+\beta_2\lambda^2=e^{\lambda t}$ at $\lambda=-1,-2,-3$:</p>
+        $$\begin{aligned}\beta_0&=3e^{-t}-3e^{-2t}+e^{-3t}\\ \beta_1&=2.5e^{-t}-4e^{-2t}+1.5e^{-3t}\\ \beta_2&=0.5e^{-t}-e^{-2t}+0.5e^{-3t}\end{aligned}$$</li>
+      <li><p>For a companion matrix each further row is the derivative of the row above:</p>
+        $$e^{At}=\bm{\beta_0 & \beta_1 & \beta_2\\ \dot\beta_0 & \dot\beta_1 & \dot\beta_2\\ \ddot\beta_0 & \ddot\beta_1 & \ddot\beta_2},\qquad \text{for example }\dot\beta_0=-3e^{-t}+6e^{-2t}-3e^{-3t}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$(1,1)=\beta_0$: $a=(3,-3,1)$. &nbsp; $(1,3)=\beta_2$: $c=(0.5,-1,0.5)$.</p></div>
+    <div class="sol-check"><p>At $t=0$ the result must be $I$: $\beta_0(0)=3-3+1=1$, $\beta_1(0)=\beta_2(0)=0$, and the $(2,2)$ entry $\dot\beta_1(0)=-2.5+8-4.5=1$.</p><p class="zh-line">$t=0$ 时应得到单位阵：第一行为 $[1\;0\;0]$，$(2,2)$ 元为 1。</p></div>
   </div>
 </div>
 
 <div class="fill" data-qid="c3-e4b">
   <div class="q-head">Exercise 3b of the older deck <span class="tag">repeated eigenvalue, but diagonalizable</span></div>
-  <p class="q-text">$A=\bm{2 & 0 & 1\\ 0 & 2 & 0\\ 0 & 0 & 1}$. Write the $(1,3)$ entry of $e^{At}$ as $a\,e^{2t}+b\,e^{t}+c\,te^{2t}$.</p>
+  <div class="q-text"><p>Write the $(1,3)$ entry of $e^{At}$ as $a\,e^{2t}+b\,e^{t}+c\,te^{2t}$ for</p>
+  $$A=\bm{2 & 0 & 1\\ 0 & 2 & 0\\ 0 & 0 & 1}.$$</div>
   <div class="row">$a=$ <input data-ans="1" aria-label="a"> $b=$ <input data-ans="-1" aria-label="b"> $c=$ <input data-ans="0" aria-label="c"></div>
   <div class="why">
-    <p>Eigenvalues $2,2,1$. $\mathrm{rank}(A-2I)=1$, so there are $3-1=2$ eigenvectors for $\lambda=2$: no Jordan block, no $te^{2t}$ term. Fastest route: solve the triangular equations. $x_3=e^tx_3(0)$, then $\dot x_1=2x_1+x_3$ gives $x_1=e^{2t}x_1(0)+\int_0^te^{2(t-\tau)}e^{\tau}d\tau\,x_3(0)=e^{2t}x_1(0)+(e^{2t}-e^t)x_3(0)$.</p>
-    $$e^{At}=\bm{e^{2t} & 0 & e^{2t}-e^{t}\\ 0 & e^{2t} & 0\\ 0 & 0 & e^{t}}$$
-    <p class="zh-line">特征值 2 是二重的，但 A−2I 的秩为 1，有两个独立特征向量，所以没有若尔当块，也就没有 t·e^(2t) 项。矩阵是上三角的，直接按标量方程逐个求解最快。</p>
+    <div class="sol-idea"><p>Eigenvalues $2,2,1$, but $\mathrm{rank}(A-2I)=1$ gives $3-1=2$ eigenvectors for $\lambda=2$: no Jordan block, so no $te^{2t}$ term. $A$ is triangular, so solve the scalar equations from the bottom up.</p><p class="zh-line">特征值 2 是二重的，但 $A-2I$ 的秩为 1，有两个独立特征向量，所以没有若尔当块，也就没有 $te^{2t}$ 项。矩阵是上三角的，从下往上逐个求解最快。</p></div>
+    <ol class="sol-steps">
+      <li><p>$\dot x_3=x_3$ gives $x_3=e^tx_3(0)$.</p></li>
+      <li><p>$\dot x_1=2x_1+x_3$:</p>
+        $$x_1=e^{2t}x_1(0)+\int_0^te^{2(t-\tau)}e^{\tau}d\tau\;x_3(0)=e^{2t}x_1(0)+(e^{2t}-e^t)\,x_3(0)$$</li>
+    </ol>
+    <div class="sol-ans">$$e^{At}=\bm{e^{2t} & 0 & e^{2t}-e^{t}\\ 0 & e^{2t} & 0\\ 0 & 0 & e^{t}}\qquad a=1,\ b=-1,\ c=0$$</div>
   </div>
 </div>
 
@@ -1213,8 +1458,11 @@ ol.recipe.L > li { border-left-color: var(--mX); }
     <li data-ok>Solve $\dot x_2=t\,x_2$ alone, then integrate $\dot x_1=x_2$</li>
     <li>Take the Laplace transform of both sides</li>
   </ol>
-  <div class="why">The second equation is decoupled and scalar. Option 1 fails because this $A(t)$ does not commute with its integral (Quick check 16). Eigenvalues of a time-varying $A(t)$ do not give the solution, and the Laplace method needs constant coefficients.
-<p class="zh-line">第二个方程只含 x2，是独立的标量方程，先解它。这个 A(t) 与自身积分不可交换，指数公式不能用；时变矩阵的特征值不能给出解；拉普拉斯法只适用于常系数。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Look for the equation that stands alone: $\dot x_2=t\,x_2$ involves only $x_2$.</p><p class="zh-line">第二个方程只含 $x_2$，是独立的标量方程，先解它。</p></div>
+    <div class="sol-ans"><p>Option 3: solve $\dot x_2=tx_2$, then integrate $\dot x_1=x_2$.</p></div>
+    <div class="sol-not"><p>Option 1: this $A(t)$ does not commute with its integral (Quick check 16). Option 2: eigenvalues of a time-varying $A(t)$ do not give the solution. Option 4: the Laplace method needs constant coefficients.</p><p class="zh-line">指数公式不可用；时变矩阵的特征值不能给出解；拉普拉斯法只适用于常系数。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c3-e5b">
@@ -1222,10 +1470,14 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <p class="q-text">Carry out the plan. Give these entries of the state transition matrix (3 decimals where needed).</p>
   <div class="row">$\Phi_{11}(t,t_0)=$ <input data-ans="1" aria-label="Phi11"> $\Phi_{21}(t,t_0)=$ <input data-ans="0" aria-label="Phi21"> $\Phi_{22}(1,0)=$ <input class="wide" data-ans="1.6487" aria-label="Phi22 of 1 and 0"> $\Phi_{22}(2,1)=$ <input class="wide" data-ans="4.4817" aria-label="Phi22 of 2 and 1"></div>
   <div class="why">
-    <p>$\dot x_2=tx_2\Rightarrow x_2(t)=e^{t^2/2}x_2(0)$. Then $x_1(t)=x_1(0)+x_2(0)\int_0^te^{\tau^2/2}d\tau$. With $x(0)=e_1$ and $e_2$:</p>
-    $$X(t)=\bm{1 & F(t)\\ 0 & e^{t^2/2}},\quad F(t)=\int_0^te^{\tau^2/2}d\tau\qquad\Rightarrow\qquad \Phi(t,t_0)=X(t)X^{-1}(t_0)=\bm{1 & \displaystyle\int_{t_0}^{t}e^{(\tau^2-t_0^2)/2}d\tau\\ 0 & e^{(t^2-t_0^2)/2}}$$
-    <p>$F$ has no elementary closed form; leaving the integral is a complete answer (numerically $\Phi_{12}(1,0)=1.195$). $\Phi_{22}(1,0)=e^{0.5}=1.649$ and $\Phi_{22}(2,1)=e^{1.5}=4.482$: again the same elapsed time, different transition.</p>
-    <p class="zh-line">先解 x2，再积分得 x1。取单位向量作初始状态得到基本解矩阵，再乘 t0 时刻的逆。其中的积分没有初等闭式，保留积分号就是完整答案。右下角元素再次说明：经过的时间相同，转移矩阵却不同。</p>
+    <div class="sol-idea"><p>Solve $x_2$ first, integrate for $x_1$, take $x(0)=e_1,e_2$ to get $X(t)$, then $\Phi=X(t)X^{-1}(t_0)$.</p><p class="zh-line">先解 $x_2$，再积分得 $x_1$；取单位向量作初始状态得到基本解矩阵，再乘 $X^{-1}(t_0)$。</p></div>
+    <ol class="sol-steps">
+      <li>$$x_2(t)=e^{t^2/2}x_2(0),\qquad x_1(t)=x_1(0)+x_2(0)\int_0^te^{\tau^2/2}d\tau$$</li>
+      <li>$$X(t)=\bm{1 & F(t)\\ 0 & e^{t^2/2}},\qquad F(t)=\int_0^te^{\tau^2/2}d\tau$$</li>
+      <li>$$\Phi(t,t_0)=X(t)X^{-1}(t_0)=\bm{1 & \displaystyle\int_{t_0}^{t}e^{(\tau^2-t_0^2)/2}d\tau\\ 0 & e^{(t^2-t_0^2)/2}}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\Phi_{11}=1$, $\Phi_{21}=0$, $\Phi_{22}(1,0)=e^{0.5}=1.649$, $\Phi_{22}(2,1)=e^{1.5}=4.482$.</p></div>
+    <div class="sol-check"><p>$F$ has no elementary closed form; leaving the integral is a complete answer (numerically $\Phi_{12}(1,0)=1.195$). Again the same elapsed time gives a different transition.</p><p class="zh-line">积分没有初等闭式，保留积分号就是完整答案；经过的时间相同，转移矩阵却不同。</p></div>
   </div>
 </div>
 
@@ -1238,32 +1490,32 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <h3>Formulas<span class="zh">公式</span></h3>
   <ul>
     <li>Solution: $x(t)=e^{\cA{A}(t-t_0)}x(t_0)+\int_{t_0}^te^{\cA{A}(t-\tau)}\cB{B}u(\tau)d\tau$, &nbsp; $y=\cC{C}x+\cD{D}u$.<div class="zh-line">总响应等于零输入响应加零状态响应（卷积）</div></li>
-    <li>Laplace form: $\hat x(s)=(sI-A)^{-1}[x(0)+B\hat u(s)]$. Unit step with invertible $A$: $x_{zs}(t)=A^{-1}(e^{At}-I)B$, &nbsp; $x(\infty)=-A^{-1}B$.<div class="zh-line">拉普拉斯域形式；A 可逆时单位阶跃响应有闭式，稳态值为 −A 的逆乘 B</div></li>
+    <li>Laplace form: $\hat x(s)=(sI-A)^{-1}[x(0)+B\hat u(s)]$. Unit step with invertible $A$: $x_{zs}(t)=A^{-1}(e^{At}-I)B$, &nbsp; $x(\infty)=-A^{-1}B$.<div class="zh-line">拉普拉斯域形式；$A$ 可逆时单位阶跃响应有闭式，稳态值为 $-A^{-1}B$</div></li>
     <li><span class="chip L">Laplace</span> $e^{At}=\mathcal L^{-1}[(sI-A)^{-1}]$. Pairs: $\frac{1}{s-a}\leftrightarrow e^{at}$, $\frac{1}{(s-a)^2}\leftrightarrow te^{at}$, $\frac{s-\alpha}{(s-\alpha)^2+\beta^2}\leftrightarrow e^{\alpha t}\cos\beta t$, $\frac{\beta}{(s-\alpha)^2+\beta^2}\leftrightarrow e^{\alpha t}\sin\beta t$.<div class="zh-line">拉普拉斯法和四个必背的变换对</div></li>
-    <li><span class="chip P">Polynomial</span> $e^{At}=\beta_0I+\dots+\beta_{n-1}A^{n-1}$ with $h(\lambda_i)=e^{\lambda_it}$; repeated: $h'(\lambda_i)=te^{\lambda_it}$.<div class="zh-line">多项式法：在每个特征值上匹配函数值，重根再匹配对 λ 的导数</div></li>
+    <li><span class="chip P">Polynomial</span> $e^{At}=\beta_0I+\dots+\beta_{n-1}A^{n-1}$ with $h(\lambda_i)=e^{\lambda_it}$; repeated: $h'(\lambda_i)=te^{\lambda_it}$.<div class="zh-line">多项式法：在每个特征值上匹配函数值，重根再匹配对 $\lambda$ 的导数</div></li>
     <li>$2\times2$ shortcuts: distinct $\frac{e^{\lambda_1t}(A-\lambda_2I)-e^{\lambda_2t}(A-\lambda_1I)}{\lambda_1-\lambda_2}$; repeated $e^{\lambda t}[I+t(A-\lambda I)]$; complex $e^{\alpha t}[\cos\beta t\,I+\frac{\sin\beta t}{\beta}(A-\alpha I)]$.<div class="zh-line">二阶矩阵的三个速算公式：互异实根、二重根、共轭复根</div></li>
     <li><span class="chip J">Jordan</span> $e^{At}=Te^{Jt}T^{-1}$; block: $e^{\lambda t}\bm{1 & t\\ 0 & 1}$; modal block $\bm{\alpha & \beta\\ -\beta & \alpha}\to e^{\alpha t}\bm{\cos\beta t & \sin\beta t\\ -\sin\beta t & \cos\beta t}$; chain $(A-\lambda I)v_2=v_1$.<div class="zh-line">若尔当法：若尔当块和模态块的指数可直接写出；广义特征向量用链式方程求</div></li>
-    <li>Discretization (zero-order hold): $A_d=e^{AT}$, $B_d=\int_0^Te^{A\tau}d\tau\,B$ $(=A^{-1}(A_d-I)B$ if $\det A\ne0)$, $C_d=C$, $D_d=D$.<div class="zh-line">零阶保持离散化；A 奇异时 Bd 只能直接积分</div></li>
-    <li>Discrete solution: $x(k)=A^kx(0)+\sum_{m=0}^{k-1}A^{k-1-m}Bu(m)$; Jordan block power $\bm{\lambda^k & k\lambda^{k-1}\\ 0 & \lambda^k}$; decay needs $|\lambda_i|&lt;1$.<div class="zh-line">离散时间解；若尔当块的幂；衰减条件是特征值的模小于 1</div></li>
+    <li>Discretization (zero-order hold): $A_d=e^{AT}$, $B_d=\int_0^Te^{A\tau}d\tau\,B$ $(=A^{-1}(A_d-I)B$ if $\det A\ne0)$, $C_d=C$, $D_d=D$.<div class="zh-line">零阶保持离散化；$A$ 奇异时 $B_d$ 只能直接积分</div></li>
+    <li>Discrete solution: $x(k)=A^kx(0)+\sum_{m=0}^{k-1}A^{k-1-m}Bu(m)$; Jordan block power $\bm{\lambda^k & k\lambda^{k-1}\\ 0 & \lambda^k}$; decay needs $|\lambda_i|&lt;1$.<div class="zh-line">离散时间解；若尔当块的幂；衰减条件是 $|\lambda_i|&lt;1$</div></li>
     <li>Equivalence $\bar x=Px$: $(PAP^{-1},\ PB,\ CP^{-1},\ D)$. Same eigenvalues, same $\hat G(s)$. Companion: $Q=[b\ Ab\cdots A^{n-1}b]$, $\bar A=Q^{-1}AQ$, last column $\beta_i=-a_{i-1}$.<div class="zh-line">等价变换保持特征值和传递函数；友矩阵形式的最后一列由特征多项式系数取负得到</div></li>
     <li>LTV: $\Phi(t,t_0)=X(t)X^{-1}(t_0)$; $x(t)=\Phi(t,t_0)x_0+\int_{t_0}^t\Phi(t,\tau)B(\tau)u(\tau)d\tau$; $\Phi=e^{\int A}$ is guaranteed when $A(t)$ commutes with $\int A$, and is wrong in general.<div class="zh-line">时变系统：由基本解矩阵求状态转移矩阵；可交换时指数公式一定成立，一般情况下不成立</div></li>
   </ul>
-  <h3>Decision flow for "find $e^{At}$"<span class="zh">拿到“求 e^(At)”的题，如何选方法</span></h3>
+  <h3>Decision flow for "find $e^{At}$"<span class="zh">拿到“求 $e^{At}$”的题，如何选方法</span></h3>
   <ol>
     <li>Diagonal, Jordan block, modal block, or $A^2=0$? &rarr; write the answer directly.<div class="zh-line">特殊形状：直接写答案</div></li>
     <li>$2\times2$? &rarr; <span class="chip L">Laplace</span>, or the $2\times2$ shortcut if you trust your eigenvalues.<div class="zh-line">二阶：拉普拉斯法，或者用速算公式</div></li>
     <li>$3\times3$ with easy eigenvalues? &rarr; <span class="chip P">Polynomial</span>. Triangular? &rarr; solve the scalar equations from the bottom up.<div class="zh-line">三阶且特征值好求：多项式法；三角阵：从最后一个方程往上逐个求解</div></li>
     <li>Eigenvectors given, or "diagonalize" in the question? &rarr; <span class="chip J">Jordan</span>.<div class="zh-line">已给特征向量或要求对角化：若尔当法</div></li>
-    <li>$A$ depends on $t$? &rarr; none of the above. Scalar equations, fundamental matrix, $\Phi(t,t_0)$.<div class="zh-line">A 含 t：以上方法都不适用，改用基本解矩阵</div></li>
+    <li>$A$ depends on $t$? &rarr; none of the above. Scalar equations, fundamental matrix, $\Phi(t,t_0)$.<div class="zh-line">$A$ 含 $t$：以上方法都不适用，改用基本解矩阵</div></li>
   </ol>
   <h3>Self-checks that cost ten seconds<span class="zh">十秒钟自检</span></h3>
   <ul>
-    <li>$e^{A\cdot0}=I$, and $\frac{d}{dt}e^{At}\big|_{t=0}=A$.<div class="zh-line">t=0 时为单位阵；t=0 处的导数等于 A</div></li>
-    <li>The exponents (or frequencies) in your answer are the eigenvalues of $A$; $te^{\lambda t}$ appears only with a Jordan block.<div class="zh-line">答案里的指数和频率必须是 A 的特征值；只有存在若尔当块时才会出现 t 乘指数</div></li>
-    <li>$\det e^{At}=e^{\mathrm{tr}(A)\,t}$ (not on the slides, but a quick sanity check of a $2\times2$ result).<div class="zh-line">行列式等于 e 的“迹乘 t”次方（讲义没有，但检验二阶结果很方便）</div></li>
-    <li>$x(0)$ reproduces the initial state; step response of a stable system tends to $-A^{-1}B$.<div class="zh-line">解在 t=0 时还原初始状态；稳定系统的阶跃响应趋于 −A 的逆乘 B</div></li>
-    <li>Discretization: eigenvalues of $A_d$ are $e^{\lambda_iT}$; as $T\to0$, $A_d\to I$ and $B_d\approx BT$.<div class="zh-line">离散化：Ad 的特征值为 e^(λT)；T 趋于 0 时 Ad 趋于单位阵，Bd 约为 BT</div></li>
-    <li>Discrete time: $A^0=I$ and $A^1=A$. LTV: $\Phi(t_0,t_0)=I$.<div class="zh-line">离散时间：k=0 得单位阵，k=1 得 A；时变系统：两个时间相等时为单位阵</div></li>
+    <li>$e^{A\cdot0}=I$, and $\frac{d}{dt}e^{At}\big|_{t=0}=A$.<div class="zh-line">$t=0$ 时为单位阵；$t=0$ 处的导数等于 $A$</div></li>
+    <li>The exponents (or frequencies) in your answer are the eigenvalues of $A$; $te^{\lambda t}$ appears only with a Jordan block.<div class="zh-line">答案里的指数和频率必须是 $A$ 的特征值；只有存在若尔当块时才会出现 $te^{\lambda t}$</div></li>
+    <li>$\det e^{At}=e^{\mathrm{tr}(A)\,t}$ (not on the slides, but a quick sanity check of a $2\times2$ result).<div class="zh-line">行列式等于 $e^{\mathrm{tr}(A)t}$（讲义没有，但检验二阶结果很方便）</div></li>
+    <li>$x(0)$ reproduces the initial state; step response of a stable system tends to $-A^{-1}B$.<div class="zh-line">解在 $t=0$ 时还原初始状态；稳定系统的阶跃响应趋于 $-A^{-1}B$</div></li>
+    <li>Discretization: eigenvalues of $A_d$ are $e^{\lambda_iT}$; as $T\to0$, $A_d\to I$ and $B_d\approx BT$.<div class="zh-line">离散化：$A_d$ 的特征值为 $e^{\lambda_iT}$；$T\to0$ 时 $A_d\to I$，$B_d\approx BT$</div></li>
+    <li>Discrete time: $A^0=I$ and $A^1=A$. LTV: $\Phi(t_0,t_0)=I$.<div class="zh-line">离散时间：$k=0$ 得单位阵，$k=1$ 得 $A$；时变系统：$\Phi(t_0,t_0)=I$</div></li>
   </ul>
 </div>
 
