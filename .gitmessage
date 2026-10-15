@@ -1,6 +1,6 @@
 # ============================================================
 #  Git Commit Message Template
-#  Project: docs.ntu-learn-ee7204
+#  Project: ntu-learn-ee7204
 #  Usage: Loaded by `git commit` once commit.template points
 #         here. Wire it up with the `repo-init` skill, or manually:
 #         git config commit.template .gitmessage

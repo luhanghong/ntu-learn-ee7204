@@ -5,7 +5,7 @@ file is the single source of instructions; edit it, never an adapter file.
 
 ## Project
 
-docs.ntu-learn-ee7204: private workspace for NTULearn course EE7204: archived course PDFs, searchable Markdown derivatives, and later study notes.
+ntu-learn-ee7204: private workspace for NTULearn course EE7204: archived course PDFs, searchable Markdown derivatives, and later study notes.
 
 ## Commands
 

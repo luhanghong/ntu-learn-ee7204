@@ -13,7 +13,7 @@ This repository has no versioned releases. Fixes land on `main` only.
 
 Please do not put details of a security problem in issues, discussions, or pull requests.
 
-To report one, [open an issue](https://github.com/rohanhong/docs.ntu-learn-ee7204/issues/new) titled "Security contact request" that contains no details of the problem; the maintainer will reply there to agree on a private channel.
+To report one, [open an issue](https://github.com/rohanhong/ntu-learn-ee7204/issues/new) titled "Security contact request" that contains no details of the problem; the maintainer will reply there to agree on a private channel.
 
 Include what you can of:
 
