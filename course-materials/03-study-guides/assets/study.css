@@ -32,6 +32,7 @@
   --side-w: 280px;
   --rail-w: 320px;
   --top-h: 0px;
+  --scroll-thumb: #c3ccd9;
 }
 
 * { box-sizing: border-box; }
@@ -358,7 +359,7 @@ details.note {
 details.note summary { cursor: pointer; font-family: var(--font-head); color: var(--muted); }
 details.note[open] summary { margin-bottom: 6px; }
 
-.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 16px 0; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 16px 0; }
 .cols > .card { margin: 0; }
 
 .tbl-wrap { overflow-x: auto; margin: 16px 0; }
@@ -557,7 +558,7 @@ body.no-zh .worked .result::before { content: "\2705  Result"; }
 body.no-zh .sol-check::before { content: "\1F50D  Check"; }
 .sol-idea > :last-child, .sol-ans > :last-child, .sol-check > :last-child, .worked .result > :last-child { margin-bottom: 0; }
 .sol-idea p, .sol-check p { margin: 4px 0; }
-.sol-ans .katex-display, .sol-idea .katex-display, ol.sol-steps .katex-display, .worked .result .katex-display { margin: .45em 0; }
+.sol-ans .katex-display, .sol-idea .katex-display, ol.sol-steps .katex-display, .worked .result .katex-display { margin: .1em 0; }
 
 /* the key idea of a worked step: an accented bar, not small grey italics */
 .worked .think {
@@ -599,8 +600,19 @@ body.no-zh .worked .step.pivot h5::after { content: "Key step"; }
 .sheet { background: var(--card); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 var(--key-line); padding: 8px 22px 16px; margin: 20px 0; }
 .sheet h3 { margin-top: 18px; }
 
-.katex { font-size: 1.1em; }
-.katex-display { margin: .7em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+/* position: relative keeps KaTeX's hidden MathML copy (absolutely positioned) inside its
+   formula; otherwise it escapes a scrolling table and widens the whole page on phones. */
+.katex { font-size: 1.1em; position: relative; }
+.katex-display { margin: .35em 0; overflow-x: auto; padding: .4em 0; }
+
+/* Containers that may scroll sideways. overflow-x: auto alone turns overflow-y to auto as well,
+   so the few pixels KaTeX draws outside its box showed a vertical scrollbar; padding keeps
+   those pixels inside the box. study.js shrinks a too-wide display formula to fit first. */
+.formula, .tbl-wrap, .worked .given, .worked .step, .widget .out, .katex-display, .hero-eq {
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -614,9 +626,24 @@ body.no-zh .worked .step.pivot h5::after { content: "Key step"; }
   main ul.recall { display: block; }
   body { background: #fff; }
   .worked .step, .why { display: block; }
+  /* screen fitting used the screen width: let wide math run on instead of being cut by its box */
+  .formula, .tbl-wrap, .worked .given, .worked .step, .widget .out, .katex-display, .hero-eq { overflow: visible; }
 }
 
-.hero-eq { font-size: 26px; margin: 10px 0 12px; overflow-x: auto; }
+/* Each statement of the hero formula is its own $...$: statements wrap as whole units, and
+   one statement never breaks inside (study.js shrinks it when it is wider than the column). */
+.hero-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 1.4em; font-size: 26px; margin: 10px 0 12px; padding: .3em 0; overflow-x: auto; }
+.hero-eq .katex { white-space: nowrap; }
+
+/* Phones: slimmer side padding in nested boxes leaves more width for formulas. */
+@media (max-width: 599.98px) {
+  .quiz, .fill, .card, .formula, .sheet, .call, .worked .given, .worked .step { padding-left: 12px; padding-right: 12px; }
+  .why { padding: 10px; }
+  ol.sol-steps > li { padding-left: 28px; }
+  .sol-idea, .sol-ans, .sol-check, .sol-not, .worked .result, .worked .think,
+  body:not(.no-zh) .worked .think + .zh-line { padding-left: 10px; padding-right: 10px; }
+  .hero-eq { font-size: 22px; }
+}
 
 /* Chinese lines attached to the block they translate */
 h2 + .lede + .zh-line { margin: -14px 0 20px; }

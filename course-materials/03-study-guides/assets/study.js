@@ -19,6 +19,16 @@
   var ACTIVE_LINE = 140;
   /* Show the back-to-top button after this much scrolling (px). */
   var BACK_TOP_AFTER = 900;
+  /* Smallest scale a too-wide display formula is shrunk to before it scrolls instead. */
+  var MIN_FIT = 0.7;
+  /* A formula still this much too wide at MIN_FIT (fraction of its column) is shrunk further. */
+  var FIT_SLACK = 0.03;
+  /* Safety margin taken off each estimated scale, so rounding never leaves a 1px overflow. */
+  var FIT_EPS = 0.004;
+  /* Correction passes after the first estimate (each costs one layout for the whole batch). */
+  var FIT_PASSES = 3;
+  /* Formula containers that are fitted to their column. */
+  var FIT_SEL = ".katex-display, .hero-eq";
 
   // Matrix color code shared by every page (keep in sync with study.css).
   var MACROS = {
@@ -97,6 +107,7 @@
 
   function renderMath(root) {
     if (!window.renderMathInElement) { return; }
+    unfit(root);
     window.renderMathInElement(root, {
       delimiters: [
         { left: "$$", right: "$$", display: true },
@@ -105,11 +116,126 @@
       macros: MACROS,
       throwOnError: false
     });
+    fitMath(root);
   }
 
   function renderTex(tex, el, display) {
     if (!window.katex) { el.textContent = tex; return; }
+    unfit(el);
     window.katex.render(tex, el, { displayMode: !!display, macros: MACROS, throwOnError: false });
+    fitMath(el);
+  }
+
+  /* A display formula wider than its column is scaled down to fit, down to MIN_FIT (a little
+     further within FIT_SLACK); one that is still too wide scrolls sideways.
+     Formulas are fitted in batches: each step reads or writes all boxes at once, so a page
+     with a thousand formulas costs a few layouts instead of one per formula. A newly
+     rendered formula is fitted at once (a widget redraw never flashes at full size). A
+     ResizeObserver fits hidden formulas when they are revealed and refits on resize, one
+     frame later, because changing a size inside its callback reports a "loop completed"
+     error. Without ResizeObserver, a window resize refits everything. */
+  var fitWidth = window.WeakMap ? new WeakMap() : null;
+  var fitQueue = [];
+  var fitObserver = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    if (!fitQueue.length) { window.requestAnimationFrame(flushFit); }
+    entries.forEach(function (en) { fitQueue.push(en.target); });
+  }) : null;
+
+  function flushFit() {
+    var boxes = fitQueue;
+    fitQueue = [];
+    fitBoxes(boxes, false);
+  }
+
+  /* force: refit even when the width is unchanged (the fonts changed) */
+  function fitBoxes(boxes, force) {
+    /* 1. read: boxes that are shown and, unless forced, got a new width */
+    var live = [];
+    boxes.forEach(function (box) {
+      var w = box.clientWidth;
+      if (!w || (!force && fitWidth && fitWidth.get(box) === w)) { return; }
+      live.push({ box: box, w: w });
+    });
+    /* glyph widths are wrong until the KaTeX fonts arrive; the font events refit then */
+    if (!live.length || (document.fonts && document.fonts.status === "loading")) { return; }
+    /* 2. write: drop earlier fits */
+    live.forEach(function (f) {
+      if (f.box.style.fontSize) {
+        f.box.style.fontSize = "";
+        f.box.removeAttribute("data-fit");
+      }
+    });
+    /* 3. read: natural widths, and a first estimate of the scale */
+    var wide = [];
+    live.forEach(function (f) {
+      if (fitWidth) { fitWidth.set(f.box, f.w); }
+      var need = f.w / f.box.scrollWidth;
+      if (need >= 1) { return; }
+      f.base = parseFloat(window.getComputedStyle(f.box).fontSize);
+      /* a few pixels short at MIN_FIT: go below it rather than show a scrollbar */
+      f.floor = need >= MIN_FIT / (1 + FIT_SLACK) ? 0 : MIN_FIT;
+      f.scale = Math.max(f.floor, need - FIT_EPS);
+      wide.push(f);
+    });
+    /* 4. write the scales, read the result, correct: width is only nearly proportional to
+          the font size, so a few boxes need another, smaller step */
+    for (var pass = 0; wide.length; pass += 1) {
+      wide.forEach(function (f) {
+        f.box.style.fontSize = (f.base * f.scale).toFixed(2) + "px";
+        f.box.setAttribute("data-fit", f.scale.toFixed(2));
+      });
+      if (pass === FIT_PASSES) { break; }
+      wide = wide.filter(function (f) {
+        var sw = f.box.scrollWidth;
+        if (sw <= f.w || f.scale <= f.floor) { return false; }
+        f.scale = Math.max(f.floor, f.scale * f.w / sw - FIT_EPS);
+        return true;
+      });
+    }
+  }
+
+  function fitMath(root) {
+    var boxes = [];
+    if (root.matches && root.matches(FIT_SEL)) { boxes.push(root); }
+    root.querySelectorAll(FIT_SEL).forEach(function (b) { boxes.push(b); });
+    if (fitObserver) { boxes.forEach(function (box) { fitObserver.observe(box); }); }
+    fitBoxes(boxes, false);
+  }
+
+  function refitAll() {
+    fitBoxes(Array.prototype.slice.call(document.querySelectorAll(FIT_SEL)), true);
+  }
+
+  /* KaTeX fonts load after the first fit and make formulas wider: fit everything again.
+     They are local files, so all of them are loaded up front in one batch. Loaded on demand,
+     a step revealed later that needs a new font (large brackets, script letters) would
+     trigger another refit of the whole page, which stalls a phone. */
+  if (document.fonts && document.fonts.forEach) {
+    document.fonts.forEach(function (face) {
+      if (face.status === "unloaded" && /^["']?KaTeX_/.test(face.family)) {
+        face.load().catch(function () { /* a missing font only costs a later refit */ });
+      }
+    });
+  }
+  if (document.fonts && document.fonts.addEventListener) {
+    document.fonts.addEventListener("loadingdone", refitAll);
+    document.fonts.addEventListener("loadingerror", refitAll);
+  }
+  window.addEventListener("load", function () {
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(refitAll); } else { refitAll(); }
+  });
+  if (!fitObserver) {
+    var resizeQueued = false;
+    window.addEventListener("resize", function () {
+      if (resizeQueued) { return; }
+      resizeQueued = true;
+      window.requestAnimationFrame(function () { resizeQueued = false; refitAll(); });
+    });
+  }
+
+  function unfit(root) {
+    if (!fitObserver) { return; }
+    root.querySelectorAll(FIT_SEL).forEach(function (b) { fitObserver.unobserve(b); });
   }
 
   /* ---------- sections and blocks ---------- */
@@ -954,6 +1080,7 @@
   window.Study = {
     renderTex: renderTex,
     renderMath: renderMath,
+    refit: refitAll,
     load: function (key, fallback) { return load(page + ":" + key, fallback); },
     save: function (key, value) { save(page + ":" + key, value); },
     forget: function (key) { try { localStorage.removeItem(STORE_PREFIX + page + ":" + key); } catch (e) { /* ignore */ } }

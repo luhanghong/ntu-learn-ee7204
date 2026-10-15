@@ -27,7 +27,8 @@
   .timer .track { flex: 1 1 140px; height: 6px; background: rgba(255,255,255,.2); border-radius: 3px; overflow: hidden; }
   .timer .track i { display: block; height: 100%; width: 100%; background: var(--key-line); transition: width 1s linear; }
   .paper-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 8px; }
-  .qbox { background: var(--card); border: 2px solid var(--ink); border-radius: 6px; padding: 14px 20px 8px; margin: 22px 0 10px; box-shadow: 5px 5px 0 var(--ink); overflow-x: auto; }
+  .qbox { background: var(--card); border: 2px solid var(--ink); border-radius: 6px; padding: 14px 20px 8px; margin: 22px 0 10px; box-shadow: 5px 5px 0 var(--ink); overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+  @media (max-width: 599.98px) { .qbox { padding-left: 12px; padding-right: 12px; } }
   .qbox h3 { margin: 0 0 6px; }
   .qbox .marks { float: right; font-family: var(--font-head); color: var(--muted); font-size: 14.5px; }
   .qbox ol.parts { list-style: lower-alpha; }
@@ -38,6 +39,7 @@
   /* A printed paper is for sitting the quiz: drop the timer, the answer boxes and every solution. */
   @media print {
     .timer, .paper-head .btn, .enter, .fill, .quiz, .worked { display: none; }
+    .qbox { overflow: visible; }
   }
 </style>
 </head>
