@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="assets/study.css">
 <script defer src="assets/third-party/katex/katex.min.js"></script>
 <script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
 <script defer src="assets/study.js"></script>
 <style>
 /* Page-specific additions for Chapter 2 (shared files stay untouched). */
@@ -30,24 +31,7 @@
 </head>
 <body data-page="ch02">
 
-<aside class="side">
-  <div>
-    <div class="course">EE7204 Linear Systems</div>
-    <p class="chapter">Ch.2 Basics of Linear Algebra</p>
-  </div>
-  <nav id="toc" aria-label="Sections"></nav>
-  <div class="panel score">
-    <div id="score"></div>
-    <div class="bar"><i id="score-bar"></i></div>
-    <button id="reset-score" type="button">Reset my answers</button>
-    <button id="zh-toggle" type="button">Hide Chinese notes</button>
-  </div>
-  <div class="pager">
-    <a href="index.html">All chapters</a>
-    <a href="chapter-01-introduction-to-dynamical-systems.html">Prev: Ch.1</a>
-    <a href="chapter-03-solution-of-state-space-equations.html">Next: Ch.3</a>
-  </div>
-</aside>
+<aside class="side"></aside>
 
 <main>
 
@@ -128,7 +112,7 @@
 
 <div class="map">
   <a href="#rank"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Tool 1: rank, null space, $Ax=y$</span><span class="d">Row reduce once, read rank, nullity and all solutions</span><span class="d zh-line">秩、零空间、线性方程组：第 5 章的能控性、能观性判据就是求秩</span></a>
-  <a href="#det"><span class="stars">&#9733;&#9733;</span><span class="t">Tool 2: determinant and inverse</span><span class="d">The 2&times;2 and 3&times;3 hand formulas behind $(sI-A)^{-1}$</span><span class="d zh-line">行列式与逆矩阵：手算 (sI−A) 的逆时必用</span></a>
+  <a href="#det"><span class="stars">&#9733;&#9733;</span><span class="t">Tool 2: determinant and inverse</span><span class="d">The 2&times;2 and 3&times;3 hand formulas behind $(sI-A)^{-1}$</span><span class="d zh-line">行列式与逆矩阵：手算 $(sI-A)^{-1}$ 时必用</span></a>
   <a href="#eig"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Tool 3: eigenvalues and eigenvectors</span><span class="d">Characteristic polynomial, trace and determinant checks</span><span class="d zh-line">特征值与特征向量：决定系统的模态与稳定性</span></a>
   <a href="#jordan"><span class="stars">&#9733;&#9733;</span><span class="t">Tool 4: diagonal and Jordan form</span><span class="d">$T^{-1}AT$, generalized eigenvectors for repeated eigenvalues</span><span class="d zh-line">对角化与若尔当型：重特征值时要用广义特征向量</span></a>
   <a href="#fa"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Tool 5: functions of a matrix</span><span class="d">Cayley-Hamilton route to $e^{At}$ and $A^k$</span><span class="d zh-line">矩阵函数：用凯莱哈密顿定理求矩阵指数和矩阵的高次幂</span></a>
@@ -143,9 +127,14 @@
 </div>
 
 <!-- ============================ TOOL 1: RANK ============================ -->
-<h2 id="rank" data-toc="&#x1F4CF; Tool 1: rank, Ax = y">&#x1F4CF; Tool 1: rank, null space and $Ax=y$ <span class="tag hot">exam hot</span></h2>
+<h2 id="rank" data-toc="&#x1F4CF; Tool 1: rank, $Ax=y$">&#x1F4CF; Tool 1: rank, null space and $Ax=y$ <span class="tag hot">exam hot</span></h2>
 <p class="lede">Rank<span class="zh">秩</span> is the number of linearly independent<span class="zh">线性无关</span> columns, which always equals the number of independent rows. One row reduction<span class="zh">行化简</span> gives you rank, null space<span class="zh">零空间</span> and every solution of $Ax=y$ at the same time.</p>
 <p class="zh-line">秩就是线性无关的列数，也等于线性无关的行数。做一次行化简，秩、零空间、方程组的全部解就都能读出来。</p>
+<ul class="recall">
+  <li>nullity $=n-\mathrm{rank}(A)$ with $n$ the number of <em>columns</em>; $Ax=y$ is solvable iff $\mathrm{rank}(A)=\mathrm{rank}([A\ y])$.<div class="zh-line">零度 = 列数 $n$ 减秩；系数矩阵与增广矩阵的秩相等才有解</div></li>
+  <li>All solutions: $x=x_p+\alpha_1n_1+\dots+\alpha_kn_k$ with $k=n-\mathrm{rank}(A)$ and $An_i=0$.<div class="zh-line">通解 = 特解 + 零空间基向量的任意线性组合</div></li>
+  <li>Square $A$: $\mathrm{rank}(A)=n\iff\det A\ne0\iff$ no eigenvalue is 0.<div class="zh-line">方阵：满秩、行列式非零、没有零特征值三者等价</div></li>
+</ul>
 
 <div class="used">
   <b>&#x1F517; Used later:</b> Ch.5 controllability<span class="zh">能控性</span> is $\mathrm{rank}\,[\cB{B}\ \ \cA{A}\cB{B}\ \cdots\ \cA{A}^{n-1}\cB{B}]=n$, observability<span class="zh">能观性</span> is the same test on $\cC{C},\cC{C}\cA{A},\dots$ stacked. Tool 4 counts Jordan blocks with $\mathrm{rank}(A-\lambda I)$.
@@ -162,9 +151,9 @@
   <li><strong>Row reduce the augmented matrix</strong><span class="zh">增广矩阵</span> $[A\,|\,y]$ to echelon form<span class="zh">阶梯形</span>. Row operations never change the rank.<div class="zh-line">对增广矩阵做行变换化成阶梯形；行变换不改变秩</div></li>
   <li><strong>Rank = number of non-zero rows</strong> (number of pivots<span class="zh">主元</span>).<div class="zh-line">秩等于非零行的行数，也就是主元的个数</div></li>
   <li><strong>Solvable?</strong> A row $[0\ \cdots\ 0\,|\,c]$ with $c\ne0$ means no solution. Otherwise a solution exists.<div class="zh-line">如果出现“左边全 0、右边非 0”的行，方程组无解；否则有解</div></li>
-  <li><strong>Free variables</strong><span class="zh">自由变量</span> are the columns without a pivot. There are $n-\mathrm{rank}(A)$ of them. Set one free variable to 1 and the others to 0, solve the homogeneous system<span class="zh">齐次方程</span> $Ax=0$: that is one null vector $\cC{n_i}$.<div class="zh-line">没有主元的列对应自由变量，共 n − rank 个。轮流令一个自由变量为 1、其余为 0，解齐次方程，就得到零空间的一组基</div></li>
-  <li><strong>Particular solution</strong><span class="zh">特解</span> $\cX{x_p}$: set all free variables to 0 and back-substitute.<div class="zh-line">求特解：令所有自由变量为 0，回代求出其余变量</div></li>
-  <li><strong>Check</strong> $A\cC{n_i}=0$ and $A\cX{x_p}=y$ by direct multiplication. Ten seconds.<div class="zh-line">直接相乘验证：零向量代入得 0，特解代入得 y</div></li>
+  <li><strong>Free variables</strong><span class="zh">自由变量</span> are the columns without a pivot. There are $n-\mathrm{rank}(A)$ of them. Set one free variable to 1 and the others to 0, solve the homogeneous system<span class="zh">齐次方程</span> $Ax=0$: that is one null vector $\cC{n_i}$.<div class="zh-line">没有主元的列对应自由变量，共 $n-\mathrm{rank}(A)$ 个。轮流令一个自由变量为 1、其余为 0，解齐次方程 $Ax=0$，就得到零空间的一组基</div></li>
+  <li><strong>Particular solution</strong><span class="zh">特解</span> $\cX{x_p}$: set all free variables to 0 and back-substitute.<div class="zh-line">求特解 $x_p$：令所有自由变量为 0，回代求出其余变量</div></li>
+  <li><strong>Check</strong> $A\cC{n_i}=0$ and $A\cX{x_p}=y$ by direct multiplication. Ten seconds.<div class="zh-line">直接相乘验证：零空间向量代入得 0，特解代入得 $y$</div></li>
 </ol>
 
 <div class="cols">
@@ -183,7 +172,7 @@
   <div class="card">
     <h4>&#x26A1; Existence and uniqueness at a glance</h4>
     <ul>
-      <li>Full <strong>row</strong> rank ($\mathrm{rank}=m$): a solution exists for <em>every</em> $y$.<div class="zh-line">行满秩：对任意 y 都有解</div></li>
+      <li>Full <strong>row</strong> rank ($\mathrm{rank}=m$): a solution exists for <em>every</em> $y$.<div class="zh-line">行满秩：对任意 $y$ 都有解</div></li>
       <li>Full <strong>column</strong> rank ($\mathrm{rank}=n$): a solution, if it exists, is unique.<div class="zh-line">列满秩：如果有解，解唯一</div></li>
       <li>$2\times2$ speed rule: $\det\ne0\Rightarrow$ rank 2; $\det=0$ and $A\ne0\Rightarrow$ rank 1.<div class="zh-line">二阶矩阵速判：行列式非零则秩为 2；行列式为零但矩阵非零则秩为 1</div></li>
     </ul>
@@ -193,7 +182,7 @@
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>Nullity uses the number of <mark>columns</mark> $n$, not the number of rows: nullity $=n-\mathrm{rank}$.<div class="zh-line">零度用的是列数 n，不是行数</div></li>
+    <li>Nullity uses the number of <mark>columns</mark> $n$, not the number of rows: nullity $=n-\mathrm{rank}$.<div class="zh-line">零度用的是列数 $n$，不是行数</div></li>
     <li>Rank counts <strong>independent</strong> columns, not non-zero columns. $[1\ 2]^T$ and $[2\ 4]^T$ count once.<div class="zh-line">秩数的是线性无关的列，不是非零的列；成比例的两列只算一个</div></li>
     <li>Null vectors are only fixed up to scale and combination. $[1\ 1\ {-1}\ 0]^T$ and $[-1\ {-1}\ 1\ 0]^T$ are the same answer.<div class="zh-line">零空间的基不唯一，差一个倍数或互相线性组合都算对</div></li>
     <li>Column operations keep the rank but <strong>destroy the solution set</strong>. Use row operations only when you solve $Ax=y$.<div class="zh-line">列变换不改变秩，但会改变方程的解；解方程时只能用行变换</div></li>
@@ -201,51 +190,70 @@
 </div>
 
 <div class="worked">
-  <header>&#x270D;&#xFE0F; Example 3.1 <span class="tag">all solutions of Ax = y</span></header>
-  <div class="given">Find all solutions of $$\bm{0 & 1 & 1 & 2\\ 1 & 2 & 3 & 4\\ 2 & 0 & 2 & 0}x=\bm{-4\\-8\\0}$$ The slide only says "it is clear that rank(A) = 2". Here is how to see it.
+  <header>&#x270D;&#xFE0F; Example 3.1 <span class="tag">all solutions of $Ax=y$</span></header>
+  <div class="given"><p>Find all solutions of</p>
+    $$\bm{0 & 1 & 1 & 2\\ 1 & 2 & 3 & 4\\ 2 & 0 & 2 & 0}x=\bm{-4\\-8\\0}$$
+    <p>The slide only says "it is clear that $\mathrm{rank}(A)=2$". Here is how to see it.</p>
 <p class="zh-line">讲义只说“显然秩为 2”，下面把过程补全。</p></div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Row reduce $[A\,|\,y]$</h5>
     <p class="think">Swap rows 1 and 2 to get a pivot in the corner. Then $R_3-2R_1$, then $R_3+4R_2$.</p>
 <p class="zh-line">先交换第 1、2 行让左上角有主元，再用行变换把第 3 行消掉。</p>
-    $$\left[\begin{array}{cccc|c}1 & 2 & 3 & 4 & -8\\ 0 & 1 & 1 & 2 & -4\\ 2 & 0 & 2 & 0 & 0\end{array}\right]\to\left[\begin{array}{cccc|c}1 & 2 & 3 & 4 & -8\\ 0 & 1 & 1 & 2 & -4\\ 0 & -4 & -4 & -8 & 16\end{array}\right]\to\left[\begin{array}{cccc|c}\cA{1} & 2 & 3 & 4 & -8\\ 0 & \cA{1} & 1 & 2 & -4\\ 0 & 0 & 0 & 0 & 0\end{array}\right]$$
+    $$\begin{aligned}&\left[\begin{array}{cccc|c}1 & 2 & 3 & 4 & -8\\ 0 & 1 & 1 & 2 & -4\\ 2 & 0 & 2 & 0 & 0\end{array}\right]\\ \xrightarrow{R_3-2R_1}\ &\left[\begin{array}{cccc|c}1 & 2 & 3 & 4 & -8\\ 0 & 1 & 1 & 2 & -4\\ 0 & -4 & -4 & -8 & 16\end{array}\right]\\ \xrightarrow{R_3+4R_2}\ &\left[\begin{array}{cccc|c}\cA{1} & 2 & 3 & 4 & -8\\ 0 & \cA{1} & 1 & 2 & -4\\ 0 & 0 & 0 & 0 & 0\end{array}\right]\end{aligned}$$
   </div>
   <div class="step">
     <h5>Read rank, solvability, nullity</h5>
     <p class="think">Two non-zero rows, and the zero row has a zero on the right as well.</p>
 <p class="zh-line">有两个非零行；全零行的右端也是 0，所以方程组相容。</p>
-    $$\mathrm{rank}(A)=\mathrm{rank}([A\ y])=2\ \Rightarrow\ \text{solvable},\qquad \text{nullity}=4-2=2\ \Rightarrow\ \text{two free variables } x_3,x_4$$
+    $$\mathrm{rank}(A)=\mathrm{rank}([A\ y])=2\ \Rightarrow\ \text{solvable}$$
+    $$\text{nullity}=4-2=2\ \Rightarrow\ \text{two free variables } x_3,x_4$$
   </div>
   <div class="step">
     <h5>Null space basis from $Ax=0$</h5>
     <p class="think">Row 2: $x_2=-x_3-2x_4$. Row 1: $x_1=-2x_2-3x_3-4x_4=-x_3$.</p>
-<p class="zh-line">用两个非零行把主元变量 x1、x2 用自由变量 x3、x4 表示出来。</p>
-    $$x_3=1,x_4=0:\ \bm{-1\\-1\\1\\0}\qquad x_3=0,x_4=1:\ \bm{0\\-2\\0\\1}\qquad\text{slide (sign flipped, equally valid): }\cC{n_1}=\bm{1\\1\\-1\\0},\ \cC{n_2}=\bm{0\\2\\0\\-1}$$
+<p class="zh-line">用两个非零行把主元变量 $x_1$、$x_2$ 用自由变量 $x_3$、$x_4$ 表示出来。</p>
+    $$x_3=1,\ x_4=0:\ \bm{-1\\-1\\1\\0}\qquad\qquad x_3=0,\ x_4=1:\ \bm{0\\-2\\0\\1}$$
+    <p>The slide flips the signs, which is equally valid:</p>
+    $$\cC{n_1}=\bm{1\\1\\-1\\0},\qquad \cC{n_2}=\bm{0\\2\\0\\-1}$$
   </div>
   <div class="step">
     <h5>Particular solution, then the general solution</h5>
     <p class="think">Free variables to zero: $x_2=-4$, then $x_1=-8-2(-4)=0$.</p>
-<p class="zh-line">令自由变量为 0：由第 2 行得 x2=−4，代回第 1 行得 x1=0。</p>
-    $$x=\cX{\bm{0\\-4\\0\\0}}+\alpha_1\cC{\bm{1\\1\\-1\\0}}+\alpha_2\cC{\bm{0\\2\\0\\-1}},\qquad \alpha_1,\alpha_2\ \text{any real numbers}$$
+<p class="zh-line">令自由变量为 0：由第 2 行得 $x_2=-4$，代回第 1 行得 $x_1=0$。</p>
+    <div class="result">$$x=\cX{\bm{0\\-4\\0\\0}}+\alpha_1\cC{\bm{1\\1\\-1\\0}}+\alpha_2\cC{\bm{0\\2\\0\\-1}},\qquad \alpha_1,\alpha_2\ \text{any real numbers}$$</div>
   </div>
 </div>
 
 <div class="call key">
   <h4>&#x1F511; Preview of Ch.5 in three lines</h4>
-  <p>For $\cA{A}=\bm{0 & 1\\ -2 & -3}$, $\cB{B}=\bm{0\\1}$: $\ \cA{A}\cB{B}=\bm{1\\-3}$, so $[\cB{B}\ \ \cA{A}\cB{B}]=\bm{0 & 1\\ 1 & -3}$ with determinant $-1\ne0$. <mark>Rank 2 = $n$, so the pair is controllable.</mark> That is the whole method; this chapter supplies the rank.</p>
-  <p class="zh-line">第 5 章预告：把 B 和 AB 并排成一个矩阵，行列式不为 0 即秩为 2，等于状态个数，所以系统能控。方法就这么简单，本章负责“求秩”这一步。</p>
+  <p>Take</p>
+  $$\cA{A}=\bm{0 & 1\\ -2 & -3},\qquad \cB{B}=\bm{0\\1},\qquad \cA{A}\cB{B}=\bm{1\\-3}$$
+  <p>Then</p>
+  $$[\cB{B}\ \ \cA{A}\cB{B}]=\bm{0 & 1\\ 1 & -3}$$
+  <p>has determinant $-1\ne0$. <mark>Rank 2 = $n$, so the pair is controllable.</mark> That is the whole method; this chapter supplies the rank.</p>
+  <p class="zh-line">第 5 章预告：把 $B$ 和 $AB$ 并排成矩阵 $[B\ \ AB]$，行列式不为 0 即秩为 2，等于状态个数，所以系统能控。方法就这么简单，本章负责“求秩”这一步。</p>
 </div>
 
 <h3>Basis and representation<span class="zh">基与坐标表示</span></h3>
 <p>If $q_1,\dots,q_n$ are independent they form a basis<span class="zh">基</span> of $\mathcal R^n$. Every $x$ can be written $x=Q\bar x$ with $Q=[q_1\ \cdots\ q_n]$, so the representation<span class="zh">坐标</span> is $\bar x=Q^{-1}x$. This is the idea behind every state transformation in Tool 4.</p>
-<p class="zh-line">n 个线性无关的向量构成一组基；任意向量在这组基下的坐标就是 Q 的逆乘以 x。工具 4 的状态变换用的就是这个思想。</p>
+<p class="zh-line">$n$ 个线性无关的向量构成一组基；任意向量在这组基下的坐标就是 $\bar x=Q^{-1}x$。工具 4 的状态变换用的就是这个思想。</p>
 
 <div class="fill" data-qid="c2-f1">
   <div class="q-head">Quick check 1 <span class="tag src">self-made</span></div>
-  <p class="q-text">$M=\bm{1 & 2 & 3\\ 2 & 4 & 6\\ 1 & 0 & 1}$. Find the rank, the nullity, and the null vector of the form $[1\ \ a\ \ b]^T$.</p>
+  <div class="q-text"><p>Let</p>
+  $$M=\bm{1 & 2 & 3\\ 2 & 4 & 6\\ 1 & 0 & 1}.$$
+  <p>Find the rank, the nullity, and the null vector of the form $[1\ \ a\ \ b]^T$.</p></div>
   <div class="row">rank $=$ <input data-ans="2" aria-label="rank"> nullity $=$ <input data-ans="1" aria-label="nullity"> $a=$ <input data-ans="1" aria-label="a"> $b=$ <input data-ans="-1" aria-label="b"></div>
-  <div class="why">Row 2 is twice row 1, so only two independent rows: rank 2, nullity $3-2=1$. From row 3: $x_1+x_3=0$, so $b=-1$. From row 1: $1+2a-3=0$, so $a=1$. Check: $M[1\ 1\ {-1}]^T=0$.
-<p class="zh-line">第 2 行是第 1 行的 2 倍，所以只有两个无关行，秩为 2，零度为 1。再用第 3 行和第 1 行解出零向量。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Row 2 is twice row 1, so only two rows are independent. Then solve $Mx=0$ with $x=[1\ \ a\ \ b]^T$ row by row.</p><p class="zh-line">第 2 行是第 1 行的 2 倍，只有两个无关行；再逐行解 $Mx=0$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\mathrm{rank}(M)=2,\qquad \text{nullity}=3-2=1$$</li>
+      <li><p>Row 3: $x_1+x_3=0$.</p>$$1+b=0\ \Rightarrow\ b=-1$$</li>
+      <li><p>Row 1:</p>$$1+2a+3b=0\ \Rightarrow\ 1+2a-3=0\ \Rightarrow\ a=1$$</li>
+    </ol>
+    <div class="sol-ans"><p>rank $2$, nullity $1$, $a=1$, $b=-1$: the null vector is $[1\ \ 1\ \ {-1}]^T$.</p></div>
+    <div class="sol-check"><p>Multiply back:</p>$$M\bm{1\\1\\-1}=\bm{1+2-3\\ 2+4-6\\ 1+0-1}=\bm{0\\0\\0}$$<p class="zh-line">把零向量乘回去，三行都得 0。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c2-q1">
@@ -257,34 +265,63 @@
     <li>a solution may fail to exist for some $y$</li>
     <li>the only solution of $Ax=0$ is $x=0$</li>
   </ol>
-  <div class="why">Rank $=m=3$ is full row rank, so every $y$ is reachable. Nullity $=5-3=2$, so you can always add null vectors: infinitely many solutions.
-<p class="zh-line">行满秩保证任意 y 都有解；零度为 2，解上可以加任意零空间向量，所以解不唯一。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Existence comes from the row count, uniqueness from the column count.</p><p class="zh-line">有没有解看行满秩，唯不唯一看零度。</p></div>
+    <ol class="sol-steps">
+      <li><p>Rank $=m=3$ is full row rank, so every $y$ is reachable.</p></li>
+      <li>$$\text{nullity}=5-3=2$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2: a solution exists for every $y$, and you can always add null vectors, so there are infinitely many solutions.</p></div>
+    <div class="sol-not"><p>Options 1 and 4 fail because the null space has dimension 2. Option 3 fails because the rank is full row rank.</p><p class="zh-line">零度为 2，齐次方程有非零解，解不唯一；行满秩保证任意 $y$ 都有解。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c2-q2">
   <div class="q-head">Quick check 3 <span class="tag src">self-made</span></div>
-  <p class="q-text">Does $\bm{1 & 2\\ 2 & 4}x=\bm{1\\3}$ have a solution?</p>
+  <div class="q-text"><p>Does this system have a solution?</p>
+  $$\bm{1 & 2\\ 2 & 4}x=\bm{1\\3}$$</div>
   <ol class="opts">
     <li>Yes, exactly one</li>
     <li>Yes, infinitely many</li>
     <li data-ok>No: $\mathrm{rank}(A)=1$ but $\mathrm{rank}([A\ y])=2$</li>
   </ol>
-  <div class="why">$R_2-2R_1$ gives the row $[0\ \ 0\,|\,1]$, which says $0=1$. With $y=[1\ 2]^T$ instead, the ranks would match and there would be infinitely many solutions.
-<p class="zh-line">第 2 行减去 2 倍第 1 行后出现“0=1”，矛盾，所以无解。如果 y 换成 [1 2]，两个秩相等，就有无穷多解。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>One row operation on $[A\,|\,y]$ compares the two ranks.</p><p class="zh-line">对增广矩阵做一次行变换，比较两个秩。</p></div>
+    <ol class="sol-steps">
+      <li><p>$R_2-2R_1$:</p>$$\left[\begin{array}{cc|c}1 & 2 & 1\\ 2 & 4 & 3\end{array}\right]\to\left[\begin{array}{cc|c}1 & 2 & 1\\ 0 & 0 & 1\end{array}\right]$$</li>
+      <li><p>The last row says $0=1$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 3: no solution, since $\mathrm{rank}(A)=1$ but $\mathrm{rank}([A\ y])=2$.</p><p class="zh-line">出现 $0=1$，矛盾，所以无解。</p></div>
+    <div class="sol-not"><p>Options 1 and 2 need equal ranks. With $y=[1\ 2]^T$ instead, the ranks would match and there would be infinitely many solutions.</p><p class="zh-line">如果 $y$ 换成 $[1\ 2]^T$，两个秩相等，就有无穷多解。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c2-f2">
   <div class="q-head">Quick check 4 <span class="tag src">self-made</span></div>
-  <p class="q-text">Basis $q_1=\bm{3\\1},\ q_2=\bm{2\\2}$. Find the representation $\bar x=[\alpha_1\ \ \alpha_2]^T$ of $x=\bm{1\\3}$, that is $x=\alpha_1q_1+\alpha_2q_2$.</p>
+  <div class="q-text"><p>Basis vectors and a target vector:</p>
+  $$q_1=\bm{3\\1},\qquad q_2=\bm{2\\2},\qquad x=\bm{1\\3}$$
+  <p>Find the representation $\bar x=[\alpha_1\ \ \alpha_2]^T$ of $x$, that is $x=\alpha_1q_1+\alpha_2q_2$.</p></div>
   <div class="row">$\alpha_1=$ <input data-ans="-1" aria-label="alpha 1"> $\alpha_2=$ <input data-ans="2" aria-label="alpha 2"></div>
-  <div class="why">$\bar x=Q^{-1}x=\dfrac{1}{4}\bm{2 & -2\\ -1 & 3}\bm{1\\3}=\dfrac14\bm{-4\\8}=\bm{-1\\2}$. Check: $-1\cdot[3\ 1]^T+2\cdot[2\ 2]^T=[1\ 3]^T$.
-<p class="zh-line">把基向量排成矩阵 Q，坐标就是 Q 的逆乘以 x；最后代回去验证。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Put the basis vectors into $Q=[q_1\ \ q_2]$; the representation is $\bar x=Q^{-1}x$.</p><p class="zh-line">把基向量排成矩阵 $Q$，坐标就是 $\bar x=Q^{-1}x$。</p></div>
+    <ol class="sol-steps">
+      <li>$$Q=\bm{3 & 2\\ 1 & 2},\qquad \det Q=4,\qquad Q^{-1}=\frac14\bm{2 & -2\\ -1 & 3}$$</li>
+      <li>$$\bar x=\frac14\bm{2 & -2\\ -1 & 3}\bm{1\\3}=\frac14\bm{-4\\8}$$</li>
+    </ol>
+    <div class="sol-ans">$$\bar x=\bm{-1\\2}\qquad \alpha_1=-1,\ \alpha_2=2$$</div>
+    <div class="sol-check"><p>Rebuild $x$:</p>$$-1\cdot\bm{3\\1}+2\cdot\bm{2\\2}=\bm{1\\3}$$<p class="zh-line">把坐标代回去，正好得到原来的 $x$。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TOOL 2: DET / INVERSE ============================ -->
 <h2 id="det" data-toc="&#x1F9EE; Tool 2: det, inverse">&#x1F9EE; Tool 2: determinant and inverse by hand</h2>
 <p class="lede">You will compute $\det(sI-A)$ and $(sI-A)^{-1}$ many times under time pressure. These are the only formulas you need.</p>
-<p class="zh-line">考试中要多次手算 (sI−A) 的行列式和逆矩阵，只需要下面这几个公式。</p>
+<p class="zh-line">考试中要多次手算 $\det(sI-A)$ 和 $(sI-A)^{-1}$，只需要下面这几个公式。</p>
+<ul class="recall">
+  <li>$2\times2$ inverse: swap the diagonal, negate the off-diagonal, divide by $ad-bc$.<div class="zh-line">二阶求逆：主对角互换，副对角变号，除以行列式</div></li>
+  <li>General inverse: $A^{-1}=\mathrm{adj}(A)/\det A$, where $\mathrm{adj}(A)$ is the <em>transposed</em> cofactor matrix.<div class="zh-line">伴随矩阵是代数余子式矩阵的转置，别忘了转置</div></li>
+  <li>$\det(cA)=c^n\det A$, $\ \det(A^{-1})=1/\det A$, $\ \det(AB)=\det A\,\det B$.<div class="zh-line">数乘要乘 $c^n$；逆矩阵的行列式是倒数；乘积的行列式等于行列式的乘积</div></li>
+</ul>
 
 <div class="used">
   <b>&#x1F517; Used later:</b> Ch.1 and Ch.3 transfer function and $e^{At}=\mathcal L^{-1}\{(sI-\cA{A})^{-1}\}$; Tool 3 characteristic polynomial; Ch.5 rank test of a square matrix by $\det\ne0$.
@@ -301,7 +338,8 @@
   <div class="card">
     <h4>&#x26A1; 3&times;3: expand along the row or column with the most zeros</h4>
     $$\det\bm{a & b & c\\ d & e & f\\ g & h & k}=a\begin{vmatrix}e & f\\ h & k\end{vmatrix}-b\begin{vmatrix}d & f\\ g & k\end{vmatrix}+c\begin{vmatrix}d & e\\ g & h\end{vmatrix}$$
-    <p>Sign pattern<span class="zh">符号棋盘</span> $\bm{+ & - & +\\ - & + & -\\ + & - & +}$.</p>
+    <p>Sign pattern<span class="zh">符号棋盘</span>:</p>
+    $$\bm{+ & - & +\\ - & + & -\\ + & - & +}$$
     <p class="zh-line">三阶行列式：挑 0 最多的一行或一列展开，注意正负号按棋盘格交替。</p>
   </div>
 </div>
@@ -314,16 +352,16 @@
 
 <ol class="recipe">
   <li><strong>Determinant first.</strong> If it is 0, stop: no inverse.<div class="zh-line">先算行列式；等于 0 就不可逆，不用往下算</div></li>
-  <li><strong>Cofactors</strong><span class="zh">代数余子式</span>: entry $(i,j)$ is $(-1)^{i+j}$ times the $2\times2$ determinant left after deleting row $i$ and column $j$.<div class="zh-line">第 (i,j) 个代数余子式：划掉第 i 行第 j 列，剩下的二阶行列式乘上棋盘格符号</div></li>
+  <li><strong>Cofactors</strong><span class="zh">代数余子式</span>: entry $(i,j)$ is $(-1)^{i+j}$ times the $2\times2$ determinant left after deleting row $i$ and column $j$.<div class="zh-line">第 $(i,j)$ 个代数余子式：划掉第 $i$ 行第 $j$ 列，剩下的二阶行列式乘上棋盘格符号 $(-1)^{i+j}$</div></li>
   <li><strong>Transpose</strong> the cofactor matrix (this is the adjugate<span class="zh">伴随矩阵</span>), then divide by the determinant.<div class="zh-line">把代数余子式矩阵转置得到伴随矩阵，再除以行列式</div></li>
-  <li><strong>Check one row</strong> of $AA^{-1}=I$.<div class="zh-line">乘回去验证其中一行即可</div></li>
+  <li><strong>Check one row</strong> of $AA^{-1}=I$.<div class="zh-line">乘回去验证 $AA^{-1}=I$ 的其中一行即可</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>Forgetting the <mark>transpose</mark> in step 3. For a symmetric matrix you will not notice; for $sI-A$ you will.<div class="zh-line">忘记转置：对称矩阵看不出错，但 (sI−A) 一般不对称，一定会错</div></li>
-    <li>$\det(cA)=c^{\,n}\det A$, not $c\det A$. For a $3\times3$ matrix, $\det(2A)=8\det A$.<div class="zh-line">整个矩阵乘以 c，行列式要乘 c 的 n 次方</div></li>
+    <li>Forgetting the <mark>transpose</mark> in step 3. For a symmetric matrix you will not notice; for $sI-A$ you will.<div class="zh-line">忘记转置：对称矩阵看不出错，但 $sI-A$ 一般不对称，一定会错</div></li>
+    <li>$\det(cA)=c^{\,n}\det A$, not $c\det A$. For a $3\times3$ matrix, $\det(2A)=8\det A$.<div class="zh-line">整个矩阵乘以 $c$，行列式要乘 $c^n$</div></li>
     <li>$\det(A+B)\ne\det A+\det B$ in general.<div class="zh-line">和的行列式不等于行列式之和</div></li>
     <li>A triangular<span class="zh">三角</span> (or block triangular) matrix: the determinant is the product of the diagonal (blocks). No expansion needed.<div class="zh-line">三角矩阵或分块三角矩阵的行列式等于对角元（对角块行列式）的乘积，不必展开</div></li>
   </ul>
@@ -331,45 +369,67 @@
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 3.5, first line <span class="tag">pick the row with zeros</span></header>
-  <div class="given">Find $\Delta(\lambda)=\det(\lambda I-A)$ for $A=\bm{0 & 0 & -2\\ 0 & 1 & 0\\ 1 & 0 & 3}$.</div>
+  <div class="given"><p>Find $\Delta(\lambda)=\det(\lambda I-A)$ for</p>
+    $$A=\bm{0 & 0 & -2\\ 0 & 1 & 0\\ 1 & 0 & 3}.$$</div>
   <div class="step">
     <h5>Form $\lambda I-A$</h5>
     <p class="think">$\lambda$ on the diagonal, every entry of $A$ changes sign.</p>
-<p class="zh-line">对角线放 λ，A 的每个元素变号。</p>
+<p class="zh-line">对角线放 $\lambda$，$A$ 的每个元素变号。</p>
     $$\lambda I-A=\bm{\lambda & 0 & 2\\ 0 & \lambda-1 & 0\\ -1 & 0 & \lambda-3}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Expand along row 2</h5>
     <p class="think">Row 2 has a single non-zero entry, in position (2,2) where the sign is $+$.</p>
-<p class="zh-line">第 2 行只有一个非零元素，位置 (2,2) 的符号为正，沿这一行展开最省事。</p>
-    $$\Delta(\lambda)=(\lambda-1)\begin{vmatrix}\lambda & 2\\ -1 & \lambda-3\end{vmatrix}=(\lambda-1)(\lambda^2-3\lambda+2)=(\lambda-1)^2(\lambda-2)$$
+<p class="zh-line">第 2 行只有一个非零元素，位置 $(2,2)$ 的符号为正，沿这一行展开最省事。</p>
+    $$\begin{aligned}\Delta(\lambda)&=(\lambda-1)\begin{vmatrix}\lambda & 2\\ -1 & \lambda-3\end{vmatrix}\\ &=(\lambda-1)(\lambda^2-3\lambda+2)\end{aligned}$$
+    <div class="result">$$\Delta(\lambda)=(\lambda-1)^2(\lambda-2)$$</div>
   </div>
 </div>
 
 <div class="fill" data-qid="c2-f3">
   <div class="q-head">Quick check 5 <span class="tag src">self-made</span></div>
-  <p class="q-text">Invert $\bm{4 & 2\\ 1 & 1}$.</p>
+  <div class="q-text"><p>Invert</p>
+  $$A=\bm{4 & 2\\ 1 & 1}.$$</div>
   <div class="row">$A^{-1}=$ <span class="mat" style="--cols:2"><input data-ans="0.5" aria-label="entry 1,1"><input data-ans="-1" aria-label="entry 1,2"><input data-ans="-0.5" aria-label="entry 2,1"><input data-ans="2" aria-label="entry 2,2"></span></div>
-  <div class="why">$\det=4-2=2$. Swap the diagonal, negate the off-diagonal: $\dfrac12\bm{1 & -2\\ -1 & 4}$. Check row 1: $4(0.5)+2(-0.5)=1$ and $4(-1)+2(2)=0$.
-<p class="zh-line">行列式为 2；主对角互换、副对角变号，再除以 2。乘回去检验第一行。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$2\times2$ rule: swap the diagonal, negate the off-diagonal, divide by the determinant.</p><p class="zh-line">二阶求逆口诀：主对角互换、副对角变号，再除以行列式。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det A=4\cdot1-2\cdot1=2$$</li>
+      <li>$$A^{-1}=\frac12\bm{1 & -2\\ -1 & 4}$$</li>
+    </ol>
+    <div class="sol-ans">$$A^{-1}=\bm{0.5 & -1\\ -0.5 & 2}$$</div>
+    <div class="sol-check"><p>Row 1 of $AA^{-1}$: $4(0.5)+2(-0.5)=1$ and $4(-1)+2(2)=0$.</p><p class="zh-line">乘回去检验第一行，得到 $[1\ \ 0]$。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c2-f4">
   <div class="q-head">Quick check 6 <span class="tag src">self-made</span></div>
   <p class="q-text">$A$ is $3\times3$ with $\det A=5$. Fill in:</p>
   <div class="row">$\det(2A)=$ <input data-ans="40" aria-label="det 2A"> $\det(A^{-1})=$ <input data-ans="0.2" aria-label="det inverse"> $\det(A^TA)=$ <input data-ans="25" aria-label="det A transpose A"></div>
-  <div class="why">$\det(2A)=2^3\cdot5=40$. $\det(A)\det(A^{-1})=\det I=1$, so $\det(A^{-1})=1/5$. $\det(A^TA)=\det(A^T)\det(A)=25$.
-<p class="zh-line">三条性质各用一次：数乘要乘 c 的 n 次方；逆矩阵的行列式是倒数；转置不改变行列式。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Use one determinant property per box.</p><p class="zh-line">三条性质各用一次：数乘要乘 $c^n$；逆矩阵的行列式是倒数；转置不改变行列式。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det(2A)=2^3\det A=8\cdot5=40$$</li>
+      <li>$$\det(A)\det(A^{-1})=\det I=1\ \Rightarrow\ \det(A^{-1})=\frac15$$</li>
+      <li>$$\det(A^TA)=\det(A^T)\det(A)=5\cdot5=25$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\det(2A)=40$, $\ \det(A^{-1})=0.2$, $\ \det(A^TA)=25$.</p><p class="zh-line">答案依次为 40、0.2、25。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TOOL 3: EIGEN ============================ -->
 <h2 id="eig" data-toc="&#x1F3AF; Tool 3: eigenvalues">&#x1F3AF; Tool 3: eigenvalues and eigenvectors <span class="tag hot">exam hot</span></h2>
 <p class="lede">An eigenvector<span class="zh">特征向量</span> is a direction that $A$ only stretches: $Ax=\lambda x$. The stretch factor $\lambda$ is the eigenvalue<span class="zh">特征值</span>.</p>
-<p class="zh-line">特征向量是被 A 作用后方向不变、只被拉伸的方向；拉伸的倍数就是特征值。</p>
+<p class="zh-line">特征向量是被 $A$ 作用后方向不变、只被拉伸的方向，即 $Ax=\lambda x$；拉伸的倍数 $\lambda$ 就是特征值。</p>
+<ul class="recall">
+  <li>$\det(\lambda I-A)=0$; for $2\times2$: $\lambda^2-\mathrm{tr}(A)\,\lambda+\det A=0$.<div class="zh-line">二阶特征方程直接用迹和行列式写出</div></li>
+  <li>Free checks: $\sum\lambda_i=\mathrm{tr}(A)$, $\prod\lambda_i=\det A$; a triangular $A$ has its eigenvalues on the diagonal.<div class="zh-line">特征值之和等于迹，之积等于行列式；三角矩阵直接读对角线</div></li>
+  <li>For $2\times2$, eigenvector from one non-zero row $[p\ \ q]$ of $\lambda_iI-A$: take $x=[q\ \ {-p}]^T$.<div class="zh-line">二阶时，从 $\lambda_iI-A$ 的一个非零行 $[p\ \ q]$ 直接写出 $x=[q\ \ {-p}]^T$</div></li>
+</ul>
 
 <div class="used">
   <b>&#x1F517; Used later:</b> Ch.3 every term of $e^{\cA{A}t}$ is $e^{\lambda_it}$ (a mode<span class="zh">模态</span>). Ch.4 asymptotically stable $\iff$ all $\mathrm{Re}\,\lambda_i&lt;0$ (discrete time: all $|\lambda_i|&lt;1$). Ch.5 the eigenvector tests for controllability.
-  <div class="zh-line">第 3 章：矩阵指数的每一项都由特征值决定。第 4 章：所有特征值实部为负，系统渐近稳定（离散时间要求模小于 1）。第 5 章：用特征向量判断能控性。</div>
+  <div class="zh-line">第 3 章：矩阵指数的每一项 $e^{\lambda_it}$ 都由特征值决定。第 4 章：所有特征值实部为负，系统渐近稳定（离散时间要求 $|\lambda_i|&lt;1$）。第 5 章：用特征向量判断能控性。</div>
 </div>
 
 <div class="formula">
@@ -380,45 +440,49 @@
 
 <ol class="recipe">
   <li><strong>Look before you compute.</strong> Triangular? The eigenvalues are the diagonal entries. Block triangular? They are the eigenvalues of the diagonal blocks. Companion matrix? Read $\Delta(\lambda)$ off the coefficient row.<div class="zh-line">先观察：三角矩阵的特征值就是对角元；分块三角矩阵的特征值是各对角块的特征值；友矩阵的特征多项式可以直接从系数行读出</div></li>
-  <li><strong>Otherwise</strong> write $\lambda I-A$ and take the determinant. For $2\times2$ use $\lambda^2-\mathrm{tr}\,\lambda+\det$.<div class="zh-line">否则写出 λI−A 并求行列式；二阶直接用“迹和行列式”的公式</div></li>
-  <li><strong>Solve</strong> $\Delta(\lambda)=0$. Keep track of multiplicity<span class="zh">重数</span>.<div class="zh-line">解特征方程，记下每个特征值的重数</div></li>
-  <li><strong>For each $\lambda_i$</strong> substitute into $(\lambda_iI-A)x=0$. The rows are dependent, so <mark>one non-zero row is enough</mark>: from $[p\ \ q]\,x=0$ take $x=[q\ \ {-p}]^T$. If every row is zero ($A=\lambda I$), every non-zero vector is an eigenvector.<div class="zh-line">把特征值代回去解齐次方程。各行线性相关，挑一个非零行就够：由 p·x1+q·x2=0 直接取 x=[q, −p]。如果所有行都是 0（A 等于 λI），任何非零向量都是特征向量</div></li>
-  <li><strong>Check</strong> with trace and determinant, and $Ax_i=\lambda_ix_i$ for one vector.<div class="zh-line">用迹和行列式检验特征值，再挑一个特征向量乘回去验证</div></li>
+  <li><strong>Otherwise</strong> write $\lambda I-A$ and take the determinant. For $2\times2$ use $\lambda^2-\mathrm{tr}\,\lambda+\det$.<div class="zh-line">否则写出 $\lambda I-A$ 并求行列式；二阶直接用“迹和行列式”的公式</div></li>
+  <li><strong>Solve</strong> $\Delta(\lambda)=0$. Keep track of multiplicity<span class="zh">重数</span>.<div class="zh-line">解特征方程 $\Delta(\lambda)=0$，记下每个特征值的重数</div></li>
+  <li><strong>For each $\lambda_i$</strong> substitute into $(\lambda_iI-A)x=0$. The rows are dependent, so <mark>one non-zero row is enough</mark>: from $[p\ \ q]\,x=0$ take $x=[q\ \ {-p}]^T$. If every row is zero ($A=\lambda I$), every non-zero vector is an eigenvector.<div class="zh-line">把特征值代回去解齐次方程。各行线性相关，挑一个非零行就够：由 $px_1+qx_2=0$ 直接取 $x=[q\ \ {-p}]^T$。如果所有行都是 0（$A=\lambda I$），任何非零向量都是特征向量</div></li>
+  <li><strong>Check</strong> with trace and determinant, and $Ax_i=\lambda_ix_i$ for one vector.<div class="zh-line">用迹和行列式检验特征值，再挑一个特征向量验证 $Ax_i=\lambda_ix_i$</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>If $(\lambda_iI-A)$ does <strong>not</strong> come out singular, your $\lambda_i$ is wrong. Do not force $x=0$ as an answer: the zero vector is never an eigenvector.<div class="zh-line">代入后矩阵如果不奇异，说明特征值算错了；零向量永远不是特征向量</div></li>
+    <li>If $(\lambda_iI-A)$ does <strong>not</strong> come out singular, your $\lambda_i$ is wrong. Do not force $x=0$ as an answer: the zero vector is never an eigenvector.<div class="zh-line">代入后 $\lambda_iI-A$ 如果不奇异，说明特征值算错了；零向量永远不是特征向量</div></li>
     <li>Eigenvectors are fixed only up to a non-zero scale. $[1\ 2]^T$ and $[-2\ {-4}]^T$ are the same answer.<div class="zh-line">特征向量可以差任意非零倍数</div></li>
-    <li>A repeated eigenvalue does <strong>not</strong> guarantee two eigenvectors. Count them with $n-\mathrm{rank}(A-\lambda I)$ (Tool 4).<div class="zh-line">重特征值不一定有两个无关的特征向量，个数要用 n − rank(A−λI) 来数</div></li>
-    <li>Real matrices have complex eigenvalues in conjugate pairs<span class="zh">共轭成对</span> $\sigma\pm j\omega$. A simple pair gives two distinct eigenvalues, so a real $2\times2$ matrix with complex eigenvalues is diagonalizable over the complex numbers. A <strong>repeated</strong> complex pair follows the same rank test as a repeated real eigenvalue and may give Jordan blocks.<div class="zh-line">实矩阵的复特征值必共轭成对出现。单重的一对复特征值互不相同，所以二阶实矩阵有复特征值时可以（在复数域上）对角化；但复特征值对如果重复，同样要用秩来数特征向量，可能出现若尔当块</div></li>
+    <li>A repeated eigenvalue does <strong>not</strong> guarantee two eigenvectors. Count them with $n-\mathrm{rank}(A-\lambda I)$ (Tool 4).<div class="zh-line">重特征值不一定有两个无关的特征向量，个数要用 $n-\mathrm{rank}(A-\lambda I)$ 来数</div></li>
+    <li>Real matrices have complex eigenvalues in conjugate pairs<span class="zh">共轭成对</span> $\sigma\pm j\omega$. A simple pair gives two distinct eigenvalues, so a real $2\times2$ matrix with complex eigenvalues is diagonalizable over the complex numbers. A <strong>repeated</strong> complex pair follows the same rank test as a repeated real eigenvalue and may give Jordan blocks.<div class="zh-line">实矩阵的复特征值必以 $\sigma\pm j\omega$ 的形式共轭成对出现。单重的一对复特征值互不相同，所以二阶实矩阵有复特征值时可以（在复数域上）对角化；但复特征值对如果重复，同样要用秩来数特征向量，可能出现若尔当块</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 3.2 <span class="tag">2&times;2, distinct real eigenvalues</span></header>
-  <div class="given">Find the eigenvalues and eigenvectors of $A=\bm{-5 & 2\\ 2 & -2}$.</div>
+  <div class="given"><p>Find the eigenvalues and eigenvectors of</p>
+    $$A=\bm{-5 & 2\\ 2 & -2}.$$</div>
   <div class="step">
     <h5>Characteristic polynomial</h5>
     <p class="think">Shortcut: trace $=-7$, determinant $=10-4=6$.</p>
-<p class="zh-line">用捷径：迹为 −7，行列式为 6。</p>
+<p class="zh-line">用捷径：迹为 $-7$，行列式为 $6$。</p>
     $$\Delta(\lambda)=\lambda^2+7\lambda+6=(\lambda+1)(\lambda+6)\quad\Rightarrow\quad \lambda_1=-1,\ \lambda_2=-6$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Eigenvector for $\lambda_1=-1$</h5>
     <p class="think">Row 1 reads $4x_1-2x_2=0$. Row 2 is $-\tfrac12$ times row 1, as it must be.</p>
-<p class="zh-line">第 1 行给出 4·x1 − 2·x2 = 0；第 2 行只是第 1 行的倍数，这是必然的。</p>
+<p class="zh-line">第 1 行给出 $4x_1-2x_2=0$；第 2 行只是第 1 行的倍数，这是必然的。</p>
     $$(-1\cdot I-A)x_1=\bm{4 & -2\\ -2 & 1}x_1=0\quad\Rightarrow\quad x_1=\bm{1\\2}$$
   </div>
   <div class="step">
     <h5>Eigenvector for $\lambda_2=-6$</h5>
     $$(-6\cdot I-A)x_2=\bm{-1 & -2\\ -2 & -4}x_2=0\quad\Rightarrow\quad x_2=\bm{2\\-1}$$
+    <div class="result">$$\lambda_1=-1,\ \ x_1=\bm{1\\2}\qquad\qquad \lambda_2=-6,\ \ x_2=\bm{2\\-1}$$</div>
   </div>
   <div class="step">
     <h5>Check</h5>
-    <p>$\lambda_1+\lambda_2=-7=\mathrm{trace}$, $\ \lambda_1\lambda_2=6=\det$. $\ Ax_1=[-5+4,\ 2-4]^T=[-1\ {-2}]^T=-1\cdot x_1$. Also $x_1^Tx_2=0$: a <strong>symmetric</strong><span class="zh">对称</span> matrix always has real eigenvalues and orthogonal eigenvectors<span class="zh">正交</span>.</p>
-<p class="zh-line">和等于迹、积等于行列式，检验通过。另外两个特征向量互相垂直：实对称矩阵的特征值必为实数，特征向量互相正交。</p>
+    <p>$\lambda_1+\lambda_2=-7=\mathrm{trace}$, $\ \lambda_1\lambda_2=6=\det$, and</p>
+    $$Ax_1=\bm{-5+4\\ 2-4}=\bm{-1\\-2}=-1\cdot x_1$$
+    <p>Also $x_1^Tx_2=0$: a <strong>symmetric</strong><span class="zh">对称</span> matrix always has real eigenvalues and orthogonal eigenvectors<span class="zh">正交</span>.</p>
+<p class="zh-line">和等于迹、积等于行列式，检验通过。另外 $x_1^Tx_2=0$，两个特征向量互相垂直：实对称矩阵的特征值必为实数，特征向量互相正交。</p>
   </div>
 </div>
 
@@ -426,7 +490,7 @@
   <header>&#x1F9EA; Try it: 2&times;2 matrix explorer</header>
   <div class="body">
     <p>Type any matrix. Drag the angle: the blue vector $\cX{x}$ walks around the unit circle<span class="zh">单位圆</span>, the crimson vector is $\cA{Ax}$. They line up exactly on the eigen-directions.</p>
-    <p class="zh-line">输入任意矩阵，拖动角度：蓝色向量 x 在单位圆上转动，红色向量是 Ax。只有在特征方向上，两者才共线。</p>
+    <p class="zh-line">输入任意矩阵，拖动角度：蓝色向量 $x$ 在单位圆上转动，红色向量是 $Ax$。只有在特征方向上，两者才共线。</p>
     <div class="wgrid">
       <div>
         <svg viewBox="0 0 360 360" id="m-svg" role="img" aria-label="Unit circle, its image under A, the probe vector x and its image Ax, and the eigen-directions">
@@ -475,52 +539,78 @@
 
 <div class="fill" data-qid="c2-f5">
   <div class="q-head">Quick check 7 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ -2 & -3}$. Give the eigenvalues ($\lambda_1&gt;\lambda_2$) and the eigenvector $[1\ \ v]^T$ that belongs to $\lambda_2$.</p>
+  <div class="q-text"><p>Let</p>
+  $$A=\bm{0 & 1\\ -2 & -3}.$$
+  <p>Give the eigenvalues ($\lambda_1&gt;\lambda_2$) and the eigenvector $[1\ \ v]^T$ that belongs to $\lambda_2$.</p></div>
   <div class="row">$\lambda_1=$ <input data-ans="-1" aria-label="lambda 1"> $\lambda_2=$ <input data-ans="-2" aria-label="lambda 2"> $v=$ <input data-ans="-2" aria-label="v"></div>
-  <div class="why">$\Delta(\lambda)=\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)$. For $\lambda_2=-2$: $(-2I-A)=\bm{-2 & -1\\ 2 & 1}$, row 1 gives $-2-v=0$. Pattern worth remembering: a companion matrix with last row $[-a_0\ {-a_1}]$ has eigenvectors $[1\ \ \lambda]^T$.
-<p class="zh-line">友矩阵的规律：最后一行放系数时，特征向量就是 [1, λ]，不用再解方程。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Trace $-3$ and determinant $2$ give $\Delta(\lambda)$ at once; one row of $\lambda_2I-A$ gives the eigenvector.</p><p class="zh-line">用迹和行列式写出特征多项式；代入 $\lambda_2$ 后用一行求特征向量。</p></div>
+    <ol class="sol-steps">
+      <li>$$\Delta(\lambda)=\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)$$</li>
+      <li><p>For $\lambda_2=-2$, row 1 of $-2I-A$ applied to $[1\ \ v]^T$:</p>$$-2I-A=\bm{-2 & -1\\ 2 & 1},\qquad -2-v=0$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\lambda_1=-1$, $\ \lambda_2=-2$, $\ v=-2$.</p></div>
+    <div class="sol-check"><p>Pattern worth remembering: a companion matrix with last row $[-a_0\ {-a_1}]$ has eigenvectors $[1\ \ \lambda]^T$, here $[1\ \ {-2}]^T$.</p><p class="zh-line">友矩阵的规律：最后一行放系数时，特征向量就是 $[1\ \ \lambda]^T$，不用再解方程。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c2-q3">
   <div class="q-head">Quick check 8 <span class="tag src">self-made</span></div>
-  <p class="q-text">Without solving anything, which pair can be the eigenvalues of $\bm{2 & 1\\ 1 & 2}$?</p>
+  <div class="q-text"><p>Without solving anything, which pair can be the eigenvalues of this matrix?</p>
+  $$\bm{2 & 1\\ 1 & 2}$$</div>
   <ol class="opts">
     <li>$2,\ 2$</li>
     <li data-ok>$1,\ 3$</li>
     <li>$-1,\ 5$</li>
     <li>$1,\ 2$</li>
   </ol>
-  <div class="why">The sum must be the trace 4 and the product must be the determinant 3. Only $1,3$ passes both. ($2,2$ and $-1,5$ pass the trace test but fail the determinant test.)
-<p class="zh-line">特征值之和必须等于迹 4，之积必须等于行列式 3，只有 1 和 3 同时满足。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>The sum must be the trace 4 and the product must be the determinant 3.</p><p class="zh-line">特征值之和必须等于迹 4，之积必须等于行列式 3。</p></div>
+    <div class="sol-ans"><p>Option 2: $1+3=4$ and $1\cdot3=3$. Only this pair passes both tests.</p></div>
+    <div class="sol-not"><p>$2,2$ and $-1,5$ pass the trace test but fail the determinant test. $1,2$ already fails the trace test.</p><p class="zh-line">前两个错误选项迹对、行列式不对；最后一个连迹都不对。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c2-q4">
   <div class="q-head">Quick check 9 <span class="tag">Example 3.3</span></div>
-  <p class="q-text">The eigenvalues of $\bm{1 & 1 & 2\\ 0 & 1 & 3\\ 0 & 0 & 2}$ are:</p>
+  <div class="q-text"><p>The eigenvalues of</p>
+  $$\bm{1 & 1 & 2\\ 0 & 1 & 3\\ 0 & 0 & 2}$$
+  <p>are:</p></div>
   <ol class="opts">
     <li data-ok>$1,\ 1,\ 2$</li>
     <li>$1,\ 2,\ 3$</li>
     <li>$0,\ 1,\ 2$</li>
     <li>They need a cubic equation to be solved first</li>
   </ol>
-  <div class="why">Upper triangular, so $\det(\lambda I-A)=(\lambda-1)(\lambda-1)(\lambda-2)$: just read the diagonal. Check: trace $=4=1+1+2$.
-<p class="zh-line">上三角矩阵的特征值就是对角元，直接读出即可。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Upper triangular: just read the diagonal.</p><p class="zh-line">上三角矩阵的特征值就是对角元，直接读出即可。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det(\lambda I-A)=(\lambda-1)(\lambda-1)(\lambda-2)$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 1: $1,\ 1,\ 2$.</p></div>
+    <div class="sol-check"><p>Trace $=4=1+1+2$.</p><p class="zh-line">用迹检验：$1+1+2=4$。</p></div>
+  </div>
 </div>
 
 <details class="note">
   <summary>Side note: left eigenvectors (one line, needed again in Ch.5)</summary>
   <p>A left eigenvector<span class="zh">左特征向量</span> satisfies $\bar x^*A=\lambda\bar x^*$, which is the same as saying $\bar x$ is an ordinary eigenvector of $A^T$ (real case). The eigenvalues are the same as for right eigenvectors. Chapter 5 uses them in the eigenvector (PBH) test.</p>
-  <p class="zh-line">左特征向量就是 A 转置的特征向量，特征值相同。第 5 章的 PBH 判据会用到。</p>
+  <p class="zh-line">左特征向量就是 $A^T$ 的特征向量，特征值相同。第 5 章的 PBH 判据会用到。</p>
 </details>
 
 <!-- ============================ TOOL 4: JORDAN ============================ -->
 <h2 id="jordan" data-toc="&#x1FA9C; Tool 4: Jordan form">&#x1FA9C; Tool 4: diagonalization and Jordan form</h2>
 <p class="lede">Change coordinates with $T$ built from eigenvectors and $A$ becomes diagonal<span class="zh">对角化</span>. When a repeated eigenvalue<span class="zh">重特征值</span> has too few eigenvectors, generalized eigenvectors<span class="zh">广义特征向量</span> fill the gap and you get Jordan blocks<span class="zh">若尔当块</span> instead.</p>
-<p class="zh-line">用特征向量拼成变换矩阵 T，A 就变成对角阵。重特征值的特征向量不够用时，用广义特征向量补齐，得到的是若尔当块。</p>
+<p class="zh-line">用特征向量拼成变换矩阵 $T$，$A$ 就变成对角阵。重特征值的特征向量不够用时，用广义特征向量补齐，得到的是若尔当块。</p>
+<ul class="recall">
+  <li>Number of Jordan blocks of $\lambda$ $=$ number of independent eigenvectors $=n-\mathrm{rank}(A-\lambda I)$.<div class="zh-line">若尔当块数 = 无关特征向量个数 = $n-\mathrm{rank}(A-\lambda I)$</div></li>
+  <li>Chain: $(A-\lambda I)v_1=0$, then $(A-\lambda I)v_2=v_1$; put $v_1$ <em>first</em> in $T=[v_1\ v_2\ \cdots]$.<div class="zh-line">链从特征向量 $v_1$ 开始逐个往上解；$T$ 里 $v_1$ 在前</div></li>
+  <li>Check $AT=TJ$ column by column; the new model is $(T^{-1}AT,\ T^{-1}B,\ CT,\ D)$.<div class="zh-line">逐列验证 $AT=TJ$；新的 $\bar B=T^{-1}B$，$\bar C=CT$</div></li>
+</ul>
 
 <div class="used">
   <b>&#x1F517; Used later:</b> Ch.3 $e^{\cA{A}t}=T\,e^{Jt}\,T^{-1}$ and the decoupled (modal) form. Ch.4 marginal stability<span class="zh">临界稳定</span>: eigenvalues on the imaginary axis are allowed only with $1\times1$ Jordan blocks. Ch.5 controllability and observability read directly from the Jordan form.
-  <div class="zh-line">第 3 章：通过若尔当型求矩阵指数。第 4 章：虚轴上的特征值只允许对应 1×1 的若尔当块，否则不稳定。第 5 章：可以直接从若尔当型判断能控性和能观性。</div>
+  <div class="zh-line">第 3 章：通过若尔当型求矩阵指数 $e^{At}=Te^{Jt}T^{-1}$。第 4 章：虚轴上的特征值只允许对应 $1\times1$ 的若尔当块，否则不稳定。第 5 章：可以直接从若尔当型判断能控性和能观性。</div>
 </div>
 
 <div class="formula">
@@ -540,87 +630,96 @@
 
 <ol class="recipe">
   <li><strong>Eigenvalues with multiplicities</strong> (Tool 3).<div class="zh-line">先求特征值及其重数</div></li>
-  <li><strong>For each repeated $\lambda$ compute $\mathrm{rank}(A-\lambda I)$.</strong> The number of blocks is $n-\mathrm{rank}$. If it equals the multiplicity, no chain is needed.<div class="zh-line">对每个重特征值求 rank(A−λI)；块数等于 n − rank。如果块数等于重数，就不需要广义特征向量</div></li>
-  <li><strong>Build the chain.</strong> Eigenvector first: $(A-\lambda I)\cX{v_1}=0$. Then solve $(A-\lambda I)\cX{v_2}=\cX{v_1}$, then $(A-\lambda I)\cX{v_3}=\cX{v_2}$, and so on until the chain is long enough.<div class="zh-line">构造链：先求特征向量 v1，再解 (A−λI)v2 = v1，依此类推，直到链够长</div></li>
-  <li><strong>Assemble $T$</strong> with each chain in order $v_1,v_2,\dots$, then the remaining eigenvectors.<div class="zh-line">把每条链按 v1、v2…的顺序排进 T，再放其余的特征向量</div></li>
-  <li><strong>Write $J$ without multiplying:</strong> eigenvalues on the diagonal, a 1 above the diagonal inside each chain. For a state-space model also compute $\bar{\cB{B}}=T^{-1}\cB{B}$ and $\bar{\cC{C}}=\cC{C}T$.<div class="zh-line">J 可以直接写出：对角线放特征值，每条链内部的上对角线放 1。状态空间模型还要算新的 B 和 C</div></li>
-  <li><strong>Check $AT=TJ$</strong> column by column. No inverse needed.<div class="zh-line">逐列验证 AT = TJ，不需要求逆</div></li>
+  <li><strong>For each repeated $\lambda$ compute $\mathrm{rank}(A-\lambda I)$.</strong> The number of blocks is $n-\mathrm{rank}$. If it equals the multiplicity, no chain is needed.<div class="zh-line">对每个重特征值求 $\mathrm{rank}(A-\lambda I)$；块数等于 $n-\mathrm{rank}$。如果块数等于重数，就不需要广义特征向量</div></li>
+  <li><strong>Build the chain.</strong> Eigenvector first: $(A-\lambda I)\cX{v_1}=0$. Then solve $(A-\lambda I)\cX{v_2}=\cX{v_1}$, then $(A-\lambda I)\cX{v_3}=\cX{v_2}$, and so on until the chain is long enough.<div class="zh-line">构造链：先求特征向量 $v_1$，再解 $(A-\lambda I)v_2=v_1$，依此类推，直到链够长</div></li>
+  <li><strong>Assemble $T$</strong> with each chain in order $v_1,v_2,\dots$, then the remaining eigenvectors.<div class="zh-line">把每条链按 $v_1,v_2,\dots$ 的顺序排进 $T$，再放其余的特征向量</div></li>
+  <li><strong>Write $J$ without multiplying:</strong> eigenvalues on the diagonal, a 1 above the diagonal inside each chain. For a state-space model also compute $\bar{\cB{B}}=T^{-1}\cB{B}$ and $\bar{\cC{C}}=\cC{C}T$.<div class="zh-line">$J$ 可以直接写出：对角线放特征值，每条链内部的上对角线放 1。状态空间模型还要算 $\bar B=T^{-1}B$ 和 $\bar C=CT$</div></li>
+  <li><strong>Check $AT=TJ$</strong> column by column. No inverse needed.<div class="zh-line">逐列验证 $AT=TJ$，不需要求逆</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>Order inside $T$:</strong> the eigenvector $v_1$ goes <mark>first</mark>, then $v_2$. Reversed order puts the 1 below the diagonal.<div class="zh-line">链在 T 里的顺序：特征向量 v1 在前，v2 在后；顺序反了，1 会跑到对角线下方</div></li>
+    <li><strong>Order inside $T$:</strong> the eigenvector $v_1$ goes <mark>first</mark>, then $v_2$. Reversed order puts the 1 below the diagonal.<div class="zh-line">链在 $T$ 里的顺序：特征向量 $v_1$ 在前，$v_2$ 在后；顺序反了，1 会跑到对角线下方</div></li>
     <li>The 1 sits only <strong>inside</strong> a block. Between two blocks the superdiagonal entry is 0, even when both blocks have the same $\lambda$.<div class="zh-line">1 只出现在块的内部；两个块之间的上对角元是 0，即使它们的特征值相同</div></li>
-    <li>$v_2$ is not unique (you may add any multiple of $v_1$). Pick the simplest numbers.<div class="zh-line">广义特征向量不唯一（可以加上 v1 的任意倍数），挑最简单的数即可</div></li>
-    <li>When one $\lambda$ has several eigenvectors, the bottom-up equation $(A-\lambda I)v_2=v_1$ may have no solution for your choice of $v_1$. Then go top-down as the slides do: find $v$ with $(A-\lambda I)^2v=0$ but $(A-\lambda I)v\ne0$, and set $v_2=v,\ v_1=(A-\lambda I)v$.<div class="zh-line">同一特征值有多个特征向量时，从下往上解可能无解；这时按讲义从上往下：先找满足“平方后为 0、一次不为 0”的 v，再令 v2=v，v1=(A−λI)v</div></li>
+    <li>$v_2$ is not unique (you may add any multiple of $v_1$). Pick the simplest numbers.<div class="zh-line">广义特征向量 $v_2$ 不唯一（可以加上 $v_1$ 的任意倍数），挑最简单的数即可</div></li>
+    <li>When one $\lambda$ has several eigenvectors, the bottom-up equation $(A-\lambda I)v_2=v_1$ may have no solution for your choice of $v_1$. Then go top-down as the slides do: find $v$ with $(A-\lambda I)^2v=0$ but $(A-\lambda I)v\ne0$, and set $v_2=v,\ v_1=(A-\lambda I)v$.<div class="zh-line">同一特征值有多个特征向量时，从下往上解可能无解；这时按讲义从上往下：先找满足 $(A-\lambda I)^2v=0$ 且 $(A-\lambda I)v\ne0$ 的 $v$，再令 $v_2=v$，$v_1=(A-\lambda I)v$</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 3.4 <span class="tag">2&times;2, one Jordan block</span></header>
-  <div class="given">Find the Jordan canonical form<span class="zh">若尔当标准型</span> of $\ \dot x=\cA{\bm{0 & 1\\ -9 & -6}}x+\cB{\bm{4\\2}}u$.</div>
+  <div class="given"><p>Find the Jordan canonical form<span class="zh">若尔当标准型</span> of</p>
+    $$\dot x=\cA{\bm{0 & 1\\ -9 & -6}}x+\cB{\bm{4\\2}}u.$$</div>
   <div class="step">
     <h5>Eigenvalues</h5>
     <p class="think">Trace $=-6$, determinant $=9$.</p>
-<p class="zh-line">迹为 −6，行列式为 9。</p>
+<p class="zh-line">迹为 $-6$，行列式为 $9$。</p>
     $$\Delta(\lambda)=\lambda^2+6\lambda+9=(\lambda+3)^2\quad\Rightarrow\quad\lambda_{1,2}=-3$$
   </div>
   <div class="step">
     <h5>How many eigenvectors?</h5>
     <p class="think">Row 2 of $A+3I$ is $-3$ times row 1, so the rank is 1 and the nullity is $2-1=1$.</p>
-<p class="zh-line">第 2 行是第 1 行的 −3 倍，秩为 1，所以只有一个无关的特征向量，必须补一个广义特征向量。</p>
-    $$A+3I=\bm{3 & 1\\ -9 & -3},\qquad\mathrm{rank}=1\ \Rightarrow\ \text{one eigenvector, one block of size 2}$$
+<p class="zh-line">第 2 行是第 1 行的 $-3$ 倍，秩为 1，所以只有一个无关的特征向量，必须补一个广义特征向量。</p>
+    $$A+3I=\bm{3 & 1\\ -9 & -3},\qquad\mathrm{rank}(A+3I)=1$$
+    $$\Rightarrow\ \text{one eigenvector, one block of size 2}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Chain</h5>
     <p class="think">Row 1 for $v_1$: $3a+b=0$. Row 1 for $v_2$: $3a+b=1$, simplest choice $a=0,\ b=1$.</p>
-<p class="zh-line">v1 用第 1 行：3a+b=0。v2 也用第 1 行，但右端换成 v1 的第一个分量 1；取 a=0、b=1 最简单。</p>
-    $$(A+3I)\cX{v_1}=0\ \Rightarrow\ \cX{v_1}=\bm{1\\-3}\qquad (A+3I)\cX{v_2}=\cX{v_1}\ \Rightarrow\ \cX{v_2}=\bm{0\\1}$$
+<p class="zh-line">$v_1$ 用第 1 行：$3a+b=0$。$v_2$ 也用第 1 行，但右端换成 $v_1$ 的第一个分量 1；取 $a=0$、$b=1$ 最简单。</p>
+    $$(A+3I)\cX{v_1}=0\ \Rightarrow\ \cX{v_1}=\bm{1\\-3}\qquad\qquad (A+3I)\cX{v_2}=\cX{v_1}\ \Rightarrow\ \cX{v_2}=\bm{0\\1}$$
   </div>
   <div class="step">
     <h5>Transform</h5>
-    $$T=[\cX{v_1}\ \ \cX{v_2}]=\bm{1 & 0\\ -3 & 1},\quad T^{-1}=\bm{1 & 0\\ 3 & 1},\qquad T^{-1}\cA{A}T=\cA{\bm{-3 & 1\\ 0 & -3}},\qquad T^{-1}\cB{B}=\cB{\bm{4\\14}}$$
-    <p>Check without the inverse: $Av_2=[1\ {-6}]^T=v_1-3v_2$. Correct.</p>
-<p class="zh-line">不求逆也能检验：A 乘 v2 应等于 v1 加上 −3 倍的 v2，确实如此。</p>
+    $$T=[\cX{v_1}\ \ \cX{v_2}]=\bm{1 & 0\\ -3 & 1},\qquad T^{-1}=\bm{1 & 0\\ 3 & 1}$$
+    <div class="result">$$T^{-1}\cA{A}T=\cA{\bm{-3 & 1\\ 0 & -3}},\qquad T^{-1}\cB{B}=\cB{\bm{4\\14}}$$</div>
+    <p>Check without the inverse:</p>
+    $$Av_2=\bm{1\\-6}=v_1-3v_2\ \checkmark$$
+<p class="zh-line">不求逆也能检验：应有 $Av_2=v_1-3v_2$，确实如此。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 3.3 <span class="tag">3&times;3, top-down chain</span></header>
-  <div class="given">Find $T$ and the Jordan form of $A=\bm{1 & 1 & 2\\ 0 & 1 & 3\\ 0 & 0 & 2}$.</div>
+  <div class="given"><p>Find $T$ and the Jordan form of</p>
+    $$A=\bm{1 & 1 & 2\\ 0 & 1 & 3\\ 0 & 0 & 2}.$$</div>
   <div class="step">
     <h5>Eigenvalues and the easy eigenvector</h5>
     <p class="think">Triangular: $\lambda=1,1,2$. For $\lambda_3=2$: $(A-2I)v=0$ gives $v_2=3v_3$ and $v_1=v_2+2v_3$.</p>
-<p class="zh-line">三角矩阵，特征值直接读出。先求单特征值 2 的特征向量。</p>
+<p class="zh-line">三角矩阵，特征值直接读出。先求单特征值 $\lambda_3=2$ 的特征向量。</p>
     $$\cX{v_3}=\bm{5\\3\\1}$$
   </div>
   <div class="step">
     <h5>Count the blocks of $\lambda=1$</h5>
     <p class="think">Columns 2 and 3 of $A-I$ are independent, column 1 is zero.</p>
-<p class="zh-line">A−I 的第 1 列全为 0，第 2、3 列线性无关，所以秩为 2。</p>
-    $$A-I=\bm{0 & 1 & 2\\ 0 & 0 & 3\\ 0 & 0 & 1},\quad\mathrm{rank}=2\ \Rightarrow\ 3-2=1\ \text{eigenvector}\ \Rightarrow\ \text{one block of size 2}$$
+<p class="zh-line">$A-I$ 的第 1 列全为 0，第 2、3 列线性无关，所以秩为 2。</p>
+    $$A-I=\bm{0 & 1 & 2\\ 0 & 0 & 3\\ 0 & 0 & 1},\qquad\mathrm{rank}(A-I)=2$$
+    $$\Rightarrow\ 3-2=1\ \text{eigenvector}\ \Rightarrow\ \text{one block of size 2}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Generalized eigenvector of grade 2</h5>
     <p class="think">Need $(A-I)^2v=0$ but $(A-I)v\ne0$. The first two columns of $(A-I)^2$ are zero, so try $v=[0\ 1\ 0]^T$.</p>
-<p class="zh-line">要找的 v 满足：乘两次为 0，乘一次不为 0。平方后的矩阵前两列为 0，试 v=[0 1 0]。</p>
-    $$(A-I)^2=\bm{0 & 0 & 5\\ 0 & 0 & 3\\ 0 & 0 & 1},\qquad \cX{v_2}=\bm{0\\1\\0},\qquad \cX{v_1}=(A-I)\cX{v_2}=\bm{1\\0\\0}$$
+<p class="zh-line">要找的 $v$ 满足 $(A-I)^2v=0$ 而 $(A-I)v\ne0$。平方后的矩阵前两列为 0，试 $v=[0\ 1\ 0]^T$。</p>
+    $$(A-I)^2=\bm{0 & 0 & 5\\ 0 & 0 & 3\\ 0 & 0 & 1}$$
+    $$\cX{v_2}=\bm{0\\1\\0},\qquad \cX{v_1}=(A-I)\cX{v_2}=\bm{1\\0\\0}$$
   </div>
   <div class="step">
     <h5>Assemble and check</h5>
-    $$T=[\cX{v_1}\ \cX{v_2}\ \cX{v_3}]=\bm{1 & 0 & 5\\ 0 & 1 & 3\\ 0 & 0 & 1},\qquad \hat A=T^{-1}AT=\left[\begin{array}{cc|c}1 & 1 & 0\\ 0 & 1 & 0\\ \hline 0 & 0 & 2\end{array}\right]$$
-    <p>Check by columns: $Av_1=v_1$, $\ Av_2=[1\ 1\ 0]^T=v_1+v_2$, $\ Av_3=[10\ 6\ 2]^T=2v_3$.</p>
-<p class="zh-line">逐列验证：第 1 列是特征向量，第 2 列多出一个 v1（对应 J 里的 1），第 3 列是特征值 2 的特征向量。</p>
+    $$T=[\cX{v_1}\ \cX{v_2}\ \cX{v_3}]=\bm{1 & 0 & 5\\ 0 & 1 & 3\\ 0 & 0 & 1}$$
+    <div class="result">$$\hat A=T^{-1}AT=\left[\begin{array}{cc|c}1 & 1 & 0\\ 0 & 1 & 0\\ \hline 0 & 0 & 2\end{array}\right]$$</div>
+    <p>Check by columns:</p>
+    $$Av_1=v_1,\qquad Av_2=\bm{1\\1\\0}=v_1+v_2,\qquad Av_3=\bm{10\\6\\2}=2v_3$$
+<p class="zh-line">逐列验证：第 1 列是特征向量，第 2 列多出一个 $v_1$（对应 $J$ 里的 1），第 3 列是特征值 2 的特征向量。</p>
   </div>
 </div>
 
 <div class="call key">
   <h4>&#x1F511; Key facts that come for free from $A=TJT^{-1}$</h4>
   <ul>
-    <li>State transformation<span class="zh">状态变换</span> $x=T\bar x$: $\ (\cA{A},\cB{B},\cC{C},\cD{D})\to(T^{-1}\cA{A}T,\ T^{-1}\cB{B},\ \cC{C}T,\ \cD{D})$. Same eigenvalues, same transfer function. (Ch.1 wrote $\bar x=Px$; that is $P=T^{-1}$.)<div class="zh-line">状态变换不改变特征值和传递函数。第 1 章写的 P 就是这里 T 的逆</div></li>
-    <li>$\det A=\lambda_1\lambda_2\cdots\lambda_n$ and $\mathrm{trace}\,A=\sum\lambda_i$, so <mark>$A$ is nonsingular iff no eigenvalue is 0</mark>.<div class="zh-line">行列式等于特征值之积，迹等于特征值之和；A 可逆当且仅当没有零特征值</div></li>
-    <li>$A^k=TJ^kT^{-1}$ and in general $f(A)=Tf(J)T^{-1}$. This is the bridge to Tool 5.<div class="zh-line">A 的任意函数都可以先对 J 求、再变换回来，这是通往工具 5 的桥梁</div></li>
+    <li>State transformation<span class="zh">状态变换</span> $x=T\bar x$: $\ (\cA{A},\cB{B},\cC{C},\cD{D})\to(T^{-1}\cA{A}T,\ T^{-1}\cB{B},\ \cC{C}T,\ \cD{D})$. Same eigenvalues, same transfer function. (Ch.1 wrote $\bar x=Px$; that is $P=T^{-1}$.)<div class="zh-line">状态变换不改变特征值和传递函数。第 1 章写的 $P$ 就是这里的 $T^{-1}$</div></li>
+    <li>$\det A=\lambda_1\lambda_2\cdots\lambda_n$ and $\mathrm{trace}\,A=\sum\lambda_i$, so <mark>$A$ is nonsingular iff no eigenvalue is 0</mark>.<div class="zh-line">行列式等于特征值之积，迹等于特征值之和；$A$ 可逆当且仅当没有零特征值</div></li>
+    <li>$A^k=TJ^kT^{-1}$ and in general $f(A)=Tf(J)T^{-1}$. This is the bridge to Tool 5.<div class="zh-line">$A$ 的任意函数都可以先对 $J$ 求、再变换回来：$f(A)=Tf(J)T^{-1}$，这是通往工具 5 的桥梁</div></li>
   </ul>
 </div>
 
@@ -633,16 +732,32 @@
     <li>3</li>
     <li>4</li>
   </ol>
-  <div class="why">Blocks $=$ independent eigenvectors $=n-\mathrm{rank}=4-2=2$. Their sizes add up to 4, so they are $3+1$ or $2+2$; the rank of $(A-\lambda I)^2$ would tell which. The slide's example with rank 1 has $4-1=3$ blocks (sizes 2, 1, 1).
-<p class="zh-line">块数等于无关特征向量的个数，也就是 4−2=2。两个块的阶数之和为 4，可能是 3+1 或 2+2。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Blocks $=$ independent eigenvectors $=n-\mathrm{rank}(A-\lambda I)$.</p><p class="zh-line">块数等于无关特征向量的个数，即 $n-\mathrm{rank}(A-\lambda I)$。</p></div>
+    <ol class="sol-steps">
+      <li>$$4-\mathrm{rank}(A-\lambda I)=4-2=2$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2: two blocks.</p></div>
+    <div class="sol-check"><p>Their sizes add up to 4, so they are $3+1$ or $2+2$; the rank of $(A-\lambda I)^2$ would tell which. The slide's example with rank 1 has $4-1=3$ blocks (sizes 2, 1, 1).</p><p class="zh-line">两个块的阶数之和为 4，可能是 $3+1$ 或 $2+2$，要看 $(A-\lambda I)^2$ 的秩才能区分。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c2-f6">
   <div class="q-head">Quick check 11 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ -4 & -4}$ has a repeated eigenvalue $\lambda$. Find $\lambda$, the eigenvector $v_1=[1\ \ p]^T$ and the generalized eigenvector $v_2=[0\ \ q]^T$ with $(A-\lambda I)v_2=v_1$.</p>
+  <div class="q-text"><p>This matrix has a repeated eigenvalue $\lambda$:</p>
+  $$A=\bm{0 & 1\\ -4 & -4}$$
+  <p>Find $\lambda$, the eigenvector $v_1=[1\ \ p]^T$ and the generalized eigenvector $v_2=[0\ \ q]^T$ with $(A-\lambda I)v_2=v_1$.</p></div>
   <div class="row">$\lambda=$ <input data-ans="-2" aria-label="lambda"> $p=$ <input data-ans="-2" aria-label="p"> $q=$ <input data-ans="1" aria-label="q"></div>
-  <div class="why">$\Delta=\lambda^2+4\lambda+4=(\lambda+2)^2$. $A+2I=\bm{2 & 1\\ -4 & -2}$ has rank 1. Row 1: $2+p=0$, so $p=-2$. For $v_2$: row 1 gives $2\cdot0+q=1$. Then $T=\bm{1 & 0\\ -2 & 1}$ and $J=\bm{-2 & 1\\ 0 & -2}$.
-<p class="zh-line">特征值为 −2（二重），A+2I 的秩为 1，只有一个特征向量；再用第 1 行解出广义特征向量。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Double eigenvalue with $\mathrm{rank}(A-\lambda I)=1$: one eigenvector, so a chain of length 2. Row 1 of $A-\lambda I$ gives both vectors.</p><p class="zh-line">特征值二重而 $A-\lambda I$ 的秩为 1，只有一个特征向量；用第 1 行先求 $v_1$，再求广义特征向量 $v_2$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\Delta(\lambda)=\lambda^2+4\lambda+4=(\lambda+2)^2\ \Rightarrow\ \lambda=-2$$</li>
+      <li><p>Rank 1, row 1 applied to $v_1=[1\ \ p]^T$:</p>$$A+2I=\bm{2 & 1\\ -4 & -2},\qquad 2+p=0$$</li>
+      <li><p>Row 1 applied to $v_2=[0\ \ q]^T$, right side the first entry of $v_1$:</p>$$2\cdot0+q=1$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\lambda=-2$, $\ p=-2$, $\ q=1$. Then</p>$$T=\bm{1 & 0\\ -2 & 1},\qquad J=\bm{-2 & 1\\ 0 & -2}$$</div>
+    <div class="sol-check"><p>Row 2 of $(A+2I)v_2$: $-4\cdot0-2\cdot1=-2=p$, the second entry of $v_1$.</p><p class="zh-line">用第 2 行再核对一次，结果等于 $v_1$ 的第二个分量。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c2-q6">
@@ -654,24 +769,36 @@
     <li>$\bm{2 & 1\\ 0 & 3}$</li>
     <li>$\bm{0 & 1\\ -1 & 0}$</li>
   </ol>
-  <div class="why">$\bm{2 & 1\\ 0 & 2}$: $\lambda=2,2$ and $\mathrm{rank}(A-2I)=1$, so only one eigenvector. $2I$ is already diagonal (rank of $A-2I$ is 0, two eigenvectors). The third has distinct eigenvalues $2,3$. The fourth has distinct eigenvalues $\pm j$, so it is diagonalizable over the complex numbers (not over the reals).
-<p class="zh-line">第二个矩阵特征值 2 重复，而 A−2I 的秩为 1，只有一个特征向量，所以不能对角化。2I 本身就是对角阵；后两个的特征值互不相同。第四个的特征值是 ±j，在复数域上可以对角化（在实数域上不行）。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Only a repeated eigenvalue with too few eigenvectors blocks diagonalization. Count them with $n-\mathrm{rank}(A-\lambda I)$.</p><p class="zh-line">只有“重特征值且特征向量不够数”才不能对角化，用秩来数特征向量。</p></div>
+    <ol class="sol-steps">
+      <li><p>Option 2 has the double eigenvalue $\lambda=2$; count its eigenvectors:</p>
+        $$n-\mathrm{rank}(A-2I)=2-1=1$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2:</p>$$\bm{2 & 1\\ 0 & 2}$$</div>
+    <div class="sol-not"><p>$2I$ is already diagonal (rank of $A-2I$ is 0, two eigenvectors). The third has distinct eigenvalues $2,3$. The fourth has distinct eigenvalues $\pm j$, so it is diagonalizable over the complex numbers (not over the reals).</p><p class="zh-line">$2I$ 本身就是对角阵；第三个的特征值互不相同；第四个的特征值是 $\pm j$，在复数域上可以对角化（在实数域上不行）。</p></div>
+  </div>
 </div>
 
 <details class="note">
   <summary>Side note: nilpotent matrices and the minimal polynomial (skim)</summary>
   <p>For a Jordan block of order $m$, $N=J-\lambda I$ has ones on the superdiagonal only. Each power pushes the ones one diagonal further out, and $N^m=0$: the matrix is nilpotent<span class="zh">幂零</span>. The minimal polynomial<span class="zh">最小多项式</span> is $\psi(\lambda)=\prod(\lambda-\lambda_i)^{\bar n_i}$ where $\bar n_i$ is the <em>largest</em> block size of $\lambda_i$; it divides the characteristic polynomial. Example from the slides: blocks of sizes 3 and 1 for $\lambda_1$ plus a simple $\lambda_2$ give $\psi=(\lambda-\lambda_1)^3(\lambda-\lambda_2)$ while $\Delta=(\lambda-\lambda_1)^4(\lambda-\lambda_2)$.</p>
-  <p class="zh-line">若尔当块减去 λI 后是幂零矩阵，m 次幂为 0。最小多项式中每个特征值的指数等于它最大若尔当块的阶数，并且整除特征多项式。</p>
+  <p class="zh-line">若尔当块减去 $\lambda I$ 后得到幂零矩阵 $N$，满足 $N^m=0$。最小多项式中每个特征值的指数等于它最大若尔当块的阶数，并且整除特征多项式。</p>
 </details>
 
 <!-- ============================ TOOL 5: f(A) ============================ -->
-<h2 id="fa" data-toc="&#x1F680; Tool 5: f(A), e^At">&#x1F680; Tool 5: functions of a matrix <span class="tag hot">exam hot</span></h2>
+<h2 id="fa" data-toc="&#x1F680; Tool 5: $f(A)$, $e^{At}$">&#x1F680; Tool 5: functions of a matrix <span class="tag hot">exam hot</span></h2>
 <p class="lede">Any function of an $n\times n$ matrix, including $e^{At}$ and $A^{100}$, equals a polynomial in $A$ of degree at most $n-1$. You only need $n$ numbers $\beta_0,\dots,\beta_{n-1}$, and the eigenvalues give them to you.</p>
-<p class="zh-line">n 阶方阵的任何函数（包括矩阵指数和 A 的 100 次方）都等于一个不超过 n−1 次的 A 的多项式。只要求出 n 个系数，而这些系数由特征值决定。</p>
+<p class="zh-line">$n$ 阶方阵的任何函数（包括 $e^{At}$ 和 $A^{100}$）都等于一个不超过 $n-1$ 次的 $A$ 的多项式。只要求出 $n$ 个系数，而这些系数由特征值决定。</p>
+<ul class="recall">
+  <li>$f(A)=\beta_0I+\beta_1A+\dots+\beta_{n-1}A^{n-1}$, with one equation $f(\lambda_i)=h(\lambda_i)$ per eigenvalue.<div class="zh-line">每个特征值列一个方程 $f(\lambda_i)=h(\lambda_i)$</div></li>
+  <li>Repeated $\lambda_i$: add $f'(\lambda_i)=h'(\lambda_i)$, differentiating in $\lambda$: $\frac{d}{d\lambda}e^{\lambda t}=te^{\lambda t}$.<div class="zh-line">重特征值补导数方程；对 $\lambda$ 求导，会多出一个 $t$</div></li>
+  <li>$2\times2$, distinct: $\beta_1=\dfrac{f(\lambda_1)-f(\lambda_2)}{\lambda_1-\lambda_2}$, $\ \beta_0=f(\lambda_1)-\beta_1\lambda_1$.<div class="zh-line">二阶互异特征值：第二个系数是差商，第一个系数回代求出</div></li>
+</ul>
 
 <div class="used">
   <b>&#x1F517; Used later:</b> Ch.3 the solution $x(t)=e^{\cA{A}t}x(0)+\int_0^te^{\cA{A}(t-\tau)}\cB{B}u(\tau)\,d\tau$ and the discrete solution with $\cA{A}^k$. Ch.5 Cayley-Hamilton is why the controllability matrix stops at $\cA{A}^{n-1}\cB{B}$.
-  <div class="zh-line">第 3 章：状态方程的解需要矩阵指数，离散系统需要 A 的 k 次幂。第 5 章：能控性矩阵只写到 A 的 n−1 次幂，原因就是凯莱哈密顿定理。</div>
+  <div class="zh-line">第 3 章：状态方程的解需要矩阵指数，离散系统需要 $A^k$。第 5 章：能控性矩阵只写到 $A^{n-1}B$，原因就是凯莱哈密顿定理。</div>
 </div>
 
 <div class="formula">
@@ -682,11 +809,11 @@
 
 <ol class="recipe">
   <li><strong>Eigenvalues with multiplicities.</strong><div class="zh-line">求特征值及重数</div></li>
-  <li><strong>Write the unknown polynomial</strong> $h(\lambda)=\beta_0+\beta_1\lambda+\dots$ with $n$ coefficients, and name your function: $f(\lambda)=e^{\lambda t}$ for $e^{At}$, $f(\lambda)=\lambda^k$ for $A^k$.<div class="zh-line">写出待定多项式 h，共 n 个系数；明确 f 是什么：求矩阵指数时 f 取 e 的 λt 次方，求 k 次幂时 f 取 λ 的 k 次方</div></li>
-  <li><strong>One equation per eigenvalue:</strong> $f(\lambda_i)=h(\lambda_i)$. For an eigenvalue repeated $n_i$ times add the derivative equations $f'(\lambda_i)=h'(\lambda_i)$, and so on. <mark>Differentiate with respect to $\lambda$</mark>; $t$ is a constant.<div class="zh-line">每个特征值列一个方程；重特征值还要补上导数方程。注意是对 λ 求导，t 当作常数</div></li>
-  <li><strong>Solve</strong> the $n$ linear equations for the $\beta_i$ (they are functions of $t$ or $k$).<div class="zh-line">解这 n 个线性方程，得到各系数（它们是 t 或 k 的函数）</div></li>
-  <li><strong>Substitute:</strong> $f(A)=\beta_0I+\beta_1A+\beta_2A^2+\dots$ For $n=3$ you need $A^2$ once.<div class="zh-line">代回去：三阶时需要先算一次 A 的平方</div></li>
-  <li><strong>Check:</strong> $e^{At}$ at $t=0$ must be $I$, and its derivative at $t=0$ must be $A$. $A^k$ at $k=1$ must be $A$.<div class="zh-line">检验：矩阵指数在 t=0 时必须等于单位阵，导数在 t=0 时必须等于 A；k=1 时结果必须等于 A</div></li>
+  <li><strong>Write the unknown polynomial</strong> $h(\lambda)=\beta_0+\beta_1\lambda+\dots$ with $n$ coefficients, and name your function: $f(\lambda)=e^{\lambda t}$ for $e^{At}$, $f(\lambda)=\lambda^k$ for $A^k$.<div class="zh-line">写出待定多项式 $h(\lambda)$，共 $n$ 个系数；明确 $f$ 是什么：求 $e^{At}$ 时 $f(\lambda)=e^{\lambda t}$，求 $A^k$ 时 $f(\lambda)=\lambda^k$</div></li>
+  <li><strong>One equation per eigenvalue:</strong> $f(\lambda_i)=h(\lambda_i)$. For an eigenvalue repeated $n_i$ times add the derivative equations $f'(\lambda_i)=h'(\lambda_i)$, and so on. <mark>Differentiate with respect to $\lambda$</mark>; $t$ is a constant.<div class="zh-line">每个特征值列一个方程；重特征值还要补上导数方程。注意是对 $\lambda$ 求导，$t$ 当作常数</div></li>
+  <li><strong>Solve</strong> the $n$ linear equations for the $\beta_i$ (they are functions of $t$ or $k$).<div class="zh-line">解这 $n$ 个线性方程，得到各系数 $\beta_i$（它们是 $t$ 或 $k$ 的函数）</div></li>
+  <li><strong>Substitute:</strong> $f(A)=\beta_0I+\beta_1A+\beta_2A^2+\dots$ For $n=3$ you need $A^2$ once.<div class="zh-line">代回去：三阶时需要先算一次 $A^2$</div></li>
+  <li><strong>Check:</strong> $e^{At}$ at $t=0$ must be $I$, and its derivative at $t=0$ must be $A$. $A^k$ at $k=1$ must be $A$.<div class="zh-line">检验：$e^{At}$ 在 $t=0$ 时必须等于单位阵，导数在 $t=0$ 时必须等于 $A$；$A^k$ 在 $k=1$ 时必须等于 $A$</div></li>
 </ol>
 
 <div class="cols">
@@ -695,12 +822,14 @@
     $$f=e^{\lambda t}:\quad f'=t\,e^{\lambda t},\quad f''=t^2e^{\lambda t}$$
     $$f=\lambda^k:\quad f'=k\lambda^{k-1},\quad f''=k(k-1)\lambda^{k-2}$$
     $$h=\beta_0+\beta_1\lambda+\beta_2\lambda^2:\quad h'=\beta_1+2\beta_2\lambda$$
-    <p class="zh-line">对 λ 求导：指数函数每求一次导多出一个 t；幂函数按普通求导法则。</p>
+    <p class="zh-line">对 $\lambda$ 求导：$e^{\lambda t}$ 每求一次导多出一个 $t$；$\lambda^k$ 按普通求导法则。</p>
   </div>
   <div class="card">
     <h4>&#x26A1; 2&times;2 closed form</h4>
-    <p>Distinct: $\ \beta_1=\dfrac{f(\lambda_1)-f(\lambda_2)}{\lambda_1-\lambda_2},\quad \beta_0=f(\lambda_1)-\beta_1\lambda_1$</p>
-    <p>Repeated: $\ \beta_1=f'(\lambda),\quad \beta_0=f(\lambda)-\lambda f'(\lambda)$</p>
+    <p>Distinct eigenvalues:</p>
+    $$\beta_1=\frac{f(\lambda_1)-f(\lambda_2)}{\lambda_1-\lambda_2},\qquad \beta_0=f(\lambda_1)-\beta_1\lambda_1$$
+    <p>Repeated eigenvalue:</p>
+    $$\beta_1=f'(\lambda),\qquad \beta_0=f(\lambda)-\lambda f'(\lambda)$$
     <p class="zh-line">二阶矩阵可以直接套公式：互异特征值用“差商”，重特征值用导数。</p>
   </div>
 </div>
@@ -708,86 +837,95 @@
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li>Differentiating $e^{\lambda t}$ with respect to $t$ (giving $\lambda e^{\lambda t}$) instead of $\lambda$ (giving $t\,e^{\lambda t}$).<div class="zh-line">把对 λ 求导错当成对 t 求导：正确结果前面乘的是 t，不是 λ</div></li>
+    <li>Differentiating $e^{\lambda t}$ with respect to $t$ (giving $\lambda e^{\lambda t}$) instead of $\lambda$ (giving $t\,e^{\lambda t}$).<div class="zh-line">把对 $\lambda$ 求导错当成对 $t$ 求导：正确结果是 $te^{\lambda t}$，不是 $\lambda e^{\lambda t}$</div></li>
     <li>Writing the same equation twice for a repeated eigenvalue. You get a singular system and no answer.<div class="zh-line">重特征值把同一个方程写两遍，方程组奇异，解不出来</div></li>
     <li>$e^{At}$ is <strong>not</strong> the matrix of entrywise exponentials, except for a diagonal $A$.<div class="zh-line">矩阵指数不是对每个元素分别取指数；只有对角阵才可以这样做</div></li>
-    <li>Forgetting $\beta_0$ multiplies $I$, not a matrix of ones.<div class="zh-line">第一个系数乘的是单位阵，不是全 1 矩阵</div></li>
+    <li>Forgetting $\beta_0$ multiplies $I$, not a matrix of ones.<div class="zh-line">$\beta_0$ 乘的是单位阵 $I$，不是全 1 矩阵</div></li>
   </ul>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Warm-up <span class="tag src">self-made</span> <span class="tag">2&times;2, distinct eigenvalues: the most likely quiz size</span></header>
-  <div class="given">Compute $e^{At}$ for $\cA{A=\bm{0 & 1\\ -2 & -3}}$.</div>
+  <div class="given"><p>Compute $e^{At}$ for</p>
+    $$\cA{A=\bm{0 & 1\\ -2 & -3}}.$$</div>
   <div class="step">
     <h5>Eigenvalues</h5>
     $$\Delta(\lambda)=\lambda^2+3\lambda+2\quad\Rightarrow\quad\lambda_1=-1,\ \lambda_2=-2$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Two equations, $f(\lambda)=e^{\lambda t}$, $h(\lambda)=\beta_0+\beta_1\lambda$</h5>
+    <p class="think">One equation $f(\lambda_i)=h(\lambda_i)$ per eigenvalue.</p>
+<p class="zh-line">每个特征值列一个方程 $f(\lambda_i)=h(\lambda_i)$。</p>
     $$e^{-t}=\beta_0-\beta_1\qquad\qquad e^{-2t}=\beta_0-2\beta_1$$
   </div>
   <div class="step">
     <h5>Solve</h5>
     <p class="think">Subtract the second from the first to get $\beta_1$, then back-substitute.</p>
-<p class="zh-line">两式相减先得到第二个系数，再回代求第一个。</p>
+<p class="zh-line">两式相减先得到 $\beta_1$，再回代求 $\beta_0$。</p>
     $$\beta_1=e^{-t}-e^{-2t}\qquad\qquad\beta_0=2e^{-t}-e^{-2t}$$
   </div>
   <div class="step">
     <h5>Substitute and check</h5>
-    $$e^{\cA{A}t}=\beta_0I+\beta_1\cA{A}=\bm{\beta_0 & \beta_1\\ -2\beta_1 & \beta_0-3\beta_1}=\bm{2e^{-t}-e^{-2t} & e^{-t}-e^{-2t}\\ -2e^{-t}+2e^{-2t} & -e^{-t}+2e^{-2t}}$$
-    <p>At $t=0$: $\bm{2-1 & 1-1\\ -2+2 & -1+2}=I$. Correct.</p>
-<p class="zh-line">令 t=0 检验，结果是单位阵，通过。</p>
+    $$e^{\cA{A}t}=\beta_0I+\beta_1\cA{A}=\bm{\beta_0 & \beta_1\\ -2\beta_1 & \beta_0-3\beta_1}$$
+    <div class="result">$$e^{\cA{A}t}=\bm{2e^{-t}-e^{-2t} & e^{-t}-e^{-2t}\\ -2e^{-t}+2e^{-2t} & -e^{-t}+2e^{-2t}}$$</div>
+    <p>At $t=0$:</p>
+    $$\bm{2-1 & 1-1\\ -2+2 & -1+2}=I\ \checkmark$$
+<p class="zh-line">令 $t=0$ 检验，结果是单位阵，通过。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 3.5 <span class="tag">3&times;3 with a repeated eigenvalue</span></header>
-  <div class="given">Compute $e^{At}$ for $\cA{A=\bm{0 & 0 & -2\\ 0 & 1 & 0\\ 1 & 0 & 3}}$.</div>
+  <div class="given"><p>Compute $e^{At}$ for</p>
+    $$\cA{A=\bm{0 & 0 & -2\\ 0 & 1 & 0\\ 1 & 0 & 3}}.$$</div>
   <div class="step">
     <h5>Eigenvalues</h5>
     <p class="think">Done in Tool 2: expand along row 2.</p>
 <p class="zh-line">工具 2 里已经算过：沿第 2 行展开。</p>
     $$\Delta(\lambda)=(\lambda-1)^2(\lambda-2)\quad\Rightarrow\quad\lambda=1\ (\text{twice}),\quad\lambda=2$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Three equations for $h(\lambda)=\beta_0+\beta_1\lambda+\beta_2\lambda^2$</h5>
     <p class="think">The double eigenvalue contributes its value <em>and</em> its derivative. $h'(\lambda)=\beta_1+2\beta_2\lambda$.</p>
-<p class="zh-line">二重特征值贡献两个方程：函数值相等、对 λ 的导数相等。</p>
+<p class="zh-line">二重特征值贡献两个方程：函数值相等、对 $\lambda$ 的导数相等。</p>
     $$\begin{aligned}f(1)=h(1):&\quad e^t=\beta_0+\beta_1+\beta_2\\ \cA{f'(1)=h'(1)}:&\quad \cA{te^t=\beta_1+2\beta_2}\\ f(2)=h(2):&\quad e^{2t}=\beta_0+2\beta_1+4\beta_2\end{aligned}$$
   </div>
   <div class="step">
     <h5>Solve</h5>
     <p class="think">Third minus first: $e^{2t}-e^t=\beta_1+3\beta_2$. Subtract the derivative equation to isolate $\beta_2$.</p>
-<p class="zh-line">第三式减第一式，再减去导数方程，就能单独解出最后一个系数，然后逐个回代。</p>
-    $$\beta_2=e^{2t}-e^t-te^t\qquad\beta_1=3te^t+2e^t-2e^{2t}\qquad\beta_0=-2te^t+e^{2t}$$
+<p class="zh-line">第三式减第一式，再减去导数方程，就能单独解出 $\beta_2$，然后逐个回代。</p>
+    $$\begin{aligned}\beta_2&=e^{2t}-e^t-te^t\\ \beta_1&=3te^t+2e^t-2e^{2t}\\ \beta_0&=-2te^t+e^{2t}\end{aligned}$$
   </div>
   <div class="step">
     <h5>Substitute</h5>
     <p class="think">You need $A^2$ once. Entry (1,1) as a sample: $\beta_0-2\beta_2=2e^t-e^{2t}$.</p>
-<p class="zh-line">先算一次 A 的平方，再逐个元素合并同类项。</p>
-    $$A^2=\bm{-2 & 0 & -6\\ 0 & 1 & 0\\ 3 & 0 & 7}\qquad e^{\cA{A}t}=\beta_0I+\beta_1A+\beta_2A^2=\bm{2e^t-e^{2t} & 0 & 2e^t-2e^{2t}\\ 0 & e^t & 0\\ e^{2t}-e^t & 0 & 2e^{2t}-e^t}$$
+<p class="zh-line">先算一次 $A^2$，再逐个元素合并同类项。</p>
+    $$A^2=\bm{-2 & 0 & -6\\ 0 & 1 & 0\\ 3 & 0 & 7}$$
+    <div class="result">$$e^{\cA{A}t}=\beta_0I+\beta_1A+\beta_2A^2=\bm{2e^t-e^{2t} & 0 & 2e^t-2e^{2t}\\ 0 & e^t & 0\\ e^{2t}-e^t & 0 & 2e^{2t}-e^t}$$</div>
   </div>
   <div class="step">
     <h5>Check, and a shortcut worth knowing</h5>
-    <p>$t=0$ gives $I$. Notice that <strong>no $te^t$ term survived</strong>. That is a sign: $A-I$ has rank 1, so $\lambda=1$ has two eigenvectors and $A$ is diagonalizable. The minimal polynomial is only $(\lambda-1)(\lambda-2)$, and $h(\lambda)=\beta_0+\beta_1\lambda$ with $e^t=\beta_0+\beta_1$, $e^{2t}=\beta_0+2\beta_1$ already gives the same matrix: $e^{At}=(2e^t-e^{2t})I+(e^{2t}-e^t)A$.</p>
-<p class="zh-line">结果里没有 t 乘指数的项，说明 A 其实可以对角化（A−I 的秩为 1，特征值 1 有两个特征向量）。这时用最小多项式，只设一次多项式、列两个方程就能得到同样的结果，省掉一半计算。</p>
+    <p>$t=0$ gives $I$. Notice that <strong>no $te^t$ term survived</strong>. That is a sign: $A-I$ has rank 1, so $\lambda=1$ has two eigenvectors and $A$ is diagonalizable. The minimal polynomial is only $(\lambda-1)(\lambda-2)$, and $h(\lambda)=\beta_0+\beta_1\lambda$ with $e^t=\beta_0+\beta_1$, $e^{2t}=\beta_0+2\beta_1$ already gives the same matrix:</p>
+    $$e^{At}=(2e^t-e^{2t})I+(e^{2t}-e^t)A$$
+<p class="zh-line">结果里没有 $te^t$ 项，说明 $A$ 其实可以对角化（$A-I$ 的秩为 1，特征值 1 有两个特征向量）。这时用最小多项式，只设一次多项式、列两个方程就能得到同样的结果，省掉一半计算。</p>
   </div>
 </div>
 
 <div class="call key">
   <h4>&#x1F511; Example 3.6: $f$ of a Jordan block, memorize the pattern</h4>
   <p>Choose $h(\lambda)=\beta_0+\beta_1(\lambda-\lambda_1)+\beta_2(\lambda-\lambda_1)^2+\dots$ and the equations solve themselves: $\beta_l=f^{(l)}(\lambda_1)/l!$ (a Taylor series that stops, because $(J-\lambda_1I)^m=0$).</p>
-  <p class="zh-line">把多项式按 (λ−λ1) 的幂展开，系数直接就是泰勒系数；由于幂零性，级数到第 m 项自动截断。</p>
-  $$f(J)=\bm{f(\lambda_1) & f'(\lambda_1) & f''(\lambda_1)/2!\\ 0 & f(\lambda_1) & f'(\lambda_1)\\ 0 & 0 & f(\lambda_1)}\qquad e^{Jt}=e^{\lambda_1t}\bm{1 & t & t^2/2\\ 0 & 1 & t\\ 0 & 0 & 1}\qquad J^k=\bm{\lambda_1^k & k\lambda_1^{k-1} & \tfrac{k(k-1)}{2}\lambda_1^{k-2}\\ 0 & \lambda_1^k & k\lambda_1^{k-1}\\ 0 & 0 & \lambda_1^k}$$
+  <p class="zh-line">把多项式按 $(\lambda-\lambda_1)$ 的幂展开，系数直接就是泰勒系数；由于 $(J-\lambda_1I)^m=0$，级数到第 $m$ 项自动截断。</p>
+  $$f(J)=\bm{f(\lambda_1) & f'(\lambda_1) & f''(\lambda_1)/2!\\ 0 & f(\lambda_1) & f'(\lambda_1)\\ 0 & 0 & f(\lambda_1)}$$
+  $$e^{Jt}=e^{\lambda_1t}\bm{1 & t & t^2/2\\ 0 & 1 & t\\ 0 & 0 & 1}\qquad\qquad J^k=\bm{\lambda_1^k & k\lambda_1^{k-1} & \tfrac{k(k-1)}{2}\lambda_1^{k-2}\\ 0 & \lambda_1^k & k\lambda_1^{k-1}\\ 0 & 0 & \lambda_1^k}$$
   <p>Then $e^{\cA{A}t}=T\,e^{Jt}\,T^{-1}$. <mark>A Jordan block of size $m$ produces terms up to $t^{m-1}e^{\lambda t}$</mark>, which is exactly why block size matters for stability in Ch.4.</p>
-  <p class="zh-line">m 阶若尔当块会产生最高到 t 的 m−1 次方乘指数的项。当特征值实部为 0 时这些项会无限增长，这就是第 4 章里块的阶数影响稳定性的原因。</p>
+  <p class="zh-line">$m$ 阶若尔当块会产生最高到 $t^{m-1}e^{\lambda t}$ 的项。当特征值实部为 0 时这些项会无限增长，这就是第 4 章里块的阶数影响稳定性的原因。</p>
 </div>
 
 <div class="widget" id="fa-widget">
   <header>&#x1F9EA; Try it: Cayley-Hamilton calculator for a 2&times;2 matrix</header>
   <div class="body">
     <p>Pick $f$, type $A$, and follow the two equations. All three cases are handled: distinct real, repeated, complex pair.</p>
-    <p class="zh-line">选择函数、输入矩阵，观察两个方程如何给出系数。互异实根、重根、共轭复根三种情况都支持。</p>
+    <p class="zh-line">选择函数 $f$、输入矩阵，观察两个方程如何给出系数。互异实根、重根、共轭复根三种情况都支持。</p>
     <div class="inputs">
       $A=$ <span class="mat" style="--cols:2">
         <input type="number" id="fa-a" value="0" step="any" aria-label="a"><input type="number" id="fa-b" value="1" step="any" aria-label="b">
@@ -795,8 +933,8 @@
       </span>
       <label>function
         <select id="fa-mode" aria-label="function">
-          <option value="pow">A^k (power)</option>
-          <option value="exp">e^(At) (matrix exponential)</option>
+          <option value="pow">A to the power k</option>
+          <option value="exp">exp(At), matrix exponential</option>
         </select>
       </label>
       <label><span id="fa-plabel">k</span> <input type="number" id="fa-p" value="100" step="any" aria-label="parameter"></label>
@@ -816,10 +954,19 @@
 
 <div class="fill" data-qid="c2-f7">
   <div class="q-head">Quick check 13 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ -2 & -3}$ (eigenvalues $-1,-2$). Write $A^5=\beta_0I+\beta_1A$ and give the result.</p>
+  <div class="q-text"><p>The matrix (eigenvalues $-1,-2$):</p>
+  $$A=\bm{0 & 1\\ -2 & -3}$$
+  <p>Write $A^5=\beta_0I+\beta_1A$ and give the result.</p></div>
   <div class="row">$\beta_0=$ <input data-ans="30" aria-label="beta 0"> $\beta_1=$ <input data-ans="31" aria-label="beta 1"> $A^5=$ <span class="mat" style="--cols:2"><input data-ans="30" aria-label="entry 1,1"><input data-ans="31" aria-label="entry 1,2"><input data-ans="-62" aria-label="entry 2,1"><input data-ans="-63" aria-label="entry 2,2"></span></div>
-  <div class="why">$f(\lambda)=\lambda^5$: $\ (-1)^5=-1=\beta_0-\beta_1$ and $(-2)^5=-32=\beta_0-2\beta_1$. Subtract: $\beta_1=31$, then $\beta_0=30$. $A^5=30I+31A=\bm{30 & 31\\ -62 & -63}$. Check the trace: $30-63=-33=(-1)^5+(-2)^5$.
-<p class="zh-line">两个特征值各列一个方程，相减得到系数。最后用“迹等于特征值五次方之和”检验。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$f(\lambda)=\lambda^5$; one equation per eigenvalue, then subtract.</p><p class="zh-line">取 $f(\lambda)=\lambda^5$，两个特征值各列一个方程，相减得到系数。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}f(-1)=h(-1):&\quad (-1)^5=-1=\beta_0-\beta_1\\ f(-2)=h(-2):&\quad (-2)^5=-32=\beta_0-2\beta_1\end{aligned}$$</li>
+      <li><p>Subtract the second from the first:</p>$$\beta_1=31,\qquad \beta_0=-1+31=30$$</li>
+    </ol>
+    <div class="sol-ans">$$A^5=30I+31A=\bm{30 & 31\\ -62 & -63}$$</div>
+    <div class="sol-check"><p>Trace: $30-63=-33=(-1)^5+(-2)^5$.</p><p class="zh-line">用 $\mathrm{tr}(A^5)=\lambda_1^5+\lambda_2^5$ 检验。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c2-q7">
@@ -831,37 +978,56 @@
     <li data-ok>$t\,e^{-t}=\beta_1$</li>
     <li>$t\,e^{-t}=\beta_0-\beta_1$</li>
   </ol>
-  <div class="why">Differentiate both sides with respect to $\lambda$: $f'=te^{\lambda t}$ and $h'=\beta_1$, then set $\lambda=-1$. So $\beta_1=te^{-t}$, $\beta_0=e^{-t}+te^{-t}$. For $A=\bm{0 & 1\\ -1 & -2}$ this gives $e^{At}=\bm{e^{-t}+te^{-t} & te^{-t}\\ -te^{-t} & e^{-t}-te^{-t}}$. Option 2 is the classic slip of differentiating in $t$.
-<p class="zh-line">两边对 λ 求导：左边多出一个 t，右边只剩第二个系数，再代入 λ=−1。第二个选项是“误对 t 求导”的典型错误。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>A double eigenvalue gives the derivative equation: differentiate both sides with respect to $\lambda$, then set $\lambda=-1$.</p><p class="zh-line">两边对 $\lambda$ 求导：左边多出一个 $t$，右边只剩 $\beta_1$，再代入 $\lambda=-1$。</p></div>
+    <ol class="sol-steps">
+      <li>$$f'(\lambda)=te^{\lambda t},\qquad h'(\lambda)=\beta_1\ \Rightarrow\ te^{-t}=\beta_1$$</li>
+      <li>$$\beta_0=e^{-t}+\beta_1=e^{-t}+te^{-t}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3: $te^{-t}=\beta_1$.</p></div>
+    <div class="sol-check"><p>For a concrete matrix with this double eigenvalue:</p>$$A=\bm{0 & 1\\ -1 & -2}\ \Rightarrow\ e^{At}=\bm{e^{-t}+te^{-t} & te^{-t}\\ -te^{-t} & e^{-t}-te^{-t}}$$<p>At $t=0$ this is $I$, as it must be.</p><p class="zh-line">代入具体矩阵，$t=0$ 时正好是单位阵。</p></div>
+    <div class="sol-not"><p>Option 2 is the classic slip of differentiating in $t$. Option 1 repeats an equation, which leaves a singular system.</p><p class="zh-line">第二个选项是“误对 $t$ 求导”的典型错误；第一个选项把同一方程写了两遍。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c2-q8">
   <div class="q-head">Quick check 15 <span class="tag src">self-made</span> <span class="tag">Example 3.6</span></div>
-  <p class="q-text">For $J=\bm{-3 & 1\\ 0 & -3}$, the matrix exponential $e^{Jt}$ is:</p>
+  <div class="q-text"><p>For the Jordan block</p>
+  $$J=\bm{-3 & 1\\ 0 & -3},$$
+  <p>the matrix exponential $e^{Jt}$ is:</p></div>
   <ol class="opts">
     <li>$\bm{e^{-3t} & e^{t}\\ 0 & e^{-3t}}$</li>
     <li>$\bm{e^{-3t} & 0\\ 0 & e^{-3t}}$</li>
     <li data-ok>$\bm{e^{-3t} & te^{-3t}\\ 0 & e^{-3t}}$</li>
     <li>$\bm{e^{-3t} & -3te^{-3t}\\ 0 & e^{-3t}}$</li>
   </ol>
-  <div class="why">Jordan block pattern: $f(\lambda_1)$ on the diagonal, $f'(\lambda_1)=te^{\lambda_1t}$ above it. Option 1 is the entrywise exponential, which is wrong. With Example 3.4 this gives $e^{At}=Te^{Jt}T^{-1}$ directly.
-<p class="zh-line">若尔当块的规律：对角线放函数值，上方放对 λ 的导数值。第一个选项是逐元素取指数，是错误做法。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Jordan block pattern: $f(\lambda_1)$ on the diagonal, $f'(\lambda_1)=te^{\lambda_1t}$ above it.</p><p class="zh-line">若尔当块的规律：对角线放函数值，上方放对 $\lambda$ 的导数值 $te^{\lambda_1t}$。</p></div>
+    <div class="sol-ans"><p>Option 3:</p>$$e^{Jt}=\bm{e^{-3t} & te^{-3t}\\ 0 & e^{-3t}}$$</div>
+    <div class="sol-check"><p>With Example 3.4 this gives $e^{At}=Te^{Jt}T^{-1}$ directly.</p><p class="zh-line">结合例 3.4 的 $T$，直接得到 $e^{At}=Te^{Jt}T^{-1}$。</p></div>
+    <div class="sol-not"><p>Option 1 is the entrywise exponential, which is wrong. Option 2 drops the $te^{-3t}$ term that the block always produces.</p><p class="zh-line">第一个选项是逐元素取指数，是错误做法；第二个选项漏掉了若尔当块一定会产生的 $te^{-3t}$ 项。</p></div>
+  </div>
 </div>
 
 <details class="note">
   <summary>Side note: why Cayley-Hamilton gives this method</summary>
   <p>Divide $f(\lambda)$ by $\Delta(\lambda)$: $f(\lambda)=g(\lambda)\Delta(\lambda)+h(\lambda)$ with remainder $h$ of degree below $n$. Put $A$ in: $\Delta(A)=0$ kills the first term, so $f(A)=h(A)$. Put $\lambda_i$ in: $\Delta(\lambda_i)=0$, so $f(\lambda_i)=h(\lambda_i)$, which are the equations of the recipe. For a repeated root $\Delta$ and its first derivatives vanish, which gives the derivative equations. In particular $A^n$ itself, and therefore every higher power, is a combination of $I,A,\dots,A^{n-1}$.</p>
-  <p class="zh-line">原理：f 除以特征多项式得到余式 h。把 A 代入，特征多项式项为 0，所以 f(A)=h(A)；把特征值代入，同样只剩余式，这就是列方程的依据。推论：A 的 n 次及更高次幂都能用 I、A、…、A 的 n−1 次幂线性表示。</p>
+  <p class="zh-line">原理：$f$ 除以特征多项式得到余式 $h$。把 $A$ 代入，特征多项式项为 0，所以 $f(A)=h(A)$；把特征值代入，同样只剩余式，这就是列方程的依据。推论：$A^n$ 及更高次幂都能用 $I,A,\dots,A^{n-1}$ 线性表示。</p>
 </details>
 
 <!-- ============================ TOOL 6: POSITIVE DEFINITE ============================ -->
 <h2 id="pd" data-toc="&#x2705; Tool 6: positive definite">&#x2705; Tool 6: quadratic forms and positive definite matrices</h2>
 <p class="lede">A quadratic form<span class="zh">二次型</span> $x^TPx$ is a scalar "energy". $P$ is positive definite<span class="zh">正定</span>, written $P&gt;0$, when that energy is positive for every $x\ne0$.</p>
-<p class="zh-line">二次型是一个标量，可以理解为“能量”。对任意非零 x 能量都为正，就称 P 正定。</p>
+<p class="zh-line">二次型 $x^TPx$ 是一个标量，可以理解为“能量”。对任意 $x\ne0$ 能量都为正，就称 $P$ 正定，记作 $P&gt;0$。</p>
+<ul class="recall">
+  <li>$P=P^T&gt;0\iff$ all leading principal minors $D_1,\dots,D_n&gt;0\iff$ all $\lambda_i(P)&gt;0$.<div class="zh-line">顺序主子式全为正，或特征值全为正，即正定</div></li>
+  <li>Negative definite: $D_1&lt;0,\ D_2&gt;0,\ D_3&lt;0,\dots$ (the same as $-P&gt;0$).<div class="zh-line">负定：符号从负开始正负交替，等价于 $-P&gt;0$</div></li>
+  <li>From a quadratic form: half the coefficient of $x_ix_j$ goes into both $p_{ij}$ and $p_{ji}$.<div class="zh-line">交叉项系数取一半，分别放在 $p_{ij}$ 和 $p_{ji}$</div></li>
+</ul>
 
 <div class="used">
   <b>&#x1F517; Used later:</b> Ch.4 Lyapunov theorem<span class="zh">李雅普诺夫定理</span>: $\dot x=\cA{A}x$ is asymptotically stable iff for a chosen $Q&gt;0$ the equation $\cA{A}^TP+P\cA{A}=-Q$ has a solution $P&gt;0$. You solve for $P$, then this tool decides.
-  <div class="zh-line">第 4 章：任取一个正定的 Q，解李雅普诺夫方程得到 P；P 正定则系统渐近稳定。最后一步“判断 P 是否正定”就用本工具。</div>
+  <div class="zh-line">第 4 章：任取一个正定的 $Q$，解李雅普诺夫方程 $A^TP+PA=-Q$ 得到 $P$；$P$ 正定则系统渐近稳定。最后一步“判断 $P$ 是否正定”就用本工具。</div>
 </div>
 
 <div class="formula">
@@ -870,44 +1036,46 @@
   $$\text{Rayleigh-Ritz:}\qquad\lambda_{\min}(P)\,x^Tx\ \le\ x^TPx\ \le\ \lambda_{\max}(P)\,x^Tx$$
 </div>
 <p>The eigenvalue definition is the one on the slides. The minor test (Sylvester's criterion<span class="zh">西尔维斯特判据</span>) is the standard hand method: $D_k$ is the determinant of the top-left $k\times k$ corner<span class="zh">顺序主子式</span>.</p>
-<p class="zh-line">讲义用特征值来定义正定；手算时用顺序主子式更快：依次取左上角 1 阶、2 阶、…、n 阶子矩阵的行列式。</p>
+<p class="zh-line">讲义用特征值来定义正定；手算时用顺序主子式更快：依次取左上角 1 阶、2 阶、…、$n$ 阶子矩阵的行列式 $D_1,D_2,\dots,D_n$。</p>
 
 <ol class="recipe">
-  <li><strong>Get a symmetric matrix.</strong> From a quadratic form: the coefficient of $x_i^2$ goes on the diagonal, <mark>half</mark> the coefficient of $x_ix_j$ goes into both $(i,j)$ and $(j,i)$. From a non-symmetric $M$: use $(M+M^T)/2$, which has the same quadratic form.<div class="zh-line">先得到对称矩阵：平方项系数放对角线，交叉项系数的一半分别放在两个对称位置。非对称矩阵先取它与转置的平均</div></li>
+  <li><strong>Get a symmetric matrix.</strong> From a quadratic form: the coefficient of $x_i^2$ goes on the diagonal, <mark>half</mark> the coefficient of $x_ix_j$ goes into both $(i,j)$ and $(j,i)$. From a non-symmetric $M$: use $(M+M^T)/2$, which has the same quadratic form.<div class="zh-line">先得到对称矩阵：平方项系数放对角线，交叉项系数的一半分别放在两个对称位置。非对称矩阵 $M$ 先取 $(M+M^T)/2$</div></li>
   <li><strong>Compute $D_1,D_2,\dots,D_n$</strong> from the top-left corner outward.<div class="zh-line">从左上角开始，依次计算各阶顺序主子式</div></li>
   <li><strong>All positive</strong> $\Rightarrow P&gt;0$.<div class="zh-line">全部为正，则正定</div></li>
-  <li><strong>Signs alternate starting negative</strong> ($D_1&lt;0,\ D_2&gt;0,\ D_3&lt;0,\dots$) $\Rightarrow P&lt;0$, negative definite<span class="zh">负定</span>. This is the same as $-P&gt;0$.<div class="zh-line">符号从负开始正负交替，则负定；等价于 −P 正定</div></li>
-  <li><strong>Anything else</strong> $\Rightarrow$ not definite. If some $D_k=0$ it may be semidefinite<span class="zh">半定</span>: decide with the eigenvalues. If an even-order $D_k$ is negative it is indefinite<span class="zh">不定</span> straight away.<div class="zh-line">其他情况都不是正定或负定。有主子式为 0 时可能是半定，要看特征值；偶数阶主子式为负则一定是不定</div></li>
+  <li><strong>Signs alternate starting negative</strong> ($D_1&lt;0,\ D_2&gt;0,\ D_3&lt;0,\dots$) $\Rightarrow P&lt;0$, negative definite<span class="zh">负定</span>. This is the same as $-P&gt;0$.<div class="zh-line">符号从负开始正负交替，则负定；等价于 $-P&gt;0$</div></li>
+  <li><strong>Anything else</strong> $\Rightarrow$ not definite. If some $D_k=0$ it may be semidefinite<span class="zh">半定</span>: decide with the eigenvalues. If an even-order $D_k$ is negative it is indefinite<span class="zh">不定</span> straight away.<div class="zh-line">其他情况都不是正定或负定。有 $D_k=0$ 时可能是半定，要看特征值；偶数阶主子式为负则一定是不定</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
     <li>Putting the full cross coefficient off the diagonal. $4x_1x_2$ means $p_{12}=p_{21}=2$.<div class="zh-line">交叉项系数忘记除以 2</div></li>
-    <li>"All entries positive" says nothing. $\bm{1 & 2\\ 2 & 1}$ has $D_2=-3$: indefinite.<div class="zh-line">元素全为正不代表正定</div></li>
-    <li>Negative definite is <strong>not</strong> "all minors negative". $D_2$ must be positive.<div class="zh-line">负定不是“主子式全为负”，二阶主子式必须为正</div></li>
-    <li>Semidefinite can <strong>not</strong> be tested with leading minors $\ge0$ only. $\bm{0 & 0\\ 0 & -1}$ has $D_1=D_2=0$ yet an eigenvalue $-1$.<div class="zh-line">半正定不能只看顺序主子式是否非负；反例中两个主子式都是 0，但有一个特征值是 −1</div></li>
-    <li>$2\times2$ shortcut: $P&gt;0\iff p_{11}&gt;0$ and $\det P&gt;0$. Both are needed.<div class="zh-line">二阶速判：左上角元素为正且行列式为正，两条缺一不可</div></li>
+    <li>"All entries positive" says nothing. This matrix has $D_2=-3$, so it is indefinite:$$\bm{1 & 2\\ 2 & 1}$$<div class="zh-line">元素全为正不代表正定</div></li>
+    <li>Negative definite is <strong>not</strong> "all minors negative". $D_2$ must be positive.<div class="zh-line">负定不是“主子式全为负”，$D_2$ 必须为正</div></li>
+    <li>Semidefinite can <strong>not</strong> be tested with leading minors $\ge0$ only. This matrix has $D_1=D_2=0$ yet an eigenvalue $-1$:$$\bm{0 & 0\\ 0 & -1}$$<div class="zh-line">半正定不能只看顺序主子式是否非负；反例中两个主子式都是 0，但有一个特征值是 $-1$</div></li>
+    <li>$2\times2$ shortcut: $P&gt;0\iff p_{11}&gt;0$ and $\det P&gt;0$. Both are needed.<div class="zh-line">二阶速判：$p_{11}&gt;0$ 且 $\det P&gt;0$，两条缺一不可</div></li>
   </ul>
 </div>
 
 <div class="worked">
-  <header>&#x270D;&#xFE0F; Worked example <span class="tag src">self-made</span> <span class="tag">the slides define P &gt; 0 but give no example</span></header>
+  <header>&#x270D;&#xFE0F; Worked example <span class="tag src">self-made</span> <span class="tag">the slides define $P&gt;0$ but give no example</span></header>
   <div class="given">Is $V(x)=2x_1^2+2x_2^2+2x_3^2-2x_1x_2-2x_2x_3$ positive definite?</div>
   <div class="step">
     <h5>Symmetric matrix</h5>
     <p class="think">Cross terms: $-2x_1x_2\to p_{12}=p_{21}=-1$, $\ -2x_2x_3\to p_{23}=p_{32}=-1$, no $x_1x_3$ term.</p>
-<p class="zh-line">交叉项系数各取一半，放到对称的两个位置；没有 x1x3 项，对应位置填 0。</p>
+<p class="zh-line">交叉项系数各取一半，放到对称的两个位置；没有 $x_1x_3$ 项，对应位置填 0。</p>
     $$V(x)=x^TPx,\qquad P=\bm{2 & -1 & 0\\ -1 & 2 & -1\\ 0 & -1 & 2}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Leading principal minors</h5>
-    $$D_1=\cC{2}\qquad D_2=\begin{vmatrix}2 & -1\\ -1 & 2\end{vmatrix}=\cC{3}\qquad D_3=2\begin{vmatrix}2 & -1\\ -1 & 2\end{vmatrix}-(-1)\begin{vmatrix}-1 & -1\\ 0 & 2\end{vmatrix}=6-2=\cC{4}$$
+    $$D_1=\cC{2}\qquad\qquad D_2=\begin{vmatrix}2 & -1\\ -1 & 2\end{vmatrix}=\cC{3}$$
+    $$\begin{aligned}D_3&=2\begin{vmatrix}2 & -1\\ -1 & 2\end{vmatrix}-(-1)\begin{vmatrix}-1 & -1\\ 0 & 2\end{vmatrix}\\ &=6-2=\cC{4}\end{aligned}$$
   </div>
   <div class="step">
     <h5>Conclude</h5>
-    <p>All three are positive, so $P&gt;0$ and $V(x)&gt;0$ for all $x\ne0$. Cross-check: the eigenvalues are $2-\sqrt2,\ 2,\ 2+\sqrt2$, all positive, and their product is $4=D_3$.</p>
-<p class="zh-line">三个顺序主子式全为正，所以正定。用特征值交叉验证：三个特征值都为正，乘积等于 4，正好是三阶主子式。</p>
+    <div class="result">$$D_1,D_2,D_3&gt;0\ \Rightarrow\ P&gt;0,\qquad V(x)&gt;0\ \text{for all }x\ne0$$</div>
+    <p>Cross-check: the eigenvalues are $2-\sqrt2,\ 2,\ 2+\sqrt2$, all positive, and their product is $4=D_3$.</p>
+<p class="zh-line">三个顺序主子式全为正，所以正定。用特征值交叉验证：三个特征值都为正，乘积等于 4，正好是 $D_3$。</p>
   </div>
 </div>
 
@@ -943,29 +1111,51 @@
 
 <div class="call key">
   <h4>&#x1F511; Preview of Ch.4: one Lyapunov equation, start to finish</h4>
-  <p>$\cA{A}=\bm{0 & 1\\ -2 & -3}$, $Q=I$, unknown $P=\bm{p_1 & p_2\\ p_2 & p_3}$. Writing out $\cA{A}^TP+P\cA{A}=-I$ entry by entry gives three linear equations: $-4p_2=-1$, $\ p_1-3p_2-2p_3=0$, $\ 2p_2-6p_3=-1$. So $P=\bm{5/4 & 1/4\\ 1/4 & 1/4}$. Test: $D_1=5/4&gt;0$, $D_2=5/16-1/16=1/4&gt;0$, so $P&gt;0$ and the system is asymptotically stable (as the eigenvalues $-1,-2$ already told us).</p>
-  <p class="zh-line">第 4 章预告：把未知的对称矩阵 P 代入李雅普诺夫方程，逐元素展开得到三个线性方程，解出 P，再用顺序主子式判断。这里两个主子式都为正，所以 P 正定，系统渐近稳定，与特征值 −1、−2 的结论一致。</p>
+  <p>Take $Q=I$, the matrix $\cA{A}$ below, and an unknown symmetric $P$:</p>
+  $$\cA{A}=\bm{0 & 1\\ -2 & -3},\qquad P=\bm{p_1 & p_2\\ p_2 & p_3}$$
+  <p>Writing out $\cA{A}^TP+P\cA{A}=-I$ entry by entry gives three linear equations:</p>
+  $$-4p_2=-1,\qquad p_1-3p_2-2p_3=0,\qquad 2p_2-6p_3=-1$$
+  <p>So</p>
+  $$P=\bm{5/4 & 1/4\\ 1/4 & 1/4}$$
+  <p>Test the minors:</p>
+  $$D_1=\tfrac54&gt;0,\qquad D_2=\tfrac{5}{16}-\tfrac{1}{16}=\tfrac14&gt;0$$
+  <p>so $P&gt;0$ and the system is asymptotically stable (as the eigenvalues $-1,-2$ already told us).</p>
+  <p class="zh-line">第 4 章预告：把未知的对称矩阵 $P$ 代入李雅普诺夫方程，逐元素展开得到三个线性方程，解出 $P$，再用顺序主子式判断。这里两个主子式都为正，所以 $P$ 正定，系统渐近稳定，与特征值 $-1$、$-2$ 的结论一致。</p>
 </div>
 
 <div class="fill" data-qid="c2-f8">
   <div class="q-head">Quick check 16 <span class="tag src">self-made</span></div>
-  <p class="q-text">$P=\bm{1 & 2 & 0\\ 2 & 5 & 1\\ 0 & 1 & 3}$. Compute the leading principal minors.</p>
+  <div class="q-text"><p>Compute the leading principal minors of</p>
+  $$P=\bm{1 & 2 & 0\\ 2 & 5 & 1\\ 0 & 1 & 3}.$$</div>
   <div class="row">$D_1=$ <input data-ans="1" aria-label="D1"> $D_2=$ <input data-ans="1" aria-label="D2"> $D_3=$ <input data-ans="2" aria-label="D3"></div>
-  <div class="why">$D_1=1$, $\ D_2=5-4=1$, $\ D_3=1(15-1)-2(6-0)+0=14-12=2$. All positive, so $P&gt;0$.
-<p class="zh-line">三阶行列式沿第 1 行展开。三个主子式全为正，所以 P 正定。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Take the top-left corners of size 1, 2, 3; expand $D_3$ along row 1.</p><p class="zh-line">依次取左上角 1、2、3 阶子矩阵的行列式；$D_3$ 沿第 1 行展开。</p></div>
+    <ol class="sol-steps">
+      <li>$$D_1=1,\qquad D_2=\begin{vmatrix}1 & 2\\ 2 & 5\end{vmatrix}=5-4=1$$</li>
+      <li>$$\begin{aligned}D_3&=1\cdot(15-1)-2\cdot(6-0)+0\\ &=14-12=2\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$D_1=1$, $\ D_2=1$, $\ D_3=2$. All positive, so $P&gt;0$.</p><p class="zh-line">三个主子式全为正，所以 $P$ 正定。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c2-q9">
   <div class="q-head">Quick check 17 <span class="tag src">self-made</span></div>
-  <p class="q-text">$P=\bm{-2 & 1\\ 1 & -2}$ is:</p>
+  <div class="q-text"><p>This matrix is:</p>
+  $$P=\bm{-2 & 1\\ 1 & -2}$$</div>
   <ol class="opts">
     <li>positive definite</li>
     <li data-ok>negative definite</li>
     <li>indefinite</li>
     <li>positive semidefinite</li>
   </ol>
-  <div class="why">$D_1=-2&lt;0$ and $D_2=4-1=3&gt;0$: the alternating pattern that starts negative. Eigenvalues $-1$ and $-3$ confirm it.
-<p class="zh-line">一阶主子式为负、二阶为正，符号从负开始交替，所以负定；特征值 −1 和 −3 也印证了这一点。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Read the sign pattern of $D_1,D_2$.</p><p class="zh-line">看 $D_1$、$D_2$ 的符号规律。</p></div>
+    <ol class="sol-steps">
+      <li>$$D_1=-2&lt;0,\qquad D_2=4-1=3&gt;0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2, negative definite: the alternating pattern that starts negative.</p></div>
+    <div class="sol-check"><p>Eigenvalues $-1$ and $-3$ confirm it.</p><p class="zh-line">特征值 $-1$ 和 $-3$ 都为负，印证了负定。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c2-q10">
@@ -976,18 +1166,30 @@
     <li>positive semidefinite</li>
     <li data-ok>indefinite</li>
   </ol>
-  <div class="why">$P=\bm{1 & 2\\ 2 & 1}$ (half of 4 off the diagonal). $D_2=1-4=-3&lt;0$, so indefinite. Concretely $V(1,-1)=1-4+1=-2&lt;0$ while $V(1,1)=6&gt;0$. Eigenvalues: $3$ and $-1$.
-<p class="zh-line">交叉项系数 4 要除以 2 再填入矩阵。二阶主子式为负，所以不定：取 x=(1,−1) 得到负值，取 x=(1,1) 得到正值。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Build $P$ with half of 4 off the diagonal, then test $D_2$.</p><p class="zh-line">交叉项系数 4 要除以 2 再填入矩阵，然后看 $D_2$。</p></div>
+    <ol class="sol-steps">
+      <li>$$P=\bm{1 & 2\\ 2 & 1},\qquad D_2=1-4=-3&lt;0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3: indefinite, because an even-order minor is negative.</p></div>
+    <div class="sol-check"><p>Concretely $V(1,-1)=1-4+1=-2&lt;0$ while $V(1,1)=6&gt;0$. Eigenvalues: $3$ and $-1$.</p><p class="zh-line">取 $x=(1,-1)$ 得到负值，取 $x=(1,1)$ 得到正值，所以不定。</p></div>
+    <div class="sol-not"><p>Option 1: positive coefficients say nothing about definiteness. Option 2: the eigenvalue $-1$ rules out semidefinite.</p><p class="zh-line">系数全为正不代表正定；有负特征值，也不可能是半正定。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TOOL 7: NORMS, SVD, SHELF ============================ -->
 <h2 id="norms" data-toc="&#x1F4D0; Tool 7: norms, SVD">&#x1F4D0; Tool 7: norms, SVD and the skim shelf</h2>
 <p class="lede">Definitions only. In Part I norms appear inside stability definitions ("$\|x(t)\|$ stays bounded"), never as a long calculation.</p>
-<p class="zh-line">只需记住定义。Part I 中范数只出现在稳定性的定义里（例如“状态的范数有界”），不会有大段计算。</p>
+<p class="zh-line">只需记住定义。Part I 中范数只出现在稳定性的定义里（例如“$\|x(t)\|$ 有界”），不会有大段计算。</p>
+<ul class="recall">
+  <li>Vectors: $\|x\|_1=\sum|x_i|$, $\ \|x\|_2=\sqrt{x^Tx}$, $\ \|x\|_\infty=\max|x_i|$.<div class="zh-line">向量范数：绝对值之和、平方和开方、最大绝对值</div></li>
+  <li>Matrices: $\|A\|_1$ = largest absolute column sum, $\|A\|_\infty$ = largest absolute row sum.<div class="zh-line">1 范数看列，无穷范数看行</div></li>
+  <li>$\|A\|_2=\sigma_{\max}(A)=\sqrt{\lambda_{\max}(A^TA)}$, $\ \|A\|_F^2=\sum a_{ij}^2$.<div class="zh-line">2 范数是最大奇异值；F 范数的平方是所有元素的平方和</div></li>
+</ul>
 
 <div class="used">
   <b>&#x1F517; Used later:</b> Ch.4 Lyapunov stability is phrased with $\|x(t)\|$; BIBO stability<span class="zh">有界输入有界输出稳定</span> uses absolute integrability of $g(t)$. The transform rules at the bottom of this section are used in Ch.3.
-  <div class="zh-line">第 4 章的稳定性定义用到向量范数；本节最后的变换性质在第 3 章使用。</div>
+  <div class="zh-line">第 4 章的稳定性定义用到向量范数 $\|x(t)\|$；本节最后的变换性质在第 3 章使用。</div>
 </div>
 
 <div class="tbl-wrap">
@@ -1003,29 +1205,47 @@
 <div class="call key">
   <h4>&#x1F511; SVD in three lines<span class="zh">奇异值分解</span></h4>
   <p>Every $m\times n$ matrix factors as $A=U\Sigma V^*$ with $U^*U=I$, $V^*V=I$ and $\Sigma$ carrying the singular values<span class="zh">奇异值</span> $\sigma_1\ge\sigma_2\ge\dots\ge\sigma_p&gt;0$ on its diagonal. Hand recipe: $\sigma_i=\sqrt{\lambda_i(A^TA)}$. The number of non-zero singular values is the <mark>rank</mark>. $\ \sigma_{\max}(AB)\le\sigma_{\max}(A)\,\sigma_{\max}(B)$.</p>
-  <p class="zh-line">任何矩阵都能分解成“正交阵 × 对角阵 × 正交阵”。手算时奇异值等于 A 转置乘 A 的特征值开平方；非零奇异值的个数就是秩。</p>
+  <p class="zh-line">任何矩阵都能分解成 $A=U\Sigma V^*$（正交阵、对角阵、正交阵）。手算时 $\sigma_i=\sqrt{\lambda_i(A^TA)}$；非零奇异值的个数就是秩。</p>
 </div>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; One trap</h4>
   <p>Column for 1, row for $\infty$. Memory hook: the digit 1 is a vertical stroke (a column), the symbol $\infty$ lies horizontally (a row).</p>
-  <p class="zh-line">1 范数看列，无穷范数看行。记法：数字 1 是竖着的（列），无穷符号是横着的（行）。</p>
+  <p class="zh-line">1 范数看列，无穷范数看行。记法：数字 1 是竖着的（列），$\infty$ 是横着的（行）。</p>
 </div>
 
 <div class="fill" data-qid="c2-f9">
   <div class="q-head">Quick check 19 <span class="tag src">self-made</span></div>
   <p class="q-text">$x=[3\ \ {-4}]^T$. Give the three vector norms.</p>
   <div class="row">$\|x\|_1=$ <input data-ans="7" aria-label="1 norm"> $\|x\|_2=$ <input data-ans="5" aria-label="2 norm"> $\|x\|_\infty=$ <input data-ans="4" aria-label="infinity norm"></div>
-  <div class="why">$|3|+|-4|=7$, $\ \sqrt{9+16}=5$, $\ \max(3,4)=4$. Always $\|x\|_\infty\le\|x\|_2\le\|x\|_1$.
-<p class="zh-line">三种范数依次是绝对值之和、平方和开方、最大绝对值；三者总满足从小到大的关系。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Apply the three definitions: sum of absolute values, root of the sum of squares, largest absolute value.</p><p class="zh-line">三种范数依次是绝对值之和、平方和开方、最大绝对值。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}\|x\|_1&=|3|+|-4|=7\\ \|x\|_2&=\sqrt{9+16}=5\\ \|x\|_\infty&=\max(3,4)=4\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\|x\|_1=7$, $\ \|x\|_2=5$, $\ \|x\|_\infty=4$.</p></div>
+    <div class="sol-check"><p>Always $\|x\|_\infty\le\|x\|_2\le\|x\|_1$: here $4\le5\le7$.</p><p class="zh-line">三者总满足 $\|x\|_\infty\le\|x\|_2\le\|x\|_1$。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c2-f10">
   <div class="q-head">Quick check 20 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{1 & -2\\ 3 & 4}$. Give $\|A\|_1$, $\|A\|_\infty$ and $\|A\|_F^2$.</p>
+  <div class="q-text"><p>Let</p>
+  $$A=\bm{1 & -2\\ 3 & 4}.$$
+  <p>Give $\|A\|_1$, $\|A\|_\infty$ and $\|A\|_F^2$.</p></div>
   <div class="row">$\|A\|_1=$ <input data-ans="6" aria-label="1 norm"> $\|A\|_\infty=$ <input data-ans="7" aria-label="infinity norm"> $\|A\|_F^2=$ <input data-ans="30" aria-label="Frobenius norm squared"></div>
-  <div class="why">Column sums: $1+3=4$ and $2+4=6$, so $\|A\|_1=6$. Row sums: $1+2=3$ and $3+4=7$, so $\|A\|_\infty=7$. $\|A\|_F^2=1+4+9+16=30$. For the record, $A^TA=\bm{10 & 10\\ 10 & 20}$ has eigenvalues $15\pm5\sqrt5$, so $\|A\|_2=\sqrt{15+5\sqrt5}\approx5.117$.
-<p class="zh-line">按列求绝对值和取最大得 1 范数；按行求得无穷范数；F 范数的平方是所有元素的平方和。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Columns for the 1-norm, rows for the $\infty$-norm, every entry for the Frobenius norm.</p><p class="zh-line">按列求绝对值和取最大得 1 范数；按行求得无穷范数；F 范数的平方是所有元素的平方和。</p></div>
+    <ol class="sol-steps">
+      <li><p>Largest absolute column sum:</p>
+        $$\|A\|_1=\max(1+3,\ 2+4)=6$$</li>
+      <li><p>Largest absolute row sum:</p>
+        $$\|A\|_\infty=\max(1+2,\ 3+4)=7$$</li>
+      <li>$$\|A\|_F^2=1+4+9+16=30$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\|A\|_1=6$, $\ \|A\|_\infty=7$, $\ \|A\|_F^2=30$.</p></div>
+    <div class="sol-check"><p>For the record, the 2-norm comes from</p>$$A^TA=\bm{10 & 10\\ 10 & 20},\qquad \lambda=15\pm5\sqrt5,\qquad \|A\|_2=\sqrt{15+5\sqrt5}\approx5.117$$<p class="zh-line">2 范数要先求 $A^TA$ 的最大特征值再开方，约为 5.117。</p></div>
+  </div>
 </div>
 
 <h3>Transform rules you will reuse in Ch.3<span class="zh">第 3 章要用的变换性质</span></h3>
@@ -1033,20 +1253,20 @@
 <table>
   <tr><th></th><th>Laplace transform<span class="zh">拉普拉斯变换</span></th><th>z-transform<span class="zh">z 变换</span></th></tr>
   <tr><td>Definition</td><td>$F(s)=\int_0^\infty F(t)e^{-st}dt$ (entry by entry for a matrix)</td><td>$F(z)=\sum_{k=0}^\infty F(k)z^{-k}$</td></tr>
-  <tr><td>Derivative / shift</td><td>$\mathcal L[\dot F]=sF(s)-F(0)$<div class="zh-line">求导对应乘 s 再减初值</div></td><td>$\mathcal Z[F(k+1)]=zF(z)-zF(0)$, $\ \mathcal Z[F(k-1)]=z^{-1}F(z)$<div class="zh-line">前移一步对应乘 z 再减去 z 倍初值</div></td></tr>
-  <tr><td>Integration<span class="zh">积分</span></td><td>$\mathcal L\big[\int_0^tF(\sigma)d\sigma\big]=\dfrac1sF(s)$<div class="zh-line">从 0 到 t 积分对应除以 s</div></td><td></td></tr>
+  <tr><td>Derivative / shift</td><td>$\mathcal L[\dot F]=sF(s)-F(0)$<div class="zh-line">求导对应乘 $s$ 再减初值</div></td><td>$\mathcal Z[F(k+1)]=zF(z)-zF(0)$, $\ \mathcal Z[F(k-1)]=z^{-1}F(z)$<div class="zh-line">前移一步对应乘 $z$ 再减去 $zF(0)$</div></td></tr>
+  <tr><td>Integration<span class="zh">积分</span></td><td>$\mathcal L\big[\int_0^tF(\sigma)d\sigma\big]=\dfrac1sF(s)$<div class="zh-line">从 0 到 $t$ 积分对应除以 $s$</div></td><td></td></tr>
   <tr><td>Convolution<span class="zh">卷积</span></td><td>$\mathcal L\big[\int_0^tF(t-\sigma)G(\sigma)d\sigma\big]=F(s)G(s)$</td><td>$\mathcal Z\big[\sum_{j=0}^kF(k-j)G(j)\big]=F(z)G(z)$</td></tr>
   <tr><td>Initial value<span class="zh">初值定理</span></td><td>$\lim_{t\to0}F(t)=\lim_{s\to\infty}sF(s)$</td><td>$F(0)=\lim_{z\to\infty}F(z)$</td></tr>
   <tr><td>Final value<span class="zh">终值定理</span></td><td>$\lim_{t\to\infty}F(t)=\lim_{s\to0}sF(s)$ (only when the limit exists)<div class="zh-line">终值定理只在极限存在时才能用</div></td><td>$\lim_{k\to\infty}F(k)=\lim_{z\to1}(z-1)F(z)$ (only when the limit exists)<div class="zh-line">终值定理只在极限存在时才能用</div></td></tr>
 </table>
 </div>
 <p>Slide 36 prints the integration and convolution rules with an upper limit $\infty$; the limit should be $t$, as written above.</p>
-<p class="zh-line">讲义第 36 页把积分和卷积的上限印成了无穷，应为 t，上表已更正。</p>
+<p class="zh-line">讲义第 36 页把积分和卷积的上限印成了 $\infty$，应为 $t$，上表已更正。</p>
 
 <details class="note">
   <summary>Skim shelf 1: inner product, Schwarz inequality, orthonormal vectors</summary>
   <p>Inner product<span class="zh">内积</span> $\langle x,y\rangle=x^*y$. Schwarz: $|\langle x,y\rangle|\le\|x\|\,\|y\|$. Orthogonal<span class="zh">正交</span>: $x^*y=0$. Orthonormal<span class="zh">标准正交</span>: orthogonal and both of length 1. A norm must satisfy: positivity, the triangle inequality $\|x+y\|\le\|x\|+\|y\|$, and $\|\alpha x\|=|\alpha|\,\|x\|$.</p>
-  <p class="zh-line">内积为 0 即正交；再加上长度为 1 就是标准正交。范数必须满足三条：非负性、三角不等式、齐次性。</p>
+  <p class="zh-line">内积 $x^*y=0$ 即正交；再加上长度为 1 就是标准正交。范数必须满足三条：非负性、三角不等式、齐次性。</p>
 </details>
 
 <details class="note">
@@ -1054,14 +1274,14 @@
   $$\det\bm{A & B\\ C & D}=\det(A)\det(D-CA^{-1}B)\ \ (A\text{ nonsingular})\qquad=\det(D)\det(A-BD^{-1}C)\ \ (D\text{ nonsingular})$$
   $$\det(I_m+AB)=\det(I_n+BA)\qquad (A+BCD)^{-1}=A^{-1}-A^{-1}B(DA^{-1}B+C^{-1})^{-1}DA^{-1}\qquad (I+AB)^{-1}A=A(I+BA)^{-1}$$
   <p><strong>Erratum:</strong> slide 33 prints $\det(A)\det(B-CA^{-1}D)$ and $\det(B)\det(A-DB^{-1}C)$. Those are not correct in general. Test with scalar blocks $a,b,c,d$: the determinant is $ad-bc=a(d-ca^{-1}b)$, whereas the slide's version gives $a(b-ca^{-1}d)=ab-cd$. The formulas above (Schur complement<span class="zh">舒尔补</span>) were checked numerically for this guide.</p>
-  <p class="zh-line">勘误：讲义第 33 页的分块行列式公式把 B 和 D 的位置印错了。用 1×1 的块检验即可发现：正确结果是 ad−bc，而讲义的写法给出 ab−cd。上面是经过数值验证的正确公式（舒尔补）。</p>
+  <p class="zh-line">勘误：讲义第 33 页的分块行列式公式把 $B$ 和 $D$ 的位置印错了。用 $1\times1$ 的块检验即可发现：正确结果是 $ad-bc$，而讲义的写法给出 $ab-cd$。上面是经过数值验证的正确公式（舒尔补）。</p>
 </details>
 
 <details class="note">
   <summary>Skim shelf 3: differentiating a matrix</summary>
   $$\frac{d}{dt}[A(t)B(t)]=\dot A(t)B(t)+A(t)\dot B(t)\ \ (\text{keep the order})\qquad\frac{d}{dt}\big[A^{-1}(t)\big]=-A^{-1}(t)\,\dot A(t)\,A^{-1}(t)$$
   <p>The second rule follows from differentiating $A(t)A^{-1}(t)=I$. In Ch.3 you will use $\frac{d}{dt}e^{At}=Ae^{At}=e^{At}A$.</p>
-  <p class="zh-line">矩阵乘积求导要保持左右顺序，因为矩阵乘法不可交换。第 3 章会用到矩阵指数的导数等于 A 乘以它本身。</p>
+  <p class="zh-line">矩阵乘积求导要保持左右顺序，因为矩阵乘法不可交换。第 3 章会用到 $\frac{d}{dt}e^{At}=Ae^{At}$。</p>
 </details>
 
 <!-- ============================ EXERCISES ============================ -->
@@ -1071,7 +1291,9 @@
 
 <div class="quiz" data-qid="c2-e1a">
   <div class="q-head">Exercise 3.1, part a <span class="tag">Tool 1</span></div>
-  <p class="q-text">$x(n)=A^nx(0)+A^{n-1}b\,u(0)+A^{n-2}b\,u(1)+\dots+Ab\,u(n-2)+b\,u(n-1)$, with $A$ of size $n\times n$ and $b$ of size $n\times1$. When do inputs $u(0),\dots,u(n-1)$ exist for <em>any</em> $x(n)$ and $x(0)$?</p>
+  <div class="q-text"><p>Given</p>
+  $$x(n)=A^nx(0)+A^{n-1}b\,u(0)+A^{n-2}b\,u(1)+\dots+Ab\,u(n-2)+b\,u(n-1)$$
+  <p>with $A$ of size $n\times n$ and $b$ of size $n\times1$. When do inputs $u(0),\dots,u(n-1)$ exist for <em>any</em> $x(n)$ and $x(0)$?</p></div>
   <ol class="opts">
     <li>When $A$ is nonsingular</li>
     <li>When all eigenvalues of $A$ lie inside the unit circle</li>
@@ -1079,59 +1301,102 @@
     <li>When $b$ has no zero entry</li>
   </ol>
   <div class="why">
-    <p>Move the known term to the left and stack the unknown inputs:</p>
-    $$\underbrace{x(n)-A^nx(0)}_{y,\ \text{any vector in }\mathcal R^n}=\underbrace{[\,b\ \ Ab\ \cdots\ A^{n-1}b\,]}_{M,\ n\times n}\bm{u(n-1)\\ u(n-2)\\ \vdots\\ u(0)}$$
-    <p>This is $Mu=y$ and it must be solvable for <em>every</em> $y$: $M$ needs full row rank $n$. $M$ is square, so equivalently $\det M\ne0$. This $M$ is the controllability matrix of Ch.5. No condition on $A$ alone is enough: $A=I$ is nonsingular but gives $M=[b\ b\ \cdots\ b]$ of rank 1.</p>
-<p class="zh-line">把已知项移到左边，未知输入排成一个向量，问题就变成线性方程组“对任意右端都有解”，条件是系数矩阵行满秩。这个系数矩阵正是第 5 章的能控性矩阵。只对 A 提条件是不够的：A 取单位阵时可逆，但系数矩阵的秩只有 1。</p>
+    <div class="sol-idea"><p>Move the known term to the left and stack the unknown inputs: the question becomes "is $Mu=y$ solvable for every right side $y$?"</p><p class="zh-line">把已知项移到左边，未知输入排成一个向量，问题就变成线性方程组“对任意右端都有解”。</p></div>
+    <ol class="sol-steps">
+      <li>$$\underbrace{x(n)-A^nx(0)}_{y,\ \text{any vector in }\mathcal R^n}=\underbrace{[\,b\ \ Ab\ \cdots\ A^{n-1}b\,]}_{M,\ n\times n}\bm{u(n-1)\\ u(n-2)\\ \vdots\\ u(0)}$$</li>
+      <li><p>$Mu=y$ must be solvable for <em>every</em> $y$: $M$ needs full row rank $n$. $M$ is square, so equivalently $\det M\ne0$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 3: $\mathrm{rank}\,[\,b\ \ Ab\ \cdots\ A^{n-1}b\,]=n$. This $M$ is the controllability matrix of Ch.5.</p><p class="zh-line">条件是系数矩阵行满秩，它正是第 5 章的能控性矩阵。</p></div>
+    <div class="sol-not"><p>No condition on $A$ alone is enough. Take $n\ge2$. Option 1: $A=I$ is nonsingular but gives $M=[b\ \ b\ \cdots\ b]$ of rank 1. Option 2: $A=0.5I$ has all its eigenvalues inside the unit circle but gives $M=[b\ \ 0.5b\ \cdots\ 0.5^{n-1}b]$, again of rank 1. Both examples work for any $b$, so option 4 fails too.</p><p class="zh-line">只对 $A$ 提条件是不够的（取 $n\ge2$）：$A=I$ 可逆，$A=0.5I$ 的特征值都在单位圆内，但两者给出的 $M$ 秩都只有 1；无论 $b$ 取什么都一样，所以选项 4 也不对。</p></div>
   </div>
 </div>
 
 <div class="fill" data-qid="c2-e1b">
   <div class="q-head">Exercise 3.1, part b <span class="tag src">self-made numbers</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ -2 & -3},\ b=\bm{0\\1},\ x(0)=\bm{0\\0}$. Find $\det[\,b\ \ Ab\,]$ and the inputs that reach $x(2)=\bm{1\\1}$.</p>
+  <div class="q-text"><p>Data:</p>
+  $$A=\bm{0 & 1\\ -2 & -3},\qquad b=\bm{0\\1},\qquad x(0)=\bm{0\\0}$$
+  <p>Find $\det[\,b\ \ Ab\,]$ and the inputs that reach $x(2)=[1\ \ 1]^T$.</p></div>
   <div class="row">$\det[\,b\ \ Ab\,]=$ <input data-ans="-1" aria-label="determinant"> $u(0)=$ <input data-ans="1" aria-label="u(0)"> $u(1)=$ <input data-ans="4" aria-label="u(1)"></div>
-  <div class="why">$Ab=[1\ {-3}]^T$, so $[b\ \ Ab]=\bm{0 & 1\\ 1 & -3}$ with determinant $-1\ne0$: every target is reachable in two steps. $x(2)=Ab\,u(0)+b\,u(1)$: the first row gives $u(0)=1$, the second gives $-3u(0)+u(1)=1$, so $u(1)=4$.
-<p class="zh-line">行列式不为 0，所以两步之内可以到达任意状态。把 x(2) 的表达式按行写开：第 1 行解出 u(0)，第 2 行解出 u(1)。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>A non-zero $\det[\,b\ \ Ab\,]$ means every target is reachable in two steps; then solve $x(2)=Ab\,u(0)+b\,u(1)$ row by row.</p><p class="zh-line">行列式不为 0，所以两步之内可以到达任意状态。把 $x(2)$ 的表达式按行写开，逐行解出输入。</p></div>
+    <ol class="sol-steps">
+      <li>$$Ab=\bm{1\\-3},\qquad [\,b\ \ Ab\,]=\bm{0 & 1\\ 1 & -3},\qquad \det=-1\ne0$$</li>
+      <li>$$x(2)=Ab\,u(0)+b\,u(1)=\bm{u(0)\\ -3u(0)+u(1)}=\bm{1\\1}$$</li>
+      <li><p>Row 1 gives $u(0)=1$; row 2 gives $-3u(0)+u(1)=1$, so $u(1)=4$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>$\det[\,b\ \ Ab\,]=-1$, $\ u(0)=1$, $\ u(1)=4$.</p><p class="zh-line">第 1 行解出 $u(0)=1$，第 2 行解出 $u(1)=4$。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c2-e2a">
   <div class="q-head">Exercise 3.2, matrix $A_1$ <span class="tag">Tool 4</span></div>
-  <p class="q-text">$A_1=\bm{1 & 4 & 10\\ 0 & 2 & 0\\ 0 & 0 & 3}$. Give the eigenvalues in ascending order, the number of 1s above the diagonal of its Jordan form, and the eigenvector $[p\ \ 1\ \ 0]^T$ of the middle eigenvalue.</p>
+  <div class="q-text"><p>Let</p>
+  $$A_1=\bm{1 & 4 & 10\\ 0 & 2 & 0\\ 0 & 0 & 3}.$$
+  <p>Give the eigenvalues in ascending order, the number of 1s above the diagonal of its Jordan form, and the eigenvector $[p\ \ 1\ \ 0]^T$ of the middle eigenvalue.</p></div>
   <div class="row">$\lambda=$ <input data-ans="1" aria-label="eigenvalue 1"> <input data-ans="2" aria-label="eigenvalue 2"> <input data-ans="3" aria-label="eigenvalue 3"> &nbsp; number of 1s $=$ <input data-ans="0" aria-label="number of ones"> &nbsp; $p=$ <input data-ans="4" aria-label="p"></div>
-  <div class="why">Triangular: $\lambda=1,2,3$, all distinct, so $A_1$ is diagonalizable and $J=\mathrm{diag}(1,2,3)$ with no 1s. Eigenvectors: $[1\ 0\ 0]^T$; for $\lambda=2$ row 1 of $(A_1-2I)$ reads $-p+4=0$, so $[4\ 1\ 0]^T$; for $\lambda=3$: $[5\ 0\ 1]^T$. With $T=\bm{1 & 4 & 5\\ 0 & 1 & 0\\ 0 & 0 & 1}$, $\ T^{-1}A_1T=\mathrm{diag}(1,2,3)$.
-<p class="zh-line">上三角矩阵，特征值 1、2、3 互不相同，一定可以对角化，若尔当型就是对角阵，上对角线没有 1。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Triangular: $\lambda=1,2,3$, all distinct, so $A_1$ is diagonalizable and its Jordan form has no 1s.</p><p class="zh-line">上三角矩阵，特征值 1、2、3 互不相同，一定可以对角化，若尔当型就是对角阵，上对角线没有 1。</p></div>
+    <ol class="sol-steps">
+      <li><p>For $\lambda=2$, row 1 of $(A_1-2I)$ applied to $[p\ \ 1\ \ 0]^T$:</p>$$-p+4=0\ \Rightarrow\ p=4$$</li>
+      <li><p>Eigenvectors: $[1\ 0\ 0]^T$ for $\lambda=1$, $[4\ 1\ 0]^T$ for $\lambda=2$, $[5\ 0\ 1]^T$ for $\lambda=3$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>$\lambda=1,2,3$; no 1s; $p=4$. With</p>$$T=\bm{1 & 4 & 5\\ 0 & 1 & 0\\ 0 & 0 & 1},\qquad T^{-1}A_1T=\mathrm{diag}(1,2,3)$$</div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c2-e2b">
   <div class="q-head">Exercise 3.2, matrix $A_2$ <span class="tag">Tool 4</span></div>
-  <p class="q-text">$A_2=\bm{1 & 0 & -1\\ 0 & 1 & 0\\ 0 & 0 & 2}$ has eigenvalues $1,1,2$. Fill in:</p>
+  <div class="q-text"><p>This matrix has eigenvalues $1,1,2$:</p>
+  $$A_2=\bm{1 & 0 & -1\\ 0 & 1 & 0\\ 0 & 0 & 2}$$
+  <p>Fill in:</p></div>
   <div class="row">$\mathrm{rank}(A_2-I)=$ <input data-ans="1" aria-label="rank"> &nbsp; Jordan blocks of $\lambda=1$: <input data-ans="2" aria-label="number of blocks"> &nbsp; number of 1s above the diagonal of $J$: <input data-ans="0" aria-label="number of ones"></div>
-  <div class="why">$A_2-I=\bm{0 & 0 & -1\\ 0 & 0 & 0\\ 0 & 0 & 1}$ has rank 1, so $\lambda=1$ has $3-1=2$ independent eigenvectors ($[1\ 0\ 0]^T$ and $[0\ 1\ 0]^T$): two $1\times1$ blocks. <strong>A repeated eigenvalue, yet the Jordan form is diagonal:</strong> $J=\mathrm{diag}(1,1,2)$. Eigenvector of $\lambda=2$: $[-1\ 0\ 1]^T$.
-<p class="zh-line">A2−I 的秩为 1，所以特征值 1 有两个无关的特征向量，对应两个 1×1 的块。虽然特征值重复，若尔当型仍然是对角阵。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Count the eigenvectors of the repeated eigenvalue with $3-\mathrm{rank}(A_2-I)$.</p><p class="zh-line">用 $3-\mathrm{rank}(A_2-I)$ 数重特征值的无关特征向量个数。</p></div>
+    <ol class="sol-steps">
+      <li>$$A_2-I=\bm{0 & 0 & -1\\ 0 & 0 & 0\\ 0 & 0 & 1},\qquad \mathrm{rank}(A_2-I)=1$$</li>
+      <li><p>So $\lambda=1$ has $3-1=2$ independent eigenvectors, $[1\ 0\ 0]^T$ and $[0\ 1\ 0]^T$: two $1\times1$ blocks.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Rank 1, two blocks, no 1s. <strong>A repeated eigenvalue, yet the Jordan form is diagonal:</strong> $J=\mathrm{diag}(1,1,2)$. Eigenvector of $\lambda=2$: $[-1\ 0\ 1]^T$.</p><p class="zh-line">$A_2-I$ 的秩为 1，特征值 1 有两个无关的特征向量，对应两个 $1\times1$ 的块。虽然特征值重复，若尔当型仍然是对角阵。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c2-e2c">
   <div class="q-head">Exercise 3.2, variation <span class="tag src">self-made</span></div>
-  <p class="q-text">Change one entry: $A_3=\bm{1 & 1 & -1\\ 0 & 1 & 0\\ 0 & 0 & 2}$. Its Jordan form is:</p>
+  <div class="q-text"><p>Change one entry:</p>
+  $$A_3=\bm{1 & 1 & -1\\ 0 & 1 & 0\\ 0 & 0 & 2}$$
+  <p>Its Jordan form is:</p></div>
   <ol class="opts">
     <li>$\mathrm{diag}(1,1,2)$, same as $A_2$</li>
     <li data-ok>$\bm{1 & 1 & 0\\ 0 & 1 & 0\\ 0 & 0 & 2}$</li>
     <li>$\bm{1 & 1 & 0\\ 0 & 1 & 1\\ 0 & 0 & 2}$</li>
   </ol>
-  <div class="why">Same eigenvalues $1,1,2$, but now $A_3-I=\bm{0 & 1 & -1\\ 0 & 0 & 0\\ 0 & 0 & 1}$ has rank 2, so only $3-2=1$ eigenvector for $\lambda=1$: one block of size 2. Option 3 is impossible: a 1 never links two different eigenvalues.
-<p class="zh-line">特征值没变，但 A3−I 的秩变成 2，特征值 1 只剩一个特征向量，所以出现一个 2 阶若尔当块。第三个选项不可能出现：1 不会连接两个不同的特征值。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Same eigenvalues $1,1,2$, but recount the eigenvectors of $\lambda=1$.</p><p class="zh-line">特征值没变，但要重新数特征值 1 的特征向量个数。</p></div>
+    <ol class="sol-steps">
+      <li>$$A_3-I=\bm{0 & 1 & -1\\ 0 & 0 & 0\\ 0 & 0 & 1},\qquad \mathrm{rank}(A_3-I)=2$$</li>
+      <li><p>Only $3-2=1$ eigenvector for $\lambda=1$: one block of size 2.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 2:</p>$$J=\bm{1 & 1 & 0\\ 0 & 1 & 0\\ 0 & 0 & 2}$$<p class="zh-line">$A_3-I$ 的秩变成 2，特征值 1 只剩一个特征向量，所以出现一个 2 阶若尔当块。</p></div>
+    <div class="sol-not"><p>Option 1 would need two eigenvectors for $\lambda=1$, as $A_2$ had. Option 3 is impossible: a 1 never links two different eigenvalues.</p><p class="zh-line">第一个选项需要两个特征向量；第三个选项不可能出现：1 不会连接两个不同的特征值。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c2-e3a">
   <div class="q-head">Exercise 3.3 <span class="tag">Tool 3, companion form</span></div>
-  <p class="q-text">$A=\bm{-\alpha_1 & -\alpha_2 & -\alpha_3 & -\alpha_4\\ 1 & 0 & 0 & 0\\ 0 & 1 & 0 & 0\\ 0 & 0 & 1 & 0}$ is to have the eigenvalues $-1,-2,-3,-4$. Fill in its first row, and the eigenvector of $\lambda=-2$ whose last entry is 1.</p>
+  <div class="q-text"><p>This matrix is to have the eigenvalues $-1,-2,-3,-4$:</p>
+  $$A=\bm{-\alpha_1 & -\alpha_2 & -\alpha_3 & -\alpha_4\\ 1 & 0 & 0 & 0\\ 0 & 1 & 0 & 0\\ 0 & 0 & 1 & 0}$$
+  <p>Fill in its first row, and the eigenvector of $\lambda=-2$ whose last entry is 1.</p></div>
   <div class="row">First row: <span class="mat" style="--cols:4"><input data-ans="-10" aria-label="row entry 1"><input data-ans="-35" aria-label="row entry 2"><input data-ans="-50" aria-label="row entry 3"><input data-ans="-24" aria-label="row entry 4"></span></div>
   <div class="row">Eigenvector: <span class="mat" style="--cols:4"><input data-ans="-8" aria-label="vector entry 1"><input data-ans="4" aria-label="vector entry 2"><input data-ans="-2" aria-label="vector entry 3"><span>1</span></span></div>
   <div class="why">
-    <p><strong>Numbers.</strong> $(\lambda+1)(\lambda+2)(\lambda+3)(\lambda+4)=(\lambda^2+3\lambda+2)(\lambda^2+7\lambda+12)=\lambda^4+10\lambda^3+35\lambda^2+50\lambda+24$, so the first row is $[-10\ {-35}\ {-50}\ {-24}]$. Eigenvector $[\lambda^3\ \lambda^2\ \lambda\ 1]^T$ at $\lambda=-2$: $[-8\ \ 4\ {-2}\ \ 1]^T$.</p>
-    <p><strong>Show $\Delta(\lambda)$.</strong> Expand $\det(\lambda I-A)$ along the first row. Deleting row 1 and column $j$ leaves a triangular minor equal to $\lambda^{4-j}$ up to sign, and the signs work out to $\Delta(\lambda)=(\lambda+\alpha_1)\lambda^3+\alpha_2\lambda^2+\alpha_3\lambda+\alpha_4$.</p>
-    <p><strong>Show the eigenvector.</strong> Multiply: $A\,[\lambda_i^3\ \lambda_i^2\ \lambda_i\ 1]^T=[\,-\alpha_1\lambda_i^3-\alpha_2\lambda_i^2-\alpha_3\lambda_i-\alpha_4,\ \ \lambda_i^3,\ \ \lambda_i^2,\ \ \lambda_i\,]^T$. Because $\Delta(\lambda_i)=0$, the first entry equals $\lambda_i^4$. So the product is $\lambda_i\,[\lambda_i^3\ \lambda_i^2\ \lambda_i\ 1]^T$.</p>
-<p class="zh-line">数值部分：把四个因子乘开得到特征多项式，第一行就是各系数取负。证明部分：沿第一行展开行列式得到特征多项式；再把给定的向量乘上 A，利用“特征值代入特征多项式为 0”，第一个分量正好等于 λ 的四次方，所以它是特征向量。</p>
+    <div class="sol-idea"><p>The first row holds the negated coefficients of $\Delta(\lambda)=\lambda^4+\alpha_1\lambda^3+\alpha_2\lambda^2+\alpha_3\lambda+\alpha_4$, and $[\lambda_i^3\ \lambda_i^2\ \lambda_i\ 1]^T$ is an eigenvector.</p><p class="zh-line">第一行就是特征多项式各系数取负；特征向量是 $[\lambda_i^3\ \lambda_i^2\ \lambda_i\ 1]^T$。</p></div>
+    <ol class="sol-steps">
+      <li><p><strong>Numbers.</strong> Multiply out the four factors:</p>$$\begin{aligned}(\lambda+1)(\lambda+2)(\lambda+3)(\lambda+4)&=(\lambda^2+3\lambda+2)(\lambda^2+7\lambda+12)\\ &=\lambda^4+10\lambda^3+35\lambda^2+50\lambda+24\end{aligned}$$</li>
+      <li><p>Eigenvector at $\lambda=-2$:</p>$$\bm{\lambda^3\\ \lambda^2\\ \lambda\\ 1}_{\lambda=-2}=\bm{-8\\ 4\\ -2\\ 1}$$</li>
+      <li><p><strong>Show $\Delta(\lambda)$.</strong> Expand $\det(\lambda I-A)$ along the first row. Deleting row 1 and column $j$ leaves a triangular minor equal to $\lambda^{4-j}$ up to sign, and the signs work out to</p>$$\Delta(\lambda)=(\lambda+\alpha_1)\lambda^3+\alpha_2\lambda^2+\alpha_3\lambda+\alpha_4$$</li>
+      <li><p><strong>Show the eigenvector.</strong> Multiply:</p>$$A\bm{\lambda_i^3\\ \lambda_i^2\\ \lambda_i\\ 1}=\bm{-\alpha_1\lambda_i^3-\alpha_2\lambda_i^2-\alpha_3\lambda_i-\alpha_4\\ \lambda_i^3\\ \lambda_i^2\\ \lambda_i}$$<p>Because $\Delta(\lambda_i)=0$, the first entry equals $\lambda_i^4$. So the product is $\lambda_i\,[\lambda_i^3\ \lambda_i^2\ \lambda_i\ 1]^T$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>First row $[-10\ \ {-35}\ \ {-50}\ \ {-24}]$; eigenvector $[-8\ \ 4\ \ {-2}\ \ 1]^T$.</p><p class="zh-line">数值部分：把四个因子乘开得到特征多项式，第一行就是各系数取负。证明部分：沿第一行展开行列式得到特征多项式；再把给定的向量乘上 $A$，利用 $\Delta(\lambda_i)=0$，第一个分量正好等于 $\lambda_i^4$，所以它是特征向量。</p></div>
   </div>
 </div>
 
@@ -1143,20 +1408,32 @@
     <li>As many as the multiplicity</li>
     <li>It depends on the $\alpha_i$</li>
   </ol>
-  <div class="why">Rows 2 to $n$ of $A-\lambda I$ contain an identity pattern, so $\mathrm{rank}(A-\lambda I)\ge n-1$ for every $\lambda$: the nullity is at most 1. Every eigenvector is forced to be a multiple of $[\lambda^{n-1}\ \cdots\ \lambda\ 1]^T$. Exercise 3.4 below is such a matrix.
-<p class="zh-line">友矩阵减去 λI 后，下面 n−1 行总是线性无关，所以秩至少为 n−1，每个特征值只有一个无关的特征向量。因此友矩阵一旦有重特征值，就一定不能对角化。下面的练习 3.4 就是这种情况。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Rows 2 to $n$ of $A-\lambda I$ contain an identity pattern, so $\mathrm{rank}(A-\lambda I)\ge n-1$ for every $\lambda$.</p><p class="zh-line">友矩阵减去 $\lambda I$ 后，下面 $n-1$ 行总是线性无关，所以秩至少为 $n-1$。</p></div>
+    <ol class="sol-steps">
+      <li><p>The nullity is at most $n-(n-1)=1$. Every eigenvector is forced to be a multiple of $[\lambda^{n-1}\ \cdots\ \lambda\ 1]^T$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 1: exactly one, so a repeated eigenvalue always means a Jordan block.</p><p class="zh-line">每个特征值只有一个无关的特征向量，因此友矩阵一旦有重特征值，就一定不能对角化。</p></div>
+    <div class="sol-check"><p>Exercise 3.4 below is such a matrix.</p><p class="zh-line">下面的练习 3.4 就是这种情况。</p></div>
+    <div class="sol-not"><p>Options 2 and 3: the rank bound holds for every $\lambda$ and every choice of the $\alpha_i$.</p><p class="zh-line">秩的下界对任何 $\lambda$ 和任何系数都成立。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c2-e4">
   <div class="q-head">Exercise 3.4 <span class="tag">Tool 5</span></div>
-  <p class="q-text">Compute $A^{100}$ for $A=\bm{0 & 1\\ -1 & -2}$. Write $A^{100}=\beta_0I+\beta_1A$.</p>
+  <div class="q-text"><p>Compute $A^{100}$ for</p>
+  $$A=\bm{0 & 1\\ -1 & -2}.$$
+  <p>Write $A^{100}=\beta_0I+\beta_1A$.</p></div>
   <div class="row">$\beta_0=$ <input class="wide" data-ans="-99" aria-label="beta 0"> $\beta_1=$ <input class="wide" data-ans="-100" aria-label="beta 1"> $A^{100}=$ <span class="mat" style="--cols:2"><input data-ans="-99" aria-label="entry 1,1"><input data-ans="-100" aria-label="entry 1,2"><input data-ans="100" aria-label="entry 2,1"><input data-ans="101" aria-label="entry 2,2"></span></div>
   <div class="why">
-    <p>$\Delta(\lambda)=\lambda^2+2\lambda+1=(\lambda+1)^2$: double eigenvalue $-1$. With $f(\lambda)=\lambda^{100}$ and $h(\lambda)=\beta_0+\beta_1\lambda$:</p>
-    $$f(-1)=h(-1):\ 1=\beta_0-\beta_1\qquad\qquad f'(-1)=h'(-1):\ 100(-1)^{99}=-100=\beta_1$$
-    <p>So $\beta_1=-100$, $\beta_0=-99$, and $A^{100}=-99I-100A=\bm{-99 & -100\\ 100 & 101}$.</p>
-    <p>Second route as a check: $A=-I+N$ with $N=A+I=\bm{1 & 1\\ -1 & -1}$ and $N^2=0$, so $A^{100}=(-1)^{100}I+100(-1)^{99}N=I-100N$. Same matrix. Sanity: trace $=2=(-1)^{100}+(-1)^{100}$, determinant $=-9999+10000=1=(\det A)^{100}$.</p>
-<p class="zh-line">特征值 −1 二重，所以一个方程用函数值、另一个用对 λ 的导数。解出两个系数后代回即可。验证：把 A 写成 −I 加一个平方为零的矩阵，用二项式展开只剩两项，结果相同；迹和行列式也都对得上。</p>
+    <div class="sol-idea"><p>Double eigenvalue $-1$: one equation uses the value of $f(\lambda)=\lambda^{100}$, the other its derivative in $\lambda$.</p><p class="zh-line">特征值 $-1$ 二重，所以一个方程用函数值、另一个用对 $\lambda$ 的导数。</p></div>
+    <ol class="sol-steps">
+      <li>$$\Delta(\lambda)=\lambda^2+2\lambda+1=(\lambda+1)^2$$</li>
+      <li><p>With $h(\lambda)=\beta_0+\beta_1\lambda$:</p>$$\begin{aligned}f(-1)=h(-1):&\quad 1=\beta_0-\beta_1\\ f'(-1)=h'(-1):&\quad 100(-1)^{99}=-100=\beta_1\end{aligned}$$</li>
+      <li>$$\beta_1=-100,\qquad \beta_0=1+\beta_1=-99$$</li>
+    </ol>
+    <div class="sol-ans">$$A^{100}=-99I-100A=\bm{-99 & -100\\ 100 & 101}$$</div>
+    <div class="sol-check"><p>Second route: $A=-I+N$ with $N^2=0$, so the binomial expansion stops after two terms:</p>$$N=A+I=\bm{1 & 1\\ -1 & -1},\qquad A^{100}=(-1)^{100}I+100(-1)^{99}N=I-100N$$<p>Same matrix. Sanity: trace $=2=(-1)^{100}+(-1)^{100}$, determinant $=-9999+10000=1=(\det A)^{100}$.</p><p class="zh-line">验证：把 $A$ 写成 $-I$ 加一个平方为零的矩阵 $N$，用二项式展开只剩两项，结果相同；迹和行列式也都对得上。</p></div>
   </div>
 </div>
 
@@ -1172,25 +1449,25 @@
     <li>Square $A$: full rank $\iff\det\ne0\iff$ invertible $\iff$ no zero eigenvalue.<div class="zh-line">方阵：满秩、行列式非零、可逆、无零特征值，四者等价</div></li>
     <li>$2\times2$ inverse: swap the diagonal, negate the off-diagonal, divide by $ad-bc$. General: transposed cofactor matrix over $\det$. $\ \det(cA)=c^n\det A$.<div class="zh-line">二阶求逆口诀；一般情形用伴随矩阵除以行列式</div></li>
     <li>Eigenvalues: $\det(\lambda I-A)=0$; $\ 2\times2$: $\lambda^2-\mathrm{tr}\,\lambda+\det=0$; $\ \sum\lambda_i=\mathrm{tr}$, $\prod\lambda_i=\det$; triangular: read the diagonal.<div class="zh-line">特征值：二阶用迹和行列式；和等于迹，积等于行列式；三角矩阵直接读对角线</div></li>
-    <li>Jordan: blocks of $\lambda$ $=n-\mathrm{rank}(A-\lambda I)$; chain $(A-\lambda I)v_1=0,\ (A-\lambda I)v_2=v_1$; $\ T=[v_1\ v_2\ \cdots]$; $\ \bar B=T^{-1}B,\ \bar C=CT$.<div class="zh-line">若尔当型：块数等于 n 减秩；链从特征向量开始逐个往上解；T 里特征向量在前</div></li>
-    <li>$f(A)=\beta_0I+\dots+\beta_{n-1}A^{n-1}$ with $f(\lambda_i)=h(\lambda_i)$, plus $\lambda$-derivatives for repeated eigenvalues. $\ \frac{d}{d\lambda}e^{\lambda t}=te^{\lambda t}$.<div class="zh-line">矩阵函数：每个特征值一个方程，重特征值补导数方程；对 λ 求导会多出一个 t</div></li>
-    <li>Jordan block: $e^{Jt}=e^{\lambda t}\bm{1 & t\\ 0 & 1}$, $\ J^k=\bm{\lambda^k & k\lambda^{k-1}\\ 0 & \lambda^k}$, $\ e^{At}=Te^{Jt}T^{-1}$.<div class="zh-line">二阶若尔当块的指数和幂：右上角分别是 t 乘指数、k 乘 λ 的 k−1 次方</div></li>
+    <li>Jordan: blocks of $\lambda$ $=n-\mathrm{rank}(A-\lambda I)$; chain $(A-\lambda I)v_1=0,\ (A-\lambda I)v_2=v_1$; $\ T=[v_1\ v_2\ \cdots]$; $\ \bar B=T^{-1}B,\ \bar C=CT$.<div class="zh-line">若尔当型：块数等于 $n-\mathrm{rank}(A-\lambda I)$；链从特征向量开始逐个往上解；$T$ 里特征向量在前</div></li>
+    <li>$f(A)=\beta_0I+\dots+\beta_{n-1}A^{n-1}$ with $f(\lambda_i)=h(\lambda_i)$, plus $\lambda$-derivatives for repeated eigenvalues. $\ \frac{d}{d\lambda}e^{\lambda t}=te^{\lambda t}$.<div class="zh-line">矩阵函数：每个特征值一个方程，重特征值补导数方程；对 $\lambda$ 求导会多出一个 $t$</div></li>
+    <li>Jordan block: $e^{Jt}=e^{\lambda t}\bm{1 & t\\ 0 & 1}$, $\ J^k=\bm{\lambda^k & k\lambda^{k-1}\\ 0 & \lambda^k}$, $\ e^{At}=Te^{Jt}T^{-1}$.<div class="zh-line">二阶若尔当块的指数和幂：右上角分别是 $te^{\lambda t}$ 和 $k\lambda^{k-1}$</div></li>
     <li>$P=P^T&gt;0\iff$ all $\lambda_i&gt;0\iff D_1,\dots,D_n&gt;0$. Negative definite: $D_1&lt;0,D_2&gt;0,D_3&lt;0$. Quadratic form: half the cross coefficient off the diagonal.<div class="zh-line">正定：顺序主子式全为正；负定：从负开始正负交替；交叉项系数取一半</div></li>
     <li>Norms: $\|A\|_1$ column sum, $\|A\|_\infty$ row sum, $\|A\|_2=\sigma_{\max}=\sqrt{\lambda_{\max}(A^TA)}$, $\|A\|_F^2=\sum a_{ij}^2$.<div class="zh-line">范数：1 范数看列和，无穷范数看行和，2 范数是最大奇异值</div></li>
   </ul>
   <h3>Decision flow for "compute $e^{At}$ or $A^k$"<span class="zh">拿到“求矩阵指数或高次幂”的题，如何选方法</span></h3>
   <ol>
-    <li>$A$ diagonal? &rarr; apply $f$ to each diagonal entry. Done.<div class="zh-line">A 是对角阵：直接对每个对角元取函数</div></li>
-    <li>$A$ is a single Jordan block, or $A=\lambda I+N$ with $N^2=0$? &rarr; use the block pattern $f(\lambda),f'(\lambda),\dots$<div class="zh-line">A 是若尔当块，或者能写成 λI 加幂零矩阵：直接套若尔当块的公式</div></li>
+    <li>$A$ diagonal? &rarr; apply $f$ to each diagonal entry. Done.<div class="zh-line">$A$ 是对角阵：直接对每个对角元取函数</div></li>
+    <li>$A$ is a single Jordan block, or $A=\lambda I+N$ with $N^2=0$? &rarr; use the block pattern $f(\lambda),f'(\lambda),\dots$<div class="zh-line">$A$ 是若尔当块，或者能写成 $\lambda I+N$（$N^2=0$）：直接套若尔当块的公式</div></li>
     <li>$2\times2$ or $3\times3$ in general? &rarr; Cayley-Hamilton: eigenvalues, equations for $\beta_i$, substitute.<div class="zh-line">一般的二阶、三阶矩阵：用凯莱哈密顿方法，求特征值、列方程、代回</div></li>
-    <li>The question also wants the Jordan form or modes? &rarr; find $T$ once and use $Tf(J)T^{-1}$.<div class="zh-line">题目同时要求若尔当型或模态：求一次 T，再用 T f(J) T 逆</div></li>
-    <li>Only $e^{At}$ and the inverse $(sI-A)^{-1}$ is easy? &rarr; Laplace route of Ch.3.<div class="zh-line">只求矩阵指数且 (sI−A) 的逆容易求：用第 3 章的拉普拉斯方法</div></li>
+    <li>The question also wants the Jordan form or modes? &rarr; find $T$ once and use $Tf(J)T^{-1}$.<div class="zh-line">题目同时要求若尔当型或模态：求一次 $T$，再用 $Tf(J)T^{-1}$</div></li>
+    <li>Only $e^{At}$ and the inverse $(sI-A)^{-1}$ is easy? &rarr; Laplace route of Ch.3.<div class="zh-line">只求矩阵指数且 $(sI-A)^{-1}$ 容易求：用第 3 章的拉普拉斯方法</div></li>
   </ol>
   <h3>Self-checks that cost ten seconds<span class="zh">十秒钟自检</span></h3>
   <ul>
     <li>Eigenvalues: sum $=$ trace, product $=$ determinant.<div class="zh-line">特征值之和等于迹，之积等于行列式</div></li>
-    <li>Eigenvector: multiply $Ax$ and compare with $\lambda x$. Jordan: check $AT=TJ$ column by column.<div class="zh-line">特征向量乘回去验证；若尔当型逐列验证 AT=TJ</div></li>
-    <li>$e^{At}$ at $t=0$ is $I$. $A^k$ formula at $k=1$ is $A$. $\ \mathrm{trace}(A^k)=\sum\lambda_i^k$.<div class="zh-line">矩阵指数在 t=0 时是单位阵；k 次幂的迹等于各特征值 k 次方之和</div></li>
+    <li>Eigenvector: multiply $Ax$ and compare with $\lambda x$. Jordan: check $AT=TJ$ column by column.<div class="zh-line">特征向量乘回去验证；若尔当型逐列验证 $AT=TJ$</div></li>
+    <li>$e^{At}$ at $t=0$ is $I$. $A^k$ formula at $k=1$ is $A$. $\ \mathrm{trace}(A^k)=\sum\lambda_i^k$.<div class="zh-line">$e^{At}$ 在 $t=0$ 时是单位阵；$\mathrm{tr}(A^k)=\sum\lambda_i^k$</div></li>
     <li>Null vector: $An=0$. Particular solution: $Ax_p=y$.<div class="zh-line">零向量和特解都直接代回方程验证</div></li>
     <li>$P&gt;0$ needs a positive trace and a positive determinant as well. If either fails, stop.<div class="zh-line">正定矩阵的迹和行列式必为正；任何一个不满足就可以直接排除</div></li>
   </ul>
@@ -1340,7 +1617,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var kind = byId("m-kind"), maxRe;
       if (E.kind === "real") {
         tex("\\lambda_1=" + fmt(E.l1) + ",\\ x_1=\\cC{" + colVec(E.v1) + "}\\qquad \\lambda_2=" + fmt(E.l2) + ",\\ x_2=\\cB{" + colVec(E.v2) + "}", "m-eig", true);
-        kind.innerHTML = "Distinct real eigenvalues: diagonalizable, T = [x1 x2].";
+        kind.innerHTML = "Distinct real eigenvalues: diagonalizable, with the two eigenvectors as the columns of T.";
         maxRe = E.l1;
       } else if (E.kind === "jordan") {
         tex("\\lambda_{1,2}=" + fmt(E.l1) + ",\\quad \\mathrm{rank}(A-\\lambda I)=1:\\quad v_1=\\cC{" + colVec(E.v1) + "},\\ v_2=" + colVec(E.v2) +

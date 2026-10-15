@@ -8,27 +8,12 @@
 <link rel="stylesheet" href="assets/study.css">
 <script defer src="assets/third-party/katex/katex.min.js"></script>
 <script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
 <script defer src="assets/study.js"></script>
 </head>
 <body data-page="ch01">
 
-<aside class="side">
-  <div>
-    <div class="course">EE7204 Linear Systems</div>
-    <p class="chapter">Ch.1 Introduction to Dynamical Systems</p>
-  </div>
-  <nav id="toc" aria-label="Sections"></nav>
-  <div class="panel score">
-    <div id="score"></div>
-    <div class="bar"><i id="score-bar"></i></div>
-    <button id="reset-score" type="button">Reset my answers</button>
-    <button id="zh-toggle" type="button">Hide Chinese notes</button>
-  </div>
-  <div class="pager">
-    <a href="index.html">All chapters</a>
-    <a href="chapter-02-basics-of-linear-algebra.html">Next: Ch.2</a>
-  </div>
-</aside>
+<aside class="side"></aside>
 
 <main>
 
@@ -111,25 +96,30 @@
 <h2 id="vocab" data-toc="&#x1F9E9; Vocabulary">&#x1F9E9; Vocabulary in one table</h2>
 <p class="lede">Short-answer and true/false material. Memorize the test in the middle column.</p>
 <p class="zh-line">简答题和判断题的素材。重点记住中间一列的判别方法。</p>
+<ul class="recall">
+  <li>Linear means superposition: $\mathcal L(c_1u_1+c_2u_2)=c_1\mathcal L(u_1)+c_2\mathcal L(u_2)$. Fastest test: zero input must give zero output.<div class="zh-line">线性就是满足叠加原理；最快的检验：零输入必须得到零输出</div></li>
+  <li>Causal: $y(t)$ uses only $u(\tau)$ with $\tau\le t$. Lumped: finitely many state variables (continuous delay is distributed, discrete delay is lumped).<div class="zh-line">因果：只用过去和现在的输入；集总：状态变量个数有限（连续延迟是分布的，离散延迟是集总的）</div></li>
+  <li>Time-varying is not nonlinear: $\dot y+t\,y=u$ is linear and time-varying.<div class="zh-line">时变不等于非线性：$\dot y+t\,y=u$ 是线性时变系统</div></li>
+</ul>
 
 <div class="tbl-wrap">
 <table>
   <tr><th>Term</th><th>How to test it</th><th>Example / counter-example</th></tr>
   <tr><td><strong>Memoryless</strong><span class="zh">无记忆</span> vs <strong>dynamic</strong><span class="zh">动态</span></td><td>$y(t)$ depends only on $u(t)$ at the same instant?<div class="zh-line">输出是否只取决于同一时刻的输入？</div></td><td>Resistor: memoryless. Capacitor: dynamic (has memory).</td></tr>
   <tr><td><strong>Causal</strong><span class="zh">因果</span></td><td>$y(t)$ uses only $u(\tau)$ with $\tau \le t$ (past and present, never future)<div class="zh-line">输出只用到过去和现在的输入，不能用未来的输入</div></td><td>$y(t)=u(t-1)$ causal. $y(t)=u(t+1)$ <span class="hl-A">not causal</span>.</td></tr>
-  <tr><td><strong>State</strong><span class="zh">状态</span></td><td>$x(t_0)$ plus $u$ on $[t_0,t]$ fixes $y(t)$ for all $t\ge t_0$. History before $t_0$ is no longer needed.<div class="zh-line">已知 t0 时刻的状态和此后的输入，就能确定此后的输出；t0 之前的历史不再需要</div></td><td>Capacitor voltages, inductor currents, positions and velocities.</td></tr>
+  <tr><td><strong>State</strong><span class="zh">状态</span></td><td>$x(t_0)$ plus $u$ on $[t_0,t]$ fixes $y(t)$ for all $t\ge t_0$. History before $t_0$ is no longer needed.<div class="zh-line">已知 $t_0$ 时刻的状态和此后的输入，就能确定此后的输出；$t_0$ 之前的历史不再需要</div></td><td>Capacitor voltages, inductor currents, positions and velocities.</td></tr>
   <tr><td><strong>Lumped</strong><span class="zh">集总</span> vs <strong>distributed</strong><span class="zh">分布</span></td><td>Finite number of state variables?<div class="zh-line">状态变量的个数是否有限？</div></td><td>RLC circuit: lumped. Continuous-time delay $y(t)=u(t-1)$: <span class="hl-A">distributed</span> (the state is a whole function segment).</td></tr>
   <tr><td><strong>Linear</strong><span class="zh">线性</span></td><td>Superposition<span class="zh">叠加原理</span>: $\mathcal L(c_1u_1+c_2u_2)=c_1\mathcal L(u_1)+c_2\mathcal L(u_2)$</td><td>$\dot y+2y=u$ linear. $y=u^2$ and $y=2u+1$ <span class="hl-A">not linear</span>.</td></tr>
   <tr><td><strong>LTI</strong><span class="zh">线性时不变</span> vs <strong>LTV</strong><span class="zh">线性时变</span></td><td>Coefficients constant? Shifting the input only shifts the output?<div class="zh-line">系数是否为常数？输入平移后，输出是否只是跟着平移？</div></td><td>$\dot y+2y=u$ LTI. $\dot y+ty=u$ LTV. Burning rocket (mass changes): LTV.</td></tr>
-  <tr><td><strong>SISO / MIMO</strong></td><td>Count inputs $p$ and outputs $q$<div class="zh-line">数一数输入个数 p 和输出个数 q</div></td><td>$p=q=1$: single-variable<span class="zh">单变量</span>. Otherwise multivariable.</td></tr>
-  <tr><td><strong>Zero-input</strong> $y_{zi}$ and <strong>zero-state</strong> $y_{zs}$ response<span class="zh">零输入 / 零状态响应</span></td><td>$y_{zi}$: set $u=0$, keep $x(t_0)$. $y_{zs}$: set $x(t_0)=0$, keep $u$.<div class="zh-line">零输入响应：令 u=0，只保留初始状态。零状态响应：令初始状态为 0，只保留输入</div></td><td>Linear system: $y=y_{zi}+y_{zs}$. Transfer functions only describe $y_{zs}$.<div class="zh-line">线性系统的总响应等于两者之和；传递函数只描述零状态响应</div></td></tr>
+  <tr><td><strong>SISO / MIMO</strong></td><td>Count inputs $p$ and outputs $q$<div class="zh-line">数一数输入个数 $p$ 和输出个数 $q$</div></td><td>$p=q=1$: single-variable<span class="zh">单变量</span>. Otherwise multivariable.</td></tr>
+  <tr><td><strong>Zero-input</strong> $y_{zi}$ and <strong>zero-state</strong> $y_{zs}$ response<span class="zh">零输入 / 零状态响应</span></td><td>$y_{zi}$: set $u=0$, keep $x(t_0)$. $y_{zs}$: set $x(t_0)=0$, keep $u$.<div class="zh-line">零输入响应：令 $u=0$，只保留初始状态。零状态响应：令初始状态为 0，只保留输入</div></td><td>Linear system: $y=y_{zi}+y_{zs}$. Transfer functions only describe $y_{zs}$.<div class="zh-line">线性系统的总响应等于两者之和；传递函数只描述零状态响应</div></td></tr>
 </table>
 </div>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Classic traps</h4>
   <ul>
-    <li>$y=2u+1$ looks like a straight line but <strong>fails superposition</strong> (zero input gives non-zero output). It is affine, not linear.<div class="zh-line">y=2u+1 虽然图像是直线，但零输入时输出不为零，不满足叠加原理；它是仿射的，不是线性的</div></li>
+    <li>$y=2u+1$ looks like a straight line but <strong>fails superposition</strong> (zero input gives non-zero output). It is affine, not linear.<div class="zh-line">$y=2u+1$ 虽然图像是直线，但零输入时输出不为零，不满足叠加原理；它是仿射的，不是线性的</div></li>
     <li>Continuous delay is distributed, but the <strong>discrete</strong> unit delay $y(k)=u(k-1)$ is <strong>lumped</strong>: $\hat g(z)=z^{-1}$ is rational.<div class="zh-line">连续时间延迟是分布系统，但离散单位延迟是集总系统，因为它的传递函数是有理函数</div></li>
     <li>Time-varying is not the same as nonlinear. $\dot y + t\,y = u$ is still linear.<div class="zh-line">时变不等于非线性</div></li>
   </ul>
@@ -144,8 +134,11 @@
     <li>$y(t)=u(t-1)$</li>
     <li>$y(t)=t\,u(t)$</li>
   </ol>
-  <div class="why">$u(t+1)$ is a <em>future</em> input. The integral and the delay only use the past; $t\,u(t)$ is memoryless (time-varying, but causal).
-<p class="zh-line">u(t+1) 用到了未来的输入，所以非因果。积分和延迟只用到过去；t·u(t) 是无记忆系统，时变但因果。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Causal means $y(t)$ may use only inputs $u(\tau)$ with $\tau\le t$. Look for a time argument in the future.</p><p class="zh-line">因果系统只能用到 $\tau\le t$ 的输入；找有没有用到未来时刻的输入。</p></div>
+    <div class="sol-ans"><p>Option 2: $u(t+1)$ is a <em>future</em> input, so the system is not causal.</p><p class="zh-line">$u(t+1)$ 用到了未来的输入，所以非因果。</p></div>
+    <div class="sol-not"><p>The integral and the delay only use the past; $t\,u(t)$ is memoryless (time-varying, but causal).</p><p class="zh-line">积分和延迟只用到过去；$t\,u(t)$ 是无记忆系统，时变但因果。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c1-q2">
@@ -157,8 +150,14 @@
     <li data-ok>linear, time-varying</li>
     <li>nonlinear, time-varying</li>
   </ol>
-  <div class="why">Superposition holds (each term is linear in $y$ or $u$), so it is linear. The coefficient $t$ changes with time, so it is time-varying. This is the slide's own LTV example.
-<p class="zh-line">每一项对 y 或 u 都是线性的，所以满足叠加原理；系数 t 随时间变化，所以是时变系统。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Answer the two questions separately: does superposition hold, and are the coefficients constant?</p><p class="zh-line">分开回答两个问题：是否满足叠加原理？系数是否为常数？</p></div>
+    <ol class="sol-steps">
+      <li><p>Each term is linear in $y$ or $u$, so superposition holds: <strong>linear</strong>.</p></li>
+      <li><p>The coefficient $t$ changes with time: <strong>time-varying</strong>.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 3, linear time-varying. This is the slide's own LTV example.</p><p class="zh-line">每一项对 $y$ 或 $u$ 都是线性的，所以满足叠加原理；系数 $t$ 随时间变化，所以是时变系统。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c1-q3">
@@ -169,8 +168,17 @@
     <li data-ok>No, it violates superposition</li>
     <li>Only if $u \ge 0$</li>
   </ol>
-  <div class="why">Test with $u=0$: a linear system must output 0, but here $y=1$. Also $\mathcal L(u_1+u_2)=2u_1+2u_2+1 \ne \mathcal L(u_1)+\mathcal L(u_2)=2u_1+2u_2+2$.
-<p class="zh-line">用 u=0 检验最快：线性系统零输入必须零输出，这里输出为 1，所以不是线性系统。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Test with $u=0$: a linear system must output 0.</p><p class="zh-line">用 $u=0$ 检验最快：线性系统零输入必须零输出。</p></div>
+    <ol class="sol-steps">
+      <li><p>Zero input gives a non-zero output:</p>
+        $$y=2\cdot0+1=1\ne0$$</li>
+      <li><p>Superposition fails as well:</p>
+        $$\begin{aligned}\mathcal L(u_1+u_2)&=2u_1+2u_2+1\\ \mathcal L(u_1)+\mathcal L(u_2)&=2u_1+2u_2+2\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2: not linear. It is affine.</p><p class="zh-line">这里零输入时输出为 1，所以不是线性系统，而是仿射系统。</p></div>
+    <div class="sol-not"><p>Option 1 mistakes a straight-line graph for linearity; the offset $+1$ breaks it. Option 3: limiting the sign of $u$ does not remove the offset.</p><p class="zh-line">图像是直线不代表线性，常数项 $+1$ 破坏了叠加原理；限制 $u$ 的符号也去不掉这个常数项。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c1-q4">
@@ -182,14 +190,27 @@
     <li>lumped, distributed</li>
     <li>distributed, distributed</li>
   </ol>
-  <div class="why">Continuous: the initial state is the whole segment $\{u(t),\ t_0-1\le t\le t_0\}$, infinitely many points. Discrete: one stored sample is enough, and $\hat g(z)=z^{-1}$ is rational.
-<p class="zh-line">连续延迟的初始状态是一整段函数（无穷多个点）；离散延迟只需存一个采样值。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Lumped means finitely many state variables. Count what the system must store to continue from $t_0$.</p><p class="zh-line">集总就是状态变量个数有限；数一数从 $t_0$ 继续往下算需要存多少信息。</p></div>
+    <ol class="sol-steps">
+      <li><p>Continuous: the initial state is a whole segment, infinitely many points.</p>
+        $$\{u(t),\ t_0-1\le t\le t_0\}$$</li>
+      <li><p>Discrete: one stored sample is enough, and the transfer function is rational.</p>
+        $$\hat g(z)=z^{-1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2: distributed, lumped.</p><p class="zh-line">连续延迟的初始状态是一整段函数（无穷多个点）；离散延迟只需存一个采样值。</p></div>
+  </div>
 </div>
 
 <!-- ============================ DESCRIPTIONS ============================ -->
 <h2 id="models" data-toc="&#x1F4E6; Two descriptions">&#x1F4E6; Two ways to describe the same system</h2>
 <p class="lede">Input-output<span class="zh">输入输出描述</span> treats the system as a black box. State space<span class="zh">状态空间描述</span> shows the inside.</p>
 <p class="zh-line">输入输出描述把系统当作黑箱，只看外部关系；状态空间描述则能看到系统内部的状态。</p>
+<ul class="recall">
+  <li>Sizes: $A:n\times n,\ B:n\times p,\ C:q\times n,\ D:q\times p$, and $\hat G(s):q\times p$.<div class="zh-line">维数：$n$ 个状态、$p$ 个输入、$q$ 个输出；传递函数矩阵是 $q\times p$</div></li>
+  <li>$D=\hat g(\infty)$: strictly proper ($\deg N&lt;\deg D$) gives $D=0$; biproper ($\deg N=\deg D$) gives $D\ne0$.<div class="zh-line">$D$ 等于 $s\to\infty$ 时的值：严格真则 $D=0$，双真则 $D\ne0$</div></li>
+  <li>Improper ($\deg N&gt;\deg D$): no state-space realization.<div class="zh-line">非真传递函数没有状态空间实现</div></li>
+</ul>
 
 <div class="cols">
   <div class="card">
@@ -217,7 +238,7 @@
 
 <h3>Proper or not? <span class="tag must">must know</span></h3>
 <p>Write $\hat g(s)=N(s)/D(s)$. Compare degrees, or look at $\hat g(\infty)$.</p>
-<p class="zh-line">比较分子分母的次数，或者看 s→∞ 时的极限值。</p>
+<p class="zh-line">比较分子分母的次数，或者看 $s\to\infty$ 时的极限值。</p>
 <div class="tbl-wrap">
 <table>
   <tr><th>Name</th><th>Degrees</th><th>$\hat g(\infty)$</th><th>State-space meaning</th></tr>
@@ -231,7 +252,7 @@
 <div class="call key">
   <h4>&#x1F511; Key fact</h4>
   <p><mark>$D=\hat g(\infty)$</mark>. For a MIMO $\hat G(s)$: proper means every entry is proper. Any pole of any entry is a pole of $\hat G(s)$. A blocking zero<span class="zh">阻塞零点</span> is a zero of <em>every</em> non-zero entry.</p>
-<p class="zh-line">D 等于传递函数在 s→∞ 处的值。多变量情形：每个元素都为真，整个矩阵才算真；任一元素的极点都是 G 的极点；阻塞零点必须是所有非零元素的公共零点。</p>
+<p class="zh-line">$D$ 等于传递函数在 $s\to\infty$ 处的值。多变量情形：每个元素都为真，整个矩阵才算真；任一元素的极点都是 $\hat G(s)$ 的极点；阻塞零点必须是所有非零元素的公共零点。</p>
 </div>
 
 <div class="quiz" data-qid="c1-q5">
@@ -243,8 +264,14 @@
     <li>$B$: $3\times1$, &nbsp; $\hat G$: $1\times2$</li>
     <li>$B$: $3\times2$, &nbsp; $\hat G$: $2\times1$</li>
   </ol>
-  <div class="why">$B$ is $n\times p=3\times2$. $\hat G$ maps $p$ inputs to $q$ outputs, so it is $q\times p=1\times2$. Compare Example 1.6, which has exactly these sizes.
-<p class="zh-line">B 是 n×p；G 把 p 个输入映射到 q 个输出，所以是 q×p。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$B$ is $n\times p$. $\hat G$ maps $p$ inputs to $q$ outputs, so it is $q\times p$.</p><p class="zh-line">$B$ 是 $n\times p$；$\hat G$ 把 $p$ 个输入映射到 $q$ 个输出，所以是 $q\times p$。</p></div>
+    <ol class="sol-steps">
+      <li>$$n=3,\ p=2,\ q=1:\qquad B:\ 3\times2,\qquad \hat G:\ 1\times2$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. Compare Example 1.6, which has exactly these sizes.</p><p class="zh-line">例 1.6 正好是这组维数，可以对照。</p></div>
+    <div class="sol-not"><p>Options 1 and 4 write $\hat G$ as $p\times q$ (option 1 transposes $B$ too); option 3 sizes $B$ with $q$ instead of $p$.</p><p class="zh-line">选项 1、4 把 $\hat G$ 写反成 $p\times q$；选项 3 把 $B$ 的列数错用成输出个数。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c1-q6">
@@ -256,14 +283,25 @@
     <li data-ok>$3$</li>
     <li>It has no realization</li>
   </ol>
-  <div class="why">Equal degrees, so biproper, and $D=\hat g(\infty)=3/1=3$. ($1/2$ is $\hat g(0)$, the DC gain, a different thing.)
-<p class="zh-line">分子分母同次即双真，D 等于最高次项系数之比 3。1/2 是 g(0)，即直流增益，不要混淆。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Equal degrees, so biproper, and $D=\hat g(\infty)$, the ratio of the leading coefficients.</p><p class="zh-line">分子分母同次即双真，$D$ 等于最高次项系数之比。</p></div>
+    <ol class="sol-steps">
+      <li>$$D=\lim_{s\to\infty}\frac{3s^2+1}{s^2+3s+2}=\frac{3}{1}=3$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3: $D=3$.</p><p class="zh-line">$D=3$。</p></div>
+    <div class="sol-not"><p>$1/2$ is $\hat g(0)$, the DC gain, a different thing. $D=0$ would need a strictly proper $\hat g$, and every proper $\hat g$ has a realization.</p><p class="zh-line">$1/2$ 是 $\hat g(0)$，即直流增益，不要混淆；$D=0$ 只适用于严格真；真有理函数总有实现。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
 <h2 id="ccf" data-toc="&#x1F501; Type 1: ODE/TF to SS">&#x1F501; Type 1: ODE or transfer function &rarr; state space <span class="tag hot">exam hot</span></h2>
 <p class="lede">The companion form<span class="zh">友矩阵形式 / 能控标准型</span> needs no calculation. You copy coefficients into fixed slots.</p>
 <p class="zh-line">友矩阵形式不需要任何计算，只要把系数抄到固定位置。</p>
+<ul class="recall">
+  <li>Companion form: last row of $A$ is $-a_0,-a_1,\dots,-a_{n-1}$, $B=[0\cdots0\;1]^T$, $C=[b_0\;b_1\cdots b_{n-1}]$ (all in ascending powers).<div class="zh-line">友矩阵：$A$ 最后一行按升幂抄分母系数并变号，$B$ 末位为 1，$C$ 按升幂抄分子系数</div></li>
+  <li>Biproper: peel off $D=b_n$ first; the new numerator coefficients are $b_i-b_na_i$.<div class="zh-line">双真：先提出 $D=b_n$，新的分子系数为 $b_i-b_na_i$</div></li>
+  <li>ODE without $\dot u$ terms: take $x_1=y,\ x_2=\dot y,\dots$ directly.<div class="zh-line">右边没有 $u$ 的导数时，直接取 $y$ 及其各阶导数作状态</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Given $\;\hat g(s)=\dfrac{b_{n-1}s^{n-1}+\dots+b_1s+b_0}{s^n+a_{n-1}s^{n-1}+\dots+a_1s+a_0}\;$ (strictly proper, leading coefficient 1)</div>
@@ -272,17 +310,17 @@
 
 <ol class="recipe">
   <li><strong>Normalize.</strong> Divide so the highest power in the denominator has coefficient 1.<div class="zh-line">首一化：分子分母同除以分母最高次项的系数，使其变为 1</div></li>
-  <li><strong>If $\deg N=\deg D$</strong>, peel off $\cD{D}=b_n$ first. The new numerator coefficients are $b_i-b_na_i$.<div class="zh-line">若分子分母同次，先提出 D=b_n，新的分子系数为 b_i − b_n·a_i</div></li>
-  <li><strong>Fill $\cA{A}$:</strong> ones on the superdiagonal<span class="zh">上对角线</span>, last row is $-a_0,-a_1,\dots,-a_{n-1}$ (ascending powers, all signs flipped).<div class="zh-line">填 A：上对角线全为 1，最后一行按升幂排列并全部变号</div></li>
-  <li><strong>Fill $\cB{B}$:</strong> zeros with a single 1 at the bottom.<div class="zh-line">填 B：最后一个元素为 1，其余为 0</div></li>
-  <li><strong>Fill $\cC{C}$:</strong> numerator coefficients in ascending order $b_0,b_1,\dots$; pad with zeros.<div class="zh-line">填 C：分子系数按升幂排列，不足的位置补 0</div></li>
+  <li><strong>If $\deg N=\deg D$</strong>, peel off $\cD{D}=b_n$ first. The new numerator coefficients are $b_i-b_na_i$.<div class="zh-line">若分子分母同次，先提出 $D=b_n$，新的分子系数为 $b_i-b_na_i$</div></li>
+  <li><strong>Fill $\cA{A}$:</strong> ones on the superdiagonal<span class="zh">上对角线</span>, last row is $-a_0,-a_1,\dots,-a_{n-1}$ (ascending powers, all signs flipped).<div class="zh-line">填 $A$：上对角线全为 1，最后一行按升幂排列并全部变号</div></li>
+  <li><strong>Fill $\cB{B}$:</strong> zeros with a single 1 at the bottom.<div class="zh-line">填 $B$：最后一个元素为 1，其余为 0</div></li>
+  <li><strong>Fill $\cC{C}$:</strong> numerator coefficients in ascending order $b_0,b_1,\dots$; pad with zeros.<div class="zh-line">填 $C$：分子系数按升幂排列，不足的位置补 0</div></li>
 </ol>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>Order:</strong> the polynomial is written high-to-low, but the last row and $C$ run <mark>low-to-high</mark> ($a_0$ first).<div class="zh-line">顺序：多项式按降幂书写，但 A 的最后一行和 C 要按升幂填写（a0 在最前）</div></li>
-    <li><strong>Signs:</strong> minus signs in $A$ only. $C$ keeps the numerator signs.<div class="zh-line">符号：只有 A 里变号，C 保持分子原来的符号</div></li>
+    <li><strong>Order:</strong> the polynomial is written high-to-low, but the last row and $C$ run <mark>low-to-high</mark> ($a_0$ first).<div class="zh-line">顺序：多项式按降幂书写，但 $A$ 的最后一行和 $C$ 要按升幂填写（$a_0$ 在最前）</div></li>
+    <li><strong>Signs:</strong> minus signs in $A$ only. $C$ keeps the numerator signs.<div class="zh-line">符号：只有 $A$ 里变号，$C$ 保持分子原来的符号</div></li>
     <li><strong>Missing powers:</strong> $4s^3+160s+720$ has $b_2=0$. Do not skip the slot.<div class="zh-line">缺项：缺少的幂次系数为 0，位置不能跳过</div></li>
   </ul>
 </div>
@@ -293,41 +331,47 @@
   <div class="step">
     <h5>Choose the states</h5>
     <p class="think">No derivatives of $u$ on the right, so use the output and its derivatives directly.</p>
-<p class="zh-line">右边没有 u 的导数，可以直接取输出及其各阶导数作为状态。</p>
+<p class="zh-line">右边没有 $u$ 的导数，可以直接取输出及其各阶导数作为状态。</p>
     $$x_1=y,\qquad x_2=\dot y$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Differentiate each state</h5>
-    $$\dot x_1=\dot y=x_2 \qquad \dot x_2=\ddot y=-3y-2\dot y+2u=-3x_1-2x_2+2u$$
+    <p class="think">Solve the ODE for $\ddot y$, then rewrite it in the states.</p>
+<p class="zh-line">把微分方程解出 $\ddot y$，再用状态变量改写。</p>
+    $$\begin{aligned}\dot x_1&=\dot y=x_2\\ \dot x_2&=\ddot y=-3y-2\dot y+2u\\ &=-3x_1-2x_2+2u\end{aligned}$$
   </div>
   <div class="step">
     <h5>Stack into matrices</h5>
-    $$\dot x=\cA{\bm{0 & 1\\ -3 & -2}}x+\cB{\bm{0\\ 2}}u,\qquad y=\cC{\bm{1 & 0}}x$$
-    <p>The general formula would instead give $B=[0\;\,1]^T,\ C=[2\;\,0]$. <strong>Both are correct</strong>: they have the same transfer function $\dfrac{2}{s^2+2s+3}$.</p>
+    <div class="result">$$\dot x=\cA{\bm{0 & 1\\ -3 & -2}}x+\cB{\bm{0\\ 2}}u,\qquad y=\cC{\bm{1 & 0}}x$$</div>
+    <p>The general formula would instead give $B=[0\;\,1]^T,\ C=[2\;\,0]$. <strong>Both are correct</strong>: they have the same transfer function</p>
+    $$\hat g(s)=\frac{2}{s^2+2s+3}.$$
 <p class="zh-line">两种写法都正确：实现不唯一，它们的传递函数相同。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 1.3 <span class="tag">numerator degree = denominator degree</span></header>
-  <div class="given">Realize $\;\hat g(s)=\dfrac{4s^3+160s+720}{s^3+16s^2+194s+640}$.</div>
+  <div class="given"><p>Realize</p>
+    $$\hat g(s)=\frac{4s^3+160s+720}{s^3+16s^2+194s+640}.$$</div>
   <div class="step">
     <h5>Spot the type</h5>
     <p class="think">Degrees are equal (3 and 3), so the system is biproper and $D\ne0$.</p>
-<p class="zh-line">分子分母同为 3 次，属于双真，所以 D≠0。</p>
+<p class="zh-line">分子分母同为 3 次，属于双真，所以 $D\ne0$。</p>
     $$\cD{D}=b_3=\hat g(\infty)=4$$
   </div>
   <div class="step">
     <h5>List the coefficients in ascending order</h5>
     $$a_0=640,\ a_1=194,\ a_2=16 \qquad b_0=720,\ b_1=160,\ b_2=0,\ b_3=4$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Compute the new numerator $b_i-b_3a_i$</h5>
+    <p class="think">Peeling off $D=4$ leaves a strictly proper part; its numerator goes into $C$.</p>
+<p class="zh-line">提出 $D=4$ 后剩下严格真部分，它的分子系数才是 $C$。</p>
     $$\begin{aligned}720-4\times640&=\cC{-1840}\\160-4\times194&=\cC{-616}\\0-4\times16&=\cC{-64}\end{aligned}$$
   </div>
   <div class="step">
     <h5>Fill the slots</h5>
-    $$\dot x=\cA{\bm{0 & 1 & 0\\ 0 & 0 & 1\\ -640 & -194 & -16}}x+\cB{\bm{0\\0\\1}}u,\qquad y=\cC{\bm{-1840 & -616 & -64}}x+\cD{4}u$$
+    <div class="result">$$\dot x=\cA{\bm{0 & 1 & 0\\ 0 & 0 & 1\\ -640 & -194 & -16}}x+\cB{\bm{0\\0\\1}}u,\qquad y=\cC{\bm{-1840 & -616 & -64}}x+\cD{4}u$$</div>
   </div>
 </div>
 
@@ -366,31 +410,53 @@
     $A=$ <span class="mat" style="--cols:2"><span>0</span><span>1</span><input data-ans="-6" aria-label="A row 2 column 1"><input data-ans="-5" aria-label="A row 2 column 2"></span>
     $B=$ <span class="mat" style="--cols:1"><input data-ans="0" aria-label="B row 1"><input data-ans="3" aria-label="B row 2"></span>
   </div>
-  <div class="why">$\dot x_2=\ddot y=-6y-5\dot y+3u=-6x_1-5x_2+3u$. The 3 stays in $B$ because we chose $x_1=y$ itself, so $C=[1\;\,0]$.
-<p class="zh-line">因为直接取 x1=y，增益 3 留在 B 里，C=[1 0]。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>No $\dot u$ term, so the states are $y$ and $\dot y$. Solve the ODE for $\ddot y$ to get the second row.</p><p class="zh-line">右边没有 $u$ 的导数，直接取 $y$ 和 $\dot y$ 作状态；解出 $\ddot y$ 就得到第二行。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}\dot x_2&=\ddot y=-6y-5\dot y+3u\\ &=-6x_1-5x_2+3u\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans">$$A=\bm{0 & 1\\ -6 & -5},\qquad B=\bm{0\\ 3}$$</div>
+    <div class="sol-check"><p>The 3 stays in $B$ because we chose $x_1=y$ itself, so $C=[1\;\,0]$.</p><p class="zh-line">因为直接取 $x_1=y$，增益 3 留在 $B$ 里，$C=[1\;\,0]$。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c1-f2">
   <div class="q-head">Quick check 8 <span class="tag src">self-made</span></div>
-  <p class="q-text">Companion form of $\;\hat g(s)=\dfrac{2s^2+3s+1}{s^2+3s+2}$. Fill in $C$ and $D$.</p>
+  <div class="q-text"><p>Companion form of</p>
+  $$\hat g(s)=\frac{2s^2+3s+1}{s^2+3s+2}.$$
+  <p>Fill in $C$ and $D$.</p></div>
   <div class="row">
     $C=$ <span class="mat" style="--cols:2"><input data-ans="-3" aria-label="C entry 1"><input data-ans="-3" aria-label="C entry 2"></span>
     $D=$ <input data-ans="2" aria-label="D">
   </div>
-  <div class="why">Biproper: $D=b_2=2$. Then $C=[\,b_0-2a_0,\ b_1-2a_1\,]=[\,1-4,\ 3-6\,]=[-3,\ -3]$. Check by long division: $\hat g(s)=2+\dfrac{-3s-3}{s^2+3s+2}$.
-<p class="zh-line">双真：D=b2=2，再用 b_i − 2a_i 求 C。可以用长除法验证。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Biproper: peel off $D=b_2$ first, then $C_i=b_i-b_2a_i$.</p><p class="zh-line">双真：先提出 $D=b_2=2$，再用 $b_i-2a_i$ 求 $C$。</p></div>
+    <ol class="sol-steps">
+      <li>$$a_0=2,\ a_1=3;\qquad b_0=1,\ b_1=3,\ b_2=2$$</li>
+      <li>$$\begin{aligned}b_0-2a_0&=1-4=-3\\ b_1-2a_1&=3-6=-3\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans">$$C=\bm{-3 & -3},\qquad D=2$$</div>
+    <div class="sol-check"><p>Check by long division:</p>
+      $$\hat g(s)=2+\frac{-3s-3}{s^2+3s+2}$$
+      <p class="zh-line">可以用长除法验证。</p></div>
+  </div>
 </div>
 
 <details class="note">
   <summary>Side note: why the formula works (skip if short on time)</summary>
-  <p>Split $\hat g$ into $\hat{\bar y}=\frac{1}{D(s)}\hat u$ followed by $\hat y=N(s)\hat{\bar y}$. The first part is an ODE without input derivatives, so the states are $\bar y,\dot{\bar y},\dots$ and the last row of $A$ is that ODE. The second part says $y$ is a weighted sum of those same states, which is $C$. Nothing here needs to be reproduced in an exam.</p>
-  <p class="zh-line">原理：把传递函数拆成"1/分母"和"分子"两级。前一级给出 A 和 B，后一级的分子系数就是 C。考试不需要复述。</p>
+  <p>Split $\hat g$ into $\hat{\bar y}=\hat u/D(s)$ followed by $\hat y=N(s)\hat{\bar y}$. The first part is an ODE without input derivatives, so the states are $\bar y,\dot{\bar y},\dots$ and the last row of $A$ is that ODE. The second part says $y$ is a weighted sum of those same states, which is $C$. Nothing here needs to be reproduced in an exam.</p>
+  <p class="zh-line">原理：把传递函数拆成 $1/D(s)$ 和分子 $N(s)$ 两级。前一级给出 $A$ 和 $B$，后一级的分子系数就是 $C$。考试不需要复述。</p>
 </details>
 
 <!-- ============================ TYPE 2 ============================ -->
 <h2 id="diag" data-toc="&#x1FA9C; Type 2: diagonal form">&#x1FA9C; Type 2: transfer function &rarr; diagonal form</h2>
 <p class="lede">When the poles are <strong>real and distinct</strong><span class="zh">互异实极点</span>, partial fractions<span class="zh">部分分式展开</span> give a diagonal $A$. Asked for as "another realization" or "diagonal / modal form".</p>
-<p class="zh-line">极点为互异实数时，部分分式展开直接给出对角型 A。题目常以“另一种实现”或“对角型 / 模态型”的说法出现。</p>
+<p class="zh-line">极点为互异实数时，部分分式展开直接给出对角型 $A$。题目常以“另一种实现”或“对角型 / 模态型”的说法出现。</p>
+<ul class="recall">
+  <li>Cover-up rule: $k_i=(s-\lambda_i)\,\hat g(s)\big|_{s=\lambda_i}$.<div class="zh-line">遮盖法：遮住因子 $(s-\lambda_i)$，代入 $s=\lambda_i$ 得到留数 $k_i$</div></li>
+  <li>Diagonal form: $A=\mathrm{diag}(\lambda_i)$, $B=[k_i]$, $C=[1\cdots1]$; distinct real poles only.<div class="zh-line">对角型：极点放对角线，留数放进 $B$，$C$ 全为 1；只适用于互异实极点</div></li>
+  <li>Check (strictly proper, monic denominator): $\sum k_i$ equals the $s^{n-1}$ coefficient of the numerator.<div class="zh-line">检验（严格真、分母首项系数为 1）：留数之和等于分子 $s^{n-1}$ 项的系数</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">$\hat g(s)=\dfrac{k_1}{s-\lambda_1}+\dots+\dfrac{k_n}{s-\lambda_n}$ &nbsp; with &nbsp; $k_i=\lim_{s\to\lambda_i}(s-\lambda_i)\,\hat g(s)$</div>
@@ -399,55 +465,73 @@
 
 <ol class="recipe">
   <li><strong>Factor the denominator</strong> to get the poles $\lambda_i$. Check they are distinct.<div class="zh-line">分解分母求出极点，并确认互不相同</div></li>
-  <li><strong>Cover-up rule</strong><span class="zh">留数 / 遮盖法</span>: hide the factor $(s-\lambda_i)$ and substitute $s=\lambda_i$ into what is left. That number is $k_i$.<div class="zh-line">遮住因子 (s−λi)，把 s=λi 代入剩余部分，得到的数就是留数 ki</div></li>
-  <li><strong>Assemble:</strong> poles on the diagonal of $\cA{A}$, residues in $\cB{B}$, ones in $\cC{C}$.<div class="zh-line">组装：极点放在 A 的对角线上，留数放进 B，C 全为 1</div></li>
-  <li><strong>Sanity check</strong> (denominator leading coefficient 1, strictly proper $\hat g$): $\sum k_i$ must equal the $s^{n-1}$ coefficient of the numerator.<div class="zh-line">快速检验（分母首项系数为 1 且严格真时）：所有留数之和应等于分子 s^(n−1) 项的系数</div></li>
+  <li><strong>Cover-up rule</strong><span class="zh">留数 / 遮盖法</span>: hide the factor $(s-\lambda_i)$ and substitute $s=\lambda_i$ into what is left. That number is $k_i$.<div class="zh-line">遮住因子 $(s-\lambda_i)$，把 $s=\lambda_i$ 代入剩余部分，得到的数就是留数 $k_i$</div></li>
+  <li><strong>Assemble:</strong> poles on the diagonal of $\cA{A}$, residues in $\cB{B}$, ones in $\cC{C}$.<div class="zh-line">组装：极点放在 $A$ 的对角线上，留数放进 $B$，$C$ 全为 1</div></li>
+  <li><strong>Sanity check</strong> (denominator leading coefficient 1, strictly proper $\hat g$): $\sum k_i$ must equal the $s^{n-1}$ coefficient of the numerator.<div class="zh-line">快速检验（分母首项系数为 1 且严格真时）：所有留数之和应等于分子 $s^{n-1}$ 项的系数</div></li>
 </ol>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 1.4 <span class="tag">distinct real poles</span></header>
-  <div class="given">Find a diagonal realization of $\;\hat g(s)=\dfrac{7s^2+2s+1}{s^3+6s^2+11s+6}$.</div>
+  <div class="given"><p>Find a diagonal realization of</p>
+    $$\hat g(s)=\frac{7s^2+2s+1}{s^3+6s^2+11s+6}.$$</div>
   <div class="step">
     <h5>Factor the denominator</h5>
     <p class="think">Try $s=-1$: $-1+6-11+6=0$. Divide out $(s+1)$ to get $s^2+5s+6$.</p>
-<p class="zh-line">试根 s=−1，代入得 0，所以 (s+1) 是因子；除掉后剩 s²+5s+6。</p>
+<p class="zh-line">试根 $s=-1$，代入得 0，所以 $(s+1)$ 是因子；除掉后剩 $s^2+5s+6$。</p>
     $$s^3+6s^2+11s+6=(s+1)(s+2)(s+3)\quad\Rightarrow\quad \lambda=-1,\,-2,\,-3$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Cover-up rule, three times</h5>
+    <p class="think">Hide the factor of each pole and substitute that pole into what is left.</p>
+<p class="zh-line">每次遮住一个极点对应的因子，把该极点代入剩下的部分。</p>
     $$\begin{aligned}k_1&=\left.\frac{7s^2+2s+1}{(s+2)(s+3)}\right|_{s=-1}=\frac{6}{2}=\cB{3}\\[4pt] k_2&=\left.\frac{7s^2+2s+1}{(s+1)(s+3)}\right|_{s=-2}=\frac{25}{-1}=\cB{-25}\\[4pt] k_3&=\left.\frac{7s^2+2s+1}{(s+1)(s+2)}\right|_{s=-3}=\frac{58}{2}=\cB{29}\end{aligned}$$
   </div>
   <div class="step">
     <h5>Check, then assemble</h5>
     <p class="think">$3-25+29=7$, which matches the $s^2$ coefficient of the numerator.</p>
-<p class="zh-line">三个留数之和等于 7，与分子 s² 项系数一致，检验通过。</p>
-    $$\dot x=\cA{\bm{-1 & 0 & 0\\ 0 & -2 & 0\\ 0 & 0 & -3}}x+\cB{\bm{3\\-25\\29}}u,\qquad y=\cC{\bm{1 & 1 & 1}}x$$
+<p class="zh-line">三个留数之和等于 7，与分子 $s^2$ 项系数一致，检验通过。</p>
+    <div class="result">$$\dot x=\cA{\bm{-1 & 0 & 0\\ 0 & -2 & 0\\ 0 & 0 & -3}}x+\cB{\bm{3\\-25\\29}}u,\qquad y=\cC{\bm{1 & 1 & 1}}x$$</div>
   </div>
 </div>
 
 <div class="call key">
   <h4>&#x1F511; Realizations are not unique<span class="zh">实现不唯一</span></h4>
   <p>For any invertible $P$, the change of state $\bar x=Px$ gives another valid model $(PAP^{-1},\,PB,\,CP^{-1},\,D)$ with the <mark>same transfer function</mark>. Examples 1.3 and 1.4 style answers can both be right for one system. You may also put the ones in $B$ and the residues in $C$.</p>
-<p class="zh-line">对任意可逆矩阵 P，做状态变换 x̄=Px 就得到另一个等价模型，传递函数不变。所以同一个系统可以有多个正确答案；也可以把 1 放在 B、把留数放在 C。</p>
+<p class="zh-line">对任意可逆矩阵 $P$，做状态变换 $\bar x=Px$ 就得到另一个等价模型，传递函数不变。所以同一个系统可以有多个正确答案；也可以把 1 放在 $B$、把留数放在 $C$。</p>
 </div>
 
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Repeated or complex poles</h4>
   <p>The diagonal recipe fails for repeated poles such as $(s+3)^2$ (it needs a Jordan block<span class="zh">若尔当块</span>, Chapter 2, used again in Chapter 3). If the question does not demand a diagonal form, expand the denominator and <strong>use the companion form</strong>, which always works.</p>
-<p class="zh-line">重极点（如 (s+3)²）不能用对角型套路，需要若尔当块（第 2 章介绍，第 3 章再用）。题目没有指定对角型时，展开分母用友矩阵形式，永远可行。</p>
+<p class="zh-line">重极点（如 $(s+3)^2$）不能用对角型套路，需要若尔当块（第 2 章介绍，第 3 章再用）。题目没有指定对角型时，展开分母用友矩阵形式，永远可行。</p>
 </div>
 
 <div class="fill" data-qid="c1-f3">
   <div class="q-head">Quick check 9 <span class="tag src">self-made</span></div>
-  <p class="q-text">$\hat g(s)=\dfrac{s+3}{(s+1)(s+2)}=\dfrac{k_1}{s+1}+\dfrac{k_2}{s+2}$. Find the residues.</p>
+  <div class="q-text"><p>Find the residues in</p>
+  $$\hat g(s)=\frac{s+3}{(s+1)(s+2)}=\frac{k_1}{s+1}+\frac{k_2}{s+2}.$$</div>
   <div class="row">$k_1=$ <input data-ans="2" aria-label="k1"> $k_2=$ <input data-ans="-1" aria-label="k2"></div>
-  <div class="why">$k_1=\frac{-1+3}{-1+2}=2$, &nbsp; $k_2=\frac{-2+3}{-2+1}=-1$. Check: $2+(-1)=1$, the coefficient of $s$ in the numerator. So $A=\mathrm{diag}(-1,-2)$, $B=[2\;\,{-1}]^T$, $C=[1\;\,1]$.<p class="zh-line">用遮盖法求留数，再用“留数之和等于分子 s 项系数”来检验。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Cover-up rule: hide each factor and substitute its pole into what is left.</p><p class="zh-line">用遮盖法求留数：遮住一个因子，把对应极点代入剩余部分。</p></div>
+    <ol class="sol-steps">
+      <li>$$k_1=\left.\frac{s+3}{s+2}\right|_{s=-1}=\frac{-1+3}{-1+2}=2$$</li>
+      <li>$$k_2=\left.\frac{s+3}{s+1}\right|_{s=-2}=\frac{-2+3}{-2+1}=-1$$</li>
+    </ol>
+    <div class="sol-ans"><p>$k_1=2,\ k_2=-1$, so the diagonal form is</p>
+      $$A=\mathrm{diag}(-1,-2),\qquad B=\bm{2\\ -1},\qquad C=\bm{1 & 1}$$</div>
+    <div class="sol-check"><p>$2+(-1)=1$, the coefficient of $s$ in the numerator.</p><p class="zh-line">用“留数之和等于分子 $s$ 项系数”来检验。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
 <h2 id="block" data-toc="&#x1F9F1; Type 3: block diagram">&#x1F9F1; Type 3: block diagram &rarr; state space</h2>
 <p class="lede">Rule of thumb: <strong>one first-order block = one state</strong><span class="zh">一个一阶环节对应一个状态变量</span>.</p>
 <p class="zh-line">经验法则：方框图里每个一阶环节的输出取作一个状态变量。</p>
+<ul class="recall">
+  <li>First-order block: $x_i=\dfrac{k}{s+a}\,w\iff\dot x_i=-a\,x_i+k\,w$.<div class="zh-line">一阶环节直接改写成一阶微分方程</div></li>
+  <li>Read each block's input $w$ off the diagram, with the signs at the summing junctions.<div class="zh-line">从图上读出每个环节的输入，注意求和点的正负号</div></li>
+  <li>The gain $k$ multiplies the whole input $w$, including any fed-back state.<div class="zh-line">增益 $k$ 乘在整个输入 $w$ 上，反馈回来的状态也要乘</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">The only conversion you need: a first-order block with input $w$ and output $x_i$<span class="zh">唯一需要记住的转换：一阶环节 → 一阶微分方程</span></div>
@@ -458,14 +542,15 @@
   <li><strong>Break</strong> every higher-order block into first-order blocks (partial fractions give parallel branches; factoring gives a series chain).<div class="zh-line">把高阶环节拆成一阶环节：部分分式得到并联支路，因式分解得到串联</div></li>
   <li><strong>Label</strong> the output of each first-order block as a state $x_i$.<div class="zh-line">把每个一阶环节的输出设为一个状态变量</div></li>
   <li><strong>Write each block's input $w$</strong> by reading the diagram: mind the signs at summing junctions<span class="zh">注意求和点的正负号</span>.<div class="zh-line">从图上读出每个环节的输入信号，特别注意求和点处的正负号</div></li>
-  <li><strong>Convert</strong> each block with $\dot x_i=-a\,x_i+k\,w$, then collect into $A,B$. Read $y$ off the diagram for $C,D$.<div class="zh-line">逐个环节转成微分方程，整理出 A、B；再从图上读出 y，得到 C、D</div></li>
+  <li><strong>Convert</strong> each block with $\dot x_i=-a\,x_i+k\,w$, then collect into $A,B$. Read $y$ off the diagram for $C,D$.<div class="zh-line">逐个环节转成微分方程，整理出 $A$、$B$；再从图上读出 $y$，得到 $C$、$D$</div></li>
 </ol>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 1.5 <span class="tag">feedback loop</span></header>
   <div class="given">
-    <p>Forward path $\dfrac{7s+13}{s^2+5s+4}$, negative feedback through $\dfrac{1}{s+2}$. Find a state-space model.</p>
-<p class="zh-line">前向通道是一个二阶环节，经 1/(s+2) 构成负反馈。求状态空间模型。</p>
+    <p>Forward path, with negative feedback through a first-order block. Find a state-space model.</p>
+    $$\text{forward: }\frac{7s+13}{s^2+5s+4},\qquad \text{feedback: }\frac{1}{s+2}$$
+<p class="zh-line">前向通道是一个二阶环节，经 $1/(s+2)$ 构成负反馈。求状态空间模型。</p>
     <svg viewBox="0 0 640 150" role="img" aria-label="Unity summing junction, forward block (7s+13)/(s^2+5s+4), feedback block 1/(s+2) with negative sign" style="max-width:560px">
       <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14213d"/></marker></defs>
       <g fill="none" stroke="#14213d" stroke-width="2">
@@ -485,15 +570,16 @@
   </div>
   <div class="step">
     <h5>Break the second-order block</h5>
-    <p class="think">$s^2+5s+4=(s+4)(s+1)$. Cover-up: at $s=-4$: $\frac{-15}{-3}=5$; at $s=-1$: $\frac{6}{3}=2$.</p>
-<p class="zh-line">分母分解为 (s+4)(s+1)，用遮盖法求得两个留数 5 和 2，于是二阶环节拆成两个并联的一阶环节。</p>
+    <p class="think">$s^2+5s+4=(s+4)(s+1)$. Use the cover-up rule at $s=-4$ and at $s=-1$:</p>
+<p class="zh-line">分母分解为 $(s+4)(s+1)$，用遮盖法求得两个留数 5 和 2，于是二阶环节拆成两个并联的一阶环节。</p>
+    $$\left.\frac{7s+13}{s+1}\right|_{s=-4}=\frac{-15}{-3}=5,\qquad \left.\frac{7s+13}{s+4}\right|_{s=-1}=\frac{6}{3}=2$$
     $$\frac{7s+13}{s^2+5s+4}=\underbrace{\frac{5}{s+4}}_{\text{output }x_1}+\underbrace{\frac{2}{s+1}}_{\text{output }x_2}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Write each block's input</h5>
-    <p>Both forward branches see the junction output $w=u-x_3$. The feedback block sees $y=x_1+x_2$.</p>
-<p class="zh-line">两条前向支路的输入都是求和点的输出 u−x3；反馈环节的输入是 y=x1+x2。</p>
-    $$x_1=\frac{5}{s+4}(u-x_3)\qquad x_2=\frac{2}{s+1}(u-x_3)\qquad x_3=\frac{1}{s+2}(x_1+x_2)$$
+    <p class="think">Both forward branches see the junction output $w=u-x_3$. The feedback block sees $y=x_1+x_2$.</p>
+<p class="zh-line">两条前向支路的输入都是求和点的输出 $w=u-x_3$；反馈环节的输入是 $y=x_1+x_2$。</p>
+    $$\begin{aligned}x_1&=\frac{5}{s+4}(u-x_3)\\ x_2&=\frac{2}{s+1}(u-x_3)\\ x_3&=\frac{1}{s+2}(x_1+x_2)\end{aligned}$$
   </div>
   <div class="step">
     <h5>Convert with $\dot x_i=-a\,x_i+k\,w$</h5>
@@ -501,25 +587,41 @@
   </div>
   <div class="step">
     <h5>Collect</h5>
-    $$\dot x=\cA{\bm{-4 & 0 & -5\\ 0 & -1 & -2\\ 1 & 1 & -2}}x+\cB{\bm{5\\2\\0}}u,\qquad y=\cC{\bm{1 & 1 & 0}}x$$
+    <div class="result">$$\dot x=\cA{\bm{-4 & 0 & -5\\ 0 & -1 & -2\\ 1 & 1 & -2}}x+\cB{\bm{5\\2\\0}}u,\qquad y=\cC{\bm{1 & 1 & 0}}x$$</div>
   </div>
 </div>
 
 <div class="fill" data-qid="c1-f4">
   <div class="q-head">Quick check 10 <span class="tag src">self-made</span></div>
-  <p class="q-text">Forward block $\dfrac{3}{s+2}$ (output $x_1=y$), negative feedback through $\dfrac{1}{s+5}$ (output $x_2$). Fill in $A$ and $B$.</p>
+  <div class="q-text"><p>Forward block with output $x_1=y$, negative feedback through a block with output $x_2$:</p>
+  $$\text{forward: }\frac{3}{s+2},\qquad \text{feedback: }\frac{1}{s+5}$$
+  <p>Fill in $A$ and $B$.</p></div>
   <div class="row">
     $A=$ <span class="mat" style="--cols:2"><input data-ans="-2" aria-label="A11"><input data-ans="-3" aria-label="A12"><input data-ans="1" aria-label="A21"><input data-ans="-5" aria-label="A22"></span>
     $B=$ <span class="mat" style="--cols:1"><input data-ans="3" aria-label="B1"><input data-ans="0" aria-label="B2"></span>
   </div>
-  <div class="why">$x_1=\frac{3}{s+2}(u-x_2)\Rightarrow\dot x_1=-2x_1-3x_2+3u$. &nbsp; $x_2=\frac{1}{s+5}x_1\Rightarrow\dot x_2=x_1-5x_2$. Note the gain 3 multiplies the fed-back $x_2$ as well.
-<p class="zh-line">注意增益 3 同样乘在反馈回来的 x2 上，所以 A12=−3。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Write each block's input from the diagram, then convert with $\dot x_i=-a\,x_i+k\,w$.</p><p class="zh-line">先从图上写出每个环节的输入，再改写成一阶微分方程。</p></div>
+    <ol class="sol-steps">
+      <li><p>Forward block, input $u-x_2$:</p>
+        $$x_1=\frac{3}{s+2}(u-x_2)\ \Rightarrow\ \dot x_1=-2x_1-3x_2+3u$$</li>
+      <li><p>Feedback block, input $x_1$:</p>
+        $$x_2=\frac{1}{s+5}x_1\ \Rightarrow\ \dot x_2=x_1-5x_2$$</li>
+    </ol>
+    <div class="sol-ans">$$A=\bm{-2 & -3\\ 1 & -5},\qquad B=\bm{3\\ 0}$$</div>
+    <div class="sol-check"><p>The gain 3 multiplies the fed-back $x_2$ as well, so $A_{12}=-3$.</p><p class="zh-line">注意增益 3 同样乘在反馈回来的 $x_2$ 上，所以 $A_{12}=-3$。</p></div>
+  </div>
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
 <h2 id="ss2tf" data-toc="&#x1F504; Type 4: SS to TF">&#x1F504; Type 4: state space &rarr; transfer function <span class="tag hot">exam hot</span></h2>
 <p class="lede">The most reused formula of Part I. It returns in stability, controllability and observer design.</p>
 <p class="zh-line">Part I 中复用率最高的公式：稳定性、能控性、观测器设计都会再用到。</p>
+<ul class="recall">
+  <li>$\hat G(s)=C(sI-A)^{-1}B+D$; the denominator is $\det(sI-A)$.<div class="zh-line">状态空间求传递函数的公式；分母就是特征多项式 $\det(sI-A)$</div></li>
+  <li>Companion $A$ with $B=[0\cdots0\;1]^T$: read the TF backwards, denominator from the last row, numerator from $C$.<div class="zh-line">友矩阵捷径：分母看最后一行，分子看 $C$，无需求逆</div></li>
+  <li>Check: the $s^{n-1}$ coefficient of the strictly proper numerator equals $CB$.<div class="zh-line">检验：严格真部分分子 $s^{n-1}$ 项的系数等于 $CB$</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Laplace transform with zero initial state<span class="zh">零初始状态下取拉普拉斯变换</span></div>
@@ -535,54 +637,68 @@
   <div class="card">
     <h4>&#x26A1; Companion shortcut</h4>
     <p>If $A$ is in companion form with $B=[0\,\cdots\,0\;1]^T$, <strong>do not invert anything</strong>. Read the TF backwards:</p>
-<p class="zh-line">A 为友矩阵且 B=[0…0 1]ᵀ 时无需求逆：直接从最后一行和 C 反向读出传递函数。</p>
+<p class="zh-line">$A$ 为友矩阵且 $B=[0\cdots0\;1]^T$ 时无需求逆：直接从最后一行和 $C$ 反向读出传递函数。</p>
     $$\hat g(s)=\frac{c_{n-1}s^{n-1}+\dots+c_1s+c_0}{s^n+a_{n-1}s^{n-1}+\dots+a_0}+D$$
   </div>
 </div>
 
 <ol class="recipe">
-  <li><strong>Form $sI-A$</strong>: $s$ on the diagonal, flip the sign of every entry of $A$.<div class="zh-line">写出 sI−A：对角线放 s，A 的每个元素变号</div></li>
+  <li><strong>Form $sI-A$</strong>: $s$ on the diagonal, flip the sign of every entry of $A$.<div class="zh-line">写出 $sI-A$：对角线放 $s$，$A$ 的每个元素变号</div></li>
   <li><strong>Determinant</strong> $\det(sI-A)$: this is the denominator (the characteristic polynomial<span class="zh">特征多项式</span>).<div class="zh-line">这个行列式就是传递函数的分母，也就是特征多项式</div></li>
-  <li><strong>Only compute what you need.</strong> $C\,\mathrm{adj}(\cdot)\,B$ picks out a few entries of the adjugate<span class="zh">伴随矩阵</span>. Zeros in $B$ or $C$ remove whole columns or rows.<div class="zh-line">只算需要的部分：B 或 C 中的 0 可以让整列或整行不必计算</div></li>
-  <li><strong>Check:</strong> the $s^{n-1}$ coefficient of $C\,\mathrm{adj}(sI-A)\,B$ (the strictly proper part, before adding $D$) must equal $CB$.<div class="zh-line">检验：严格真部分（加上 D 之前）的分子 s^(n−1) 项系数应等于 CB</div></li>
+  <li><strong>Only compute what you need.</strong> $C\,\mathrm{adj}(\cdot)\,B$ picks out a few entries of the adjugate<span class="zh">伴随矩阵</span>. Zeros in $B$ or $C$ remove whole columns or rows.<div class="zh-line">只算需要的部分：$B$ 或 $C$ 中的 0 可以让整列或整行不必计算</div></li>
+  <li><strong>Check:</strong> the $s^{n-1}$ coefficient of $C\,\mathrm{adj}(sI-A)\,B$ (the strictly proper part, before adding $D$) must equal $CB$.<div class="zh-line">检验：严格真部分（加上 $D$ 之前）的分子 $s^{n-1}$ 项系数应等于 $CB$</div></li>
 </ol>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 1.6 <span class="tag">two inputs, one output</span></header>
-  <div class="given">$$\dot x=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ -3 & -1 & -2}x+\bm{1 & 0\\ 0 & 1\\ 1 & 1}u,\qquad y=\bm{1 & 1 & 1}x$$ Find the transfer function matrix.</div>
+  <div class="given"><p>Find the transfer function matrix of</p>
+    $$\dot x=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ -3 & -1 & -2}x+\bm{1 & 0\\ 0 & 1\\ 1 & 1}u,\qquad y=\bm{1 & 1 & 1}x$$</div>
   <div class="step">
     <h5>Predict the shape</h5>
     <p class="think">$q=1$ output, $p=2$ inputs, so $\hat G(s)$ is $1\times2$. $D=0$, so both entries are strictly proper.</p>
-<p class="zh-line">1 个输出、2 个输入，所以 G 是 1×2；D=0，所以两个元素都是严格真。</p>
+<p class="zh-line">1 个输出、2 个输入，所以 $\hat G$ 是 $1\times2$；$D=0$，所以两个元素都是严格真。</p>
   </div>
   <div class="step">
     <h5>Denominator</h5>
     <p class="think">$A$ is a companion matrix: read the last row.</p>
-<p class="zh-line">A 是友矩阵，分母可以直接从最后一行读出。</p>
+<p class="zh-line">$A$ 是友矩阵，分母可以直接从最后一行读出。</p>
     $$\det(sI-A)=s^3+2s^2+s+3$$
   </div>
   <div class="step">
     <h5>Adjugate of $sI-A$</h5>
     $$\mathrm{adj}\bm{s & -1 & 0\\ 0 & s & -1\\ 3 & 1 & s+2}=\bm{s^2+2s+1 & s+2 & 1\\ -3 & s^2+2s & s\\ -3s & -s-3 & s^2}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Multiply: $C$ first (adds the rows), then $B$</h5>
-    <p class="think">$C=[1\;1\;1]$ sums the rows: $[\,s^2-s-2,\;\; s^2+2s-1,\;\; s^2+s+1\,]$. Column 1 of $B$ adds entries 1 and 3; column 2 adds entries 2 and 3.</p>
-<p class="zh-line">C 全为 1，相当于把伴随矩阵的各行相加；再按 B 的两列分别组合。</p>
-    $$\hat G(s)=\frac{1}{s^3+2s^2+s+3}\bm{2s^2-1 & 2s^2+3s}$$
+    <p class="think">$C=[1\;1\;1]$ sums the rows of the adjugate. Column 1 of $B$ then adds entries 1 and 3; column 2 adds entries 2 and 3.</p>
+<p class="zh-line">$C$ 全为 1，相当于把伴随矩阵的各行相加；再按 $B$ 的两列分别组合。</p>
+    $$C\,\mathrm{adj}(sI-A)=\bm{s^2-s-2 & s^2+2s-1 & s^2+s+1}$$
+    <div class="result">$$\hat G(s)=\frac{1}{s^3+2s^2+s+3}\bm{2s^2-1 & 2s^2+3s}$$</div>
   </div>
   <div class="step">
     <h5>Ten-second check with $CB$</h5>
-    <p>$CB=[2\;\;2]$ matches the leading coefficient $2s^2$ of both numerators. Multiplying by $C$ first keeps the work to one row vector instead of a full $3\times3$ product.<span class="zh">先乘 C 可把计算量降到一个行向量</span></p>
+    <p>$CB=[2\;\;2]$ matches the leading coefficient $2s^2$ of both numerators. Multiplying by $C$ first keeps the work to one row vector instead of a full $3\times3$ product.<span class="zh">先乘 $C$ 可把计算量降到一个行向量</span></p>
   </div>
 </div>
 
 <div class="fill" data-qid="c1-f5">
   <div class="q-head">Quick check 11 <span class="tag src">self-made</span></div>
-  <p class="q-text">$A=\bm{0 & 1\\ -2 & -3},\ B=\bm{0\\1},\ C=\bm{1 & 0},\ D=0$. Then $\hat g(s)=\dfrac{n_1s+n_0}{s^2+d_1s+d_0}$. Fill in the coefficients.</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{0 & 1\\ -2 & -3},\qquad B=\bm{0\\1},\qquad C=\bm{1 & 0},\qquad D=0,$$
+  <p>write the transfer function as</p>
+  $$\hat g(s)=\frac{n_1s+n_0}{s^2+d_1s+d_0}.$$
+  <p>Fill in the coefficients.</p></div>
   <div class="row">$n_1=$ <input data-ans="0" aria-label="n1"> $n_0=$ <input data-ans="1" aria-label="n0"> $d_1=$ <input data-ans="3" aria-label="d1"> $d_0=$ <input data-ans="2" aria-label="d0"></div>
-  <div class="why">Companion shortcut: denominator from the last row, $s^2+3s+2$; numerator from $C=[1\;\,0]$, which is $0\cdot s+1$. So $\hat g(s)=\dfrac{1}{(s+1)(s+2)}$. No inversion needed.
-<p class="zh-line">友矩阵捷径：分母看最后一行，分子看 C，完全不需要求逆。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Companion shortcut: denominator from the last row, numerator from $C$. No inversion needed.</p><p class="zh-line">友矩阵捷径：分母看最后一行，分子看 $C$，完全不需要求逆。</p></div>
+    <ol class="sol-steps">
+      <li><p>Last row $[-2\;\,{-3}]$ gives the denominator:</p>
+        $$\det(sI-A)=s^2+3s+2$$</li>
+      <li><p>$C=[c_0\;\,c_1]=[1\;\,0]$ gives the numerator:</p>
+        $$0\cdot s+1$$</li>
+    </ol>
+    <div class="sol-ans">$$\hat g(s)=\frac{1}{s^2+3s+2}=\frac{1}{(s+1)(s+2)}$$<p>$n_1=0,\ n_0=1,\ d_1=3,\ d_0=2$.</p><p class="zh-line">分母 $s^2+3s+2$，分子为 1。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c1-q7">
@@ -594,8 +710,16 @@
     <li>$\dfrac{2}{(s+1)(s+2)}$</li>
     <li>$\dfrac{s+3}{(s+1)(s+2)}$</li>
   </ol>
-  <div class="why">Diagonal $A$ means $(sI-A)^{-1}=\mathrm{diag}\!\left(\frac{1}{s+1},\frac{1}{s+2}\right)$, so $\hat g=\frac{1}{s+1}+\frac{1}{s+2}=\frac{2s+3}{(s+1)(s+2)}$. Check: $CB=2$.
-<p class="zh-line">A 为对角阵时，(sI−A) 的逆就是各对角元取倒数，传递函数等于各项之和。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>For a diagonal $A$, $(sI-A)^{-1}$ just inverts each diagonal entry, and the transfer function is a sum of first-order terms.</p><p class="zh-line">$A$ 为对角阵时，$(sI-A)^{-1}$ 就是各对角元取倒数，传递函数等于各项之和。</p></div>
+    <ol class="sol-steps">
+      <li>$$(sI-A)^{-1}=\mathrm{diag}\!\left(\frac{1}{s+1},\frac{1}{s+2}\right)$$</li>
+      <li>$$\hat g(s)=\frac{1}{s+1}+\frac{1}{s+2}=\frac{2s+3}{(s+1)(s+2)}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2.</p><p class="zh-line">答案是第 2 项。</p></div>
+    <div class="sol-check"><p>$CB=2$ matches the $s$ coefficient of the numerator.</p><p class="zh-line">$CB=2$，与分子 $s$ 项系数一致。</p></div>
+    <div class="sol-not"><p>Options 1, 3 and 4 have $s$ coefficient 0, 0 and 1 in the numerator, but $CB=2$.</p><p class="zh-line">其余三项分子的 $s$ 项系数都不等于 $CB=2$。</p></div>
+  </div>
 </div>
 
 <details class="note">
@@ -607,7 +731,12 @@
 <!-- ============================ TYPE 5 ============================ -->
 <h2 id="lin" data-toc="&#x1F4D0; Type 5: linearization">&#x1F4D0; Type 5: linearization</h2>
 <p class="lede">Replace a nonlinear model by its tangent<span class="zh">切线近似</span> at an operating point<span class="zh">工作点</span>. The answer is four Jacobian matrices<span class="zh">雅可比矩阵</span>.</p>
-<p class="zh-line">在工作点附近用切线近似非线性模型，答案就是四个雅可比矩阵，分别对应 A、B、C、D。</p>
+<p class="zh-line">在工作点附近用切线近似非线性模型，答案就是四个雅可比矩阵，分别对应 $A$、$B$、$C$、$D$。</p>
+<ul class="recall">
+  <li>$A=\partial f/\partial x,\ B=\partial f/\partial u,\ C=\partial h/\partial x,\ D=\partial h/\partial u$, all evaluated at $(x_0,u_0)$.<div class="zh-line">四个雅可比矩阵都在工作点 $(x_0,u_0)$ 处取值</div></li>
+  <li>Equilibrium: solve $f(x_0,u_0)=0$. Differentiate first, substitute after.<div class="zh-line">平衡点解 $f(x_0,u_0)=0$；先求导，后代入</div></li>
+  <li>The model is in deviations $\bar x=x-x_0$; a moving operating point gives an LTV model.<div class="zh-line">线性化模型用偏差变量 $\bar x=x-x_0$；工作点随时间变化时得到线性时变模型</div></li>
+</ul>
 
 <div class="formula">
   <div class="name">Nonlinear $\dot x=f(x,u),\ y=h(x,u)$, operating point $(x_0,u_0)$, deviations $\bar x=x-x_0,\ \bar u=u-u_0,\ \bar y=y-y_0$<span class="zh">线性化模型使用偏差变量</span></div>
@@ -616,8 +745,8 @@
 
 <ol class="recipe">
   <li><strong>Put the model in first-order form</strong> $\dot x=f(x,u)$. Introduce states for higher derivatives if needed.<div class="zh-line">先化成一阶形式，必要时为高阶导数引入新的状态</div></li>
-  <li><strong>Find the operating point.</strong> For an equilibrium<span class="zh">平衡点</span>, solve $f(x_0,u_0)=0$. It may also be a given trajectory $x_0(t)$.<div class="zh-line">求平衡点就是解 f(x0,u0)=0；工作点也可以是一条给定的轨迹</div></li>
-  <li><strong>Differentiate symbolically.</strong> Row $i$, column $j$ of $\partial f/\partial x$ is $\partial f_i/\partial x_j$.<div class="zh-line">先用符号求偏导：雅可比矩阵第 i 行第 j 列是 f_i 对 x_j 的偏导</div></li>
+  <li><strong>Find the operating point.</strong> For an equilibrium<span class="zh">平衡点</span>, solve $f(x_0,u_0)=0$. It may also be a given trajectory $x_0(t)$.<div class="zh-line">求平衡点就是解 $f(x_0,u_0)=0$；工作点也可以是一条给定的轨迹</div></li>
+  <li><strong>Differentiate symbolically.</strong> Row $i$, column $j$ of $\partial f/\partial x$ is $\partial f_i/\partial x_j$.<div class="zh-line">先用符号求偏导：雅可比矩阵第 $i$ 行第 $j$ 列是 $f_i$ 对 $x_j$ 的偏导</div></li>
   <li><strong>Substitute</strong> $(x_0,u_0)$ only <em>after</em> differentiating.<div class="zh-line">先求导，后代入工作点</div></li>
   <li><strong>State the result in deviation variables</strong> $\bar x,\bar u,\bar y$. If $x_0(t)$ depends on time, the result can be LTV.<div class="zh-line">结果用偏差变量表示；若工作点随时间变化，得到的可能是线性时变系统</div></li>
 </ol>
@@ -626,7 +755,7 @@
   <header>&#x1F9EA; See it: the slope is the "A" of a one-state system</header>
   <div class="body">
     <p>Tunnel diode<span class="zh">隧道二极管</span> curve $i=h(v)$ from Example 1.8. Drag the operating point. Where the slope is negative, the diode acts as a <strong>negative resistance</strong> $-R_2$, which is why $+1/(CR_2)$ appears in the slide's $A$ matrix.</p>
-<p class="zh-line">拖动工作点观察切线：在斜率为负的区间，二极管等效为负电阻 −R2，这就是讲义 A 矩阵里出现 +1/(CR2) 的原因。</p>
+<p class="zh-line">拖动工作点观察切线：在斜率为负的区间，二极管等效为负电阻 $-R_2$，这就是讲义 $A$ 矩阵里出现 $+1/(CR_2)$ 的原因。</p>
     <svg viewBox="0 0 640 300" id="lin-svg" role="img" aria-label="Tunnel diode characteristic with a movable tangent line">
       <g stroke="#d5dde8" stroke-width="1">
         <path d="M60 250H620M60 190H620M60 130H620M60 70H620M200 20V250M340 20V250M480 20V250M620 20V250"/>
@@ -648,8 +777,8 @@
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Pendulum with torque input <span class="tag src">self-made</span></header>
-  <div class="given">$\ddot\theta+0.5\,\dot\theta+\sin\theta=u,\quad y=\theta$. Linearize about the hanging equilibrium $\theta=0$ and about the upright equilibrium $\theta=\pi$ (both with $u_0=0$).
-<p class="zh-line">带力矩输入的单摆：分别在下垂平衡点 θ=0 和倒立平衡点 θ=π 处线性化。</p></div>
+  <div class="given"><p>$\ddot\theta+0.5\,\dot\theta+\sin\theta=u,\quad y=\theta$. Linearize about the hanging equilibrium $\theta=0$ and about the upright equilibrium $\theta=\pi$ (both with $u_0=0$).</p>
+<p class="zh-line">带力矩输入的单摆：分别在下垂平衡点 $\theta=0$ 和倒立平衡点 $\theta=\pi$ 处线性化。</p></div>
   <div class="step">
     <h5>First-order form</h5>
     $$x_1=\theta,\ x_2=\dot\theta:\qquad f(x,u)=\bm{x_2\\ -\sin x_1-0.5x_2+u},\qquad h=x_1$$
@@ -657,34 +786,38 @@
   <div class="step">
     <h5>Check the operating points</h5>
     <p>$f=0$ needs $x_2=0$ and $\sin x_1=u_0=0$, so $x_1=0$ or $\pi$. Both are valid equilibria.</p>
-<p class="zh-line">f=0 要求 x2=0 且 sin x1=0，所以 x1=0 或 π，两者都是平衡点。</p>
+<p class="zh-line">$f=0$ 要求 $x_2=0$ 且 $\sin x_1=0$，所以 $x_1=0$ 或 $\pi$，两者都是平衡点。</p>
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Differentiate first</h5>
+    <p class="think">Keep $x_1$ symbolic; only $-\sin x_1$ is nonlinear, and its derivative is $-\cos x_1$.</p>
+<p class="zh-line">先保留 $x_1$ 求导，唯一的非线性项 $-\sin x_1$ 的导数是 $-\cos x_1$。</p>
     $$\frac{\partial f}{\partial x}=\bm{0 & 1\\ -\cos x_1 & -0.5},\qquad \frac{\partial f}{\partial u}=\bm{0\\1},\qquad \frac{\partial h}{\partial x}=\bm{1 & 0}$$
   </div>
   <div class="step">
     <h5>Then substitute</h5>
-    $$\theta_0=0:\ \cA{A=\bm{0 & 1\\ -1 & -0.5}}\qquad\qquad \theta_0=\pi:\ \cA{A=\bm{0 & 1\\ +1 & -0.5}}$$
+    <div class="result">$$\theta_0=0:\ \cA{A=\bm{0 & 1\\ -1 & -0.5}}\qquad\qquad \theta_0=\pi:\ \cA{A=\bm{0 & 1\\ +1 & -0.5}}$$</div>
     <p>Same $B$ and $C$ in both cases. One sign flips, and (Chapter 4) that flip is the difference between stable and unstable.</p>
-<p class="zh-line">两种情况的 B、C 相同，只有一个符号不同；第 4 章会看到，正是这个符号决定系统稳定与否。</p>
+<p class="zh-line">两种情况的 $B$、$C$ 相同，只有一个符号不同；第 4 章会看到，正是这个符号决定系统稳定与否。</p>
   </div>
 </div>
 
 <div class="worked">
   <header>&#x270D;&#xFE0F; Example 1.9 <span class="tag">rocket, the result is time-varying</span></header>
-  <div class="given">States $x_1=h$ (altitude), $x_2=v$, $x_3=m$ (mass); input $u=\dot m$. $$\dot x=f(x,u)=\bm{x_2\\ -g+v_e\,u/x_3\\ u},\qquad y=x_1$$ Linearize about the nominal burn $u_0&lt;0$ constant, $m(t)=m_0+u_0t$.</div>
+  <div class="given"><p>States $x_1=h$ (altitude), $x_2=v$, $x_3=m$ (mass); input $u=\dot m$.</p>
+    $$\dot x=f(x,u)=\bm{x_2\\ -g+v_e\,u/x_3\\ u},\qquad y=x_1$$
+    <p>Linearize about the nominal burn $u_0&lt;0$ constant, $m(t)=m_0+u_0t$.</p></div>
   <div class="step">
     <h5>Jacobians, symbolic</h5>
     <p class="think">Only $f_2$ is nonlinear. $\partial f_2/\partial x_3=-v_eu/x_3^2$, &nbsp; $\partial f_2/\partial u=v_e/x_3$.</p>
-<p class="zh-line">只有 f2 是非线性的，只需要对它求偏导。</p>
+<p class="zh-line">只有 $f_2$ 是非线性的，只需要对它求偏导。</p>
     $$\frac{\partial f}{\partial x}=\bm{0 & 1 & 0\\ 0 & 0 & -v_eu/x_3^2\\ 0 & 0 & 0},\qquad \frac{\partial f}{\partial u}=\bm{0\\ v_e/x_3\\ 1}$$
   </div>
-  <div class="step">
+  <div class="step pivot">
     <h5>Substitute the nominal trajectory $u=u_0,\ x_3=m_0+u_0t$</h5>
-    $$\dot{\bar x}=\cA{\bm{0 & 1 & 0\\ 0 & 0 & -\dfrac{v_eu_0}{(m_0+u_0t)^2}\\ 0 & 0 & 0}}\bar x+\cB{\bm{0\\ \dfrac{v_e}{m_0+u_0t}\\ 1}}\bar u,\qquad \bar y=\cC{\bm{1 & 0 & 0}}\bar x$$
+    <div class="result">$$\dot{\bar x}=\cA{\bm{0 & 1 & 0\\ 0 & 0 & -\dfrac{v_eu_0}{(m_0+u_0t)^2}\\ 0 & 0 & 0}}\bar x+\cB{\bm{0\\ \dfrac{v_e}{m_0+u_0t}\\ 1}}\bar u,\qquad \bar y=\cC{\bm{1 & 0 & 0}}\bar x$$</div>
     <p>The operating "point" moves with time, so $A(t),B(t)$ depend on $t$: a <strong>linear time-varying</strong> model.</p>
-<p class="zh-line">这里的工作“点”随时间移动，所以 A(t)、B(t) 含有 t，得到的是线性时变模型。</p>
+<p class="zh-line">这里的工作“点”随时间移动，所以 $A(t)$、$B(t)$ 含有 $t$，得到的是线性时变模型。</p>
   </div>
 </div>
 
@@ -692,8 +825,8 @@
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
     <li>Substituting the operating point <strong>before</strong> differentiating (you get all zeros).<div class="zh-line">先代入工作点再求导，结果会全是 0</div></li>
-    <li>Forgetting that the linear model is in $\bar x=x-x_0$, not in $x$.<div class="zh-line">忘记线性化模型用的是偏差变量 x̄=x−x0，而不是 x 本身</div></li>
-    <li>Transposed Jacobian. Rows follow the equations $f_i$, columns follow the variables $x_j$.<div class="zh-line">雅可比矩阵写成了转置：行对应方程 f_i，列对应变量 x_j</div></li>
+    <li>Forgetting that the linear model is in $\bar x=x-x_0$, not in $x$.<div class="zh-line">忘记线性化模型用的是偏差变量 $\bar x=x-x_0$，而不是 $x$ 本身</div></li>
+    <li>Transposed Jacobian. Rows follow the equations $f_i$, columns follow the variables $x_j$.<div class="zh-line">雅可比矩阵写成了转置：行对应方程 $f_i$，列对应变量 $x_j$</div></li>
   </ul>
 </div>
 
@@ -701,8 +834,15 @@
   <div class="q-head">Quick check 13 <span class="tag src">self-made</span></div>
   <p class="q-text">$\dot x=-x^3+u$. At the equilibrium $x_0=1,\ u_0=1$ the linearized model is $\dot{\bar x}=A\bar x+B\bar u$ with:</p>
   <div class="row">$A=$ <input data-ans="-3" aria-label="A"> $B=$ <input data-ans="1" aria-label="B"></div>
-  <div class="why">$\partial f/\partial x=-3x^2\to-3$ at $x_0=1$. $\partial f/\partial u=1$. Equilibrium check: $-1^3+1=0$.
-<p class="zh-line">先对 x 求导得 −3x²，再代入 x0=1。别忘了先验证它确实是平衡点。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Differentiate symbolically, then substitute the equilibrium.</p><p class="zh-line">先对 $x$ 求导得 $-3x^2$，再代入 $x_0=1$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\frac{\partial f}{\partial x}=-3x^2\quad\Rightarrow\quad A=-3x_0^2=-3$$</li>
+      <li>$$B=\frac{\partial f}{\partial u}=1$$</li>
+    </ol>
+    <div class="sol-ans"><p>$A=-3,\ B=1$.</p></div>
+    <div class="sol-check"><p>Equilibrium check: $-1^3+1=0$.</p><p class="zh-line">别忘了先验证它确实是平衡点。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c1-q8">
@@ -714,8 +854,14 @@
     <li>$-R_2/C$</li>
     <li>$0$</li>
   </ol>
-  <div class="why">$A_{11}=\partial\dot x_1/\partial x_1=-h'(x_1)/C=-(-1/R_2)/C=+1/(CR_2)$. Two minus signs. This matches slide 38.
-<p class="zh-line">两个负号相乘得正：A11 = −h'(x1)/C = +1/(CR2)。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$A_{11}=\partial\dot x_1/\partial x_1=-h'(x_1)/C$, and the slope itself is negative: two minus signs.</p><p class="zh-line">$A_{11}=-h'(x_1)/C$，而斜率本身为负，两个负号相乘得正。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}A_{11}&=\frac{\partial\dot x_1}{\partial x_1}=-\frac{h'(x_1)}{C}\\ &=-\frac{-1/R_2}{C}=+\frac{1}{CR_2}\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2: $+1/(CR_2)$. This matches slide 38.</p><p class="zh-line">$A_{11}=+1/(CR_2)$，与讲义第 38 页一致。</p></div>
+    <div class="sol-not"><p>Option 1 drops one of the two minus signs. Option 3 uses the resistance $R_2$ in place of the slope $-1/R_2$.</p><p class="zh-line">选项 1 漏了一个负号；选项 3 把斜率 $-1/R_2$ 错用成电阻 $R_2$。</p></div>
+  </div>
 </div>
 
 <details class="note">
@@ -727,7 +873,11 @@
 <!-- ============================ DISCRETE ============================ -->
 <h2 id="dt" data-toc="&#x23F1;&#xFE0F; Discrete time">&#x23F1;&#xFE0F; Discrete time in 60 seconds</h2>
 <p class="lede">Everything carries over. Swap the derivative for a one-step shift and $s$ for $z$.</p>
-<p class="zh-line">连续时间的结论全部照搬：把导数换成一步移位，把 s 换成 z。</p>
+<p class="zh-line">连续时间的结论全部照搬：把导数换成一步移位，把 $s$ 换成 $z$。</p>
+<ul class="recall">
+  <li>$x(k+1)=Ax(k)+Bu(k)$, and the transfer matrix is $C(zI-A)^{-1}B+D$.<div class="zh-line">离散状态方程把导数换成一步移位；传递函数把 $s$ 换成 $z$</div></li>
+  <li>$\hat g(z)=\sum_{l\ge0}g(l)z^{-l}$; a rational $\hat g(z)$ means a lumped system.<div class="zh-line">传递函数是脉冲响应的 $z$ 变换；结果为有理函数则系统是集总的</div></li>
+</ul>
 
 <div class="tbl-wrap">
 <table>
@@ -749,8 +899,14 @@
     <li>$az^{-1}$</li>
     <li>$\dfrac{a}{z+a}$</li>
   </ol>
-  <div class="why">$\hat g(z)=az^{-1}+a^2z^{-2}+\cdots$ is a geometric series<span class="zh">等比级数</span> with first term $az^{-1}$ and ratio $az^{-1}$. Equivalent form: $\dfrac{a}{z-a}$. It is rational, so the system is lumped.
-<p class="zh-line">首项和公比都是 a·z⁻¹ 的等比级数；结果是有理函数，所以是集总系统。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>$\hat g(z)$ is a geometric series<span class="zh">等比级数</span> with first term $az^{-1}$ and ratio $az^{-1}$.</p><p class="zh-line">首项和公比都是 $az^{-1}$ 的等比级数。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}\hat g(z)&=az^{-1}+a^2z^{-2}+\cdots\\ &=\frac{az^{-1}}{1-az^{-1}}=\frac{a}{z-a}\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2, equivalently $a/(z-a)$. It is rational, so the system is lumped.</p><p class="zh-line">结果是有理函数，所以是集总系统。</p></div>
+    <div class="sol-not"><p>Option 1 adds a term $g(0)=1$ that is not there. Option 3 keeps only the first term. Option 4 has the wrong sign in the pole.</p><p class="zh-line">选项 1 多了 $g(0)=1$ 这一项；选项 3 只保留首项；选项 4 极点符号错了。</p></div>
+  </div>
 </div>
 
 <!-- ============================ EXERCISES ============================ -->
@@ -765,8 +921,16 @@
     $A=$ <span class="mat" style="--cols:3"><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><input data-ans="-3" aria-label="A31"><input data-ans="-6" aria-label="A32"><input data-ans="-2" aria-label="A33"></span>
     $B=$ <span class="mat" style="--cols:1"><input data-ans="0" aria-label="B1"><input data-ans="0" aria-label="B2"><input data-ans="5" aria-label="B3"></span>
   </div>
-  <div class="why">$\dot x_3=y^{(3)}=-3x_1-6x_2-2x_3+5u$ and $C=[1\;0\;0]$. With the states fixed as above, $B$ must be $[0\;0\;5]^T$. A different realization (states $x_1=y/5,\ x_2=\dot y/5,\ x_3=\ddot y/5$) is $B=[0\;0\;1]^T$ with $C=[5\;0\;0]$.
-<p class="zh-line">题目已经规定 x1=y、x2=y 的一阶导、x3=y 的二阶导，所以 B 只能是 [0 0 5]ᵀ。若把状态取为 y/5 及其导数，则得到另一种实现 B=[0 0 1]ᵀ、C=[5 0 0]，但那不是本题的状态。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>The states are fixed by the question, and there is no $\dot u$ term. Solve the ODE for $y^{(3)}$ to get the last row.</p><p class="zh-line">题目已经规定了状态，且右边没有 $u$ 的导数；解出 $y^{(3)}$ 就得到最后一行。</p></div>
+    <ol class="sol-steps">
+      <li>$$\dot x_3=y^{(3)}=-3x_1-6x_2-2x_3+5u$$</li>
+    </ol>
+    <div class="sol-ans"><p>Last row of $A$ is $[-3\;\,{-6}\;\,{-2}]$, and</p>
+      $$B=\bm{0\\0\\5},\qquad C=\bm{1 & 0 & 0}$$</div>
+    <div class="sol-check"><p>With the states fixed as above, $B$ must be $[0\;0\;5]^T$. A different realization (states $x_1=y/5,\ x_2=\dot y/5,\ x_3=\ddot y/5$) is $B=[0\;0\;1]^T$ with $C=[5\;0\;0]$.</p>
+<p class="zh-line">题目已经规定 $x_1=y$、$x_2=\dot y$、$x_3=\ddot y$，所以 $B$ 只能是 $[0\;0\;5]^T$。若把状态取为 $y/5$ 及其导数，则得到另一种实现 $B=[0\;0\;1]^T$、$C=[5\;0\;0]$，但那不是本题的状态。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c1-e2">
@@ -776,16 +940,35 @@
     Last row of $A$: <span class="mat" style="--cols:3"><input data-ans="-13" aria-label="A31"><input data-ans="-5" aria-label="A32"><input data-ans="-8" aria-label="A33"></span>
     $C=$ <span class="mat" style="--cols:3"><input data-ans="7" aria-label="C1"><input data-ans="4" aria-label="C2"><input data-ans="0" aria-label="C3"></span>
   </div>
-  <div class="why">$\hat g(s)=\dfrac{4s+7}{s^3+8s^2+5s+13}$. With $\dot u$ present you <strong>cannot</strong> pick $x_1=y$ naively; go through the transfer function. $b_0=7,\ b_1=4,\ b_2=0$.
-<p class="zh-line">右边含有 u 的导数时，不能直接取 x1=y；要先写成传递函数，再套友矩阵形式。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>With $\dot u$ present you <strong>cannot</strong> pick $x_1=y$ naively; go through the transfer function.</p><p class="zh-line">右边含有 $u$ 的导数时，不能直接取 $x_1=y$；要先写成传递函数，再套友矩阵形式。</p></div>
+    <ol class="sol-steps">
+      <li>$$\hat g(s)=\frac{4s+7}{s^3+8s^2+5s+13}$$</li>
+      <li>$$a_0=13,\ a_1=5,\ a_2=8;\qquad b_0=7,\ b_1=4,\ b_2=0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Last row of $A$ is $[-13\;\,{-5}\;\,{-8}]$, and</p>
+      $$C=\bm{7 & 4 & 0}$$<p class="zh-line">最后一行按升幂抄分母系数并变号，$C$ 按升幂抄分子系数。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c1-e3">
   <div class="q-head">Exercise 2(i) <span class="tag">Type 2</span></div>
-  <p class="q-text">$\hat g(s)=\dfrac{2s^2+18s+40}{s^3+6s^2+11s+6}$. Poles are $-1,-2,-3$. Give the diagonal form residues, and $C$ of the companion form.</p>
+  <div class="q-text"><p>Poles are $-1,-2,-3$ in</p>
+  $$\hat g(s)=\frac{2s^2+18s+40}{s^3+6s^2+11s+6}.$$
+  <p>Give the diagonal form residues, and $C$ of the companion form.</p></div>
   <div class="row">$k_1=$ <input data-ans="12" aria-label="k1"> $k_2=$ <input data-ans="-12" aria-label="k2"> $k_3=$ <input data-ans="2" aria-label="k3"></div>
   <div class="row">Companion $C=$ <span class="mat" style="--cols:3"><input data-ans="40" aria-label="C1"><input data-ans="18" aria-label="C2"><input data-ans="2" aria-label="C3"></span></div>
-  <div class="why">$k_1=\frac{2-18+40}{(1)(2)}=12$, &nbsp; $k_2=\frac{8-36+40}{(-1)(1)}=-12$, &nbsp; $k_3=\frac{18-54+40}{(-2)(-1)}=2$. Check: $12-12+2=2$. Diagonal form: $A=\mathrm{diag}(-1,-2,-3)$, $B=[12\;{-12}\;2]^T$, $C=[1\;1\;1]$. Companion: last row $[-6\;{-11}\;{-6}]$, $C=[40\;18\;2]$.<p class="zh-line">三个留数用遮盖法求；留数之和为 2，等于分子 s² 项的系数，检验通过。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Cover-up rule for the three residues; the companion $C$ is the numerator in ascending order.</p><p class="zh-line">三个留数用遮盖法求；友矩阵的 $C$ 就是按升幂排列的分子系数。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}k_1&=\frac{2-18+40}{(1)(2)}=12\\ k_2&=\frac{8-36+40}{(-1)(1)}=-12\\ k_3&=\frac{18-54+40}{(-2)(-1)}=2\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Diagonal form:</p>
+      $$A=\mathrm{diag}(-1,-2,-3),\qquad B=\bm{12\\ -12\\ 2},\qquad C=\bm{1 & 1 & 1}$$
+      <p>Companion form: last row $[-6\;{-11}\;{-6}]$, and</p>
+      $$C=\bm{40 & 18 & 2}$$</div>
+    <div class="sol-check"><p>$12-12+2=2$, the $s^2$ coefficient of the numerator.</p><p class="zh-line">留数之和为 2，等于分子 $s^2$ 项的系数，检验通过。</p></div>
+  </div>
 </div>
 
 <div class="quiz" data-qid="c1-e4a">
@@ -796,8 +979,11 @@
     <li data-ok>Expand the denominator and use the companion form</li>
     <li>It has no realization because of the repeated pole</li>
   </ol>
-  <div class="why">The repeated pole $-3$ rules out the diagonal recipe: with $A=\mathrm{diag}(-3,-3,-1)$ the term $1/(s+3)^2$ can never appear. Every proper rational TF has a companion realization.
-<p class="zh-line">重极点不能用对角型套路；而任何真有理传递函数都有友矩阵实现。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>The repeated pole $-3$ rules out the diagonal recipe; the companion form always works.</p><p class="zh-line">重极点不能用对角型套路；友矩阵形式永远可行。</p></div>
+    <div class="sol-ans"><p>Option 2: expand the denominator and use the companion form.</p><p class="zh-line">展开分母，用友矩阵形式。</p></div>
+    <div class="sol-not"><p>Option 1: with $A=\mathrm{diag}(-3,-3,-1)$ a $(s+3)^2$ denominator can never appear. Option 3: every proper rational TF has a companion realization.</p><p class="zh-line">对角阵给不出 $(s+3)^2$ 这样的分母；任何真有理传递函数都有友矩阵实现。</p></div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c1-e4b">
@@ -807,21 +993,38 @@
     Last row of $A$: <span class="mat" style="--cols:3"><input data-ans="-9" aria-label="A31"><input data-ans="-15" aria-label="A32"><input data-ans="-7" aria-label="A33"></span>
     $C=$ <span class="mat" style="--cols:3"><input data-ans="15" aria-label="C1"><input data-ans="3" aria-label="C2"><input data-ans="0" aria-label="C3"></span>
   </div>
-  <div class="why">$(s^2+6s+9)(s+1)=s^3+7s^2+15s+9$, numerator $3s+15$. So last row $[-9\;{-15}\;{-7}]$, $B=[0\;0\;1]^T$, $C=[15\;3\;0]$, $D=0$.
-<p class="zh-line">先展开分母，再照抄系数即可。</p></div>
+  <div class="why">
+    <div class="sol-idea"><p>Expand the denominator, then copy the coefficients into the slots.</p><p class="zh-line">先展开分母，再照抄系数即可。</p></div>
+    <ol class="sol-steps">
+      <li>$$(s^2+6s+9)(s+1)=s^3+7s^2+15s+9$$</li>
+      <li>$$3(s+5)=3s+15$$</li>
+    </ol>
+    <div class="sol-ans"><p>Last row $[-9\;{-15}\;{-7}]$, and</p>
+      $$B=\bm{0\\0\\1},\qquad C=\bm{15 & 3 & 0},\qquad D=0$$</div>
+  </div>
 </div>
 
 <div class="fill" data-qid="c1-e5">
   <div class="q-head">Exercise 3 <span class="tag">Type 4</span></div>
-  <p class="q-text">$A=\bm{0 & 2 & 0\\ 0 & 0 & 2\\ 1 & -3 & 5},\ B=\bm{2\\3\\5},\ y=x_2+3x_3$. Find $\hat g(s)=\dfrac{n_2s^2+n_1s+n_0}{s^3+d_2s^2+d_1s+d_0}$.</p>
+  <div class="q-text"><p>Given</p>
+  $$A=\bm{0 & 2 & 0\\ 0 & 0 & 2\\ 1 & -3 & 5},\qquad B=\bm{2\\3\\5},\qquad y=x_2+3x_3,$$
+  <p>find</p>
+  $$\hat g(s)=\frac{n_2s^2+n_1s+n_0}{s^3+d_2s^2+d_1s+d_0}.$$</div>
   <div class="row">$n_2=$ <input data-ans="18" aria-label="n2"> $n_1=$ <input data-ans="-26" aria-label="n1"> $n_0=$ <input data-ans="22" aria-label="n0"></div>
   <div class="row">$d_2=$ <input data-ans="-5" aria-label="d2"> $d_1=$ <input data-ans="6" aria-label="d1"> $d_0=$ <input data-ans="-4" aria-label="d0"></div>
   <div class="why">
-    <p>$C=[0\;1\;3]$. Not a companion matrix (the superdiagonal is 2, not 1), so no shortcut.</p>
-<p class="zh-line">A 不是友矩阵（上对角线是 2 而不是 1），没有捷径，只能计算行列式和伴随矩阵。先乘 C，可以只算一个行向量。</p>
-    $$sI-A=\bm{s & -2 & 0\\ 0 & s & -2\\ -1 & 3 & s-5},\quad \det=s(s^2-5s+6)-4=s^3-5s^2+6s-4$$
-    $$\mathrm{adj}(sI-A)=\bm{s^2-5s+6 & 2s-10 & 4\\ 2 & s^2-5s & 2s\\ s & -3s+2 & s^2}$$
-    <p>$C\,\mathrm{adj}=\text{row}_2+3\,\text{row}_3=[\,3s+2,\;\; s^2-14s+6,\;\; 3s^2+2s\,]$. Times $B$: $2(3s+2)+3(s^2-14s+6)+5(3s^2+2s)=18s^2-26s+22$. Check: $CB=3+15=18$.</p>
+    <div class="sol-idea"><p>$C=[0\;1\;3]$. Not a companion matrix (the superdiagonal is 2, not 1), so no shortcut: compute the determinant and the adjugate, and multiply by $C$ first.</p>
+<p class="zh-line">$A$ 不是友矩阵（上对角线是 2 而不是 1），没有捷径，只能计算行列式和伴随矩阵。先乘 $C$，可以只算一个行向量。</p></div>
+    <ol class="sol-steps">
+      <li>$$sI-A=\bm{s & -2 & 0\\ 0 & s & -2\\ -1 & 3 & s-5}$$</li>
+      <li>$$\begin{aligned}\det(sI-A)&=s(s^2-5s+6)-4\\ &=s^3-5s^2+6s-4\end{aligned}$$</li>
+      <li>$$\mathrm{adj}(sI-A)=\bm{s^2-5s+6 & 2s-10 & 4\\ 2 & s^2-5s & 2s\\ s & -3s+2 & s^2}$$</li>
+      <li><p>$C$ picks $\text{row}_2+3\,\text{row}_3$:</p>
+        $$C\,\mathrm{adj}(sI-A)=\bm{3s+2 & s^2-14s+6 & 3s^2+2s}$$</li>
+      <li>$$\begin{aligned}C\,\mathrm{adj}(sI-A)\,B&=2(3s+2)+3(s^2-14s+6)+5(3s^2+2s)\\ &=18s^2-26s+22\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans">$$\hat g(s)=\frac{18s^2-26s+22}{s^3-5s^2+6s-4}$$<p class="zh-line">分子 $18s^2-26s+22$，分母 $s^3-5s^2+6s-4$。</p></div>
+    <div class="sol-check"><p>$CB=3+15=18$, the leading numerator coefficient.</p><p class="zh-line">$CB=18$，与分子最高次项系数一致。</p></div>
   </div>
 </div>
 
@@ -833,25 +1036,25 @@
 <div class="sheet">
   <h3>Formulas<span class="zh">公式</span></h3>
   <ul>
-    <li>Model: $\dot x=\cA{A}x+\cB{B}u,\ \ y=\cC{C}x+\cD{D}u$. Sizes $n\times n,\ n\times p,\ q\times n,\ q\times p$.<div class="zh-line">模型的四个矩阵依次是 n×n、n×p、q×n、q×p</div></li>
-    <li>SS &rarr; TF: $\hat G(s)=C(sI-A)^{-1}B+D$. Discrete: replace $s$ by $z$. &nbsp; $D=\hat G(\infty)$.<div class="zh-line">状态空间求传递函数用这个公式；离散时间把 s 换成 z；D 等于 s 趋于无穷时的值</div></li>
-    <li>Companion form: last row $-a_0,\dots,-a_{n-1}$; $B=[0\cdots0\;1]^T$; $C=[b_0\cdots b_{n-1}]$; if biproper, $D=b_n$ and $C_i=b_i-b_na_i$.<div class="zh-line">友矩阵形式：最后一行按升幂抄分母系数并变号，B 末位为 1，C 按升幂抄分子系数；双真时先提出 D</div></li>
-    <li>Diagonal form (distinct real poles): $A=\mathrm{diag}(\lambda_i)$, $B=[k_i]$, $C=[1\cdots1]$, $k_i=(s-\lambda_i)\hat g(s)\big|_{s=\lambda_i}$.<div class="zh-line">对角型（互异实极点）：极点放在 A 的对角线，留数放进 B，C 全为 1</div></li>
+    <li>Model: $\dot x=\cA{A}x+\cB{B}u,\ \ y=\cC{C}x+\cD{D}u$. Sizes $n\times n,\ n\times p,\ q\times n,\ q\times p$.<div class="zh-line">模型的四个矩阵依次是 $n\times n$、$n\times p$、$q\times n$、$q\times p$</div></li>
+    <li>SS &rarr; TF: $\hat G(s)=C(sI-A)^{-1}B+D$. Discrete: replace $s$ by $z$. &nbsp; $D=\hat G(\infty)$.<div class="zh-line">状态空间求传递函数用这个公式；离散时间把 $s$ 换成 $z$；$D$ 等于 $s\to\infty$ 时的值</div></li>
+    <li>Companion form: last row $-a_0,\dots,-a_{n-1}$; $B=[0\cdots0\;1]^T$; $C=[b_0\cdots b_{n-1}]$; if biproper, $D=b_n$ and $C_i=b_i-b_na_i$.<div class="zh-line">友矩阵形式：最后一行按升幂抄分母系数并变号，$B$ 末位为 1，$C$ 按升幂抄分子系数；双真时先提出 $D$</div></li>
+    <li>Diagonal form (distinct real poles): $A=\mathrm{diag}(\lambda_i)$, $B=[k_i]$, $C=[1\cdots1]$, $k_i=(s-\lambda_i)\hat g(s)\big|_{s=\lambda_i}$.<div class="zh-line">对角型（互异实极点）：极点放在 $A$ 的对角线，留数放进 $B$，$C$ 全为 1</div></li>
     <li>Block diagram: $x_i=\dfrac{k}{s+a}w\ \Rightarrow\ \dot x_i=-ax_i+kw$.<div class="zh-line">方框图：每个一阶环节直接改写成一阶微分方程</div></li>
     <li>Linearization: $A=\partial f/\partial x,\ B=\partial f/\partial u,\ C=\partial h/\partial x,\ D=\partial h/\partial u$ at $(x_0,u_0)$; variables are deviations.<div class="zh-line">线性化：四个雅可比矩阵在工作点取值，变量都是偏差量</div></li>
     <li>2&times;2 inverse: swap diagonal, negate off-diagonal, divide by $ad-bc$.<div class="zh-line">二阶矩阵求逆：主对角互换，副对角变号，再除以行列式</div></li>
   </ul>
   <h3>Decision flow for "find a state-space model"<span class="zh">拿到“求状态空间模型”的题，如何选方法</span></h3>
   <ol>
-    <li>Given an ODE without $\dot u$ terms? &rarr; $x_1=y,\ x_2=\dot y,\dots$ directly.<div class="zh-line">微分方程且右边没有 u 的导数：直接取 y 及其导数作状态</div></li>
-    <li>Given an ODE with $\dot u$ terms, or a TF? &rarr; normalize, check properness, companion form.<div class="zh-line">含 u 的导数，或给的是传递函数：首一化，判断真性，用友矩阵形式</div></li>
+    <li>Given an ODE without $\dot u$ terms? &rarr; $x_1=y,\ x_2=\dot y,\dots$ directly.<div class="zh-line">微分方程且右边没有 $u$ 的导数：直接取 $y$ 及其导数作状态</div></li>
+    <li>Given an ODE with $\dot u$ terms, or a TF? &rarr; normalize, check properness, companion form.<div class="zh-line">含 $u$ 的导数，或给的是传递函数：首一化，判断真性，用友矩阵形式</div></li>
     <li>Asked for diagonal form and poles are distinct? &rarr; partial fractions.<div class="zh-line">要求对角型且极点互异：部分分式</div></li>
     <li>Given a block diagram? &rarr; first-order blocks, one state each.<div class="zh-line">给方框图：拆成一阶环节，每个环节一个状态</div></li>
     <li>Given nonlinear equations? &rarr; Jacobians at the operating point.<div class="zh-line">给非线性方程：在工作点求雅可比矩阵</div></li>
   </ol>
   <h3>Self-checks that cost ten seconds<span class="zh">十秒钟自检</span></h3>
   <ul>
-    <li>Numerator's $s^{n-1}$ coefficient $=CB$ (and $=\sum k_i$ in diagonal form), for the strictly proper part with denominator leading coefficient 1.<div class="zh-line">分母首项系数为 1 时，严格真部分分子 s^(n−1) 项的系数等于 CB；在对角型中等于留数之和</div></li>
+    <li>Numerator's $s^{n-1}$ coefficient $=CB$ (and $=\sum k_i$ in diagonal form), for the strictly proper part with denominator leading coefficient 1.<div class="zh-line">分母首项系数为 1 时，严格真部分分子 $s^{n-1}$ 项的系数等于 $CB$；在对角型中等于留数之和</div></li>
     <li>$\det(sI-A)$ of a companion matrix is read straight from the last row.<div class="zh-line">友矩阵的特征多项式可以直接从最后一行读出</div></li>
     <li>Dimensions of every product agree before you multiply.<div class="zh-line">做矩阵乘法之前先核对维数</div></li>
   </ul>
