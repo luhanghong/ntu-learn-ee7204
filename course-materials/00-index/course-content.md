@@ -30,11 +30,11 @@ Chapter numbers follow the course overview slide dated August 2026. Several deck
 
 | Order | Item | Local status | Location |
 | ---: | --- | --- | --- |
-| 1 | EE7204 Linear Systems-Assignment #1 (take-home, 2026) | PDF + MD transcription | `../04-assignments/` |
+| 1 | EE7204 Linear Systems-Assignment #1 (take-home, 2026) | PDF + MD transcription | `../03-assignments/` |
 
 ## Study guides
 
-Interactive HTML speed guides live in `../03-study-guides/` (scope: all of Part I, lecture numbers 1 to 7; the mock quiz covers the Quiz 1 syllabus, lectures 1 to 6). Page status is tracked in `../03-study-guides/README.md`.
+Interactive HTML speed guides live in `../04-study-guides/` (scope: all of Part I, lecture numbers 1 to 7; the mock quiz covers the Quiz 1 syllabus, lectures 1 to 6). Page status is tracked in `../04-study-guides/README.md`.
 
 ## Not collected yet
 

@@ -30,7 +30,7 @@
 
 - 📄 **逐页转录**：每份 PDF 都有同名 `.md` 文件，数学公式用 LaTeX 书写，图示以文字描述。
 - 🗂️ **按章节整理**：讲义按章节放在 `01-lecture-notes/` 下，每章附一份学习摘要。
-- ⚡ **学习指南**：`03-study-guides/` 下有用于备考的交互式 HTML 速览指南。
+- ⚡ **学习指南**：`04-study-guides/` 下有用于备考的交互式 HTML 速览指南。
 - 🧭 **课程索引**：每门课程的 `00-index/` 存放课程地图、关键课程信息和源文件哈希。
 
 ## 🎓 课程
@@ -53,7 +53,7 @@
    conda activate ntu-learn-ee7204_env_py312
    ```
 
-2. 在浏览器中打开学习指南：`course-materials/03-study-guides/index.html`。
+2. 在浏览器中打开学习指南：`course-materials/04-study-guides/index.html`。
 
 <details>
 <summary>添加新资料用到的工具</summary>
@@ -81,8 +81,8 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 | `course-materials/00-index/` | 课程地图、关键课程信息和源 PDF 哈希 |
 | `course-materials/01-lecture-notes/` | 按章节整理的讲义 PDF、其转录，以及每章的学习摘要 |
 | `course-materials/02-reading-materials/` | 阅读材料 PDF 及其转录 |
-| `course-materials/03-study-guides/` | 交互式 HTML 速览指南 |
-| `course-materials/04-assignments/` | 作业 PDF 及其转录 |
+| `course-materials/03-assignments/` | 作业 PDF 及其转录 |
+| `course-materials/04-study-guides/` | 交互式 HTML 速览指南 |
 | `docs/` | 转录流程文档（课程 PDF 从不放在这里） |
 | `scripts/` | PDF 文本层提取脚本 |
 
@@ -91,7 +91,7 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 | 文档 | 内容 |
 |---|---|
 | [docs/pdf-transcription.md](../../docs/pdf-transcription.md) | 转录格式和流程 |
-| [学习指南 README](../../course-materials/03-study-guides/README.md) | 学习指南的进度和约定 |
+| [学习指南 README](../../course-materials/04-study-guides/README.md) | 学习指南的进度和约定 |
 | [AGENTS.md](../../AGENTS.md) | 面向 AI 代理的命令和目录规则 |
 | [.gitmessage](../../.gitmessage) | 提交和分支约定 |
 

@@ -30,7 +30,7 @@ Local workspace for collecting course materials, producing structured Markdown t
 
 - 📄 **Page-by-page transcriptions**: every PDF has a same-name `.md` file with LaTeX math and figures described in text.
 - 🗂️ **Chapter folders**: lecture notes are grouped by chapter under `01-lecture-notes/`, each with a study summary.
-- ⚡ **Study guides**: interactive HTML speed guides for exam preparation under `03-study-guides/`.
+- ⚡ **Study guides**: interactive HTML speed guides for exam preparation under `04-study-guides/`.
 - 🧭 **Course indexes**: each course's `00-index/` holds the course map, key course facts, and source hashes.
 
 ## 🎓 Courses
@@ -53,7 +53,7 @@ The archive covers the Part I lecture notes (Chapters 1 to 6, Lectures 1 to 7 in
    conda activate ntu-learn-ee7204_env_py312
    ```
 
-2. Open a study guide: `course-materials/03-study-guides/index.html` in a browser.
+2. Open a study guide: `course-materials/04-study-guides/index.html` in a browser.
 
 <details>
 <summary>Tools for adding new materials</summary>
@@ -81,8 +81,8 @@ The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
 | `course-materials/00-index/` | Course map, key course facts, and source PDF hashes |
 | `course-materials/01-lecture-notes/` | Lecture PDFs by chapter, their transcriptions, and a study summary per chapter |
 | `course-materials/02-reading-materials/` | Reading-material PDFs and their transcriptions |
-| `course-materials/03-study-guides/` | Interactive HTML speed guides |
-| `course-materials/04-assignments/` | Assignment PDFs and their transcriptions |
+| `course-materials/03-assignments/` | Assignment PDFs and their transcriptions |
+| `course-materials/04-study-guides/` | Interactive HTML speed guides |
 | `docs/` | Transcription procedure (course PDFs never go here) |
 | `scripts/` | PDF text-layer extractor |
 
@@ -91,7 +91,7 @@ The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
 | Document | Covers |
 |---|---|
 | [docs/pdf-transcription.md](docs/pdf-transcription.md) | Transcription format and procedure |
-| [Study guides README](course-materials/03-study-guides/README.md) | Study-guide status and conventions |
+| [Study guides README](course-materials/04-study-guides/README.md) | Study-guide status and conventions |
 | [AGENTS.md](AGENTS.md) | Commands and layout rules for AI agents |
 | [.gitmessage](.gitmessage) | Commit and branch conventions |
 
