@@ -1,6 +1,6 @@
 # Key information
 
-Source: course overview slides in [lecture-01-02-introduction-to-dynamical-systems.pdf](../01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.pdf) (slides 1 to 3) and the Quiz 1 slide in [lecture-06-controllability-and-observability.pdf](../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.pdf); the Assignment 1 section comes from [assignment-01.pdf](../03-assignments/assignment-01.pdf).
+Source: course overview slides in [lecture-01-02-introduction-to-dynamical-systems.pdf](../01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.pdf) (slides 1 to 3) and the Quiz 1 slide in [lecture-06-controllability-and-observability.pdf](../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.pdf); the Assignment 1 section comes from [assignment-01.pdf](../03-assignments/01-assignment-1/assignment-01.pdf).
 
 ## Lecturer (Part I)
 
@@ -28,7 +28,7 @@ Source: course overview slides in [lecture-01-02-introduction-to-dynamical-syste
 
 ## Assignment 1
 
-Source: [assignment-01.pdf](../03-assignments/assignment-01.pdf) (instructions box on page 1).
+Source: [assignment-01.pdf](../03-assignments/01-assignment-1/assignment-01.pdf) (instructions box on page 1).
 
 - Take-home, individual work; penalty for plagiarism.
 - Submit a hard copy to Professor Xie Lihua at S2-B2c-94.

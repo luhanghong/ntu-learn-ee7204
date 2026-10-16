@@ -30,7 +30,7 @@ Chapter numbers follow the course overview slide dated August 2026. Several deck
 
 | Order | Item | Local status | Location |
 | ---: | --- | --- | --- |
-| 1 | EE7204 Linear Systems-Assignment #1 (take-home, 2026) | PDF + MD transcription | `../03-assignments/` |
+| 1 | EE7204 Linear Systems-Assignment #1 (take-home, 2026) | PDF + MD transcription | `../03-assignments/01-assignment-1/` |
 
 ## Study guides
 

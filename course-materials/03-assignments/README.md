@@ -1,10 +1,11 @@
 # Assignments
 
-Take-home assignment sheets, numbered in issue order. Each PDF sits next to a same-name `.md` page-by-page transcription (LaTeX math, figures described in text), verified against the rendered pages; the PDF remains authoritative for figures and layout. Solutions are not part of the archive.
+Take-home assignment sheets, one folder per assignment (`NN-assignment-N/`), numbered in issue order. Each PDF sits next to a same-name `.md` page-by-page transcription (LaTeX math, figures described in text), verified against the rendered pages; the PDF remains authoritative for figures and layout. Solutions are not part of the archive.
 
 | # | Assignment | File | Deadline (as printed) | Covers |
 | --- | --- | --- | --- | --- |
-| 01 | EE7204 Linear Systems-Assignment #1 | [assignment-01.pdf](assignment-01.pdf) (4 pages) | "Friday, 20 October 2026" (see [key-information.md](../00-index/key-information.md)) | Ch. 1 to 6 |
+| 01 | EE7204 Linear Systems-Assignment #1 | [assignment-01.pdf](01-assignment-1/assignment-01.pdf) (4 pages) | "Friday, 20 October 2026" (see [key-information.md](../00-index/key-information.md)) | Ch. 1 to 6 |
+| 02 | Assignment 2 | not collected yet ([02-assignment-2/](02-assignment-2/README.md)) | | |
 
 ## Content notes
 
