@@ -1,5 +1,6 @@
 ---
 course: 26S1 EE7204 Linear Systems
+course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: State Variable Techniques 3.2: Solution of State Equations
 source_pdf: state-variable-techniques-3-2-solution-of-state-equations.pdf
 source_pages: 17

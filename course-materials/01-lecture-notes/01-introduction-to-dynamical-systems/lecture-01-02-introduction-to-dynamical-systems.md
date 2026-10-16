@@ -1,5 +1,6 @@
 ---
 course: 26S1 EE7204 Linear Systems
+course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: EE7204 Lecture 1 and 2: Introduction to Dynamical Systems
 source_pdf: lecture-01-02-introduction-to-dynamical-systems.pdf
 source_pages: 47

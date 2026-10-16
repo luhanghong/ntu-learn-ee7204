@@ -1,5 +1,6 @@
 ---
 course: 26S1 EE7204 Linear Systems
+course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: EE7204 Lecture 7: Time-domain Synthesis of Linear Feedback Systems
 source_pdf: lecture-07-time-domain-synthesis-of-linear-feedback-systems.pdf
 source_pages: 25

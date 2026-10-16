@@ -2,6 +2,8 @@
 
 This directory holds the course materials, organised by type and ordered as on NTULearn.
 
+All materials collected so far belong to **Part I** of the course, taught by **Prof. Xie Lihua** (School of EEE): the lecture notes, the reading materials, Assignment 1, and the study guides built on them. Part II, taught by **Prof. Su Rong** (School of EEE), is not in the archive yet; label its materials `Part II (Prof. Su Rong, School of EEE)` when they arrive.
+
 - `00-index/`: course map and collection status ([course-content.md](00-index/course-content.md)), key course information ([key-information.md](00-index/key-information.md)), and the source PDF hashes ([source-manifest.md](00-index/source-manifest.md)).
 - `01-lecture-notes/`: the main lecture notes, one folder per chapter (`NN-<chapter-title>/`). Each folder holds the renamed lecture PDF(s), a same-name `.md` page-by-page transcription of each, and a `README.md` study summary.
 - `02-reading-materials/`: supplementary reading, one folder per NTULearn reading-material folder. Each PDF sits next to its same-name `.md` transcription; see [02-reading-materials/README.md](02-reading-materials/README.md).

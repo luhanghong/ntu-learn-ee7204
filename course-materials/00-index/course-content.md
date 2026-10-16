@@ -1,6 +1,8 @@
 # Course Content map
 
-Course: **EE7204 Linear Systems** (Part I, lecturer Lihua Xie)
+Course: **EE7204 Linear Systems** (Part I, lecturer Prof. Xie Lihua, School of EEE)
+
+Every item collected so far, including the reading materials and Assignment 1, belongs to Part I. Part II (Prof. Su Rong, School of EEE) is not uploaded yet; its items will be labelled with that part and lecturer.
 
 Collection date: 2026-09-21 (Asia/Singapore); Assignment 1 added 2026-10-16
 
@@ -38,7 +40,7 @@ Interactive HTML speed guides live in `../04-study-guides/` (scope: all of Part 
 
 ## Not collected yet
 
-- Part II of the course (the overview lists 39 lecture hours, 21 of them in Part I).
+- Part II of the course, taught by Prof. Su Rong (School of EEE) (the overview lists 39 lecture hours, 21 of them in Part I).
 - Quiz materials, the second take-home assignment, tutorial sheets, and all official solutions.
 
 ## Conversion notes

@@ -1,5 +1,6 @@
 ---
 course: 26S1 EE7204 Linear Systems
+course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: System Modelling Lecture 3: Modelling of Physical Systems
 source_pdf: system-modelling-lecture-03-modelling-of-physical-systems.pdf
 source_pages: 24

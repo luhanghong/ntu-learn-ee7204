@@ -1,5 +1,6 @@
 ---
 course: 26S1 EE7204 Linear Systems
+course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: "EE2006/IM2006 Engineering Mathematics I: Laplace Transform (EK Teoh, Jan 2017)"
 source_pdf: ee2006-laplace-transform-teoh-2017.pdf
 source_pages: 99

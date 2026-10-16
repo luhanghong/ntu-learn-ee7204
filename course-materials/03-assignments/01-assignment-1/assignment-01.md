@@ -1,5 +1,6 @@
 ---
 course: 26S1 EE7204 Linear Systems
+course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: "EE7204 Linear Systems-Assignment #1"
 source_pdf: assignment-01.pdf
 source_pages: 4

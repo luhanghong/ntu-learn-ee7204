@@ -1,5 +1,7 @@
 # Chapter 5: Controllability and Observability
 
+Course part: Part I, lecturer Prof. Xie Lihua (School of EEE).
+
 Source: [lecture-06-controllability-and-observability.pdf](lecture-06-controllability-and-observability.pdf) (full transcription: [lecture-06-controllability-and-observability.md](lecture-06-controllability-and-observability.md)) (60 slides). The slide title reads "Chapter 6"; the 2026 course overview lists it as Chapter 5. Slide 1 is the Quiz 1 announcement (see [../../00-index/key-information.md](../../00-index/key-information.md)). Companion reading: section 3.3 in [../../02-reading-materials/02-state-space-approach/](../../02-reading-materials/02-state-space-approach/).
 
 ## Study summary

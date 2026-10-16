@@ -4,9 +4,14 @@ Source: course overview slides in [lecture-01-02-introduction-to-dynamical-syste
 
 ## Lecturer (Part I)
 
-- **Lihua Xie**, School of Electrical and Electronic Engineering, NTU (office S2-B2c-94 as shown on the title slide)
+- **Prof. Xie Lihua** (printed "Lihua Xie" on the title slide), School of Electrical and Electronic Engineering (EEE), NTU (office S2-B2c-94 as shown on the title slide)
+- Every material in this archive so far belongs to Part I.
 - Email: elhxie@ntu.edu.sg
 - Homepage: https://personal.ntu.edu.sg/elhxie
+
+## Lecturer (Part II)
+
+- **Prof. Su Rong**, School of Electrical and Electronic Engineering (EEE), NTU (as stated by the student; no Part II material is uploaded yet, so contact details are not recorded)
 
 ## Course structure
 

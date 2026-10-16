@@ -39,7 +39,7 @@ Local workspace for collecting course materials, producing structured Markdown t
 |---|---|
 | 26S1 EE7204 - Linear Systems | [Course README](course-materials/README.md) |
 
-The archive covers the Part I lecture notes (Chapters 1 to 6, Lectures 1 to 7 including Lecture 4a) with a study summary per chapter, and the four NTULearn reading-material folders (Laplace Transform, State-space approach, modeling, simple notes on linear algebra), plus take-home Assignment 1. Part II, quizzes, the second assignment, and tutorials are not in the archive yet. The course's [Course Content map](course-materials/00-index/course-content.md) tracks the status of each item.
+Everything archived so far belongs to Part I of the course, taught by Prof. Xie Lihua (School of EEE). The archive covers the Part I lecture notes (Chapters 1 to 6, Lectures 1 to 7 including Lecture 4a) with a study summary per chapter, and the four NTULearn reading-material folders (Laplace Transform, State-space approach, modeling, simple notes on linear algebra), plus take-home Assignment 1. Part II (Prof. Su Rong, School of EEE), quizzes, the second assignment, and tutorials are not in the archive yet. The course's [Course Content map](course-materials/00-index/course-content.md) tracks the status of each item.
 
 ## 🚀 Quick Start
 
@@ -67,7 +67,7 @@ pdftoppm -r 150 -png -f N -l N <source.pdf> <scratch-prefix>
 Dump a PDF's embedded text layer as a reading aid (not a final transcription):
 
 ```sh
-python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--term-note "<note>"] [--slides]
+python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
 ```
 
 The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).

@@ -39,7 +39,7 @@
 |---|---|
 | 26S1 EE7204 - Linear Systems | [课程 README](../../course-materials/README.md) |
 
-归档目前包含第一部分讲义（第 1 至 6 章，第 1 至 7 讲，含第 4a 讲），每章附学习摘要，以及 NTULearn 上的四个阅读材料文件夹（Laplace Transform、State-space approach、modeling、simple notes on linear algebra），另有课后作业 Assignment 1。第二部分、测验、第二份作业和辅导课资料尚未归档。课程的 [Course Content 地图](../../course-materials/00-index/course-content.md) 记录每一项的状态。
+目前归档的全部资料都属于课程第一部分（Part I），由 EEE 学院的 Xie Lihua 教授讲授。归档目前包含第一部分讲义（第 1 至 6 章，第 1 至 7 讲，含第 4a 讲），每章附学习摘要，以及 NTULearn 上的四个阅读材料文件夹（Laplace Transform、State-space approach、modeling、simple notes on linear algebra），另有课后作业 Assignment 1。第二部分（Part II，由 EEE 学院的 Su Rong 教授讲授）、测验、第二份作业和辅导课资料尚未归档。课程的 [Course Content 地图](../../course-materials/00-index/course-content.md) 记录每一项的状态。
 
 ## 🚀 快速开始
 
@@ -67,7 +67,7 @@ pdftoppm -r 150 -png -f N -l N <source.pdf> <scratch-prefix>
 导出 PDF 内嵌文本层作为阅读辅助（不是最终转录）：
 
 ```sh
-python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--term-note "<note>"] [--slides]
+python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
 ```
 
 完整流程见 [docs/pdf-transcription.md](../../docs/pdf-transcription.md)。

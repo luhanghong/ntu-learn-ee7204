@@ -1,5 +1,7 @@
 # Chapter 4: Stability
 
+Course part: Part I, lecturer Prof. Xie Lihua (School of EEE).
+
 Source: [lecture-05-stability.pdf](lecture-05-stability.pdf) (full transcription: [lecture-05-stability.md](lecture-05-stability.md)) (44 slides). The slide title reads "Chapter 5 Stability"; the 2026 course overview lists it as Chapter 4.
 
 ## Study summary

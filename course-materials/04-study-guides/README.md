@@ -1,6 +1,6 @@
 # Study guides (interactive HTML)
 
-Exam-oriented speed guides for Part I, one self-contained page per chapter. Open `index.html` in a browser; everything works offline.
+Exam-oriented speed guides for Part I (Prof. Xie Lihua, School of EEE), one self-contained page per chapter. Open `index.html` in a browser; everything works offline.
 
 Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6). Chapters 1 to 5 match the Quiz 1 syllabus; Chapter 6 (Lecture 7) follows it and ends with a review map of Part I. The mock quiz covers the Quiz 1 syllabus only.
 

@@ -9,6 +9,7 @@ Every course PDF under `course-materials/` has a same-name `.md` file next to it
 ```
 ---
 course: 26S1 EE7204 Linear Systems
+course_part: "<part> (<lecturer>)"
 content_item: "<title>"
 source_pdf: <pdf basename>
 source_pages: <page count from pdfinfo>
@@ -23,6 +24,7 @@ conversion: manual transcription from rendered page images, verified page by pag
 ...
 ```
 
+- `course_part` names the part of the course the material belongs to and its lecturer. Every material collected so far is `"Part I (Prof. Xie Lihua, School of EEE)"`; Part II materials, once uploaded, use `"Part II (Prof. Su Rong, School of EEE)"`.
 - Exactly one `## Page N` section per PDF page, N = 1..source_pages, in order. Blank pages get `_[Blank page]_`.
 - Inside a page, keep the page's own structure: `###` headings for slide titles and section headings, lists, numbered lists, bold labels for Theorem / Definition / Lemma / Example, Markdown tables.
 - Math in LaTeX: inline `$...$`, display `$$...$$` on their own lines, source equation numbers as `\tag{...}`, matrices as `bmatrix`, derivations as `aligned`. Every non-final row ends with `\\`.

@@ -1,5 +1,6 @@
 ---
 course: 26S1 EE7204 Linear Systems
+course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: EE7204 Lecture 6: Controllability and Observability
 source_pdf: lecture-06-controllability-and-observability.pdf
 source_pages: 60

@@ -7,6 +7,8 @@ file is the single source of instructions; edit it, never an adapter file.
 
 ntu-learn-ee7204: private workspace for NTULearn course EE7204: archived course PDFs, searchable Markdown derivatives, and later study notes.
 
+Every material collected so far belongs to Part I of the course, taught by Prof. Xie Lihua (School of EEE). New docs, transcription front matter (`course_part`), and source comments state the part and lecturer; Part II, taught by Prof. Su Rong (School of EEE), is not uploaded yet: when its materials arrive, label them `"Part II (Prof. Su Rong, School of EEE)"`, and take the part of any other new item (Assignment 2, quizzes, tutorials) from the item itself instead of assuming either part.
+
 ## Commands
 
 No build or test suite. The tooling is poppler (for rendering pages), the text-layer extractor, and their conda env.
@@ -16,10 +18,11 @@ No build or test suite. The tooling is poppler (for rendering pages), the text-l
 - Dump a PDF's embedded text layer as a reading aid (not a final transcription; it garbles math and is empty for image-only slides):
 
   ```
-  python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--term-note "<note>"] [--slides]
+  python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
   ```
 
   - `--slides`: label each PDF page as two slides, for 2-per-page slide handouts.
+  - `--course-part`: record the course part and its lecturer as `course_part` in the front matter (all current materials: `"Part I (Prof. Xie Lihua, School of EEE)"`).
   - `--term-note`: add a provenance note to the front matter and under the title.
   - Uses `pdftotext` (poppler) page by page when it is on PATH, otherwise falls back to pypdf layout extraction.
 

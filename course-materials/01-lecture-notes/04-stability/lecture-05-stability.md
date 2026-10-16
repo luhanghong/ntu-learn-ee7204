@@ -1,5 +1,6 @@
 ---
 course: 26S1 EE7204 Linear Systems
+course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: EE7204 Lecture 5: Stability
 source_pdf: lecture-05-stability.pdf
 source_pages: 44

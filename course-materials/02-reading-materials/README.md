@@ -1,6 +1,6 @@
 # Reading Materials
 
-Supplementary background notes, numbered in the order the folders appear on NTULearn. Each PDF sits next to a same-name `.md` page-by-page transcription (LaTeX math, figures described in text), verified against the rendered pages; the PDF remains authoritative for figures and layout.
+Supplementary background notes, numbered in the order the folders appear on NTULearn. All four folders are Part I readings (Prof. Xie Lihua, School of EEE), even where a handout comes from another module or author. Each PDF sits next to a same-name `.md` page-by-page transcription (LaTeX math, figures described in text), verified against the rendered pages; the PDF remains authoritative for figures and layout.
 
 | # | NTULearn folder | Files | Supports |
 | --- | --- | --- | --- |

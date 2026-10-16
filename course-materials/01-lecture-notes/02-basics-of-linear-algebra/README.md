@@ -1,5 +1,7 @@
 # Chapter 2: Basics of Linear Algebra
 
+Course part: Part I, lecturer Prof. Xie Lihua (School of EEE).
+
 Source: [lecture-03-basics-of-linear-algebra.pdf](lecture-03-basics-of-linear-algebra.pdf) (full transcription: [lecture-03-basics-of-linear-algebra.md](lecture-03-basics-of-linear-algebra.md)) (39 slides). The slide title reads "Chapter 3 Basics of Linear Algebra"; the 2026 course overview lists it as Chapter 2. Companion reading: [../../02-reading-materials/04-linear-algebra/](../../02-reading-materials/04-linear-algebra/) and the matrix Laplace transform in [../../02-reading-materials/01-laplace-transform/](../../02-reading-materials/01-laplace-transform/).
 
 ## Study summary

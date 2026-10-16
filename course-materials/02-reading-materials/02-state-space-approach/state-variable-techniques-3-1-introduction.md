@@ -1,5 +1,6 @@
 ---
 course: 26S1 EE7204 Linear Systems
+course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: State Variable Techniques 3.1: Introduction
 source_pdf: state-variable-techniques-3-1-introduction.pdf
 source_pages: 24

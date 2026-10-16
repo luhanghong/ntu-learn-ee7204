@@ -1,5 +1,6 @@
 ---
 course: 26S1 EE7204 Linear Systems
+course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: System Modelling Lecture 2: Block Diagrams
 source_pdf: system-modelling-lecture-02-block-diagrams.pdf
 source_pages: 30

@@ -1,5 +1,7 @@
 # Chapter 3: Solution of State-space Equations
 
+Course part: Part I, lecturer Prof. Xie Lihua (School of EEE).
+
 Sources (each with a full transcription in the same-name `.md` file):
 - [lecture-04a-solution-of-state-space-equations.pdf](lecture-04a-solution-of-state-space-equations.pdf) (43 slides; titled "Chapter 3 Solution of State-space Equation"). Its numbering matches the 2026 course overview, and it extends Lecture 4 with canonical forms, equivalent time-varying equations, and periodic systems. Treat it as the primary version.
 - [lecture-04-state-space-solutions.pdf](lecture-04-state-space-solutions.pdf) (35 slides; titled "Chapter 4 State-space Solutions"). Shorter version of the same material.
