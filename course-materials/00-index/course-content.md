@@ -2,7 +2,7 @@
 
 Course: **EE7204 Linear Systems** (Part I, lecturer Lihua Xie)
 
-Collection date: 2026-09-21 (Asia/Singapore)
+Collection date: 2026-09-21 (Asia/Singapore); Assignment 1 added 2026-10-16
 
 Chapter numbers follow the course overview slide dated August 2026. Several decks still carry older chapter numbers in their title slides; the "Slide label" column records them.
 
@@ -26,6 +26,12 @@ Chapter numbers follow the course overview slide dated August 2026. Several deck
 | 3 | Reading materials: modeling | PDF + MD transcription | `../02-reading-materials/03-system-modelling/` |
 | 4 | Reading materials: simple notes on linear algebra | PDF + MD transcription | `../02-reading-materials/04-linear-algebra/` |
 
+## Assignments
+
+| Order | Item | Local status | Location |
+| ---: | --- | --- | --- |
+| 1 | EE7204 Linear Systems-Assignment #1 (take-home, 2026) | PDF + MD transcription | `../04-assignments/` |
+
 ## Study guides
 
 Interactive HTML speed guides live in `../03-study-guides/` (scope: all of Part I, lecture numbers 1 to 7; the mock quiz covers the Quiz 1 syllabus, lectures 1 to 6). Page status is tracked in `../03-study-guides/README.md`.
@@ -33,7 +39,7 @@ Interactive HTML speed guides live in `../03-study-guides/` (scope: all of Part 
 ## Not collected yet
 
 - Part II of the course (the overview lists 39 lecture hours, 21 of them in Part I).
-- Quiz and take-home assignment materials, tutorial sheets, and solutions.
+- Quiz materials, the second take-home assignment, tutorial sheets, and all solutions.
 
 ## Conversion notes
 
@@ -42,4 +48,4 @@ Interactive HTML speed guides live in `../03-study-guides/` (scope: all of Part 
 - Each lecture chapter folder also has a `README.md` study summary.
 - Lecture 4 and Lecture 4a cover the same chapter. Lecture 4a is longer (canonical forms, equivalent time-varying equations, periodic systems) and uses the current chapter number, so the study summary treats it as primary.
 - The PDF metadata title of most decks reads "Efficient Reinforcement Learning-Based Control for Uncertain Nonlinear Systems"; this is leftover metadata from a reused slide template, not the content.
-- The original PDFs remain the authoritative visual record. Originals received in `tmp/inbox/` are listed with their hashes in [source-manifest.md](source-manifest.md).
+- The original PDFs remain the authoritative visual record. Originals received in `tmp/inbox/` or downloaded from NTULearn are listed with their hashes in [source-manifest.md](source-manifest.md).

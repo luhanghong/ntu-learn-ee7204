@@ -39,7 +39,7 @@ Local workspace for collecting course materials, producing structured Markdown t
 |---|---|
 | 26S1 EE7204 - Linear Systems | [Course README](course-materials/README.md) |
 
-The archive covers the Part I lecture notes (Chapters 1 to 6, Lectures 1 to 7 including Lecture 4a) with a study summary per chapter, and the four NTULearn reading-material folders (Laplace Transform, State-space approach, modeling, simple notes on linear algebra). Part II, quizzes, assignments, and tutorials are not in the archive yet. The course's [Course Content map](course-materials/00-index/course-content.md) tracks the status of each item.
+The archive covers the Part I lecture notes (Chapters 1 to 6, Lectures 1 to 7 including Lecture 4a) with a study summary per chapter, and the four NTULearn reading-material folders (Laplace Transform, State-space approach, modeling, simple notes on linear algebra), plus take-home Assignment 1. Part II, quizzes, the second assignment, and tutorials are not in the archive yet. The course's [Course Content map](course-materials/00-index/course-content.md) tracks the status of each item.
 
 ## 🚀 Quick Start
 
@@ -82,6 +82,7 @@ The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
 | `course-materials/01-lecture-notes/` | Lecture PDFs by chapter, their transcriptions, and a study summary per chapter |
 | `course-materials/02-reading-materials/` | Reading-material PDFs and their transcriptions |
 | `course-materials/03-study-guides/` | Interactive HTML speed guides |
+| `course-materials/04-assignments/` | Assignment PDFs and their transcriptions |
 | `docs/` | Transcription procedure (course PDFs never go here) |
 | `scripts/` | PDF text-layer extractor |
 

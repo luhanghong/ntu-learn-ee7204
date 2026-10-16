@@ -1,6 +1,6 @@
 # Source PDF manifest
 
-SHA-256 hashes verify that the source PDFs remain unchanged after organisation. "Original name" is the filename as received in `tmp/inbox/` (typos kept verbatim).
+SHA-256 hashes verify that the source PDFs remain unchanged after organisation. "Original name" is the filename as received in `tmp/inbox/` or as downloaded from NTULearn (typos kept verbatim).
 
 | Location | Original name | Pages | Bytes | SHA-256 |
 | --- | --- | ---: | ---: | --- |
@@ -19,3 +19,4 @@ SHA-256 hashes verify that the source PDFs remain unchanged after organisation. 
 | `02-reading-materials/02-state-space-approach/system-modelling-lecture-02-block-diagrams.pdf` | `Reading materials State-space approach/Lecture 2.pdf` | 30 | 286,979 | `f239dcac871ad4d1324259ae13085ac9edcf0ac1b2bbddc9c959b485c37d12ec` |
 | `02-reading-materials/03-system-modelling/system-modelling-lecture-03-modelling-of-physical-systems.pdf` | `Reading materials modeling/Lecture 3.pdf` | 24 | 194,012 | `ee3b6ddb2c4d9d32337e7dc7ec6ff69157f681cc7f65873772f023310c471a0f` |
 | `02-reading-materials/04-linear-algebra/simple-notes-on-linear-algebra.pdf` | `Reading materials simple notes on linear algebra/Simple notes on linear algebra.pdf` | 14 | 683,882 | `2fe13766c85bc32957d33b7eccff19732efaf542d4d18be8947608b322e3f4a3` |
+| `04-assignments/assignment-01.pdf` | `EE7204-Assignment #1_2026.pdf` | 4 | 263,907 | `8e183da7fe698615fcbc54a8913118a5d9c0cbe04ad06ae87718ce8449f2348a` |

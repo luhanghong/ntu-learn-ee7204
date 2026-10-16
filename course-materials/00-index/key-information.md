@@ -1,6 +1,6 @@
 # Key information
 
-Source: course overview slides in [lecture-01-02-introduction-to-dynamical-systems.pdf](../01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.pdf) (slides 1 to 3) and the Quiz 1 slide in [lecture-06-controllability-and-observability.pdf](../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.pdf).
+Source: course overview slides in [lecture-01-02-introduction-to-dynamical-systems.pdf](../01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.pdf) (slides 1 to 3) and the Quiz 1 slide in [lecture-06-controllability-and-observability.pdf](../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.pdf); the Assignment 1 section comes from [assignment-01.pdf](../04-assignments/assignment-01.pdf).
 
 ## Lecturer (Part I)
 
@@ -25,6 +25,15 @@ Source: course overview slides in [lecture-01-02-introduction-to-dynamical-syste
 - Scope: state-space representation, solution of state-space equations, stability (BIBO and internal), controllability and observability.
 - Format: two short questions, 30 minutes, closed book and closed lecture notes, held during lecture hours.
 - Date on the slide: "Tuesday, 23 Sept 2025". This appears to be carried over from the previous run of the course (23 Sep 2026 is a Wednesday); confirm the actual 2026 date on NTULearn or in class.
+
+## Assignment 1
+
+Source: [assignment-01.pdf](../04-assignments/assignment-01.pdf) (instructions box on page 1).
+
+- Take-home, individual work; penalty for plagiarism.
+- Submit a hard copy to Professor Xie Lihua at S2-B2c-94.
+- Deadline as printed: "Friday, 20 October 2026". 20 Oct 2026 is a Tuesday (the Fridays either side are 16 Oct and 23 Oct 2026), so the weekday or the date is misprinted; confirm the actual date on NTULearn or in class.
+- Five questions spanning Part I Chapters 1 to 6; see [04-assignments/README.md](../04-assignments/README.md).
 
 ## Textbook and references
 
