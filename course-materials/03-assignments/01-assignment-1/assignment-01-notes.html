@@ -95,8 +95,8 @@ chapter numbers, and some results are unnumbered), so this table maps each resul
       <td>Chapter 3 (Lectures 4 and 4a), solution of state-space equations.</td></tr>
     <tr><td>Stability definitions (uniform, asymptotic, exponential, internal)</td><td>3(a), 5(a)</td>
       <td>Chapter 4 (Lecture 5, slides labelled "Chapter 5"), stability in the sense of Lyapunov, uniform stability,
-      uniform exponential stability. Uniform attractivity has to be shown as well: the slide only
-      says that \(\delta\) does not depend on \(t_0\).</td></tr>
+      uniform exponential stability. Uniform asymptotic stability follows from the uniform exponential
+      bound, whose constants do not depend on \(t_0\).</td></tr>
     <tr><td>Lyapunov's indirect method</td><td>3(b)</td>
       <td>Lecture 5, Theorem 5.14 (linearization).</td></tr>
     <tr><td>BIBO criterion via poles</td><td>5(a)</td>
@@ -110,9 +110,9 @@ chapter numbers, and some results are unnumbered), so this table maps each resul
     <tr><td>Pole assignment iff controllable</td><td>5(b)</td>
       <td>Lecture 6, Theorem 6.2 (vi); Lecture 7 (time-domain synthesis): "if a system is uncontrollable, arbitrary
       closed-loop eigenvalue placement is not possible".</td></tr>
-    <tr><td>Exponential bound from \(V\)</td><td>3(a)</td>
-      <td>The same argument as the proof of Lecture 5, Theorem 5.13 (uniform exponential stability with
-      \(\eta I \le P(t) \le \rho I\), \(\dot P + A^TP + PA \le -\mu I\)).</td></tr>
+    <tr><td>Uniform exponential stability from a quadratic \(V\)</td><td>3(a)</td>
+      <td>Lecture 5, Theorem 5.13 (\(\eta I \le P(t) \le \rho I\), \(\dot P + A^TP + PA \le -\mu I\)).
+      The proof is carried out below under Q3(a).</td></tr>
   </tbody>
 </table>
 <ul>
@@ -205,13 +205,28 @@ e^{At} = \begin{bmatrix} e^{-2t} & te^{-t} & (1 - t)e^{-t} - e^{-2t}\\ 0 & (1 + 
 <h2 id="q3">Question 3: Lyapunov stability</h2>
 
 <h3>(a) Time-varying system</h3>
+<div class="note alt"><span class="tag">Proof of the exponential bound</span>
+<p>The proof of the uniform exponential stability theorem, with \(V(t) = V(x(t))\), is short: from \(\|x\|^2 \ge V/\rho\), \(\dot V \le -\mu\|x\|^2 \le -\tfrac{\mu}{\rho}V\), so
+\(\tfrac{d}{dt}\bigl(e^{\frac{\mu}{\rho}(t - t_0)}V(t)\bigr) \le 0\) and
+\(V(t) \le e^{-\frac{\mu}{\rho}(t - t_0)}V(t_0)\). With \(\eta\|x(t)\|^2 \le V(t)\) and \(V(t_0) \le \rho\|x(t_0)\|^2\)
+this gives \(\|x(t)\| \le \sqrt{\rho/\eta}\,e^{-\frac{\mu}{2\rho}(t - t_0)}\|x(t_0)\|\). Uniform stability follows with
+\(\delta = \epsilon\sqrt{\eta/\rho}\); uniform attractivity with \(c = 1\) and
+\(T_\epsilon = \max\{0, \tfrac{2\rho}{\mu}\ln(\sqrt{\rho/\eta}/\epsilon)\}\), both independent of \(t_0\).</p>
+</div>
 <div class="note remark"><span class="tag">Lecture misprint</span>
-<p>The correct exponent is \(\mu/\rho\). The last line of the Theorem 5.13 proof in the lecture
-transcription prints \(\rho/\eta\) there; that is a misprint (the preceding line has \(\mu/\rho\)).</p>
+<p>The exponent on \(V\) is \(\mu/\rho\) (and \(\mu/(2\rho)\) on \(\|x\|\)). The last line of
+the Theorem 5.13 proof in the lecture transcription prints \(\rho/\eta\) there; that is a misprint (the preceding
+line has \(\mu/\rho\)).</p>
+</div>
+<div class="note alt"><span class="tag">Worst-case quadratic form</span>
+<p>Instead of bounding \(\lambda_{\min}(Q(t))\), one can replace the cross term by its worst case,
+\(2\phi(t)x_1x_2 \le 2\sigma|x_1||x_2|\), which gives \(\dot V \le -\xi^TQ_0\xi\) with \(\xi = (|x_1|, |x_2|)^T\) and
+the same \(Q_0\); then \(\dot V \le -\lambda_{\min}(Q_0)\|x\|^2\) directly. Explicitly,
+\(\lambda_{\min}(Q_0) = \alpha^2 + \beta^2 - \sqrt{(\alpha^2 - \beta^2)^2 + \alpha^2 + \beta^2}\).</p>
 </div>
 <div class="note alt"><span class="tag">Via the Lyapunov direct method</span>
 <p>The same facts satisfy the direct method (Lecture 5, Theorem 5.8) with \(\alpha(r) = \eta r^2\), \(\beta(r) = \rho r^2\), \(\gamma(r) = \mu r^2\);
-since \(\alpha(r) \to \infty\), the origin is even globally uniformly asymptotically stable.</p>
+since \(\alpha(r) \to \infty\), the origin is globally asymptotically stable; the exponential bound adds uniformity.</p>
 </div>
 <div class="note remark"><span class="tag">Remarks</span>
 <ul>
