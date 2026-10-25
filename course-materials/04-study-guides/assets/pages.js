@@ -16,6 +16,7 @@ window.STUDY_SITE = {
     { id: "ch07", file: "chapter-07-polynomial-fraction-description.html", num: "7", title: "Polynomial Fraction Description" },
     { id: "ch08", file: "chapter-08-polynomial-fraction-applications.html", num: "8", title: "Polynomial Fraction Applications" },
     { id: "ch09", file: "chapter-09-state-feedback-and-state-estimation.html", num: "9", title: "State Feedback and Estimation" },
-    { id: "ch10", file: "chapter-10-pole-placement-and-robust-tracking.html", num: "10", title: "Pole Placement, Robust Tracking" }
+    { id: "ch10", file: "chapter-10-pole-placement-and-robust-tracking.html", num: "10", title: "Pole Placement, Robust Tracking" },
+    { id: "mock2", file: "mock-quiz-2.html", num: "M", title: "Mock Quiz 2" }
   ]
 };

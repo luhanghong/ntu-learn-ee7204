@@ -2,7 +2,7 @@
 
 Exam-oriented speed guides for Part I (Chapters 1 to 6, Prof. Xie Lihua, School of EEE) and Part II (Chapters 7 to 10, Prof. Su Rong, School of EEE), one self-contained page per chapter. Open `index.html` in a browser; everything works offline.
 
-Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part II (Chapters 7 to 10). Chapters 1 to 5 match the Quiz 1 syllabus; Chapter 6 (Lecture 7) follows it and ends with a review map of Part I. The mock quiz covers the Quiz 1 syllabus only. Where a Part II slide example has an arithmetic slip (flagged `sic` in the transcription), the page teaches the corrected result and says what the slide prints.
+Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part II (Chapters 7 to 10). Chapters 1 to 5 match the Quiz 1 syllabus; Chapter 6 (Lecture 7) follows it and ends with a review map of Part I. Mock Quiz 1 covers the Quiz 1 syllabus only; Mock Quiz 2 covers Chapters 7 to 9, the Part II chapters taught before Quiz 2, and opens with the recalled past Quiz 2 paper. Where a Part II slide example has an arithmetic slip (flagged `sic` in the transcription), the page teaches the corrected result and says what the slide prints.
 
 | Page | Status |
 | --- | --- |
@@ -18,8 +18,9 @@ Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part 
 | `chapter-08-polynomial-fraction-applications.html` | ready (Part II) |
 | `chapter-09-state-feedback-and-state-estimation.html` | ready (Part II) |
 | `chapter-10-pole-placement-and-robust-tracking.html` | ready (Part II; corrects Example 10.1) |
+| `mock-quiz-2.html` | ready (recalled past Quiz 2 paper with a marked solution, then three self-made papers on Chapters 7 to 9, 30 minute timer) |
 
-Every page uses the page shell described below. The chapter pages and the mock quiz also use the structured answer layout, the `ul.recall` lists and the KaTeX Chinese notes (Chapter 3 was the approved sample; the mock quiz has a recall list only in its game plan, and its paper labels name topics only, so the timed papers give nothing away).
+Every page uses the page shell described below. The chapter pages and the mock quizzes also use the structured answer layout, the `ul.recall` lists and the KaTeX Chinese notes (Chapter 3 was the approved sample; each mock quiz has a recall list only in its game plan, and its paper labels name topics only, so the timed papers give nothing away).
 
 ## Structure
 
@@ -29,9 +30,10 @@ Every page uses the page shell described below. The chapter pages and the mock q
   - Right section guide rail: the outline of the current section (formulas, recipe, worked examples, checks with their status, callouts), its "Remember" items, progress with the list of questions missed on the first try, and tools (Chinese notes, show or hide all steps, reset). It docks at 1340px and wider and is a drawer opened from a floating button below that.
   - The content fills the whole space between the two columns (no centered column with empty margins); from 1700px both columns get wider.
   - Below 900px the sidebar becomes a drawer opened from a sticky top bar. Every page ends with previous/next links and has a reading-progress bar and a back-to-top button.
-- `assets/study.css`, `assets/study.js`: shared look and behavior (the shell above, Chinese-note toggle, step-by-step worked examples, multiple-choice and fill-in checks; Enter in a fill-in box moves to the next box and checks from the last one, and a block with an empty box is not graded or scored; numeric answers accept fractions and the minus signs and slashes of phone and Chinese keyboards; the first-try score, the picked option, the typed fill-in values and their checked or revealed state are kept in `localStorage` and restored on reload; the mock quiz timer, including a finished paper, is restored the same way through `Study.load` and `Study.save`, and printing the mock quiz leaves out answers and solutions).
+- `assets/study.css`, `assets/study.js`: shared look and behavior (the shell above, Chinese-note toggle, step-by-step worked examples, multiple-choice and fill-in checks; Enter in a fill-in box moves to the next box and checks from the last one, and a block with an empty box is not graded or scored; numeric answers accept fractions and the minus signs and slashes of phone and Chinese keyboards; the first-try score, the picked option, the typed fill-in values and their checked or revealed state are kept in `localStorage` and restored on reload; the mock quiz timers, including a finished paper, are restored the same way through `Study.load` and `Study.save`, and printing a mock quiz leaves out answers and solutions).
 - Wide formulas: a display formula (and the hero formula) wider than its column is shrunk to fit, down to 70% (`MIN_FIT` in `study.js`, or a little further when only a few pixels are missing, `FIT_SLACK`); only one that is still too wide scrolls sideways, with a thin scrollbar. Formulas are fitted in batches (a few layouts per batch, not one per formula), and a formula drawn by `Study.renderTex` or `Study.renderMath` is fitted at once. Where the browser has `ResizeObserver`, hidden formulas are fitted when they are revealed and all are fitted again on resize; without it, only a window resize refits. Everything is fitted again after the KaTeX fonts load. Page scripts that show hidden math themselves can call `Study.refit()`. Printing lets wide math run on instead of clipping it. Containers that scroll sideways never scroll vertically.
 - `assets/third-party/katex/`: KaTeX 0.16.11 (MIT, see its `LICENSE`), vendored so math renders without a network connection. Only the `woff2` fonts are kept.
+- `assets/mock.css`, `assets/mock-timer.js`: shared by the mock quiz pages (`mock-quiz-N.html`), loaded after `study.css` and `study.js`. They hold the sticky countdown timer, paper headers, question boxes and the print layout. The paper length is set once per page by `data-minutes` on `#timer`; the clock, the "Start" buttons and the confirmation text are all derived from it. A mock quiz page holds only its markup and any page-only styles.
 - Page-specific widgets live in an inline `<script>` at the end of the page.
 
 ## Page conventions

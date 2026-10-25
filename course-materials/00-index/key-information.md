@@ -33,6 +33,12 @@ Source: course overview slides in [lecture-01-02-introduction-to-dynamical-syste
 - Format: two short questions, 30 minutes, closed book and closed lecture notes, held during lecture hours.
 - Date on the slide: "Tuesday, 23 Sept 2025". This appears to be carried over from the previous run of the course (23 Sep 2026 is a Wednesday); confirm the actual 2026 date on NTULearn or in class.
 
+## Quiz 2
+
+- Part II (Prof. Su Rong). No official announcement is archived yet; date, duration and format are unknown.
+- Scope as taught by 2026-10-25 (as stated by the student): Chapters 7 to 9 (polynomial fraction description and applications, state feedback and state estimation). Chapter 10 had not been taught yet.
+- A recalled past Quiz 2 paper, provided by the student and not archived, was titled "Quiz2: Polynomial Fraction Description": one multi-part question on a 2x2 right fraction asking whether `N(s)`, `D(s)` are coprime, for a GCRD `R(s)` with `N R^{-1}`, `D R^{-1}`, and for the poles and zeros of `N D^{-1}`. Its text and a full solution are in [mock-quiz-2.html](../04-study-guides/mock-quiz-2.html) (Paper P).
+
 ## Assignment 1
 
 Source: [assignment-01.pdf](../03-assignments/01-assignment-1/assignment-01.pdf) (instructions box on page 1).

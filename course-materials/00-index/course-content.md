@@ -40,7 +40,7 @@ Part I chapter numbers follow the course overview slide dated August 2026; sever
 
 ## Study guides
 
-Interactive HTML speed guides live in `../04-study-guides/` (scope: all of Part I, lecture numbers 1 to 7, and all of Part II, Chapters 7 to 10; the mock quiz covers the Quiz 1 syllabus, lectures 1 to 6). Page status is tracked in `../04-study-guides/README.md`.
+Interactive HTML speed guides live in `../04-study-guides/` (scope: all of Part I, lecture numbers 1 to 7, and all of Part II, Chapters 7 to 10; Mock Quiz 1 covers the Quiz 1 syllabus, lectures 1 to 6; Mock Quiz 2 covers Chapters 7 to 9 and includes the recalled past Quiz 2 paper). Page status is tracked in `../04-study-guides/README.md`.
 
 ## Not collected yet
 

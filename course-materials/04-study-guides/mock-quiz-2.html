@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Mock Quiz 2</title>
+<!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE). -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<link rel="stylesheet" href="assets/mock.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+<script defer src="assets/mock-timer.js"></script>
+<style>
+  /* Page-specific additions; the shared mock quiz look is in assets/mock.css. */
+  .qbox ol.parts.num { list-style: decimal; }
+  .qbox .recalled { font-family: var(--font-head); color: var(--muted); font-size: 14.5px; margin: 0 0 6px; }
+</style>
+</head>
+<body data-page="mock2">
+
+<aside class="side"></aside>
+
+<main>
+
+<section class="hero">
+  <div class="kicker">Quiz 2 practice (Part II, Prof. Su Rong): one recalled past paper and three practice papers</div>
+  <h1>Polynomial fractions and state feedback, thirty minutes per paper</h1>
+  <p class="sub">Scope as taught so far: Chapter 7 (polynomial fraction description), Chapter 8 (polynomial fraction applications) and Chapter 9 (state feedback and state estimation). Chapter 10 has not been taught yet and is left out. Paper P is the one past Quiz 2 paper we have, written down from memory; Papers A, B and C are <span class="tag src">self-made</span> in its style.</p>
+  <p class="zh-line">范围按目前已讲内容：第 7 章（多项式分式描述）、第 8 章（多项式分式的应用）、第 9 章（状态反馈与状态估计）。第 10 章尚未讲授，不在本页范围内。Paper P 是凭记忆写下的往年 Quiz 2 试卷，也是目前仅有的一份；Paper A、B、C 是按它的风格自编的练习卷。</p>
+</section>
+
+<div class="timer" id="timer" role="timer" aria-live="off" data-minutes="30">
+  <span class="clock" id="t-clock">30:00</span>
+  <span class="which" id="t-which">No paper started</span>
+  <span class="track"><i id="t-bar"></i></span>
+  <button class="btn pri" type="button" id="t-toggle" disabled>Pause</button>
+  <button class="btn" type="button" id="t-reset" disabled>Reset</button>
+</div>
+
+<!-- ============================ STRATEGY ============================ -->
+<h2 id="plan" data-toc="&#x1F9ED; Game plan">&#x1F9ED; Game plan: what we know and how to spend 30 minutes</h2>
+<p class="lede">What we actually know is thin. The only evidence about the format is one recalled past paper, titled "Quiz2: Polynomial Fraction Description": a single multi-part question on a coprimeness test, a GCRD, the reduced fraction, and poles and zeros. The duration and the date of Quiz 2 are unknown. The 30 minute timer is an assumption carried over from Quiz 1, and every mark shown on this page is my own estimate.</p>
+<p class="zh-line">目前掌握的信息很少。关于题型，唯一的依据是一份凭记忆写下的往年试卷，题目是 "Quiz2: Polynomial Fraction Description"：一道多小问的大题，考互质判定、最大公右因子、约简后的分式以及极点和零点。Quiz 2 的时长和日期都不知道；30 分钟计时是沿用 Quiz 1 的假设，本页所有分值也都是自己估计的。</p>
+<ul class="recall">
+  <li>Coprime test: $\mathrm{rank}\bm{D(s_0)\\ N(s_0)}$ at <em>every</em> root $s_0$ of $\det D(s)$; $D(s_0)$ alone always loses rank there.<div class="zh-line">互质判定要在 $\det D(s)$ 的每一个根处检验 $\bm{D(s_0)\\ N(s_0)}$ 的秩；只看 $D(s_0)$ 在这些点一定降秩，没有意义</div></li>
+  <li>GCRD: pull out a factor shared by a whole column first; if the rank still drops after that, row-reduce $\bm{D\\ N}$ to row Hermite form.<div class="zh-line">求最大公右因子：先提取整列共有的因式；提取后秩仍然下降，就对 $\bm{D\\ N}$ 做行变换化成行 Hermite 形</div></li>
+  <li>Poles are the roots of $\det\tilde D$ of the <em>coprime</em> fraction, transmission zeros the rank drops of $\tilde N$; factors removed with $R(s)$ are neither.<div class="zh-line">极点是互质分式中 $\det\tilde D$ 的根，传输零点是 $\tilde N$ 降秩的点；随 $R(s)$ 一起约掉的因式既不是极点也不是零点</div></li>
+</ul>
+
+<ol class="recipe">
+  <li><strong>Minute 0 to 2: read everything.</strong> Factor every entry you can (sums and differences of squares and cubes, quadratics with integer roots) before you start: the hidden common factors show up here.<div class="zh-line">前 2 分钟：通读全卷，先把能分解的元素都分解（平方差、立方和与立方差、有整数根的二次式），隐藏的公因式往往在这一步就露出来</div></li>
+  <li><strong>Minute 2 to 14: the question you find easier.</strong> Write the theorem you use (Theorem 7.3 (iii), Theorem 8.1, the pole and zero definitions) as a line of its own: that line carries the method marks.<div class="zh-line">第 2 到 14 分钟：先做更有把握的题。把所用的定理（定理 7.3 (iii)、定理 8.1、极点零点的定义）单独写一行，方法分就在这一行</div></li>
+  <li><strong>Minute 14 to 26: the other question.</strong> If a row reduction runs away, stop and check the rank drops first: $\det R(s)$ must vanish exactly where the rank drops.<div class="zh-line">第 14 到 26 分钟：做另一道题。行变换越做越乱时，先回头看降秩的点：$\det R(s)$ 的根必须恰好是降秩的点</div></li>
+  <li><strong>Minute 26 to 30: checks.</strong> $D=\tilde DR$ and $N=\tilde NR$; $\deg\det D=\deg\det\tilde D+\deg\det R$; $\det(sI-A)=\det D/\det D_{hc}$; the closed-loop polynomial against the desired one.<div class="zh-line">最后 4 分钟：自检，包括 $D=\tilde DR$、$N=\tilde NR$，行列式次数相加，$\det(sI-A)=\det D/\det D_{hc}$，以及闭环多项式是否等于期望多项式</div></li>
+</ol>
+
+<div class="cols">
+  <div class="card">
+    <h4>&#x1F511; Formulas to have cold</h4>
+    <ul>
+      <li>Theorem 7.3: right coprime $\iff\mathrm{rank}\bm{D(s_0)\\ N(s_0)}=m$ for every $s_0\in\mathbb C$</li>
+      <li>Theorem 7.1: $U\bm{D\\ N}=\bm{R\\ 0}$ with $U$ unimodular gives a GCRD $R$</li>
+      <li>$\tilde N=NR^{-1}$, $\tilde D=DR^{-1}$, $\deg\det D=\deg\det\tilde D+\deg\det R$</li>
+      <li>Theorem 8.1: $A=A_o-B_oD_{hc}^{-1}D_l$, $B=B_oD_{hc}^{-1}$, $C=N_l$</li>
+      <li>$\delta G=\deg$ of the least common denominator of all minors of $G$</li>
+      <li>Chapter 9: $u=r-kx$, $\det(sI-A+bk)=\Delta_f(s)$; observer $\dot{\hat x}=(A-lc)\hat x+bu+ly$</li>
+    </ul>
+    <p class="zh-line">必须脱口而出：互质的秩判据、行变换求最大公右因子（定理 7.1）、约简后的分式与行列式次数关系、定理 8.1 的实现公式、由全部子式求 McMillan 阶、第 9 章的状态反馈与观测器公式。</p>
+  </div>
+  <div class="card">
+    <h4>&#x26A0;&#xFE0F; Most common lost marks</h4>
+    <ul>
+      <li>Testing the rank at one root of $\det D$ only, or testing $D(s_0)$ without the $N(s_0)$ rows.<div class="zh-line">只在 $\det D$ 的一个根处检验，或者只检验 $D(s_0)$ 而漏掉 $N(s_0)$ 的行</div></li>
+      <li>Stopping after the visible column factors although the rank still drops (then $R$ is not greatest).<div class="zh-line">提取了看得见的列公因式就停下，但秩仍然下降，这样得到的 $R$ 不是最大的</div></li>
+      <li>Reading poles from a fraction that is not coprime, or from $\det G$ alone.<div class="zh-line">用不互质的分式读极点，或者只看 $\det G$ 读极点</div></li>
+      <li>Using $\sum c_j[D]$ as the McMillan degree when $D$ is not column reduced.<div class="zh-line">$D$ 不是列既约时，仍把列次数之和当作 McMillan 阶</div></li>
+    </ul>
+  </div>
+</div>
+
+<div class="call tip">
+  <h4>&#x1F3AF; How to use the papers</h4>
+  <p>Press <strong>Start</strong> on a paper, work on real paper with no notes, then type your numbers into the answer boxes. Only after that, open the step-by-step solution. Each part shows its marks so you can grade yourself. Start with Paper P: it is the closest thing to the real quiz.</p>
+  <p class="zh-line">点 Start 开始计时，在纸上闭卷作答，然后把数值填进答题框，最后再展开分步解析。每小问都标了分值，方便自己评分。建议先做 Paper P，它最接近真实考试。</p>
+  <p>Notation: the past paper writes $\hat N$, $\hat D$ for the reduced fraction; the slides and the chapter pages write $\tilde N$, $\tilde D$. They mean the same thing. Papers A to C use the slides' tilde.</p>
+  <p class="zh-line">记号说明：往年试卷把约简后的分式记作 $\hat N$、$\hat D$，讲义和各章页面记作 $\tilde N$、$\tilde D$，含义相同；Paper A 到 C 沿用讲义的波浪号记法。</p>
+</div>
+
+<!-- ============================ PAPER P ============================ -->
+<h2 id="paper-p" data-toc="&#x1F4DC; Paper P (past paper)">&#x1F4DC; Paper P: the recalled past paper</h2>
+<div class="paper-head">
+  <button class="btn pri" type="button" data-start="Paper P">Start 30:00</button>
+  <span class="lede">Coprimeness test, GCRD, reduced fraction, poles and zeros.</span>
+</div>
+<p class="zh-line">考点：互质判定、最大公右因子、约简后的分式、极点与零点。</p>
+
+<div class="qbox">
+  <span class="marks">20 marks (estimated)</span>
+  <h3>Quiz2: Polynomial Fraction Description</h3>
+  <p class="recalled">Past paper, as recalled. The wording is kept; the marks are not part of the recalled paper.</p>
+  <p>Given</p>
+  $$\begin{gathered}N(s)=\bm{s+5 & (s+3)^2\\ (s+5)(s+3) & (s+4)(s^2-9)}\\ D(s)=\bm{s+5 & s+3\\ s+5 & s^3+27}\end{gathered}$$
+  <ol class="parts num">
+    <li>$N(s)$, $D(s)$ co-prime? <span class="m">4 marks</span></li>
+    <li>If not co-prime, find a GRFD $R(s)$ and determine $\hat N(s)=N(s)R^{-1}(s)$, $\hat D(s)=D(s)R^{-1}(s)$. <span class="m">10 marks</span></li>
+    <li>Using $N(s)$ and $D(s)$ in (2), determine the poles and zeros of $N(s)D^{-1}(s)$. <span class="m">6 marks</span></li>
+  </ol>
+  <p class="zh-line">(1) 判断 $N(s)$ 与 $D(s)$ 是否互质；(2) 若不互质，求最大公右因子 $R(s)$，并求 $\hat N(s)=N(s)R^{-1}(s)$、$\hat D(s)=D(s)R^{-1}(s)$；(3) 用 (2) 中的分式求 $N(s)D^{-1}(s)$ 的极点与零点。</p>
+</div>
+
+<div class="call key">
+  <h4>&#x1F4DD; Reading the recalled wording</h4>
+  <ul>
+    <li>"GRFD" is the recalled spelling. It means a GCRD, a greatest common right divisor (Definition 7.6).<div class="zh-line">"GRFD" 是凭记忆写下的拼法，意思是最大公右因子 GCRD（定义 7.6）</div></li>
+    <li>"$N(s)$ and $D(s)$ in (2)" means the reduced pair $\hat N(s)$, $\hat D(s)$ found in part 2.<div class="zh-line">"(2) 中的 $N(s)$ 和 $D(s)$" 指第 2 问求出的约简分式 $\hat N(s)$、$\hat D(s)$</div></li>
+  </ul>
+</div>
+
+<p class="enter">Enter your answers for Paper P</p>
+<div class="quiz" data-qid="m2-p1">
+  <div class="q-head">Part 1, verdict</div>
+  <p class="q-text">Which answer to part 1 is correct and fully justified?</p>
+  <ol class="opts">
+    <li>Co-prime, because $\det D(s)$ and $\det N(s)$ have no common root</li>
+    <li data-ok>Not co-prime: $\mathrm{rank}\bm{D(s_0)\\ N(s_0)}=1&lt;2$ at $s_0=-5$ and at $s_0=-3$</li>
+    <li>Co-prime, because $\mathrm{rank}\bm{D(s_0)\\ N(s_0)}=2$ at the two complex roots of $\det D(s)$</li>
+    <li>Not co-prime, because $\deg\det D(s)=4$ is larger than $2$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Theorem 7.3 (iii): test the rank of the stacked matrix at every root of $\det D(s)$; one root with a rank drop is enough to say "not coprime".</p><p class="zh-line">定理 7.3 (iii)：在 $\det D(s)$ 的每个根处检验堆叠矩阵的秩；只要有一个根处降秩，就不互质。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}\det D(s)&=(s+5)(s^3+27)-(s+3)(s+5)\\ &=(s+5)(s+3)(s^2-3s+8)\end{aligned}$$</li>
+      <li><p>At $s_0=-5$ the whole first column of $\bm{D\\ N}$ vanishes; at $s_0=-3$ the whole second column does.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. The rank drops at $-5$ and $-3$, so $N$ and $D$ are not right coprime.</p><p class="zh-line">在 $-5$ 和 $-3$ 处秩降为 1，所以 $N$ 与 $D$ 不右互质。</p></div>
+    <div class="sol-not"><p>Option 1: coprimeness is not decided by $\det N$ and $\det D$ (here they even share the roots $-5$ and $-3$). Option 3: two good roots do not help when two other roots fail. Option 4: a high degree alone proves nothing; the pair of Example 8.1 is coprime with $\deg\det D=5$.</p><p class="zh-line">选项 1：互质性不能由两个行列式判断（这里它们其实有公共根 $-5$、$-3$）；选项 3：另外两个根处降秩，两个复根处满秩也没用；选项 4：次数高本身说明不了什么。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-p1b">
+  <div class="q-head">Part 1, numbers</div>
+  <div class="row">$\deg\det D(s)=$ <input data-ans="4" aria-label="degree of det D"> &nbsp; rank at $s_0=-5$: <input data-ans="1" aria-label="rank at -5"> &nbsp; rank at $s_0=-3$: <input data-ans="1" aria-label="rank at -3"> &nbsp; rank at the complex roots: <input data-ans="2" aria-label="rank at the complex roots"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Factor $\det D$, then evaluate the $4\times2$ matrix $\bm{D\\ N}$ at each root.</p><p class="zh-line">先分解 $\det D$，再在每个根处代入 $4\times2$ 矩阵求秩。</p></div>
+    <ol class="sol-steps">
+      <li><p>Use $s^3+27=(s+3)(s^2-3s+9)$:</p>
+        $$\begin{aligned}\det D&=(s+5)\big[(s+3)(s^2-3s+9)-(s+3)\big]\\ &=(s+5)(s+3)(s^2-3s+8)\end{aligned}$$</li>
+      <li>$$\bm{D(-5)\\ N(-5)}=\bm{0 & -2\\ 0 & -98\\ 0 & 4\\ 0 & -16},\qquad \bm{D(-3)\\ N(-3)}=\bm{2 & 0\\ 2 & 0\\ 2 & 0\\ 0 & 0}$$</li>
+      <li><p>At the roots of $s^2-3s+8$ neither $s+5$ nor $s+3$ vanishes, and the rank is 2 (part 2 shows why).</p></li>
+    </ol>
+    <div class="sol-ans"><p>Degree 4; rank 1 at $-5$ and at $-3$; rank 2 at $\frac{3\pm j\sqrt{23}}{2}$.</p><p class="zh-line">$\det D$ 为 4 次；在 $-5$、$-3$ 处秩为 1，在两个复根处秩为 2。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-p2">
+  <div class="q-head">Part 2, divisor and reduced fraction</div>
+  <div class="q-text"><p>Take $R(s)=\mathrm{diag}(s+a,\ s+b)$ and write the $(2,2)$ entries of the reduced pair as</p>
+    $$\hat D_{22}(s)=s^2+p\,s+q,\qquad \hat N_{22}(s)=s^2+u\,s+v.$$</div>
+  <div class="row">$a=$ <input data-ans="5" aria-label="a"> $b=$ <input data-ans="3" aria-label="b"> &nbsp; $p=$ <input data-ans="-3" aria-label="p"> $q=$ <input data-ans="9" aria-label="q"> &nbsp; $u=$ <input data-ans="1" aria-label="u"> $v=$ <input data-ans="-12" aria-label="v"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Every entry of column 1 carries $s+5$ and every entry of column 2 carries $s+3$, so $\bm{D\\ N}=\bm{\hat D\\ \hat N}\mathrm{diag}(s+5,\,s+3)$.</p><p class="zh-line">第一列每个元素都含 $s+5$，第二列每个元素都含 $s+3$，所以可以从右边提出 $\mathrm{diag}(s+5,\,s+3)$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\hat D_{22}=\frac{s^3+27}{s+3}=s^2-3s+9$$</li>
+      <li>$$\hat N_{22}=\frac{(s+4)(s^2-9)}{s+3}=(s+4)(s-3)=s^2+s-12$$</li>
+    </ol>
+    <div class="sol-ans">$$\begin{gathered}R=\bm{s+5 & 0\\ 0 & s+3}\\ \hat D=\bm{1 & 1\\ 1 & s^2-3s+9},\qquad \hat N=\bm{1 & s+3\\ s+3 & s^2+s-12}\end{gathered}$$<p class="zh-line">$a=5$，$b=3$；$p=-3$，$q=9$；$u=1$，$v=-12$。</p></div>
+    <div class="sol-check"><p>$\deg\det\hat D=2=4-\deg\det R$.</p><p class="zh-line">自检：约简后行列式次数为 $4-2=2$。</p></div>
+  </div>
+</div>
+<div class="quiz" data-qid="m2-p3">
+  <div class="q-head">Part 2, is $R$ greatest?</div>
+  <p class="q-text">What shows that $R=\mathrm{diag}(s+5,\,s+3)$ is a <em>greatest</em> common right divisor, not just a common one?</p>
+  <ol class="opts">
+    <li>$R$ is diagonal and its diagonal entries are monic</li>
+    <li>$\det R(s)$ vanishes at $-5$ and $-3$, where the rank of $\bm{D\\ N}$ drops</li>
+    <li data-ok>$\bm{\hat D\\ \hat N}$ is right coprime: row operations bring it to $\bm{I\\ 0}$, so no further common factor is left</li>
+    <li>$\hat N$ and $\hat D$ have no common factor in any single entry</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>A common right divisor $R$ is greatest exactly when the leftover pair is right coprime; then any other common right divisor divides $R$.</p><p class="zh-line">公右因子 $R$ 是最大的，当且仅当剩下的一对矩阵右互质；这时任何其他公右因子都是 $R$ 的右因子。</p></div>
+    <ol class="sol-steps">
+      <li>$$\bm{1 & 1\\ 1 & s^2-3s+9\\ 1 & s+3\\ s+3 & s^2+s-12}\xrightarrow[r_4-(s+3)r_1]{r_2-r_1,\ r_3-r_1}\bm{1 & 1\\ 0 & s^2-3s+8\\ 0 & s+2\\ 0 & s^2-15}$$</li>
+      <li><p>Dividing by the pivot $s+2$ leaves the constants $18$ and $-11$, so the second column also reduces to a unit pivot:</p>
+        $$\begin{gathered}s^2-3s+8=(s-5)(s+2)+18\\ s^2-15=(s-2)(s+2)-11\end{gathered}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3. The row Hermite form of $\bm{\hat D\\ \hat N}$ is $\bm{I\\ 0}$, so the pair is right coprime and $R$ is a GCRD.</p><p class="zh-line">约简后的一对矩阵行变换后变成 $\bm{I\\ 0}$，右互质，所以 $R$ 是最大公右因子。</p></div>
+    <div class="sol-not"><p>Option 1: shape says nothing about greatness. Option 2: necessary, but it does not exclude a further factor at the same points (a repeated drop). Option 4: entrywise factors are not the test; the rank of the stacked matrix is.</p><p class="zh-line">选项 1：形状与"最大"无关；选项 2：只是必要条件，不能排除同一点还有更多公因子；选项 4：判据是堆叠矩阵的秩，而不是逐个元素看因式。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-p4">
+  <div class="q-head">Part 3, determinants</div>
+  <div class="q-text"><p>With the $R$ of part 2, write</p>
+    $$\det\hat D(s)=s^2+\alpha s+\beta,\qquad \det\hat N(s)=\gamma s+\delta.$$</div>
+  <div class="row">$\alpha=$ <input data-ans="-3" aria-label="alpha"> $\beta=$ <input data-ans="8" aria-label="beta"> &nbsp; $\gamma=$ <input data-ans="-5" aria-label="gamma"> $\delta=$ <input data-ans="-21" aria-label="delta"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Two $2\times2$ determinants of the reduced pair.</p><p class="zh-line">对约简后的两个矩阵各求一个二阶行列式。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det\hat D=(s^2-3s+9)-1=s^2-3s+8$$</li>
+      <li>$$\det\hat N=(s^2+s-12)-(s+3)^2=-5s-21$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\alpha=-3$, $\beta=8$, $\gamma=-5$, $\delta=-21$.</p><p class="zh-line">$\det\hat D=s^2-3s+8$，$\det\hat N=-5s-21$。</p></div>
+    <div class="sol-check"><p>The original determinants carry the factor $\det R$ on top:</p>
+      $$\begin{gathered}\det N=(s+5)(s+3)(-5s-21)\\ \det D=(s+5)(s+3)(s^2-3s+8)\end{gathered}$$
+      <p class="zh-line">自检：原来的两个行列式都多出因子 $\det R=(s+5)(s+3)$。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-p5">
+  <div class="q-head">Part 3, poles and zeros</div>
+  <div class="row">Poles: real part <input class="wide" data-ans="1.5" aria-label="real part of the poles">, positive imaginary part <input class="wide" data-ans="2.3979" aria-label="imaginary part of the poles"> (3 decimals) &nbsp; Transmission zero: <input class="wide" data-ans="-4.2" aria-label="transmission zero"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Poles: roots of $\det\hat D$ (Definition 8.2). Zeros: points where $\hat N(s_0)$ loses rank (Definition 8.3); for a square $\hat N$ that is $\det\hat N(s_0)=0$.</p><p class="zh-line">极点是 $\det\hat D$ 的根（定义 8.2）；零点是 $\hat N(s_0)$ 降秩的点（定义 8.3），方阵时就是 $\det\hat N(s_0)=0$。</p></div>
+    <ol class="sol-steps">
+      <li>$$s^2-3s+8=0\ \Rightarrow\ s=\frac{3\pm j\sqrt{23}}{2}\approx1.5\pm j\,2.398$$</li>
+      <li>$$-5s-21=0\ \Rightarrow\ s=-\frac{21}{5}=-4.2$$</li>
+    </ol>
+    <div class="sol-ans"><p>Poles $\frac{3\pm j\sqrt{23}}{2}$, in the right half plane (unstable); one transmission zero at $-\frac{21}{5}$.</p><p class="zh-line">两个极点实部为 $\frac32$，在右半平面（不稳定）；一个传输零点 $-\frac{21}{5}$。</p></div>
+  </div>
+</div>
+<div class="quiz" data-qid="m2-p6">
+  <div class="q-head">Part 3, the cancelled points</div>
+  <p class="q-text">What are $s=-5$ and $s=-3$ for $G(s)=N(s)D^{-1}(s)$?</p>
+  <ol class="opts">
+    <li>Poles, since $\det D(-5)=\det D(-3)=0$</li>
+    <li>Transmission zeros, since $\det N(-5)=\det N(-3)=0$</li>
+    <li>Both poles and zeros, as in Example 8.2</li>
+    <li data-ok>Neither: they belong to $R(s)$ and cancel out of $G(s)$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Poles and zeros are read from a coprime fraction only. The factors in $\det R$ appear in $\det D$ and $\det N$ alike and cancel in $G$.</p><p class="zh-line">极点和零点只能从互质分式读出。$\det R$ 中的因式同时出现在 $\det D$ 和 $\det N$ 中，在 $G$ 里相互抵消。</p></div>
+    <div class="sol-ans"><p>Option 4. $\det\hat D(-5)=48$, $\det\hat D(-3)=26$, $\det\hat N(-5)=4$, $\det\hat N(-3)=-6$: all non-zero, so $G$ is finite and nonsingular at both points.</p><p class="zh-line">在这两点 $\det\hat D$ 和 $\det\hat N$ 都不为零，$G$ 有限且满秩，所以它们既不是极点也不是零点。</p></div>
+    <div class="sol-not"><p>Options 1 to 3 read poles or zeros from the non-coprime pair $(N,D)$. Example 8.2 is a genuine coincidence inside a coprime fraction, which is not the case here.</p><p class="zh-line">选项 1 到 3 都是从不互质的分式读极点零点；例 8.2 是互质分式里真正的零极点重合，这里不是。</p></div>
+  </div>
+</div>
+<div class="quiz" data-qid="m2-p7">
+  <div class="q-head">Part 3, the trap in this paper</div>
+  <p class="q-text">Which statement about $G=\hat N\hat D^{-1}$ is true?</p>
+  <ol class="opts">
+    <li>It is strictly proper, as every quiz transfer matrix is</li>
+    <li>It is proper but not strictly proper</li>
+    <li data-ok>It is not even proper: $c_1[\hat N]=1&gt;c_1[\hat D]=0$, and $G_{21}$ has a cubic numerator over a quadratic denominator</li>
+    <li>Properness cannot be decided because $\hat D$ is not column reduced</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Compare column degrees (Theorem 7.11) after checking that $\hat D$ is column reduced, then confirm by computing one entry.</p><p class="zh-line">先确认 $\hat D$ 列既约，再比较列次数（定理 7.11），最后算一个元素确认。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{gathered}\hat D_{hc}=\bm{1 & 0\\ 1 & 1},\qquad \det\hat D_{hc}=1\neq0\\ c[\hat D]=(0,2),\qquad c[\hat N]=(1,2)\end{gathered}$$</li>
+      <li>$$G_{21}(s)=\frac{s^3-s^2-s+39}{s^2-3s+8}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3. Definitions 8.2 and 8.3 are stated for strictly proper $G$, so write in your answer which definitions you apply: poles as the roots of $\det\hat D$ of the coprime fraction, zeros as the rank drops of $\hat N$.</p><p class="zh-line">这个 $G$ 连真有理都不是。定义 8.2、8.3 原本针对严格真的 $G$，所以答题时要写明所用的定义：极点取互质分式中 $\det\hat D$ 的根，零点取 $\hat N$ 的降秩点。</p></div>
+    <div class="sol-not"><p>Options 1 and 2: column 1 already violates $c_j[\hat N]&lt;c_j[\hat D]$, and column 2 has equal degrees. Option 4: $\det\hat D_{hc}=1$, so $\hat D$ is column reduced.</p><p class="zh-line">选项 1、2：第一列已经不满足列次数条件，第二列次数相等；选项 4：$\hat D_{hc}$ 可逆，$\hat D$ 是列既约的。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution P <span class="tag">past paper, recalled</span></header>
+  <div class="given">Model answer with estimated marks for each line. Every number was checked with exact polynomial arithmetic.<p class="zh-line">参考答案，附估计的分值；所有数值都经过精确多项式运算验证。</p></div>
+  <div class="step">
+    <h5>(1) Factor $\det D$, 2 marks</h5>
+    <p class="think">Factor first: $s^2-9=(s-3)(s+3)$ and $s^3+27=(s+3)(s^2-3s+9)$.</p>
+    <p class="zh-line">先分解：$s^2-9=(s-3)(s+3)$，$s^3+27=(s+3)(s^2-3s+9)$。</p>
+    $$\begin{aligned}\det D(s)&=(s+5)(s^3+27)-(s+3)(s+5)\\ &=(s+5)(s+3)(s^2-3s+9-1)\\ &=(s+5)(s+3)(s^2-3s+8)\end{aligned}$$
+  </div>
+  <div class="step pivot">
+    <h5>(1) Rank test at the roots, 2 marks</h5>
+    <p class="think">Theorem 7.3 (iii): one root with a rank drop decides it.</p>
+    <p class="zh-line">定理 7.3 (iii)：只要一个根处降秩就能下结论。</p>
+    $$\bm{D(-5)\\ N(-5)}=\bm{0 & -2\\ 0 & -98\\ 0 & 4\\ 0 & -16},\qquad \bm{D(-3)\\ N(-3)}=\bm{2 & 0\\ 2 & 0\\ 2 & 0\\ 0 & 0}$$
+    <div class="result">$$\mathrm{rank}=1&lt;2\ \text{at}\ s_0=-5\ \text{and}\ s_0=-3\ \Rightarrow\ \text{not right coprime}$$</div>
+    <p class="zh-line">在 $-5$ 处第一列全为零，在 $-3$ 处第二列全为零，秩都是 1，所以不右互质。</p>
+  </div>
+  <div class="step">
+    <h5>(2) A common right divisor, 4 marks</h5>
+    <p class="think">Column 1 carries $s+5$ in all four entries, column 2 carries $s+3$ in all four: pull them out on the right.</p>
+    <p class="zh-line">第一列四个元素都含 $s+5$，第二列四个元素都含 $s+3$，从右边提出来。</p>
+    $$\begin{aligned}\bm{D\\ N}&=\bm{s+5 & s+3\\ s+5 & (s+3)(s^2-3s+9)\\ s+5 & (s+3)^2\\ (s+5)(s+3) & (s+4)(s-3)(s+3)}\\ &=\bm{1 & 1\\ 1 & s^2-3s+9\\ 1 & s+3\\ s+3 & (s+4)(s-3)}\bm{s+5 & 0\\ 0 & s+3}\end{aligned}$$
+    <div class="result">$$R(s)=\bm{s+5 & 0\\ 0 & s+3}$$</div>
+    <p class="zh-line">这样就得到一个公右因子 $R(s)=\mathrm{diag}(s+5,\,s+3)$，它的行列式恰好在降秩的两点为零。</p>
+  </div>
+  <div class="step">
+    <h5>(2) The reduced pair, 3 marks</h5>
+    $$\begin{gathered}\hat N=NR^{-1}=\bm{1 & s+3\\ s+3 & (s+4)(s-3)}\\ \hat D=DR^{-1}=\bm{1 & 1\\ 1 & s^2-3s+9}\end{gathered}$$
+    <p>$\deg\det\hat D=2=4-2$, as $\deg\det D=\deg\det\hat D+\deg\det R$ requires.</p>
+    <p class="zh-line">逐列除以对应因式即可；行列式次数从 4 降到 2，符合次数关系。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(2) Prove that $R$ is greatest, 3 marks</h5>
+    <p class="think">$R$ is a GCRD exactly when $\hat N$, $\hat D$ are right coprime. Row-reduce the reduced stack.</p>
+    <p class="zh-line">只有约简后的一对矩阵右互质，$R$ 才是最大公右因子；对约简后的堆叠矩阵做行变换。</p>
+    $$\bm{1 & 1\\ 1 & s^2-3s+9\\ 1 & s+3\\ s+3 & s^2+s-12}\xrightarrow[r_4-(s+3)r_1]{r_2-r_1,\ r_3-r_1}\bm{1 & 1\\ 0 & s^2-3s+8\\ 0 & s+2\\ 0 & s^2-15}$$
+    <p>The leftovers $s^2-3s+8$, $s+2$, $s^2-15$ have no common root ($s+2$ vanishes only at $-2$, where $s^2-3s+8=18$). Dividing by $s+2$ leaves non-zero constants, so the row Hermite form is $\bm{I\\ 0}$.</p>
+    <div class="result">$$\bm{\hat D\\ \hat N}\ \text{right coprime}\ \Rightarrow\ R=\mathrm{diag}(s+5,\,s+3)\ \text{is a GCRD}$$</div>
+    <p>Any $U(s)R(s)$ with $U$ unimodular is also a GCRD; this $R$ is already in row Hermite form.</p>
+    <p class="zh-line">余下的三个多项式没有公共根，继续行变换得到 $\bm{I\\ 0}$，所以约简后的分式右互质，$R$ 是最大公右因子。任意幺模矩阵左乘 $R$ 也是最大公右因子。</p>
+  </div>
+  <div class="step">
+    <h5>(3) Poles, 3 marks</h5>
+    $$\det\hat D(s)=s^2-3s+9-1=s^2-3s+8$$
+    <div class="result">$$\text{poles}\ s=\frac{3\pm j\sqrt{23}}{2},\quad \mathrm{Re}=\tfrac32&gt;0\ \text{(unstable)}$$</div>
+    <p class="zh-line">极点是互质分式中 $\det\hat D$ 的根，实部为正，系统不稳定。</p>
+  </div>
+  <div class="step">
+    <h5>(3) Zeros, 2 marks</h5>
+    $$\det\hat N(s)=(s+4)(s-3)-(s+3)^2=-5s-21$$
+    <div class="result">$$\text{transmission zero}\ s=-\tfrac{21}{5}$$</div>
+    <p>$\mathrm{rank}\,G=2$ for almost all $s$, so a zero is a point where the square $\hat N$ is singular.</p>
+    <p class="zh-line">$G$ 对几乎所有 $s$ 满秩，零点就是方阵 $\hat N$ 奇异的点。</p>
+  </div>
+  <div class="step">
+    <h5>(3) State what you used, 1 mark</h5>
+    <p>The cancelled points $s=-5$ and $s=-3$ are neither poles nor zeros. Also say that $G$ here is not proper ($c_1[\hat N]=1&gt;c_1[\hat D]=0$), so you read the poles from $\det\hat D$ of the coprime fraction and the zeros from the rank drop of $\hat N$.</p>
+    <p class="zh-line">写明 $-5$ 和 $-3$ 被约掉，既不是极点也不是零点；并指出这个 $G$ 不是真有理的，因此说明你采用的定义：极点看互质分式的 $\det\hat D$，零点看 $\hat N$ 的降秩点。</p>
+  </div>
+</div>
+
+<!-- ============================ PAPER A ============================ -->
+<h2 id="paper-a" data-toc="&#x1F4DD; Paper A">&#x1F4DD; Paper A</h2>
+<div class="paper-head">
+  <button class="btn pri" type="button" data-start="Paper A">Start 30:00</button>
+  <span class="lede">Coprimeness, GCRD, poles and zeros; minimal realization from a column-reduced fraction.</span>
+</div>
+<p class="zh-line">考点：互质判定、最大公右因子、极点与零点；由列既约分式求最小实现。</p>
+
+<div class="qbox">
+  <span class="marks">10 marks</span>
+  <h3>Question A1</h3>
+  <p>Let</p>
+  $$\begin{gathered}D(s)=\bm{s^3+2s^2-s-2 & 0\\ s^2-s & s^2+7s+12}\\ N(s)=\bm{s^2-1 & s+4\\ s-1 & s+4}\end{gathered}$$
+  <ol class="parts">
+    <li>Decide whether $N(s)$ and $D(s)$ are right coprime. List every root of $\det D(s)$ at which the rank of $\bm{D(s_0)\\ N(s_0)}$ drops. <span class="m">3 marks</span></li>
+    <li>Find a GCRD $R(s)$ and the reduced fraction $\tilde N(s)\tilde D^{-1}(s)$. Show that $\tilde N$ and $\tilde D$ are right coprime. <span class="m">4 marks</span></li>
+    <li>Find the poles, the transmission zeros and the McMillan degree of $G(s)=N(s)D^{-1}(s)$. <span class="m">3 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 判断 $N(s)$ 与 $D(s)$ 是否右互质，列出 $\det D(s)$ 的所有使堆叠矩阵降秩的根；(b) 求最大公右因子 $R(s)$ 和约简后的分式，并证明 $\tilde N$、$\tilde D$ 右互质；(c) 求 $G(s)$ 的极点、传输零点和 McMillan 阶。</p>
+</div>
+
+<p class="enter">Enter your answers for A1</p>
+<div class="fill" data-qid="m2-a1a">
+  <div class="q-head">A1 (a)</div>
+  <div class="row">$\deg\det D(s)=$ <input data-ans="5" aria-label="degree of det D"> &nbsp; The rank drops at $s_0=$ <input data-ans="1" aria-label="larger root with a rank drop"> (larger) and $s_0=$ <input data-ans="-4" aria-label="smaller root with a rank drop"> (smaller).</div>
+  <div class="why">
+    <div class="sol-idea"><p>$D$ is lower triangular, so $\det D$ is the product of the diagonal entries; factor both and test the rank at all five roots.</p><p class="zh-line">$D$ 是三角形的，行列式等于对角元之积；分解后在全部五个根处检验秩。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}\det D&=(s^3+2s^2-s-2)(s^2+7s+12)\\ &=(s-1)(s+1)(s+2)(s+3)(s+4)\end{aligned}$$</li>
+      <li><p>At $s_0=1$ the whole first column of $\bm{D\\ N}$ vanishes; at $s_0=-4$ the whole second column does. At $-1$, $-2$, $-3$ the rank is 2.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Degree 5; the rank drops at $1$ and $-4$ only, so the pair is not right coprime.</p><p class="zh-line">$\det D$ 为 5 次；只在 $1$ 和 $-4$ 处降秩，所以不右互质。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-a1b">
+  <div class="q-head">A1 (b)</div>
+  <div class="q-text"><p>Write $R(s)=\mathrm{diag}(s+a,\ s+b)$, $\tilde D_{11}(s)=s^2+p\,s+q$ and $\det\tilde N(s)=g\,s+h$.</p></div>
+  <div class="row">$a=$ <input data-ans="-1" aria-label="a"> $b=$ <input data-ans="4" aria-label="b"> &nbsp; $p=$ <input data-ans="3" aria-label="p"> $q=$ <input data-ans="2" aria-label="q"> &nbsp; $g=$ <input data-ans="1" aria-label="g"> $h=$ <input data-ans="0" aria-label="h"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Once factored, column 1 carries $s-1$ in every entry and column 2 carries $s+4$; divide them out column by column.</p><p class="zh-line">分解之后，第一列每个元素都含 $s-1$，第二列都含 $s+4$，逐列除掉。</p></div>
+    <ol class="sol-steps">
+      <li>$$\tilde D=\bm{(s+1)(s+2) & 0\\ s & s+3},\qquad \tilde N=\bm{s+1 & 1\\ 1 & 1}$$</li>
+      <li>$$\det\tilde N=(s+1)-1=s$$</li>
+    </ol>
+    <div class="sol-ans"><p>$R=\mathrm{diag}(s-1,\,s+4)$: $a=-1$, $b=4$; $\tilde D_{11}=s^2+3s+2$; $\det\tilde N=s$.</p><p class="zh-line">$a=-1$，$b=4$，$p=3$，$q=2$，$g=1$，$h=0$。</p></div>
+  </div>
+</div>
+<div class="quiz" data-qid="m2-a1c">
+  <div class="q-head">A1 (b), coprimeness of the reduced pair</div>
+  <p class="q-text">Which argument proves that $\tilde N$, $\tilde D$ are right coprime?</p>
+  <ol class="opts">
+    <li>$R$ is diagonal, so dividing it out always leaves a coprime pair</li>
+    <li data-ok>At each root $-1,-2,-3$ of $\det\tilde D$, $R(s_0)$ is nonsingular, so the rank of $\bm{\tilde D(s_0)\\ \tilde N(s_0)}$ equals the rank 2 found in (a)</li>
+    <li>$\det\tilde N=s$ and $\det\tilde D$ have no common root</li>
+    <li>No proof is needed: a GCRD always leaves a coprime pair</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>$\bm{D(s_0)\\ N(s_0)}=\bm{\tilde D(s_0)\\ \tilde N(s_0)}R(s_0)$, and multiplying by a nonsingular matrix keeps the rank.</p><p class="zh-line">堆叠矩阵等于约简后的堆叠矩阵右乘 $R(s_0)$；乘以非奇异矩阵不改变秩。</p></div>
+    <div class="sol-ans"><p>Option 2. This reuses the rank tests of (a), so no extra arithmetic is needed. It also proves that $R$ is greatest.</p><p class="zh-line">直接复用 (a) 中的秩检验结果，不用另外计算；同时也证明了 $R$ 是最大公右因子。</p></div>
+    <div class="sol-not"><p>Option 1: a diagonal common divisor pulled out of the columns can still leave a pair whose rank drops, so being diagonal proves nothing (Chapter 7 page, coprimeness tests). Option 3: determinants do not decide coprimeness. Option 4: circular; the question is exactly whether $R$ is greatest.</p><p class="zh-line">选项 1：从各列提取对角公因子之后，秩仍可能下降，所以“是对角阵”什么也证明不了（见第 7 章页面的互质判据一节）；选项 3：行列式不能判断互质；选项 4：循环论证，要证的正是 $R$ 是否最大。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-a1d">
+  <div class="q-head">A1 (c)</div>
+  <div class="row">Poles, largest first: <input data-ans="-1" aria-label="pole 1"> <input data-ans="-2" aria-label="pole 2"> <input data-ans="-3" aria-label="pole 3"> &nbsp; Transmission zero: <input data-ans="0" aria-label="transmission zero"> &nbsp; $\delta G=$ <input data-ans="3" aria-label="McMillan degree"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Read everything from the coprime pair: poles from $\det\tilde D$, zeros from $\det\tilde N$, the McMillan degree from $\deg\det\tilde D$.</p><p class="zh-line">全部从互质分式读：极点看 $\det\tilde D$，零点看 $\det\tilde N$，McMillan 阶是 $\deg\det\tilde D$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det\tilde D=(s+1)(s+2)(s+3),\qquad \det\tilde N=s$$</li>
+      <li>$$\tilde D_{hc}=\bm{1 & 0\\ 0 & 1},\qquad c[\tilde D]=(2,1),\qquad c[\tilde N]=(1,0)$$</li>
+    </ol>
+    <div class="sol-ans"><p>Poles $-1,-2,-3$; transmission zero $0$; $\delta G=3$. The cancelled $s=1$ (unstable) and $s=-4$ are not poles of $G$.</p><p class="zh-line">极点 $-1$、$-2$、$-3$，零点 $0$，McMillan 阶 3；被约掉的 $1$（不稳定）和 $-4$ 不是 $G$ 的极点。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution A1 <span class="tag src">self-made</span></header>
+  <div class="given">The same shape as Paper P, with the common factors hidden in expanded polynomials.<p class="zh-line">与 Paper P 同一类型，只是公因式藏在展开的多项式里。</p></div>
+  <div class="step">
+    <h5>(a) Factor everything, 1 mark</h5>
+    $$\begin{aligned}s^3+2s^2-s-2&=(s^2-1)(s+2)=(s-1)(s+1)(s+2)\\ s^2+7s+12&=(s+3)(s+4)\\ \det D&=(s-1)(s+1)(s+2)(s+3)(s+4)\end{aligned}$$
+    <p class="zh-line">先分解：第一个元素按 $s^2(s+2)-(s+2)$ 分组提取，第二个是 $(s+3)(s+4)$。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(a) Rank at all five roots, 2 marks</h5>
+    <p class="think">At $s_0=1$ column 1 of $\bm{D\\ N}$ is zero, at $s_0=-4$ column 2 is zero: rank 1. Check the other three too.</p>
+    <p class="zh-line">在 $1$ 处第一列全为零，在 $-4$ 处第二列全为零，秩为 1；另外三个根也要检验。</p>
+    $$\begin{gathered}\bm{D(-1)\\ N(-1)}=\bm{0 & 0\\ 2 & 6\\ 0 & 3\\ -2 & 3},\qquad \bm{D(-2)\\ N(-2)}=\bm{0 & 0\\ 6 & 2\\ 3 & 2\\ -3 & 2}\\ \bm{D(-3)\\ N(-3)}=\bm{-8 & 0\\ 12 & 0\\ 8 & 1\\ -4 & 1}\end{gathered}$$
+    <div class="result">$$\text{rank }2\text{ at }-1,-2,-3;\quad\text{rank }1\text{ at }1,\,-4\ \Rightarrow\ \text{not right coprime}$$</div>
+    <p class="zh-line">在 $-1$、$-2$、$-3$ 处都能找到两行线性无关，秩为 2；只在 $1$ 和 $-4$ 处降秩，所以不右互质，而且 $\det R$ 的根就是 $1$ 和 $-4$。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Pull out the column factors, 2 marks</h5>
+    $$\begin{aligned}\bm{D\\ N}&=\bm{(s-1)(s+1)(s+2) & 0\\ s(s-1) & (s+3)(s+4)\\ (s-1)(s+1) & s+4\\ s-1 & s+4}\\ &=\bm{(s+1)(s+2) & 0\\ s & s+3\\ s+1 & 1\\ 1 & 1}\bm{s-1 & 0\\ 0 & s+4}\end{aligned}$$
+    <div class="result">$$\begin{gathered}R=\bm{s-1 & 0\\ 0 & s+4}\\ \tilde D=\bm{s^2+3s+2 & 0\\ s & s+3},\qquad \tilde N=\bm{s+1 & 1\\ 1 & 1}\end{gathered}$$</div>
+    <p class="zh-line">第一列提出 $s-1$，第二列提出 $s+4$，剩下的就是 $\tilde D$ 和 $\tilde N$。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Greatest: the reduced pair is coprime, 2 marks</h5>
+    <p class="think">$\det\tilde D$ has the roots $-1,-2,-3$, where $R(s_0)$ is nonsingular, so the ranks from (a) carry over.</p>
+    <p class="zh-line">$\det\tilde D$ 的根是 $-1$、$-2$、$-3$，在这些点 $R(s_0)$ 非奇异，(a) 的秩直接适用。</p>
+    $$\bm{D(s_0)\\ N(s_0)}=\bm{\tilde D(s_0)\\ \tilde N(s_0)}R(s_0)\ \Rightarrow\ \mathrm{rank}\bm{\tilde D(s_0)\\ \tilde N(s_0)}=2$$
+    <p>So $\tilde N$, $\tilde D$ are right coprime (Theorem 7.3) and $R$ is a GCRD. Check: $\deg\det\tilde D=3=5-2$.</p>
+    <p class="zh-line">因此约简后的一对右互质，$R$ 是最大公右因子；次数关系 $5-2=3$ 也成立。</p>
+  </div>
+  <div class="step">
+    <h5>(c) Poles, zeros, McMillan degree, 3 marks</h5>
+    $$\det\tilde D=(s+1)(s+2)(s+3),\qquad \det\tilde N=s$$
+    <div class="result">$$\text{poles }-1,-2,-3;\qquad\text{transmission zero }0;\qquad \delta G=3$$</div>
+    <p>$\tilde D_{hc}=I$, so $\tilde D$ is column reduced and $\delta G=c_1+c_2=2+1=3$; $c[\tilde N]=(1,0)&lt;(2,1)$, so $G$ is strictly proper. The unstable factor $s-1$ went into $R$: it is not a pole of $G$, and any realization of dimension 5 built from the original pair could not be minimal (Lemma 8.1).</p>
+    <p class="zh-line">$\tilde D_{hc}$ 是单位阵，列既约，McMillan 阶等于列次数之和 3；$G$ 严格真。不稳定因式 $s-1$ 被约进了 $R$，它不是 $G$ 的极点；用原来那对矩阵构造的 5 维实现不可能是最小实现。</p>
+  </div>
+</div>
+
+<div class="qbox">
+  <span class="marks">10 marks</span>
+  <h3>Question A2</h3>
+  <p>The pair</p>
+  $$N(s)=\bm{s & 1\\ 0 & 1},\qquad D(s)=\bm{s^2+2s+1 & s+1\\ -2 & s+4}$$
+  <p>is right coprime (you may take this as given).</p>
+  <ol class="parts">
+    <li>Find $c_1[D]$, $c_2[D]$ and $D_{hc}$. Show that $D(s)$ is column reduced and that $N(s)D^{-1}(s)$ is strictly proper. <span class="m">3 marks</span></li>
+    <li>Write $N(s)=N_l\Psi(s)$ and $D(s)=D_{hc}\Delta(s)+D_l\Psi(s)$: give $\Psi$, $\Delta$, $N_l$ and $D_l$. <span class="m">2 marks</span></li>
+    <li>Give the minimal realization $(A,B,C)$ of Theorem 8.1. <span class="m">4 marks</span></li>
+    <li>State the McMillan degree of $G=ND^{-1}$ and check $\det(sI-A)$. <span class="m">1 mark</span></li>
+  </ol>
+  <p class="zh-line">(a) 求列次数和 $D_{hc}$，证明 $D$ 列既约、$ND^{-1}$ 严格真；(b) 写出 $\Psi$、$\Delta$、$N_l$、$D_l$；(c) 按定理 8.1 写出最小实现 $(A,B,C)$；(d) 给出 McMillan 阶并验证 $\det(sI-A)$。</p>
+</div>
+
+<p class="enter">Enter your answers for A2</p>
+<div class="fill" data-qid="m2-a2a">
+  <div class="q-head">A2 (a)</div>
+  <div class="row">$c_1[D]=$ <input data-ans="2" aria-label="c1"> $c_2[D]=$ <input data-ans="1" aria-label="c2"> &nbsp; $D_{hc}=$ <span class="mat" style="--cols:2"><input data-ans="1" aria-label="Dhc11"><input data-ans="1" aria-label="Dhc12"><input data-ans="0" aria-label="Dhc21"><input data-ans="1" aria-label="Dhc22"></span></div>
+  <div class="why">
+    <div class="sol-idea"><p>$D_{hc}$ collects the coefficient of $s^{c_j}$ in column $j$; column reduced means $D_{hc}$ is invertible (Theorem 7.10).</p><p class="zh-line">$D_{hc}$ 取第 $j$ 列中 $s^{c_j}$ 的系数；列既约等价于 $D_{hc}$ 可逆（定理 7.10）。</p></div>
+    <ol class="sol-steps">
+      <li>$$c[D]=(2,1),\qquad D_{hc}=\bm{1 & 1\\ 0 & 1},\qquad \det D_{hc}=1\neq0$$</li>
+      <li><p>$c[N]=(1,0)$ is below $c[D]=(2,1)$ column by column, and $D$ is column reduced, so $ND^{-1}$ is strictly proper (Theorem 7.11).</p></li>
+    </ol>
+    <div class="sol-ans"><p>$c_1=2$, $c_2=1$, $D_{hc}=\bm{1 & 1\\ 0 & 1}$: column reduced, strictly proper.</p><p class="zh-line">列次数为 2 和 1；第二列 $s+4$ 的首项系数 1 也算进 $D_{hc}$ 的 $(2,2)$ 元。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-a2b">
+  <div class="q-head">A2 (b)</div>
+  <div class="row">$D_l=$ <span class="mat" style="--cols:3"><input data-ans="1" aria-label="Dl11"><input data-ans="2" aria-label="Dl12"><input data-ans="1" aria-label="Dl13"><input data-ans="-2" aria-label="Dl21"><input data-ans="0" aria-label="Dl22"><input data-ans="4" aria-label="Dl23"></span> &nbsp; $N_l=$ <span class="mat" style="--cols:3"><input data-ans="0" aria-label="Nl11"><input data-ans="1" aria-label="Nl12"><input data-ans="1" aria-label="Nl13"><input data-ans="0" aria-label="Nl21"><input data-ans="0" aria-label="Nl22"><input data-ans="1" aria-label="Nl23"></span></div>
+  <div class="why">
+    <div class="sol-idea"><p>With $\alpha=(2,1)$, $\Psi=\bm{1 & 0\\ s & 0\\ 0 & 1}$ and $\Delta=\mathrm{diag}(s^2,s)$. Row $i$ of $D_l$ lists the lower coefficients of row $i$ of $D$, column block by column block, in ascending powers.</p><p class="zh-line">$\Psi$ 的第一块是 $[1\;\;s]^T$，第二块是 $[1]$；$D_l$ 的每一行按列块、按升幂列出 $D$ 对应行的低次系数。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{gathered}D_{11}=s^2+\underbrace{2s+1}_{1,\,2},\qquad D_{12}=s+\underbrace{1}_{1}\\ D_{21}=\underbrace{-2+0\cdot s}_{-2,\,0},\qquad D_{22}=s+\underbrace{4}_{4}\end{gathered}$$</li>
+      <li>$$N_{11}=0+1\cdot s,\quad N_{12}=1,\quad N_{21}=0,\quad N_{22}=1$$</li>
+    </ol>
+    <div class="sol-ans">$$D_l=\bm{1 & 2 & 1\\ -2 & 0 & 4},\qquad N_l=\bm{0 & 1 & 1\\ 0 & 0 & 1}$$<p class="zh-line">按升幂读系数，注意 $D_{21}=-2$ 的 $s$ 项系数是 0。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-a2c">
+  <div class="q-head">A2 (c)</div>
+  <div class="q-text"><p>Row 1 of $A$ is $[\,0\;\;1\;\;0\,]$ and row 1 of $B$ is $[\,0\;\;0\,]$. Enter rows 2 and 3.</p></div>
+  <div class="row">$A$, rows 2 and 3: <span class="mat" style="--cols:3"><input data-ans="-3" aria-label="A21"><input data-ans="-2" aria-label="A22"><input data-ans="3" aria-label="A23"><input data-ans="2" aria-label="A31"><input data-ans="0" aria-label="A32"><input data-ans="-4" aria-label="A33"></span> &nbsp; $B$, rows 2 and 3: <span class="mat" style="--cols:2"><input data-ans="1" aria-label="B21"><input data-ans="-1" aria-label="B22"><input data-ans="0" aria-label="B31"><input data-ans="1" aria-label="B32"></span></div>
+  <div class="why">
+    <div class="sol-idea"><p>Rows $\alpha_1=2$ and $\alpha_1+\alpha_2=3$ of $A$ are the rows of $-D_{hc}^{-1}D_l$; the same rows of $B$ are the rows of $D_{hc}^{-1}$.</p><p class="zh-line">$A$ 的第 2、3 行就是 $-D_{hc}^{-1}D_l$ 的两行；$B$ 的同样两行就是 $D_{hc}^{-1}$ 的两行。</p></div>
+    <ol class="sol-steps">
+      <li>$$D_{hc}^{-1}=\bm{1 & -1\\ 0 & 1},\qquad D_{hc}^{-1}D_l=\bm{3 & 2 & -3\\ -2 & 0 & 4}$$</li>
+    </ol>
+    <div class="sol-ans">$$\begin{gathered}A=\bm{0 & 1 & 0\\ -3 & -2 & 3\\ 2 & 0 & -4}\\ B=\bm{0 & 0\\ 1 & -1\\ 0 & 1},\qquad C=\bm{0 & 1 & 1\\ 0 & 0 & 1}\end{gathered}$$<p class="zh-line">第 2 行是 $-[\,3\;\;2\;\;{-3}\,]$，第 3 行是 $-[\,{-2}\;\;0\;\;4\,]$。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-a2d">
+  <div class="q-head">A2 (d)</div>
+  <div class="q-text"><p>$\det(sI-A)=s^3+a_2s^2+a_1s+a_0$.</p></div>
+  <div class="row">$\delta G=$ <input data-ans="3" aria-label="McMillan degree"> &nbsp; $a_2=$ <input data-ans="6" aria-label="a2"> $a_1=$ <input data-ans="11" aria-label="a1"> $a_0=$ <input data-ans="6" aria-label="a0"></div>
+  <div class="why">
+    <div class="sol-idea"><p>The realization has dimension $c_1+c_2=3$, and $\det(sI-A)=\det D(s)/\det D_{hc}$.</p><p class="zh-line">实现的维数是列次数之和 3，并且 $\det(sI-A)=\det D/\det D_{hc}$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det D=(s+1)^2(s+4)+2(s+1)=(s+1)(s+2)(s+3)$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\delta G=3$; $\det(sI-A)=s^3+6s^2+11s+6$.</p><p class="zh-line">McMillan 阶为 3，特征多项式 $s^3+6s^2+11s+6$，与 $\det D$ 一致。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution A2 <span class="tag src">self-made</span></header>
+  <div class="given">Theorem 8.1 step by step. The realization was checked numerically: $C(sI-A)^{-1}B=N(s)D^{-1}(s)$ at six test points.<p class="zh-line">按定理 8.1 逐步求解；已在六个测试点上数值验证 $C(sI-A)^{-1}B=ND^{-1}$。</p></div>
+  <div class="step">
+    <h5>(a) Column degrees, $D_{hc}$, properness, 3 marks</h5>
+    $$c[D]=(2,1),\qquad D_{hc}=\bm{1 & 1\\ 0 & 1},\qquad \det D_{hc}=1\neq0$$
+    <p>Column reduced (Theorem 7.10): $\deg\det D=3=c_1+c_2$. With $c[N]=(1,0)&lt;(2,1)$, Theorem 7.11 gives strict properness.</p>
+    <p class="zh-line">$D_{hc}$ 可逆，所以列既约；$N$ 的列次数逐列小于 $D$ 的列次数，由定理 7.11 知严格真。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Integrator matrices and coefficients, 2 marks</h5>
+    $$\Psi(s)=\bm{1 & 0\\ s & 0\\ 0 & 1},\qquad \Delta(s)=\bm{s^2 & 0\\ 0 & s}$$
+    $$\begin{gathered}D(s)=\bm{1 & 1\\ 0 & 1}\Delta(s)+\bm{1 & 2 & 1\\ -2 & 0 & 4}\Psi(s)\\ N(s)=\bm{0 & 1 & 1\\ 0 & 0 & 1}\Psi(s)\end{gathered}$$
+    <p class="zh-line">按 $\alpha_1=2$、$\alpha_2=1$ 写出 $\Psi$ 和 $\Delta$，再按升幂读出 $D_l$ 和 $N_l$。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(c) Realization, 4 marks</h5>
+    <p class="think">$A_o$ is a chain of two integrators plus one single integrator; $B_o$ feeds the last state of each chain.</p>
+    <p class="zh-line">$A_o$ 由一个二阶积分链和一个一阶积分器组成；$B_o$ 作用在每条链的最后一个状态上。</p>
+    $$A_o=\bm{0 & 1 & 0\\ 0 & 0 & 0\\ 0 & 0 & 0},\qquad B_o=\bm{0 & 0\\ 1 & 0\\ 0 & 1},\qquad D_{hc}^{-1}D_l=\bm{3 & 2 & -3\\ -2 & 0 & 4}$$
+    <div class="result">$$\begin{gathered}\cA{A=A_o-B_oD_{hc}^{-1}D_l=\bm{0 & 1 & 0\\ -3 & -2 & 3\\ 2 & 0 & -4}}\\ \cB{B=B_oD_{hc}^{-1}=\bm{0 & 0\\ 1 & -1\\ 0 & 1}},\qquad \cC{C=N_l=\bm{0 & 1 & 1\\ 0 & 0 & 1}}\end{gathered}$$</div>
+    <p>Watch the sign: rows 2 and 3 of $A$ are the rows of $-D_{hc}^{-1}D_l$. Example 8.1 on the slides prints $-D_{hc}^{-1}D_l$ under the name $D_{hc}^{-1}D_l$; its final $A$ is right.</p>
+    <p class="zh-line">注意符号：$A$ 的第 2、3 行是 $-D_{hc}^{-1}D_l$。讲义例 8.1 把 $-D_{hc}^{-1}D_l$ 错标成 $D_{hc}^{-1}D_l$，但最后的 $A$ 是对的。</p>
+  </div>
+  <div class="step">
+    <h5>(d) McMillan degree and check, 1 mark</h5>
+    $$\det(sI-A)=\det\bm{s & -1 & 0\\ 3 & s+2 & -3\\ -2 & 0 & s+4}=s^3+6s^2+11s+6$$
+    <div class="result">$$\det(sI-A)=\frac{\det D(s)}{\det D_{hc}}=(s+1)(s+2)(s+3),\qquad \delta G=3$$</div>
+    <p class="zh-line">沿第一行展开得到 $s^3+6s^2+11s+6$，等于 $\det D$；McMillan 阶为 3，这个实现是最小实现。</p>
+  </div>
+</div>
+
+<!-- ============================ PAPER B ============================ -->
+<h2 id="paper-b" data-toc="&#x1F4DD; Paper B">&#x1F4DD; Paper B</h2>
+<div class="paper-head">
+  <button class="btn pri" type="button" data-start="Paper B">Start 30:00</button>
+  <span class="lede">GCRD by row operations, coprime fraction; characteristic polynomial, McMillan degree, transmission zeros.</span>
+</div>
+<p class="zh-line">考点：用行变换求最大公右因子、互质分式；特征多项式、McMillan 阶、传输零点。</p>
+
+<div class="qbox">
+  <span class="marks">10 marks</span>
+  <h3>Question B1</h3>
+  <p>Let</p>
+  $$D(s)=\bm{s^2+3s & 2s\\ -2s-6 & s^2+3s-2},\qquad N(s)=\bm{s+3 & 1}.$$
+  <ol class="parts">
+    <li>Test the right coprimeness of $N(s)$ and $D(s)$ at every root of $\det D(s)$. <span class="m">3 marks</span></li>
+    <li>Find a GCRD $R(s)$ in row Hermite form by elementary row operations on $\bm{D\\ N}$. <span class="m">4 marks</span></li>
+    <li>Give the coprime fraction $\tilde N\tilde D^{-1}$, its poles, its transmission zeros and the McMillan degree. <span class="m">3 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 在 $\det D(s)$ 的每个根处检验右互质性；(b) 对 $\bm{D\\ N}$ 做初等行变换，求行 Hermite 形的最大公右因子 $R(s)$；(c) 写出互质分式及其极点、传输零点和 McMillan 阶。</p>
+</div>
+
+<p class="enter">Enter your answers for B1</p>
+<div class="fill" data-qid="m2-b1a">
+  <div class="q-head">B1 (a)</div>
+  <div class="row">$\deg\det D(s)=$ <input data-ans="4" aria-label="degree of det D"> &nbsp; The rank drops at $s_0=$ <input data-ans="0" aria-label="larger root with a rank drop"> (larger) and $s_0=$ <input data-ans="-3" aria-label="smaller root with a rank drop"> (smaller) &nbsp; rank at $s_0=-1$: <input data-ans="2" aria-label="rank at -1"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Factor $s(s+3)$ out of $\det D$, then test the $3\times2$ stack at the four roots.</p><p class="zh-line">先从 $\det D$ 中提出 $s(s+3)$，再在四个根处检验 $3\times2$ 堆叠矩阵的秩。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}\det D&=s(s+3)(s^2+3s-2)+4s(s+3)\\ &=s(s+1)(s+2)(s+3)\end{aligned}$$</li>
+      <li>$$\bm{D(0)\\ N(0)}=\bm{0 & 0\\ -6 & -2\\ 3 & 1},\qquad \bm{D(-3)\\ N(-3)}=\bm{0 & -6\\ 0 & -2\\ 0 & 1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Degree 4. Rank 1 at $s_0=0$ (all rows are multiples of $[\,3\;\;1\,]$) and at $s_0=-3$ (column 1 vanishes); rank 2 at $-1$ and $-2$. Not right coprime.</p><p class="zh-line">在 $0$ 处各行都与 $[\,3\;\;1\,]$ 成比例，在 $-3$ 处第一列为零，秩都是 1；在 $-1$、$-2$ 处秩为 2。不右互质。</p></div>
+  </div>
+</div>
+<div class="quiz" data-qid="m2-b1b">
+  <div class="q-head">B1 (b), the column-factor shortcut</div>
+  <p class="q-text">Every entry of column 1 of $\bm{D\\ N}$ carries $s+3$. Why is $R_1=\mathrm{diag}(s+3,\,1)$ not a GCRD?</p>
+  <ol class="opts">
+    <li>It is a GCRD: a common column factor always gives one</li>
+    <li data-ok>After dividing it out, the rank of the remaining stack still drops at $s_0=0$, so a common divisor is left over</li>
+    <li>A GCRD must have a non-constant $(1,2)$ entry</li>
+    <li>$\det R_1=s+3$ does not vanish at $s=-3$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>The drop at $s_0=0$ is not carried by a single column: at $s=0$ the rows are multiples of $[\,3\;\;1\,]$, a combination of both columns. No diagonal factor can capture it.</p><p class="zh-line">$0$ 处的降秩不在某一列上，而在两列的组合方向 $[\,3\;\;1\,]$ 上，所以对角因子抓不住它。</p></div>
+    <ol class="sol-steps">
+      <li>$$\bm{D\\ N}=\bm{s & 2s\\ -2 & s^2+3s-2\\ 1 & 1}\bm{s+3 & 0\\ 0 & 1}$$</li>
+      <li>$$\text{at }s_0=0:\quad\bm{0 & 0\\ -2 & -2\\ 1 & 1},\qquad\text{rank }1$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. $R_1$ is a common right divisor but not a greatest one; the GCRD must also absorb the factor $s$, and it is not diagonal.</p><p class="zh-line">$R_1$ 是公右因子但不是最大的；最大公右因子还要吸收因式 $s$，而且不是对角阵。</p></div>
+    <div class="sol-not"><p>Option 1 is exactly the mistake. Option 3: the $(1,2)$ entry of a Hermite form may well be constant (it is here). Option 4: $\det R_1$ does vanish at $-3$; the problem is the missing $s$.</p><p class="zh-line">选项 1 正是常见错误；选项 3：Hermite 形的 $(1,2)$ 元可以是常数；选项 4：$\det R_1$ 在 $-3$ 处确实为零，问题在于漏掉了 $s$。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-b1c">
+  <div class="q-head">B1 (b)</div>
+  <div class="q-text"><p>The GCRD in row Hermite form is $R(s)=\bm{s+a & b\\ 0 & s+c}$.</p></div>
+  <div class="row">$a=$ <input data-ans="3" aria-label="a"> $b=$ <input data-ans="1" aria-label="b"> $c=$ <input data-ans="0" aria-label="c"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Bring the lowest-degree entry of column 1 to the top, clear column 1 below it, then repeat on column 2 (Theorem 7.2).</p><p class="zh-line">把第一列次数最低的元素换到最上面，消去它下面的元素，再对第二列重复（定理 7.2）。</p></div>
+    <ol class="sol-steps">
+      <li>$$\xrightarrow{r_1\leftrightarrow r_3}\bm{s+3 & 1\\ -2s-6 & s^2+3s-2\\ s^2+3s & 2s}\xrightarrow[r_3-s\,r_1]{r_2+2r_1}\bm{s+3 & 1\\ 0 & s^2+3s\\ 0 & s}$$</li>
+      <li>$$\xrightarrow{r_2\leftrightarrow r_3}\bm{s+3 & 1\\ 0 & s\\ 0 & s^2+3s}\xrightarrow{r_3-(s+3)r_2}\bm{s+3 & 1\\ 0 & s\\ 0 & 0}$$</li>
+    </ol>
+    <div class="sol-ans">$$R(s)=\bm{s+3 & 1\\ 0 & s},\qquad \det R=s(s+3)$$<p class="zh-line">$a=3$，$b=1$，$c=0$；$\det R$ 的根正好是降秩的两点。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-b1d">
+  <div class="q-head">B1 (c)</div>
+  <div class="q-text"><p>Write $\tilde D=\bm{s+d & e\\ f & s+g}$ and $\tilde N=\bm{h & i}$.</p></div>
+  <div class="row">$d=$ <input data-ans="0" aria-label="d"> $e=$ <input data-ans="1" aria-label="e"> $f=$ <input data-ans="-2" aria-label="f"> $g=$ <input data-ans="3" aria-label="g"> &nbsp; $h=$ <input data-ans="1" aria-label="h"> $i=$ <input data-ans="0" aria-label="i"> &nbsp; number of transmission zeros: <input data-ans="0" aria-label="number of transmission zeros"> &nbsp; $\delta G=$ <input data-ans="2" aria-label="McMillan degree"></div>
+  <div class="why">
+    <div class="sol-idea"><p>$\tilde D=DR^{-1}$ and $\tilde N=NR^{-1}$; check by multiplying back. For a $1\times2$ $G$, a transmission zero needs $\tilde N(s_0)=0$.</p><p class="zh-line">右乘 $R^{-1}$ 得到约简后的分式，再乘回去检查；$1\times2$ 的 $G$ 只有在 $\tilde N(s_0)=0$ 时才有传输零点。</p></div>
+    <ol class="sol-steps">
+      <li>$$R^{-1}=\frac{1}{s(s+3)}\bm{s & -1\\ 0 & s+3}$$</li>
+      <li>$$\tilde D=DR^{-1}=\bm{s & 1\\ -2 & s+3},\qquad \tilde N=NR^{-1}=\bm{1 & 0}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\det\tilde D=s^2+3s+2$: poles $-1,-2$; $\tilde N=[\,1\;\;0\,]$ never vanishes: no transmission zeros; $\delta G=2$.</p><p class="zh-line">极点 $-1$、$-2$；$\tilde N$ 处处不为零，没有传输零点；McMillan 阶为 2。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution B1 <span class="tag src">self-made</span></header>
+  <div class="given">Here the GCRD is not diagonal: pulling out column factors is not enough, and the row operations are the method.<p class="zh-line">这道题的最大公右因子不是对角阵：只提列公因式不够，必须做行变换。</p></div>
+  <div class="step">
+    <h5>(a) Determinant, 1 mark</h5>
+    $$\begin{aligned}\det D&=(s^2+3s)(s^2+3s-2)-2s(-2s-6)\\ &=s(s+3)(s^2+3s-2)+4s(s+3)\\ &=s(s+3)(s^2+3s+2)=s(s+1)(s+2)(s+3)\end{aligned}$$
+    <p class="zh-line">两项都含 $s(s+3)$，提出来以后剩下 $s^2+3s+2$。</p>
+  </div>
+  <div class="step">
+    <h5>(a) Rank at the four roots, 2 marks</h5>
+    $$\begin{gathered}\bm{D(0)\\ N(0)}=\bm{0 & 0\\ -6 & -2\\ 3 & 1},\qquad \bm{D(-3)\\ N(-3)}=\bm{0 & -6\\ 0 & -2\\ 0 & 1}\\ \bm{D(-1)\\ N(-1)}=\bm{-2 & -2\\ -4 & -4\\ 2 & 1},\qquad \bm{D(-2)\\ N(-2)}=\bm{-2 & -4\\ -2 & -4\\ 1 & 1}\end{gathered}$$
+    <div class="result">$$\text{rank }1\text{ at }0,\,-3;\quad\text{rank }2\text{ at }-1,\,-2\ \Rightarrow\ \text{not right coprime}$$</div>
+    <p class="zh-line">$0$ 和 $-3$ 处降秩，所以不右互质，$\det R$ 应与 $s(s+3)$ 成比例；$-1$ 和 $-2$ 处满秩，将成为约简后分式的极点。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(b) Row operations to Hermite form, 4 marks</h5>
+    <p class="think">The lowest-degree entry of column 1 is $s+3$ in the $N$ row: swap it to the top and clear column 1.</p>
+    <p class="zh-line">第一列次数最低的是 $N$ 行的 $s+3$，换到第一行，再把第一列下面消成零。</p>
+    $$\bm{s^2+3s & 2s\\ -2s-6 & s^2+3s-2\\ s+3 & 1}\xrightarrow{r_1\leftrightarrow r_3}\bm{s+3 & 1\\ -2s-6 & s^2+3s-2\\ s^2+3s & 2s}$$
+    $$\xrightarrow[r_3-s\,r_1]{r_2+2r_1}\bm{s+3 & 1\\ 0 & s^2+3s\\ 0 & s}\xrightarrow{r_2\leftrightarrow r_3}\bm{s+3 & 1\\ 0 & s\\ 0 & s^2+3s}$$
+    $$\xrightarrow{r_3-(s+3)r_2}\bm{s+3 & 1\\ 0 & s\\ 0 & 0}$$
+    <div class="result">$$R(s)=\bm{s+3 & 1\\ 0 & s}$$</div>
+    <p>Hermite form: monic diagonal, and the $(1,2)$ entry has degree $0&lt;\deg R_{22}=1$. $\det R=s(s+3)$ vanishes exactly at the rank drops.</p>
+    <p class="zh-line">对角元首一，$(1,2)$ 元的次数低于下面的对角元，已是行 Hermite 形；$\det R=s(s+3)$ 恰好在降秩的两点为零。</p>
+  </div>
+  <div class="step">
+    <h5>(c) Coprime fraction, poles, zeros, degree, 3 marks</h5>
+    $$\tilde D=DR^{-1}=\bm{s & 1\\ -2 & s+3},\qquad \tilde N=NR^{-1}=\bm{1 & 0}$$
+    <p>Check: $\tilde DR=\bm{s(s+3) & 2s\\ -2(s+3) & s^2+3s-2}=D$ and $\tilde NR=[\,s+3\;\;1\,]=N$. At the roots of $\det\tilde D=(s+1)(s+2)$ the stack keeps rank 2 (from (a)), so the pair is coprime.</p>
+    <div class="result">$$\begin{gathered}G=\frac{\bm{s+3 & -1}}{(s+1)(s+2)},\qquad\delta G=2\\ \text{poles }-1,-2;\qquad\text{no transmission zeros}\end{gathered}$$</div>
+    <p class="zh-line">乘回去验证无误；$\det\tilde D$ 的根处满秩，互质。$G$ 是 $1\times2$ 的，$\tilde N=[\,1\;\;0\,]$ 处处非零，所以没有传输零点；McMillan 阶为 2。</p>
+  </div>
+</div>
+
+<div class="qbox">
+  <span class="marks">10 marks</span>
+  <h3>Question B2</h3>
+  <p>Let</p>
+  $$G(s)=\bm{\dfrac1s & \dfrac1{s(s+1)}\\[6pt] \dfrac1{s+1} & \dfrac1{s+1}}.$$
+  <ol class="parts">
+    <li>Find the characteristic polynomial and the McMillan degree of $G(s)$ from its minors. <span class="m">4 marks</span></li>
+    <li>Show that $N(s)=\bm{1 & 1\\ 0 & s}$, $D(s)=\bm{s+1 & 0\\ -(s+1) & s^2+s}$ is a coprime right fraction of $G(s)$. <span class="m">3 marks</span></li>
+    <li>Find the poles and the transmission zeros of $G(s)$. What is special about $s=0$, and why does $\det G(s)$ not show it? <span class="m">3 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 由全部子式求 $G(s)$ 的特征多项式和 McMillan 阶；(b) 证明给定的 $N$、$D$ 是 $G$ 的右互质分式；(c) 求极点和传输零点，说明 $s=0$ 有什么特别之处，以及为什么 $\det G(s)$ 看不出来。</p>
+</div>
+
+<p class="enter">Enter your answers for B2</p>
+<div class="fill" data-qid="m2-b2a">
+  <div class="q-head">B2 (a)</div>
+  <div class="q-text"><p>Write the characteristic polynomial as $s^3+a_2s^2+a_1s+a_0$.</p></div>
+  <div class="row">Degree of the lcm of the entry denominators: <input data-ans="2" aria-label="degree of the lcm of the entries"> &nbsp; $a_2=$ <input data-ans="2" aria-label="a2"> $a_1=$ <input data-ans="1" aria-label="a1"> $a_0=$ <input data-ans="0" aria-label="a0"> &nbsp; $\delta G=$ <input data-ans="3" aria-label="McMillan degree"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Definition 7.4: least common denominator of <em>all</em> minors, of order 1 (the entries) and of order 2 (the determinant), each in lowest terms.</p><p class="zh-line">定义 7.4：取全部子式（一阶子式即各元素，二阶子式即行列式，均先化为最简）的最小公分母。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det G=\frac{1}{s(s+1)}-\frac{1}{s(s+1)^2}=\frac{(s+1)-1}{s(s+1)^2}=\frac{1}{(s+1)^2}$$</li>
+      <li>$$\operatorname{lcm}\{s,\ s(s+1),\ s+1,\ (s+1)^2\}=s(s+1)^2$$</li>
+    </ol>
+    <div class="sol-ans"><p>The entries alone give $s(s+1)$, degree 2. With the $2\times2$ minor: $s(s+1)^2=s^3+2s^2+s$, so $\delta G=3$.</p><p class="zh-line">只看元素得到 $s(s+1)$，只有 2 次；加上二阶子式后特征多项式是 $s(s+1)^2$，McMillan 阶为 3。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-b2b">
+  <div class="q-head">B2 (b)</div>
+  <div class="row">$\deg\det D(s)=$ <input data-ans="3" aria-label="degree of det D"> &nbsp; $\mathrm{rank}\bm{D(0)\\ N(0)}=$ <input data-ans="2" aria-label="rank at 0"> &nbsp; $\mathrm{rank}\bm{D(-1)\\ N(-1)}=$ <input data-ans="2" aria-label="rank at -1"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Two things to show: $GD=N$ (so $G=ND^{-1}$), and full rank of the stack at the roots $0$ and $-1$ of $\det D$.</p><p class="zh-line">要证两点：$GD=N$，以及在 $\det D$ 的根 $0$ 和 $-1$ 处堆叠矩阵满秩。</p></div>
+    <ol class="sol-steps">
+      <li>$$G\bm{s+1\\ -(s+1)}=\bm{1\\ 0},\qquad G\bm{0\\ s(s+1)}=\bm{1\\ s}$$</li>
+      <li>$$\bm{D(0)\\ N(0)}=\bm{1 & 0\\ -1 & 0\\ 1 & 1\\ 0 & 0},\qquad \bm{D(-1)\\ N(-1)}=\bm{0 & 0\\ 0 & 0\\ 1 & 1\\ 0 & -1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\det D=s(s+1)^2$ (degree 3); rank 2 at $0$ and at $-1$: a coprime right fraction, of degree $3=\delta G$.</p><p class="zh-line">$\det D$ 为 3 次；两个根处秩都是 2，所以是右互质分式，阶数与 McMillan 阶一致。</p></div>
+  </div>
+</div>
+<div class="quiz" data-qid="m2-b2c">
+  <div class="q-head">B2 (c), the point $s=0$</div>
+  <p class="q-text">What is $s=0$ for $G(s)$?</p>
+  <ol class="opts">
+    <li>A pole only: $\det G$ has no factor $s$, so there is no zero there</li>
+    <li>Neither: $\det G=\frac{1}{(s+1)^2}$ is finite and non-zero at $s=0$</li>
+    <li data-ok>Both a pole and a transmission zero</li>
+    <li>A transmission zero only: the pole at $0$ cancels against it</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Poles from $\det D$, zeros from the rank of $N$, both for the coprime fraction of (b).</p><p class="zh-line">极点看 $\det D$，零点看 $N$ 的秩，都用 (b) 的互质分式。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det D(0)=0,\qquad \det N=s\ \Rightarrow\ \mathrm{rank}\,N(0)=1&lt;2$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3. As in Example 8.2, a MIMO transfer matrix can have a pole and a transmission zero at the same point, which cannot happen in SISO.</p><p class="zh-line">与例 8.2 一样，多变量传递矩阵可以在同一点既有极点又有传输零点，这在单变量系统中不可能出现。</p></div>
+    <div class="sol-not"><p>Options 1 and 2 trust $\det G$, in which the factor $s$ of $\det N$ cancels the factor $s$ of $\det D$. Option 4: in a coprime fraction nothing cancels; both conditions hold at once.</p><p class="zh-line">选项 1、2 相信了 $\det G$，而 $\det G$ 中分子分母的因式 $s$ 已相互抵消；选项 4：互质分式中不会抵消，两个条件同时成立。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-b2d">
+  <div class="q-head">B2 (c), numbers</div>
+  <div class="row">Transmission zero: <input data-ans="0" aria-label="transmission zero"> &nbsp; multiplicity of the pole at $-1$: <input data-ans="2" aria-label="multiplicity of the pole -1"> &nbsp; number of poles with multiplicity: <input data-ans="3" aria-label="number of poles"></div>
+  <div class="why">
+    <div class="sol-idea"><p>$\det D=s(s+1)^2$ lists the poles with multiplicity; $\det N=s$ gives the zero.</p><p class="zh-line">$\det D=s(s+1)^2$ 给出带重数的极点；$\det N=s$ 给出零点。</p></div>
+    <div class="sol-ans"><p>Zero at $0$; poles $0,-1,-1$ (three with multiplicity, $-1$ double).</p><p class="zh-line">零点 $0$；极点 $0$、$-1$、$-1$，共 3 个，其中 $-1$ 是二重极点。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution B2 <span class="tag src">self-made</span></header>
+  <div class="given">Two traps in one question: the lcm of the entries understates the McMillan degree, and $\det G$ hides a coincident pole and zero.<p class="zh-line">一道题两个陷阱：只看元素的最小公倍式会低估 McMillan 阶；$\det G$ 会把重合的零极点藏起来。</p></div>
+  <div class="step">
+    <h5>(a) Minors and characteristic polynomial, 4 marks</h5>
+    <p class="think">Order 1: the four entries, with denominators $s$, $s(s+1)$, $s+1$, $s+1$. Order 2: $\det G$, simplified first.</p>
+    <p class="zh-line">一阶子式就是四个元素；二阶子式是行列式，要先化简。</p>
+    $$\det G=\frac{1}{s(s+1)}-\frac{1}{s(s+1)^2}=\frac{s}{s(s+1)^2}=\frac{1}{(s+1)^2}$$
+    <div class="result">$$\begin{aligned}\Delta_G(s)&=\operatorname{lcm}\{s,\ s(s+1),\ s+1,\ (s+1)^2\}\\ &=s(s+1)^2,\qquad \delta G=3\end{aligned}$$</div>
+    <p>The slides' remark on elementary fractions (slide 7) calls the lcm of the entry denominators "the characteristic polynomial"; that is not true in general (Example 7.3, and here: degree 2 against 3).</p>
+    <p class="zh-line">讲义第 7 页说元素分母的最小公倍式就是特征多项式，这一般不成立（例 7.3 和本题都是反例：2 次对 3 次）。</p>
+  </div>
+  <div class="step">
+    <h5>(b) A right fraction, 1 mark</h5>
+    $$GD=\bm{\dfrac{s+1}{s}-\dfrac{1}{s} & \dfrac{s(s+1)}{s(s+1)}\\[6pt] 1-1 & \dfrac{s(s+1)}{s+1}}=\bm{1 & 1\\ 0 & s}=N$$
+    <p class="zh-line">直接相乘验证 $GD=N$，所以 $G=ND^{-1}$。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(b) Coprime, 2 marks</h5>
+    $$\det D=(s+1)\cdot s(s+1)=s(s+1)^2$$
+    $$\bm{D(0)\\ N(0)}=\bm{1 & 0\\ -1 & 0\\ 1 & 1\\ 0 & 0},\qquad \bm{D(-1)\\ N(-1)}=\bm{0 & 0\\ 0 & 0\\ 1 & 1\\ 0 & -1}$$
+    <div class="result">$$\text{rank }2\text{ at both roots}\ \Rightarrow\ \text{coprime, degree }3=\delta G$$</div>
+    <p class="zh-line">两个根处都满秩，所以右互质；分式的阶 3 等于 McMillan 阶，前后一致。</p>
+  </div>
+  <div class="step">
+    <h5>(c) Poles, zeros, and the point $s=0$, 3 marks</h5>
+    <div class="result">$$\text{poles }0,\,-1,\,-1;\qquad \det N=s\ \Rightarrow\ \text{transmission zero }0$$</div>
+    <p>$\mathrm{rank}\,G=2$ for almost all $s$, and $\mathrm{rank}\,N(0)=1$: $s=0$ is a transmission zero and also a pole. Since $\det G=\det N/\det D=\frac{s}{s(s+1)^2}$, the two factors $s$ cancel inside the determinant, which is why $\det G=\frac{1}{(s+1)^2}$ shows neither. Theorem 8.4 (zero output for $u=u_0e^{s_0t}$) assumes $s_0$ is not a pole, so it does not apply at $s=0$.</p>
+    <p class="zh-line">$s=0$ 既是传输零点又是极点；在行列式里分子分母的 $s$ 相互抵消，所以 $\det G$ 看不出来。定理 8.4 的零输出构造要求 $s_0$ 不是极点，在这里不能用。</p>
+  </div>
+</div>
+
+<!-- ============================ PAPER C ============================ -->
+<h2 id="paper-c" data-toc="&#x1F4DD; Paper C">&#x1F4DD; Paper C</h2>
+<div class="paper-head">
+  <button class="btn pri" type="button" data-start="Paper C">Start 30:00</button>
+  <span class="lede">Coprimeness, column degrees and column reduction; state feedback and state estimation.</span>
+</div>
+<p class="zh-line">考点：互质判定、列次数与列既约化；状态反馈与状态估计。</p>
+
+<div class="qbox">
+  <span class="marks">10 marks</span>
+  <h3>Question C1</h3>
+  <p>Let</p>
+  $$D(s)=\bm{2s+1 & 1\\ s^2+2s & s+2},\qquad N(s)=\bm{2s+1 & 2}.$$
+  <ol class="parts">
+    <li>Decide whether $N(s)$ and $D(s)$ are right coprime. <span class="m">3 marks</span></li>
+    <li>Find the column degrees and $D_{hc}$. Is $D(s)$ column reduced? What does Theorem 7.11 allow you to conclude about $N(s)D^{-1}(s)$? <span class="m">3 marks</span></li>
+    <li>Find a unimodular $U(s)$ such that $D(s)U(s)$ is column reduced, and give the new fraction. <span class="m">2 marks</span></li>
+    <li>What is the dimension of a minimal realization of $G=ND^{-1}$? Give the poles. <span class="m">2 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 判断是否右互质；(b) 求列次数和 $D_{hc}$，判断 $D$ 是否列既约，并说明定理 7.11 能得出什么结论；(c) 求幺模矩阵 $U(s)$ 使 $DU$ 列既约，写出新的分式；(d) 最小实现的维数是多少？写出极点。</p>
+</div>
+
+<p class="enter">Enter your answers for C1</p>
+<div class="quiz" data-qid="m2-c1a">
+  <div class="q-head">C1 (a)</div>
+  <p class="q-text">Which answer is correct and fully justified?</p>
+  <ol class="opts">
+    <li>Not coprime: $D(-1)$ and $D(-2)$ both have rank 1</li>
+    <li data-ok>Coprime: $\mathrm{rank}\bm{D(s_0)\\ N(s_0)}=2$ at both roots $s_0=-1$ and $s_0=-2$ of $\det D$</li>
+    <li>Coprime, because $\deg\det D=2$ is smaller than $c_1[D]+c_2[D]=3$</li>
+    <li>Not coprime, because $D(s)$ is not column reduced</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>The rank test uses the stacked matrix, and every root of $\det D$ must be checked.</p><p class="zh-line">秩判据用的是堆叠矩阵，而且 $\det D$ 的每个根都要检验。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}\det D&=(2s+1)(s+2)-(s^2+2s)\\ &=s^2+3s+2=(s+1)(s+2)\end{aligned}$$</li>
+      <li>$$\bm{D(-1)\\ N(-1)}=\bm{-1 & 1\\ -1 & 1\\ -1 & 2},\qquad \bm{D(-2)\\ N(-2)}=\bm{-3 & 1\\ 0 & 0\\ -3 & 2}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. At $-1$ the minor $\det\bm{-1 & 1\\ -1 & 2}=-1\neq0$; at $-2$ the minor $\det\bm{-3 & 1\\ -3 & 2}=-3\neq0$.</p><p class="zh-line">两个根处都能找到非零的二阶子式，秩为 2，所以右互质。</p></div>
+    <div class="sol-not"><p>Option 1: $D(s_0)$ always loses rank at a root of $\det D$; the $N$ row decides. Options 3 and 4 mix up coprimeness with column reducedness, which are independent properties.</p><p class="zh-line">选项 1：$D(s_0)$ 在 $\det D$ 的根处必然降秩，要靠 $N$ 那一行判断；选项 3、4 把互质性和列既约性混为一谈，二者互不相关。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-c1b">
+  <div class="q-head">C1 (b)</div>
+  <div class="row">$c_1[D]=$ <input data-ans="2" aria-label="c1"> $c_2[D]=$ <input data-ans="1" aria-label="c2"> &nbsp; $D_{hc}=$ <span class="mat" style="--cols:2"><input data-ans="0" aria-label="Dhc11"><input data-ans="0" aria-label="Dhc12"><input data-ans="1" aria-label="Dhc21"><input data-ans="1" aria-label="Dhc22"></span> &nbsp; $\deg\det D=$ <input data-ans="2" aria-label="degree of det D"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Column 1 has degree 2 only through $s^2+2s$, column 2 has degree 1 through $s+2$; the top entries of both columns are of lower degree and contribute $0$ to $D_{hc}$.</p><p class="zh-line">第一列的最高次只来自 $s^2+2s$，第二列只来自 $s+2$；第一行两个元素次数较低，在 $D_{hc}$ 中对应 0。</p></div>
+    <div class="sol-ans">$$\begin{gathered}D_{hc}=\bm{0 & 0\\ 1 & 1},\qquad \det D_{hc}=0\\ c_1+c_2=3&gt;2=\deg\det D\end{gathered}$$<p>Not column reduced. $c[N]=(1,0)&lt;(2,1)$, but Theorem 7.11 concludes strict properness only for a column-reduced $D$, so nothing follows yet (Example 7.12).</p><p class="zh-line">不是列既约的；虽然 $N$ 的列次数更低，但定理 7.11 的充分性要求 $D$ 列既约，所以现在还不能下结论（例 7.12）。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-c1c">
+  <div class="q-head">C1 (c)</div>
+  <div class="q-text"><p>Take $U(s)=\bm{1 & 0\\ \kappa s & 1}$ and write $DU=\bm{s+a & b\\ 0 & s+c}$, $NU=\bm{d & e}$.</p></div>
+  <div class="row">$\kappa=$ <input data-ans="-1" aria-label="kappa"> &nbsp; $a=$ <input data-ans="1" aria-label="a"> $b=$ <input data-ans="1" aria-label="b"> $c=$ <input data-ans="2" aria-label="c"> &nbsp; $d=$ <input data-ans="1" aria-label="d"> $e=$ <input data-ans="2" aria-label="e"></div>
+  <div class="why">
+    <div class="sol-idea"><p>The column operation $c_1-s\,c_2$ removes the $s^2$ term from column 1; carrying it out on $\bm{D\\ I}$ records $U$ in the lower block.</p><p class="zh-line">列变换 $c_1-s\,c_2$ 消去第一列的 $s^2$ 项；在 $\bm{D\\ I}$ 上做同样的列变换，下半块就记录了 $U$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\bm{2s+1 & 1\\ s^2+2s & s+2\\ 1 & 0\\ 0 & 1}\xrightarrow{c_1-s\,c_2}\bm{s+1 & 1\\ 0 & s+2\\ 1 & 0\\ -s & 1}$$</li>
+      <li>$$NU=\bm{2s+1-2s & 2}=\bm{1 & 2}$$</li>
+    </ol>
+    <div class="sol-ans">$$\begin{gathered}U=\bm{1 & 0\\ -s & 1}\\ DU=\bm{s+1 & 1\\ 0 & s+2},\qquad NU=\bm{1 & 2}\end{gathered}$$<p class="zh-line">$\kappa=-1$；新的 $D_{hc}$ 是单位阵，列既约，列次数都为 1。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-c1d">
+  <div class="q-head">C1 (d)</div>
+  <div class="row">Minimal realization dimension: <input data-ans="2" aria-label="minimal dimension"> &nbsp; poles, largest first: <input data-ans="-1" aria-label="pole 1"> <input data-ans="-2" aria-label="pole 2"></div>
+  <div class="why">
+    <div class="sol-idea"><p>For a coprime fraction the McMillan degree is $\deg\det D$, whatever the column degrees are; right-multiplying by a unimodular $U$ keeps coprimeness and the determinant.</p><p class="zh-line">互质分式的 McMillan 阶就是 $\deg\det D$，与列次数无关；右乘幺模矩阵不改变互质性和行列式。</p></div>
+    <div class="sol-ans"><p>Dimension $2=\deg\det D=1+1$ (Theorem 8.1 on $DU$), not $c_1[D]+c_2[D]=3$. Poles $-1$ and $-2$.</p><p class="zh-line">最小实现的维数是 2，不是原来列次数之和 3；极点 $-1$、$-2$。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution C1 <span class="tag src">self-made</span></header>
+  <div class="given">A coprime pair whose $D$ is not column reduced: the coprimeness test is quick, the degree bookkeeping is where marks are lost.<p class="zh-line">这一对矩阵本身互质，但 $D$ 不是列既约的：互质检验很快，丢分多在次数的计算上。</p></div>
+  <div class="step pivot">
+    <h5>(a) Coprimeness at every root, 3 marks</h5>
+    $$\det D=(2s+1)(s+2)-(s^2+2s)=s^2+3s+2=(s+1)(s+2)$$
+    $$\bm{D(-1)\\ N(-1)}=\bm{-1 & 1\\ -1 & 1\\ -1 & 2},\qquad \bm{D(-2)\\ N(-2)}=\bm{-3 & 1\\ 0 & 0\\ -3 & 2}$$
+    <div class="result">$$\text{rank }2\text{ at }-1\text{ and at }-2\ \Rightarrow\ \text{right coprime}$$</div>
+    <p>$D(s_0)$ has rank 1 at both roots; it is the $N$ row that restores rank 2. Both roots must be shown.</p>
+    <p class="zh-line">两个根处 $D(s_0)$ 本身的秩都是 1，靠 $N$ 那一行恢复满秩；两个根都要写出来。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Column degrees and $D_{hc}$, 3 marks</h5>
+    $$c[D]=(2,1),\qquad D_{hc}=\bm{0 & 0\\ 1 & 1},\qquad \det D_{hc}=0$$
+    <p>Not column reduced: $c_1+c_2=3&gt;\deg\det D=2$. Although $c[N]=(1,0)&lt;(2,1)$, Theorem 7.11 says nothing here, because its sufficient direction needs a column-reduced $D$ (Example 7.12 is the same situation, $c_j[N]&lt;c_j[D]$ with $D_{hc}$ singular, and gives $ND^{-1}=[\,0\;\;1\,]$).</p>
+    <p class="zh-line">列次数之和大于行列式次数，不是列既约的；此时比较列次数得不出严格真的结论，例 7.12 就是反例。</p>
+  </div>
+  <div class="step">
+    <h5>(c) Column reduction, 2 marks</h5>
+    $$\bm{D\\ I}\xrightarrow{c_1-s\,c_2}\bm{s+1 & 1\\ 0 & s+2\\ 1 & 0\\ -s & 1}\ \Rightarrow\ U=\bm{1 & 0\\ -s & 1},\quad \det U=1$$
+    <div class="result">$$\begin{gathered}DU=\bm{s+1 & 1\\ 0 & s+2},\qquad NU=\bm{1 & 2}\\ G=\bm{\dfrac{1}{s+1} & \dfrac{2s+1}{(s+1)(s+2)}}\end{gathered}$$</div>
+    <p>$(DU)_{hc}=I$ and $c[NU]=(0,0)&lt;(1,1)$: now Theorem 7.11 does give strict properness.</p>
+    <p class="zh-line">新的 $D_{hc}$ 是单位阵，列既约；$NU$ 的列次数都更低，现在可以由定理 7.11 得出严格真。</p>
+  </div>
+  <div class="step">
+    <h5>(d) Minimal dimension and poles, 2 marks</h5>
+    <div class="result">$$\delta G=\deg\det D=2,\qquad\text{poles }-1,\,-2$$</div>
+    <p>Theorem 8.1 on the column-reduced pair gives a realization of dimension $1+1=2$, which is minimal. The column degrees $(2,1)$ of the original $D$ would suggest 3, which is wrong.</p>
+    <p class="zh-line">对列既约后的分式用定理 8.1，得到 2 维最小实现；按原来的列次数会误以为是 3 维。</p>
+  </div>
+</div>
+
+<div class="qbox">
+  <span class="marks">10 marks</span>
+  <h3>Question C2</h3>
+  <p>Consider the plant</p>
+  $$\dot x=\bm{1 & 2\\ 0 & -1}x+\bm{0\\ 1}u,\qquad y=\bm{1 & 0}x.$$
+  <p>Use the conventions of Chapter 9: state feedback $u=r-kx$, and the observer $\dot{\hat x}=A\hat x+bu+l(y-c\hat x)$.</p>
+  <ol class="parts">
+    <li>Show that $(A,b)$ is controllable and $(A,c)$ is observable, and find $\hat g(s)=c(sI-A)^{-1}b$. <span class="m">2 marks</span></li>
+    <li>Find $k=[\,k_1\;\;k_2\,]$ so that $A-bk$ has the eigenvalues $-2\pm j$. <span class="m">3 marks</span></li>
+    <li>Find $l=[\,l_1\;\;l_2\,]^T$ so that both eigenvalues of $A-lc$ are at $-5$. <span class="m">3 marks</span></li>
+    <li>With $u=r-k\hat x$, give the closed-loop eigenvalues and the transfer function from $r$ to $y$. <span class="m">2 marks</span></li>
+  </ol>
+  <p class="zh-line">按第 9 章的符号约定：状态反馈 $u=r-kx$，观测器 $\dot{\hat x}=A\hat x+bu+l(y-c\hat x)$。(a) 证明能控、能观并求传递函数；(b) 求 $k$ 使 $A-bk$ 的特征值为 $-2\pm j$；(c) 求 $l$ 使 $A-lc$ 的两个特征值都在 $-5$；(d) 用估计状态反馈时，求闭环特征值和从 $r$ 到 $y$ 的传递函数。</p>
+</div>
+
+<p class="enter">Enter your answers for C2</p>
+<div class="fill" data-qid="m2-c2a">
+  <div class="q-head">C2 (a)</div>
+  <div class="q-text"><p>Write $\hat g(s)=\dfrac{\beta}{s^2+a_1s+a_0}$.</p></div>
+  <div class="row">$\det[\,b\;\;Ab\,]=$ <input data-ans="-2" aria-label="det of controllability matrix"> &nbsp; $\det\bm{c\\ cA}=$ <input data-ans="2" aria-label="det of observability matrix"> &nbsp; $\beta=$ <input data-ans="2" aria-label="beta"> $a_1=$ <input data-ans="0" aria-label="a1"> $a_0=$ <input data-ans="-1" aria-label="a0"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Two $2\times2$ determinants, then one entry of $(sI-A)^{-1}$: with $b=e_2$ and $c=e_1^T$, $\hat g$ is the $(1,2)$ entry.</p><p class="zh-line">算两个二阶行列式；因为 $b=e_2$、$c=e_1^T$，传递函数就是 $(sI-A)^{-1}$ 的 $(1,2)$ 元。</p></div>
+    <ol class="sol-steps">
+      <li>$$[\,b\;\;Ab\,]=\bm{0 & 2\\ 1 & -1},\qquad \bm{c\\ cA}=\bm{1 & 0\\ 1 & 2}$$</li>
+      <li>$$(sI-A)^{-1}=\frac{1}{(s-1)(s+1)}\bm{s+1 & 2\\ 0 & s-1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Determinants $-2$ and $2$, both non-zero: controllable and observable.</p>$$\hat g(s)=\frac{2}{s^2-1}$$<p class="zh-line">两个行列式都不为零，系统能控且能观；开环有特征值 $1$，不稳定。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-c2b">
+  <div class="q-head">C2 (b)</div>
+  <div class="row">$k_1=$ <input data-ans="5" aria-label="k1"> $k_2=$ <input data-ans="4" aria-label="k2"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Match $\det(sI-A+bk)$ with $(s+2)^2+1=s^2+4s+5$.</p><p class="zh-line">令 $\det(sI-A+bk)$ 等于期望多项式 $s^2+4s+5$，比较系数。</p></div>
+    <ol class="sol-steps">
+      <li>$$A-bk=\bm{1 & 2\\ -k_1 & -1-k_2}$$</li>
+      <li>$$\begin{aligned}\det(sI-A+bk)&=(s-1)(s+1+k_2)+2k_1\\ &=s^2+k_2s+(2k_1-k_2-1)\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$k_2=4$ and $2k_1-5=5$, so $k=[\,5\;\;4\,]$.</p><p class="zh-line">比较一次项得 $k_2=4$，常数项得 $k_1=5$。</p></div>
+    <div class="sol-check"><p>$A-bk=\bm{1 & 2\\ -5 & -5}$: trace $-4$, determinant $5$.</p><p class="zh-line">自检：迹为 $-4$，行列式为 $5$，与 $s^2+4s+5$ 一致。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-c2c">
+  <div class="q-head">C2 (c)</div>
+  <div class="row">$l_1=$ <input data-ans="10" aria-label="l1"> $l_2=$ <input data-ans="8" aria-label="l2"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Match $\det(sI-A+lc)$ with $(s+5)^2=s^2+10s+25$; by duality this is pole placement for $(A^T,c^T)$.</p><p class="zh-line">令 $\det(sI-A+lc)$ 等于 $(s+5)^2$；由对偶性，这就是对 $(A^T,c^T)$ 做极点配置。</p></div>
+    <ol class="sol-steps">
+      <li>$$A-lc=\bm{1-l_1 & 2\\ -l_2 & -1}$$</li>
+      <li>$$\begin{aligned}\det(sI-A+lc)&=(s-1+l_1)(s+1)+2l_2\\ &=s^2+l_1s+(l_1+2l_2-1)\end{aligned}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$l_1=10$ and $9+2l_2=25$, so $l=[\,10\;\;8\,]^T$.</p><p class="zh-line">一次项给出 $l_1=10$，常数项给出 $l_2=8$。</p></div>
+    <div class="sol-check"><p>$A-lc=\bm{-9 & 2\\ -8 & -1}$: trace $-10$, determinant $25$.</p><p class="zh-line">自检：迹为 $-10$，行列式为 $25$。</p></div>
+  </div>
+</div>
+<div class="quiz" data-qid="m2-c2d">
+  <div class="q-head">C2 (d)</div>
+  <p class="q-text">With $u=r-k\hat x$, which statement is correct?</p>
+  <ol class="opts">
+    <li>The closed loop has only the eigenvalues $-2\pm j$, and $r\to y$ is $\dfrac{2}{s^2+4s+5}$</li>
+    <li data-ok>The eigenvalues are $-2\pm j,\,-5,\,-5$, and $r\to y$ is $\dfrac{2}{s^2+4s+5}$</li>
+    <li>The eigenvalues are $-2\pm j,\,-5,\,-5$, and $r\to y$ is $\dfrac{2}{(s^2+4s+5)(s+5)^2}$</li>
+    <li>The observer shifts the feedback eigenvalues, so $k$ must be redesigned together with $l$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Separation property: in the coordinates $(x,e)$ with $e=x-\hat x$ the closed-loop matrix is block triangular.</p><p class="zh-line">分离原理：在 $(x,e)$ 坐标下闭环矩阵是分块上三角的。</p></div>
+    <ol class="sol-steps">
+      <li>$$\bm{\dot x\\ \dot e}=\bm{A-bk & bk\\ 0 & A-lc}\bm{x\\ e}+\bm{b\\ 0}r$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. The error $e$ cannot be excited by $r$, so the transfer function is that of state feedback alone:</p>$$c\,(sI-A+bk)^{-1}b=\frac{2}{s^2+4s+5}$$<p class="zh-line">误差不受 $r$ 激励，传递函数与直接状态反馈时相同；观测器的两个极点 $-5$ 在传递函数中看不到。</p></div>
+    <div class="sol-not"><p>Option 1 forgets the two observer eigenvalues. Option 3 puts the uncontrollable observer modes into the transfer function. Option 4 contradicts the separation property.</p><p class="zh-line">选项 1 漏了观测器的两个特征值；选项 3 把不能控的观测器模态算进了传递函数；选项 4 与分离原理矛盾。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="m2-c2e">
+  <div class="q-head">C2 (d), DC gain</div>
+  <div class="row">DC gain from $r$ to $y$: <input class="wide" data-ans="0.4" aria-label="DC gain"></div>
+  <div class="why">
+    <div class="sol-idea"><p>The closed loop is stable, so the step response settles at the transfer function value at $s=0$.</p><p class="zh-line">闭环稳定，阶跃响应的稳态值就是传递函数在 $s=0$ 处的值。</p></div>
+    <div class="sol-ans"><p>$\frac{2}{5}=0.4$. State feedback alone does not give unit DC gain; Section 9.2.1 adds integral action for that.</p><p class="zh-line">直流增益为 $\frac25$；单纯状态反馈做不到单位直流增益，9.2.1 节用积分作用来解决。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution C2 <span class="tag src">self-made</span></header>
+  <div class="given">Coefficient matching for both gains, cross-checked with Ackermann's formula. The signs follow Chapter 9: $u=r-kx$ and $A-lc$.<p class="zh-line">两个增益都用比较系数法求，再用 Ackermann 公式核对；符号按第 9 章的约定：$u=r-kx$ 和 $A-lc$。</p></div>
+  <div class="step">
+    <h5>(a) Rank tests and transfer function, 2 marks</h5>
+    $$\det[\,\cB{b}\;\;\cA{A}\cB{b}\,]=\det\bm{0 & 2\\ 1 & -1}=-2,\qquad \det\bm{\cC{c}\\ \cC{c}\cA{A}}=\det\bm{1 & 0\\ 1 & 2}=2$$
+    <div class="result">$$\hat g(s)=\frac{2}{(s-1)(s+1)}=\frac{2}{s^2-1}$$</div>
+    <p class="zh-line">两个行列式都不为零，能控且能观；开环特征值为 $1$ 和 $-1$，不稳定。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(b) State feedback gain, 3 marks</h5>
+    <p class="think">$\det(sI-A+bk)=s^2+k_2s+(2k_1-k_2-1)$ must equal $s^2+4s+5$.</p>
+    <p class="zh-line">闭环特征多项式要等于 $s^2+4s+5$。</p>
+    $$k_2=4,\qquad 2k_1-4-1=5\ \Rightarrow\ k_1=5$$
+    <p>Ackermann cross-check: here $A^2=I$, so</p>
+    $$\begin{aligned}\phi(A)&=A^2+4A+5I=\bm{10 & 8\\ 0 & 2}\\ k&=[\,0\;\;1\,]\,[\,b\;\;Ab\,]^{-1}\phi(A)=\bm{\tfrac12 & 0}\phi(A)=\bm{5 & 4}\end{aligned}$$
+    <div class="result">$$k=\bm{5 & 4}$$</div>
+    <p class="zh-line">比较系数得 $k=[\,5\;\;4\,]$；用 Ackermann 公式核对，结果相同。</p>
+  </div>
+  <div class="step">
+    <h5>(c) Observer gain, 3 marks</h5>
+    $$\begin{aligned}\det(sI-A+lc)&=(s-1+l_1)(s+1)+2l_2\\ &=s^2+l_1s+(l_1+2l_2-1)\end{aligned}$$
+    $$l_1=10,\qquad 10+2l_2-1=25\ \Rightarrow\ l_2=8$$
+    <div class="result">$$l=\bm{10\\ 8},\qquad A-lc=\bm{-9 & 2\\ -8 & -1}$$</div>
+    <p class="zh-line">观测器极点一般取得比反馈极点更靠左（这里 $-5$ 对 $-2\pm j$），让估计误差先收敛。</p>
+  </div>
+  <div class="step">
+    <h5>(d) Separation, 2 marks</h5>
+    <div class="result">$$\text{eigenvalues }-2\pm j,\ -5,\ -5;\qquad \frac{Y(s)}{R(s)}=\frac{2}{s^2+4s+5}$$</div>
+    <p>The observer modes are uncontrollable from $r$ and do not appear in the transfer function; the numerator $2$ of $\hat g$ is unchanged by state feedback. (The 4th-order closed loop was checked numerically: characteristic polynomial $(s^2+4s+5)(s+5)^2$.)</p>
+    <p class="zh-line">观测器模态从 $r$ 不能控，不出现在传递函数中；状态反馈也不改变分子 2。四阶闭环的特征多项式已数值验证为 $(s^2+4s+5)(s+5)^2$。</p>
+  </div>
+</div>
+
+<!-- ============================ AFTER ============================ -->
+<h2 id="review" data-toc="&#x1F4CC; After each paper">&#x1F4CC; After each paper</h2>
+<p class="lede">Grade yourself with the marks shown, then route each lost mark back to a chapter page. Chapter 10 is not on this list: it had not been taught when this page was written.</p>
+<p class="zh-line">按标出的分值给自己评分，然后把每个丢分点对应回相应的章节页面复习。第 10 章不在表中：写这一页时它还没有讲授。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Lost marks on</th><th>Go back to</th></tr>
+  <tr><td>Coprimeness test, Bezout identity<div class="zh-line">互质判定、Bezout 恒等式</div></td><td><a href="chapter-07-polynomial-fraction-description.html#coprime">Ch.7, Type 4</a></td></tr>
+  <tr><td>GCRD by row operations, row Hermite form<div class="zh-line">行变换求最大公右因子、行 Hermite 形</div></td><td><a href="chapter-07-polynomial-fraction-description.html#gcrd">Ch.7, Type 3</a></td></tr>
+  <tr><td>Characteristic polynomial and McMillan degree from minors<div class="zh-line">由子式求特征多项式与 McMillan 阶</div></td><td><a href="chapter-07-polynomial-fraction-description.html#mcmillan">Ch.7, Type 2</a></td></tr>
+  <tr><td>Column degrees, $D_{hc}$, column reduction<div class="zh-line">列次数、$D_{hc}$、列既约化</div></td><td><a href="chapter-07-polynomial-fraction-description.html#colred">Ch.7, Type 6</a></td></tr>
+  <tr><td>Minimal realization by Theorem 8.1<div class="zh-line">用定理 8.1 求最小实现</div></td><td><a href="chapter-08-polynomial-fraction-applications.html#real">Ch.8, Type 1</a></td></tr>
+  <tr><td>Poles, transmission zeros, coincident poles and zeros<div class="zh-line">极点、传输零点、零极点重合</div></td><td><a href="chapter-08-polynomial-fraction-applications.html#poles">Ch.8, Type 3</a> and <a href="chapter-08-polynomial-fraction-applications.html#zeros">Type 4</a></td></tr>
+  <tr><td>Pole placement by state feedback<div class="zh-line">状态反馈极点配置</div></td><td><a href="chapter-09-state-feedback-and-state-estimation.html#place">Ch.9, Type 2</a></td></tr>
+  <tr><td>Observer gain, separation property<div class="zh-line">观测器增益、分离原理</div></td><td><a href="chapter-09-state-feedback-and-state-estimation.html#observer">Ch.9, Type 7</a> and <a href="chapter-09-state-feedback-and-state-estimation.html#sep">Type 8</a></td></tr>
+  <tr><td>Integral action for step tracking (not drilled here)<div class="zh-line">阶跃跟踪的积分作用（本页未专门练习）</div></td><td><a href="chapter-09-state-feedback-and-state-estimation.html#track">Ch.9, Type 5</a></td></tr>
+</table>
+</div>
+
+</main>
+
+</body>
+</html>
