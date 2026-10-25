@@ -1,23 +1,27 @@
 # Course Content map
 
-Course: **EE7204 Linear Systems** (Part I, lecturer Prof. Xie Lihua, School of EEE)
+Course: **EE7204 Linear Systems**: Part I (Chapters 1 to 6, lecturer Prof. Xie Lihua, School of EEE) and Part II (Chapters 7 to 10, lecturer Prof. Su Rong, School of EEE)
 
-Every item collected so far, including the reading materials and Assignment 1, belongs to Part I. Part II (Prof. Su Rong, School of EEE) is not uploaded yet; its items will be labelled with that part and lecturer.
+The reading materials and Assignment 1 belong to Part I. The four Part II items collected so far are lecture decks (Chapters 7 to 10).
 
-Collection date: 2026-09-21 (Asia/Singapore); Assignment 1 added 2026-10-16
+Collection date: 2026-09-21 (Asia/Singapore); Assignment 1 added 2026-10-16; Part II lecture notes added 2026-10-25
 
-Chapter numbers follow the course overview slide dated August 2026. Several decks still carry older chapter numbers in their title slides; the "Slide label" column records them.
+Part I chapter numbers follow the course overview slide dated August 2026; several Part I decks still carry older chapter numbers in their title slides. Part II chapter numbers follow the NTULearn file names ("Chapter 7" to "Chapter 10"); the Part II decks title themselves "Lecture N", and the Chapter 8 deck reads "Lecture 9". The "Slide label" column records the label printed on each deck's first slide, "Chapter N" or "Lecture N" as printed. File names follow AGENTS.md: printed lecture numbers for Part I decks, NTULearn chapter numbers for Part II decks.
 
 ## Lecture notes
 
 | Order | Chapter | Slide label | Local status | Location |
 | ---: | --- | --- | --- | --- |
-| 1 | Chapter 1: Introduction to Dynamical Systems (Lectures 1 and 2) | 1 | PDF + MD transcription + study summary | `../01-lecture-notes/01-introduction-to-dynamical-systems/` |
-| 2 | Chapter 2: Basics of Linear Algebra (Lecture 3) | 3 | PDF + MD transcription + study summary | `../01-lecture-notes/02-basics-of-linear-algebra/` |
-| 3 | Chapter 3: Solution of State-space Equations (Lectures 4 and 4a) | 4 and 3 | 2 PDFs + MD transcriptions + study summary | `../01-lecture-notes/03-solution-of-state-space-equations/` |
-| 4 | Chapter 4: Stability (Lecture 5) | 5 | PDF + MD transcription + study summary | `../01-lecture-notes/04-stability/` |
-| 5 | Chapter 5: Controllability and Observability (Lecture 6) | 6 | PDF + MD transcription + study summary | `../01-lecture-notes/05-controllability-and-observability/` |
-| 6 | Chapter 6: Time-domain Synthesis of Linear Feedback Systems (Lecture 7) | 7 | PDF + MD transcription + study summary | `../01-lecture-notes/06-time-domain-synthesis/` |
+| 1 | Chapter 1: Introduction to Dynamical Systems (Lectures 1 and 2) | Chapter 1 | PDF + MD transcription + study summary | `../01-lecture-notes/01-introduction-to-dynamical-systems/` |
+| 2 | Chapter 2: Basics of Linear Algebra (Lecture 3) | Chapter 3 | PDF + MD transcription + study summary | `../01-lecture-notes/02-basics-of-linear-algebra/` |
+| 3 | Chapter 3: Solution of State-space Equations (Lectures 4 and 4a) | Chapter 4 (Lecture 4), Chapter 3 (Lecture 4a) | 2 PDFs + MD transcriptions + study summary | `../01-lecture-notes/03-solution-of-state-space-equations/` |
+| 4 | Chapter 4: Stability (Lecture 5) | Chapter 5 | PDF + MD transcription + study summary | `../01-lecture-notes/04-stability/` |
+| 5 | Chapter 5: Controllability and Observability (Lecture 6) | Chapter 6 | PDF + MD transcription + study summary | `../01-lecture-notes/05-controllability-and-observability/` |
+| 6 | Chapter 6: Time-domain Synthesis of Linear Feedback Systems (Lecture 7) | Chapter 7 | PDF + MD transcription + study summary | `../01-lecture-notes/06-time-domain-synthesis/` |
+| 7 | Chapter 7: Polynomial Fraction Description (Part II) | Lecture 7 | PDF + MD transcription + study summary | `../01-lecture-notes/07-polynomial-fraction-description/` |
+| 8 | Chapter 8: Polynomial Fraction Applications (Part II) | Lecture 9 | PDF + MD transcription + study summary | `../01-lecture-notes/08-polynomial-fraction-applications/` |
+| 9 | Chapter 9: State Feedback and State Estimation (Part II) | Lecture 9 | PDF + MD transcription + study summary | `../01-lecture-notes/09-state-feedback-and-state-estimation/` |
+| 10 | Chapter 10: Pole Placement and Robust Tracking (Part II) | Lecture 10 | PDF + MD transcription + study summary | `../01-lecture-notes/10-pole-placement-and-robust-tracking/` |
 
 ## Reading materials
 
@@ -36,18 +40,19 @@ Chapter numbers follow the course overview slide dated August 2026. Several deck
 
 ## Study guides
 
-Interactive HTML speed guides live in `../04-study-guides/` (scope: all of Part I, lecture numbers 1 to 7; the mock quiz covers the Quiz 1 syllabus, lectures 1 to 6). Page status is tracked in `../04-study-guides/README.md`.
+Interactive HTML speed guides live in `../04-study-guides/` (scope: all of Part I, lecture numbers 1 to 7, and all of Part II, Chapters 7 to 10; the mock quiz covers the Quiz 1 syllabus, lectures 1 to 6). Page status is tracked in `../04-study-guides/README.md`.
 
 ## Not collected yet
 
-- Part II of the course, taught by Prof. Su Rong (School of EEE) (the overview lists 39 lecture hours, 21 of them in Part I).
+- Any Part II material beyond the four lecture decks (the overview lists 39 lecture hours, 21 of them in Part I).
 - Quiz materials, the second take-home assignment, tutorial sheets, and all official solutions.
 
 ## Conversion notes
 
-- Every course PDF has a same-name `.md` structured transcription: one `## Page N` section per page, math in LaTeX, figures described in text. It was transcribed from the rendered page images (the lecture decks and the linear algebra notes are image-only; the other text layers garble math), then checked page by page against the images by an independent second pass. Format and procedure: `docs/pdf-transcription.md`.
+- Every course PDF has a same-name `.md` structured transcription: one `## Page N` section per page, math in LaTeX, figures described in text. It was transcribed from the rendered page images (the Part I lecture decks and the linear algebra notes are image-only; the other text layers, including those of the LaTeX-built Part II decks, garble math), then checked page by page against the images by an independent second pass. Format and procedure: `docs/pdf-transcription.md`.
 - Source errors are kept as printed and flagged with `<!-- sic: ... -->`; clipped or unreadable spots are flagged with `<!-- uncertain: ... -->`. Search the transcriptions for these markers before relying on a formula.
 - Each lecture chapter folder also has a `README.md` study summary.
 - Lecture 4 and Lecture 4a cover the same chapter. Lecture 4a is longer (canonical forms, equivalent time-varying equations, periodic systems) and uses the current chapter number, so the study summary treats it as primary.
-- The PDF metadata title of most decks reads "Efficient Reinforcement Learning-Based Control for Uncertain Nonlinear Systems"; this is leftover metadata from a reused slide template, not the content.
+- The PDF metadata title of most Part I decks reads "Efficient Reinforcement Learning-Based Control for Uncertain Nonlinear Systems"; this is leftover metadata from a reused slide template, not the content.
+- The Part II decks are LaTeX (pdfscreen) slides; the navigation bar at the foot of every slide is a repeated footer and is left out of the transcriptions.
 - The original PDFs remain the authoritative visual record. Originals received in `tmp/inbox/` or downloaded from NTULearn are listed with their hashes in [source-manifest.md](source-manifest.md).

@@ -39,7 +39,7 @@ Local workspace for collecting course materials, producing structured Markdown t
 |---|---|
 | 26S1 EE7204 - Linear Systems | [Course README](course-materials/README.md) |
 
-Everything archived so far belongs to Part I of the course, taught by Prof. Xie Lihua (School of EEE). The archive covers the Part I lecture notes (Chapters 1 to 6, Lectures 1 to 7 including Lecture 4a) with a study summary per chapter, and the four NTULearn reading-material folders (Laplace Transform, State-space approach, modeling, simple notes on linear algebra), plus take-home Assignment 1. Part II (Prof. Su Rong, School of EEE), quizzes, the second assignment, and tutorials are not in the archive yet. The course's [Course Content map](course-materials/00-index/course-content.md) tracks the status of each item.
+The course has two parts. Part I, taught by Prof. Xie Lihua (School of EEE), is archived with its lecture notes (Chapters 1 to 6, Lectures 1 to 7 including Lecture 4a), the four NTULearn reading-material folders (Laplace Transform, State-space approach, modeling, simple notes on linear algebra), and take-home Assignment 1. Part II, taught by Prof. Su Rong (School of EEE), is archived with its lecture notes (Chapters 7 to 10). Every chapter has a study summary. Quizzes, the second assignment, and tutorials are not in the archive yet. The course's [Course Content map](course-materials/00-index/course-content.md) tracks the status of each item.
 
 ## 🚀 Quick Start
 

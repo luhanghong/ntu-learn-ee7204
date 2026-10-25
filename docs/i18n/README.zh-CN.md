@@ -39,7 +39,7 @@
 |---|---|
 | 26S1 EE7204 - Linear Systems | [课程 README](../../course-materials/README.md) |
 
-目前归档的全部资料都属于课程第一部分（Part I），由 EEE 学院的 Xie Lihua 教授讲授。归档目前包含第一部分讲义（第 1 至 6 章，第 1 至 7 讲，含第 4a 讲），每章附学习摘要，以及 NTULearn 上的四个阅读材料文件夹（Laplace Transform、State-space approach、modeling、simple notes on linear algebra），另有课后作业 Assignment 1。第二部分（Part II，由 EEE 学院的 Su Rong 教授讲授）、测验、第二份作业和辅导课资料尚未归档。课程的 [Course Content 地图](../../course-materials/00-index/course-content.md) 记录每一项的状态。
+课程分为两部分。第一部分（Part I）由 EEE 学院的 Xie Lihua 教授讲授，已归档其讲义（第 1 至 6 章，第 1 至 7 讲，含第 4a 讲）、NTULearn 上的四个阅读材料文件夹（Laplace Transform、State-space approach、modeling、simple notes on linear algebra）以及课后作业 Assignment 1。第二部分（Part II）由 EEE 学院的 Su Rong 教授讲授，已归档其讲义（第 7 至 10 章）。每章都附学习摘要。测验、第二份作业和辅导课资料尚未归档。课程的 [Course Content 地图](../../course-materials/00-index/course-content.md) 记录每一项的状态。
 
 ## 🚀 快速开始
 

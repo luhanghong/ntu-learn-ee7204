@@ -7,7 +7,7 @@ file is the single source of instructions; edit it, never an adapter file.
 
 ntu-learn-ee7204: private workspace for NTULearn course EE7204: archived course PDFs, searchable Markdown derivatives, and later study notes.
 
-Every material collected so far belongs to Part I of the course, taught by Prof. Xie Lihua (School of EEE). New docs, transcription front matter (`course_part`), and source comments state the part and lecturer; Part II, taught by Prof. Su Rong (School of EEE), is not uploaded yet: when its materials arrive, label them `"Part II (Prof. Su Rong, School of EEE)"`, and take the part of any other new item (Assignment 2, quizzes, tutorials) from the item itself instead of assuming either part.
+The course has two parts: Part I (Chapters 1 to 6), taught by Prof. Xie Lihua (School of EEE), and Part II (Chapters 7 to 10), taught by Prof. Su Rong (School of EEE). The reading materials and Assignment 1 belong to Part I; the Part II items collected so far are its four lecture decks. New docs, transcription front matter (`course_part`), and source comments state the part and lecturer, as `"Part I (Prof. Xie Lihua, School of EEE)"` or `"Part II (Prof. Su Rong, School of EEE)"`; take the part of any other new item (Assignment 2, quizzes, tutorials) from the item itself instead of assuming either part.
 
 ## Commands
 
@@ -22,14 +22,14 @@ No build or test suite. The tooling is poppler (for rendering pages), the text-l
   ```
 
   - `--slides`: label each PDF page as two slides, for 2-per-page slide handouts.
-  - `--course-part`: record the course part and its lecturer as `course_part` in the front matter (all current materials: `"Part I (Prof. Xie Lihua, School of EEE)"`).
+  - `--course-part`: record the course part and its lecturer as `course_part` in the front matter (`"Part I (Prof. Xie Lihua, School of EEE)"` or `"Part II (Prof. Su Rong, School of EEE)"`).
   - `--term-note`: add a provenance note to the front matter and under the title.
   - Uses `pdftotext` (poppler) page by page when it is on PATH, otherwise falls back to pypdf layout extraction.
 
 ## Content layout
 
 - `course-materials/`: the materials of this repository's single course (26S1 EE7204), split by material type, with a course `README.md` at its top:
-  - `01-lecture-notes/NN-<chapter-title>/`: lecture decks renamed `lecture-NN-<topic>.pdf`, numbered by the chapter order in the course overview slide (older decks carry different chapter numbers on their title slides; record the slide label in `00-index/course-content.md`).
+  - `01-lecture-notes/NN-<chapter-title>/`: lecture decks renamed `lecture-NN-<topic>.pdf`. The folder `NN` is the chapter number: the order in the course overview slide for Part I, the NTULearn chapter name (Chapters 7 to 10) for Part II. The file `NN` is the printed lecture number for Part I decks (so Chapter 6 holds `lecture-07-...`) and the NTULearn chapter number for Part II decks, whose printed lecture labels are unreliable (the Chapter 8 deck prints "Lecture 9"). Decks often print a different chapter or lecture number on their first slide; record it in the "Slide label" column of `00-index/course-content.md`.
   - `02-reading-materials/NN-<topic>/`: one folder per NTULearn reading-material folder, numbered in NTULearn order.
   - `03-assignments/NN-assignment-N/`: one folder per take-home assignment, numbered in issue order, holding the sheet renamed `assignment-NN.pdf` and a notes page `assignment-NN-notes.html` with checks and remarks; a `README.md` index sits at the top of `03-assignments/`.
   - `04-study-guides/`: interactive HTML speed guides, one page per chapter plus a mock quiz and `index.html`, sharing `assets/study.css`, `assets/study.js`, the page manifest `assets/pages.js`, and a vendored KaTeX under `assets/third-party/`. Follow the conventions and checks in its `README.md`; these pages may hold Chinese text and emoji by the user's request.

@@ -5,18 +5,20 @@ Source: course overview slides in [lecture-01-02-introduction-to-dynamical-syste
 ## Lecturer (Part I)
 
 - **Prof. Xie Lihua** (printed "Lihua Xie" on the title slide), School of Electrical and Electronic Engineering (EEE), NTU (office S2-B2c-94 as shown on the title slide)
-- Every material in this archive so far belongs to Part I.
+- The Part I lecture notes, all reading materials, and Assignment 1 belong to Part I.
 - Email: elhxie@ntu.edu.sg
 - Homepage: https://personal.ntu.edu.sg/elhxie
 
 ## Lecturer (Part II)
 
-- **Prof. Su Rong**, School of Electrical and Electronic Engineering (EEE), NTU (as stated by the student; no Part II material is uploaded yet, so contact details are not recorded)
+- **Prof. Su Rong**, School of Electrical and Electronic Engineering (EEE), NTU (as stated by the student; the Part II decks carry no title slide, so contact details are not recorded)
+- The Part II lecture notes (Chapters 7 to 10) belong to Part II.
 
 ## Course structure
 
 - 39 lecturing hours in total; Part I is 21 hours.
 - Part I chapters: (1) Introduction to Dynamical Systems; (2) Basics of Linear Algebra; (3) Solutions of State-space Equations; (4) Stability; (5) Controllability and Observability; (6) Time-domain Synthesis of Linear Feedback Systems.
+- Part II (the remaining 18 hours) chapters, as named on NTULearn: (7) Polynomial Fraction Description; (8) Polynomial Fraction Applications; (9) State Feedback and State Estimation; (10) Pole Placement and Robust Tracking.
 
 ## Assessment
 

@@ -2,7 +2,7 @@
 
 This directory holds the course materials, organised by type and ordered as on NTULearn.
 
-All materials collected so far belong to **Part I** of the course, taught by **Prof. Xie Lihua** (School of EEE): the lecture notes, the reading materials, Assignment 1, and the study guides built on them. Part II, taught by **Prof. Su Rong** (School of EEE), is not in the archive yet; label its materials `Part II (Prof. Su Rong, School of EEE)` when they arrive.
+The course has two parts. **Part I** (Chapters 1 to 6) is taught by **Prof. Xie Lihua** (School of EEE): its lecture notes, the reading materials, and Assignment 1 belong to it. **Part II** (Chapters 7 to 10) is taught by **Prof. Su Rong** (School of EEE): so far its four lecture decks are in the archive, labelled `Part II (Prof. Su Rong, School of EEE)`.
 
 - `00-index/`: course map and collection status ([course-content.md](00-index/course-content.md)), key course information ([key-information.md](00-index/key-information.md)), and the source PDF hashes ([source-manifest.md](00-index/source-manifest.md)).
 - `01-lecture-notes/`: the main lecture notes, one folder per chapter (`NN-<chapter-title>/`). Each folder holds the renamed lecture PDF(s), a same-name `.md` page-by-page transcription of each, and a `README.md` study summary.
@@ -22,3 +22,10 @@ Start with [00-index/course-content.md](00-index/course-content.md) and [00-inde
 4. [Stability](01-lecture-notes/04-stability/README.md)
 5. [Controllability and Observability](01-lecture-notes/05-controllability-and-observability/README.md)
 6. [Time-domain Synthesis of Linear Feedback Systems](01-lecture-notes/06-time-domain-synthesis/README.md)
+
+## Chapters (Part II)
+
+7. [Polynomial Fraction Description](01-lecture-notes/07-polynomial-fraction-description/README.md)
+8. [Polynomial Fraction Applications](01-lecture-notes/08-polynomial-fraction-applications/README.md)
+9. [State Feedback and State Estimation](01-lecture-notes/09-state-feedback-and-state-estimation/README.md)
+10. [Pole Placement and Robust Tracking](01-lecture-notes/10-pole-placement-and-robust-tracking/README.md)
