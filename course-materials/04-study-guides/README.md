@@ -1,8 +1,8 @@
 # Study guides (interactive HTML)
 
-Exam-oriented speed guides for Part I (Prof. Xie Lihua, School of EEE), one self-contained page per chapter. Open `index.html` in a browser; everything works offline.
+Exam-oriented speed guides for Part I (Chapters 1 to 6, Prof. Xie Lihua, School of EEE) and Part II (Chapters 7 to 10, Prof. Su Rong, School of EEE), one self-contained page per chapter. Open `index.html` in a browser; everything works offline.
 
-Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6). Chapters 1 to 5 match the Quiz 1 syllabus; Chapter 6 (Lecture 7) follows it and ends with a review map of Part I. The mock quiz covers the Quiz 1 syllabus only.
+Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part II (Chapters 7 to 10). Chapters 1 to 5 match the Quiz 1 syllabus; Chapter 6 (Lecture 7) follows it and ends with a review map of Part I. The mock quiz covers the Quiz 1 syllabus only. Where a Part II slide example has an arithmetic slip (flagged `sic` in the transcription), the page teaches the corrected result and says what the slide prints.
 
 | Page | Status |
 | --- | --- |
@@ -14,6 +14,10 @@ Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6). Chapters 1 to 5 
 | `chapter-05-controllability-and-observability.html` | ready |
 | `chapter-06-time-domain-synthesis.html` | ready (includes an exam-style question and the Part I review map) |
 | `mock-quiz-1.html` | ready (three self-made papers, two short questions each, 30 minute timer) |
+| `chapter-07-polynomial-fraction-description.html` | ready (Part II) |
+| `chapter-08-polynomial-fraction-applications.html` | ready (Part II) |
+| `chapter-09-state-feedback-and-state-estimation.html` | ready (Part II) |
+| `chapter-10-pole-placement-and-robust-tracking.html` | ready (Part II; corrects Example 10.1) |
 
 Every page uses the page shell described below. The chapter pages and the mock quiz also use the structured answer layout, the `ul.recall` lists and the KaTeX Chinese notes (Chapter 3 was the approved sample; the mock quiz has a recall list only in its game plan, and its paper labels name topics only, so the timed papers give nothing away).
 
@@ -21,7 +25,7 @@ Every page uses the page shell described below. The chapter pages and the mock q
 
 - `assets/pages.js`: the page manifest (id, file, chapter number, title, in reading order). `study.js` builds the guide switcher, the per-guide progress and the previous/next links from it, so adding a page means one entry here.
 - Page shell, built by `study.js` on every page:
-  - Left sidebar: the guide switcher at the top (every page one click away, with answered counts), then "On this page" with one entry per `h2` and its quick-check count; only this list scrolls, and it follows the reading position.
+  - Left sidebar: the guide switcher at the top (every page one click away, with answered counts), then "On this page" with one entry per `h2` and its quick-check count. The section list scrolls and follows the reading position; the guide list is capped at 45% of the window height and scrolls on its own beyond that (it starts with the current page centered), so short screens such as a phone in landscape still reach every guide and the section list.
   - Right section guide rail: the outline of the current section (formulas, recipe, worked examples, checks with their status, callouts), its "Remember" items, progress with the list of questions missed on the first try, and tools (Chinese notes, show or hide all steps, reset). It docks at 1340px and wider and is a drawer opened from a floating button below that.
   - The content fills the whole space between the two columns (no centered column with empty margins); from 1700px both columns get wider.
   - Below 900px the sidebar becomes a drawer opened from a sticky top bar. Every page ends with previous/next links and has a reading-progress bar and a back-to-top button.

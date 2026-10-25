@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Ch.10 Speed Guide: Pole Placement and Robust Tracking</title>
+<!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE). -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+<style>
+/* Page-specific additions for Chapter 10 (shared files stay untouched). */
+.widget .mat input[type="number"] { width: 62px; text-align: center; padding: 4px 2px; }
+.widget .btn.on { background: var(--ink); color: #fff; }
+.widget .mats { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 10px 0; }
+.widget .mats > span.lbl { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.widget input[type="text"] { font: inherit; font-size: 15px; width: min(300px, 100%); padding: 4px 8px; border: 1.5px solid var(--rule); border-radius: 4px; }
+.widget input.w0 { font: inherit; font-size: 15px; width: 70px; padding: 4px 6px; border: 1.5px solid var(--rule); border-radius: 4px; }
+.widget .err { color: var(--bad); font-size: 15px; }
+.widget .hint { font-size: 14px; color: var(--muted); }
+.verdict { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.pill { font-family: var(--font-head); font-size: 14.5px; padding: 3px 12px; border-radius: 14px; border: 1.5px solid; }
+.pill.ok { color: var(--ok); background: var(--tip-bg); }
+.pill.bad { color: var(--bad); background: var(--trap-bg); }
+.pill.info { color: var(--mX); background: #e9f0fc; }
+.plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0; }
+.plots figure { margin: 0; border: 1px solid var(--rule); border-radius: 6px; padding: 6px; background: #fbfcfe; }
+.plots figcaption { font-size: 13.5px; color: var(--muted); padding: 2px 4px; }
+.numnote { background: var(--note-bg); border-radius: 6px; padding: 8px 14px; font-size: 15px; color: #3d4a61; margin: 14px 0 0; max-width: 720px; }
+</style>
+</head>
+<body data-page="ch10">
+
+<aside class="side"></aside>
+
+<main>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="kicker">Chapter 10 (Part II, Prof. Su Rong), slides 1 to 28</div>
+  <h1>Place the poles with a polynomial equation, then make tracking robust</h1>
+  <div class="hero-eq">$A(s)D(s)+B(s)N(s)=F(s)$ $C(s)=\dfrac{B(s)}{A(s)\,\phi(s)}$ $N=-\big[\cC{C}(\cA{A}+\cB{B}K_1)^{-1}\cB{B}\big]^{-1}$</div>
+  <p class="sub">Chapter 9 placed poles with state feedback. This chapter does it with a transfer-function compensator $C(s)=B(s)/A(s)$ in a unity-feedback loop: one <strong>Diophantine equation</strong><span class="zh">丢番图方程</span> fixes every closed-loop pole. Then it asks for more than stability: the output must follow a reference and ignore a disturbance even when the plant changes. The answer is the <strong>internal model principle</strong><span class="zh">内模原理</span>: put the unstable poles of $r$ and $w$ inside the loop. The deck ends with the same idea in state space, the <strong>servomechanism</strong><span class="zh">伺服问题</span> with an observer.</p>
+  <p class="zh-line">第 9 章用状态反馈配置极点；本章在单位反馈回路里用传递函数补偿器 $C(s)=B(s)/A(s)$ 做同样的事，一个丢番图方程就确定全部闭环极点。接着要求更高：在对象参数变化时，输出仍要跟踪参考信号、抑制扰动。答案是内模原理：把 $r$ 和 $w$ 的不稳定极点放进回路。最后在状态空间里用观测器解决同一个伺服问题。</p>
+  <p class="numnote">&#x1F516; <strong>Numbering note.</strong> The first slide says "Lecture 10" and the theorems are 10.1 to 10.4, but "Figure 9.1", "Figure 9.2" and "Section 9.2.3 of CT Chen" are textbook numbers (C. T. Chen, <em>Linear System Theory and Design</em>, Chapter 9). Slide 28 calls Theorem 10.4 "Theorem 15.9". Equation numbers skip ((6) to (11), (15) to (20), (31) to (33)); nothing is missing. This page cites slides and the printed labels.<span class="zh">第一页写 Lecture 10，定理编号 10.1 到 10.4；图 9.1、9.2 和“CT Chen 9.2.3 节”是陈启宗教材第 9 章的编号；第 28 页把定理 10.4 写成 15.9；公式编号有跳号，但没有缺内容</span></p>
+
+  <figure>
+    <svg viewBox="0 0 860 270" role="img" aria-label="Robust tracking loop of Figure 9.2(a). The reference r enters a summing junction; the error e passes through B over A and then through 1 over phi, which together form the compensator C(s). A disturbance w is added at the plant input. The plant g(s) equals N over D and gives the output y, which is fed back with a minus sign.">
+      <defs>
+        <marker id="h-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14213d"/></marker>
+        <marker id="h-ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9711a"/></marker>
+        <marker id="h-ahC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f8a70"/></marker>
+        <marker id="h-ahR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8324b"/></marker>
+      </defs>
+      <rect x="186" y="52" width="312" height="96" rx="8" fill="#fbf6ee" stroke="#c9711a" stroke-width="2" stroke-dasharray="7 6"/>
+      <g fill="none" stroke-width="3">
+        <path class="flow" d="M36 100H80" stroke="#14213d" marker-end="url(#h-ah)"/>
+        <path class="flow" d="M118 100H200" stroke="#14213d" marker-end="url(#h-ah)"/>
+        <path class="flow" d="M322 100H360" stroke="#c9711a" marker-end="url(#h-ahB)"/>
+        <path class="flow" d="M482 100H560" stroke="#c9711a" marker-end="url(#h-ahB)"/>
+        <path class="flow" d="M580 26V80" stroke="#c8324b" marker-end="url(#h-ahR)"/>
+        <path class="flow" d="M598 100H648" stroke="#14213d" marker-end="url(#h-ah)"/>
+        <path class="flow" d="M772 100H840" stroke="#1f8a70" marker-end="url(#h-ahC)"/>
+        <path class="flow" d="M806 100V214H100V122" stroke="#1f8a70" stroke-width="2.5" marker-end="url(#h-ahC)"/>
+      </g>
+      <circle cx="806" cy="100" r="4" fill="#1f8a70"/>
+      <circle cx="100" cy="100" r="18" fill="#fff" stroke="#14213d" stroke-width="2.5"/>
+      <circle cx="580" cy="100" r="18" fill="#fff" stroke="#14213d" stroke-width="2.5"/>
+      <g font-family="Bahnschrift, Segoe UI, sans-serif" font-size="22" fill="#14213d" text-anchor="middle">
+        <text x="100" y="108">&#931;</text><text x="580" y="108">&#931;</text>
+      </g>
+      <g font-family="Bahnschrift, Segoe UI, sans-serif" text-anchor="middle" stroke-width="2.5">
+        <rect x="202" y="72" width="120" height="56" rx="5" fill="#fff" stroke="#c9711a"/>
+        <text x="262" y="96" fill="#c9711a" font-size="17">B(s)</text>
+        <line x1="232" y1="102" x2="292" y2="102" stroke="#c9711a" stroke-width="1.5"/>
+        <text x="262" y="121" fill="#c9711a" font-size="17">A(s)</text>
+        <rect x="362" y="72" width="120" height="56" rx="5" fill="#fff" stroke="#c8324b"/>
+        <text x="422" y="96" fill="#c8324b" font-size="17">1</text>
+        <line x1="392" y1="102" x2="452" y2="102" stroke="#c8324b" stroke-width="1.5"/>
+        <text x="422" y="121" fill="#c8324b" font-size="17">&#966;(s)</text>
+        <rect x="650" y="68" width="122" height="64" rx="5" fill="#14213d" stroke="#14213d"/>
+        <text x="711" y="94" fill="#fff" font-size="16">plant g(s)</text>
+        <text x="711" y="118" fill="#ffe45c" font-size="16">N(s) / D(s)</text>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="17" fill="#14213d" font-style="italic">
+        <text x="18" y="90">r</text><text x="150" y="90">e</text><text x="822" y="90">y</text>
+        <text x="590" y="36" fill="#c8324b">w</text><text x="520" y="90">u</text>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#14213d">
+        <text x="72" y="90">+</text><text x="108" y="140">&#8722;</text><text x="552" y="90">+</text><text x="590" y="74">+</text>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="13" fill="#5b6b84">
+        <text x="196" y="166">compensator C(s) = B / (A &#966;), strictly proper</text>
+        <text x="300" y="44" fill="#c8324b">internal model 1/&#966;: unstable poles of r and w</text>
+        <text x="300" y="238">closed-loop poles: roots of F = A D &#966; + B N (choose them)</text>
+        <text x="300" y="256">&#966;(0) = 0 for steps: e(t) and y_w(t) go to 0 even when N, D change</text>
+      </g>
+    </svg>
+    <figcaption>Figure 9.2(a) on slide 10, the loop of the whole chapter. Remove $1/\phi$ and add a gain $p$ on $r$: the plain unity-feedback design of slides 4 to 9. Keep $1/\phi$: robust tracking (Theorem 10.3). Merge $1/\phi$ into $B/A$: Figure 9.2(b), the embedded internal model (Examples 10.2 and 10.3). <span class="hl-B">Amber</span> = compensator, <span class="hl-A">red</span> = internal model and disturbance, <span class="hl-C">teal</span> = output side.<span class="zh">去掉 $1/\phi$、在 $r$ 前加增益 $p$，就是第 4 到 9 页的普通单位反馈设计；保留 $1/\phi$ 就是鲁棒跟踪（定理 10.3）；把 $1/\phi$ 并入 $B/A$ 就是图 9.2(b) 的内嵌内模（例 10.2、10.3）</span></figcaption>
+  </figure>
+</section>
+
+<!-- ============================ EXAM MAP ============================ -->
+<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">The deck is short on theory and long on one technique: turn a design wish into a linear system for the compensator coefficients. Stars show how likely each type is to carry marks<span class="zh">星级表示该题型的得分概率</span>.</p>
+<p class="zh-line">本章理论不多，核心是一种技巧：把设计要求变成关于补偿器系数的线性方程组。星级表示该题型的得分可能性。</p>
+
+<div class="map">
+  <a href="#config"><span class="stars">&#9733;</span><span class="t">Type 1: configurations, zeros</span><span class="d">Four loop structures, closed-loop poles and zeros, minimum-phase versus nonminimum-phase</span><span class="d zh-line">四种控制结构、闭环零极点、最小相位与非最小相位零点</span></a>
+  <a href="#dioph"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: Diophantine pole placement</span><span class="d">Coprime test, build $S_m$, $m=n-1$, solve $AD+BN=F$ for a proper $C=B/A$</span><span class="d zh-line">丢番图方程极点配置：互质判断、构造 $S_m$、取 $m=n-1$、解出真有理补偿器</span></a>
+  <a href="#ptrack"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: step tracking with $p$</span><span class="d">$p=F_0/(B_0N_0)$, and why it fails when the plant changes</span><span class="d zh-line">用前置增益 $p$ 跟踪阶跃，以及对象参数变化时为何失效</span></a>
+  <a href="#imp"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 4: internal model principle</span><span class="d">Choose $\phi(s)$, check the zero condition, solve $AD\phi+BN=F$, $C=B/(A\phi)$</span><span class="d zh-line">内模原理：选 $\phi(s)$、检查零点条件、解方程、写出补偿器</span></a>
+  <a href="#embed"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: embedded internal model</span><span class="d">Raise $\deg A$ to $n$ and force $A_0=0$; integrator plants need only the disturbance model</span><span class="d zh-line">内嵌内模：把 $\deg A$ 提高到 $n$ 并令 $A_0=0$；对象自带积分时只需扰动模型</span></a>
+  <a href="#servo"><span class="stars">&#9733;&#9733;</span><span class="t">Type 6: servomechanism (state space)</span><span class="d">Augmented observer, $u=K_1\hat x+K_2\hat w+Nr$, formulas for $N$ and $K_2$</span><span class="d zh-line">状态空间伺服问题：增广观测器、控制律、$N$ 与 $K_2$ 的公式</span></a>
+  <a href="#practice"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Exam-style question</span><span class="d">One plant: plain design, $p$, a parameter change, robust design, embedded design</span><span class="d zh-line">综合题：同一对象走完普通设计、前置增益、参数变化、鲁棒设计、内嵌设计</span></a>
+</div>
+
+<div class="call tip">
+  <h4>&#x1F3AF; How to use this page</h4>
+  <p>Learn the one-line idea of each type, do the worked examples <em>before</em> revealing each step, then the quick checks. The solver in Type 2 builds $S_m$ and solves the Diophantine equation for any plant of degree 1 to 3, with or without an internal model, so you can check homework. Questions marked <span class="tag src">self-made</span> were written for this guide; the others come from the slides. For the state feedback and observer basics see <a href="chapter-09-state-feedback-and-state-estimation.html">Chapter 9</a> and the Part I version in <a href="chapter-06-time-domain-synthesis.html">Chapter 6</a>.</p>
+  <p class="zh-line">先记住每种题型的一句话思路，然后先自己做例题、再逐步揭示答案，最后做小测。题型 2 的求解器可以对 1 到 3 阶对象构造 $S_m$ 并解丢番图方程（可选内模），用于核对作业。标注 self-made 的为本指南自编题，其余来自讲义。状态反馈和观测器的基础见第 9 章，第一部分的对应内容见第 6 章。</p>
+</div>
+
+<!-- ============================ CONCEPTS ============================ -->
+<h2 id="defs" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
+<p class="lede">Short-answer material first, then the decision table.</p>
+<p class="zh-line">先是简答题素材，然后是方法选择表。</p>
+<ul class="recall">
+  <li>Unity feedback with $C=B/A$, $\hat g=N/D$: $\hat g_c=\dfrac{pBN}{AD+BN}$, so the closed-loop poles are the roots of $F=AD+BN$.<div class="zh-line">单位反馈下闭环极点就是 $F=AD+BN$ 的根</div></li>
+  <li>Solvable for every $F$ $\iff$ $D,N$ coprime; take $\deg A=\deg B=m=n-1$, $\deg F=2n-1$.<div class="zh-line">对任意 $F$ 可解当且仅当 $D$、$N$ 互质；取 $m=n-1$，$F$ 的次数为 $2n-1$</div></li>
+  <li>Robust tracking: $\phi(s)$ = least common denominator of the unstable poles of $r$ and $w$, then $C=B/(A\phi)$.<div class="zh-line">鲁棒跟踪：$\phi(s)$ 取 $r$、$w$ 不稳定极点的最小公分母，补偿器为 $B/(A\phi)$</div></li>
+</ul>
+
+<div class="tbl-wrap">
+<table>
+  <tr><th>Term</th><th>Meaning</th><th>Condition or where</th></tr>
+  <tr><td><strong>Diophantine (compensator) equation</strong><span class="zh">丢番图方程（补偿器方程）</span></td><td>$A(s)D(s)+B(s)N(s)=F(s)$ with $D,N,F$ given and the polynomials $A,B$ unknown.<div class="zh-line">已知 $D$、$N$、$F$，求未知多项式 $A$、$B$</div></td><td>slide 3, eq. (4)</td></tr>
+  <tr><td><strong>Coprime</strong><span class="zh">互质</span></td><td>$D(s)$ and $N(s)$ have no common root (no common factor $s+a$).<div class="zh-line">$D(s)$ 与 $N(s)$ 没有公共根，即没有公因式</div></td><td>Theorem 10.1: solvable for every $F$ $\iff$ coprime</td></tr>
+  <tr><td><strong>$S_m$</strong> (Sylvester-type matrix)<span class="zh">西尔维斯特型矩阵</span></td><td>$2(m+1)\times(n+m+1)$ matrix of shifted coefficient rows of $D$ and $N$; $[A_0\;B_0\;\cdots\;A_m\;B_m]\,S_m=[F_0\;\cdots\;F_{n+m}]$.<div class="zh-line">由 $D$、$N$ 系数逐行右移堆成的矩阵，把多项式方程变成线性方程组</div></td><td>full column rank $\iff m\ge n-1$ and coprime</td></tr>
+  <tr><td><strong>Proper compensator</strong><span class="zh">真有理补偿器</span></td><td>$\deg B\le\deg A$. Guaranteed because $A_mD_n=F_{n+m}\neq0$ when the plant is strictly proper.<div class="zh-line">分子次数不超过分母次数；对象严格真时 $A_mD_n=F_{n+m}\neq0$ 保证这一点</div></td><td>Theorem 10.2</td></tr>
+  <tr><td><strong>Minimum-phase zero</strong><span class="zh">最小相位零点</span></td><td>Zero with negative real part. <strong>Nonminimum-phase</strong><span class="zh">非最小相位</span>: zero or positive real part.<div class="zh-line">实部为负的零点；实部为零或为正的零点称为非最小相位零点</div></td><td>slide 1</td></tr>
+  <tr><td><strong>Robust tracking and disturbance rejection</strong><span class="zh">鲁棒跟踪与扰动抑制</span></td><td>$y(t)-r(t)\to0$ for a whole class of $r$ and $w$, and it stays so under parameter changes that keep the loop stable.<div class="zh-line">对一类参考和扰动信号，输出误差趋于零，并且参数变化（只要闭环仍稳定）时依然成立</div></td><td>slide 10</td></tr>
+  <tr><td><strong>Internal model principle</strong><span class="zh">内模原理</span></td><td>Put $1/\phi(s)$, the unstable poles of $r$ and $w$, inside the loop.<div class="zh-line">把参考和扰动信号的不稳定极点 $1/\phi(s)$ 放进回路里</div></td><td>Theorem 10.3: no root of $\phi$ may be a plant zero</td></tr>
+  <tr><td><strong>Servomechanism problem</strong><span class="zh">伺服问题</span></td><td>State space: output feedback with an observer so that $y\to r_0$ despite an unknown constant disturbance, with assignable closed-loop poles.<div class="zh-line">状态空间中用观测器做输出反馈，使输出在未知常值扰动下跟踪常值参考，且闭环极点可任意配置</div></td><td>slides 21 to 28, Theorem 10.4</td></tr>
+</table>
+</div>
+
+<div class="call key">
+  <h4>&#x1F511; Three facts that carry the chapter</h4>
+  <ul>
+    <li><mark>Closed-loop poles $=$ roots of $F=AD+BN$</mark>, and the coefficients of $A,B$ solve a linear system with matrix $S_m$ (slides 4 to 6).<div class="zh-line">闭环极点就是 $F=AD+BN$ 的根，$A$、$B$ 的系数满足以 $S_m$ 为系数矩阵的线性方程组</div></li>
+    <li><mark>$m=n-1$ gives a unique, proper $C(s)$</mark> for any $F$ of degree $2n-1$ when $D,N$ are coprime (Theorem 10.2).<div class="zh-line">$D$、$N$ 互质时，取 $m=n-1$ 对任意 $2n-1$ 次 $F$ 都有唯一的真有理解</div></li>
+    <li><mark>$\phi(s)$ in the loop cancels the unstable poles of $r$ and $w$</mark> in $\hat e(s)$ and $\hat y_w(s)$, so they decay for every stable loop, whatever the exact plant (Theorem 10.3).<div class="zh-line">回路中的 $\phi(s)$ 在误差和扰动响应里抵消 $r$、$w$ 的不稳定极点，所以只要闭环稳定，二者都衰减为零，与对象参数的精确值无关</div></li>
+  </ul>
+</div>
+
+<h3>Which method when <span class="tag must">must know</span></h3>
+<div class="tbl-wrap">
+<table>
+  <tr><th>What the question looks like</th><th>Fastest tool</th><th>Go to</th></tr>
+  <tr><td>"Unity feedback, place the closed-loop poles at ..."<div class="zh-line">单位反馈，要求把闭环极点配置到指定位置</div></td><td>Coprime test, $m=n-1$, $\deg F=2n-1$, match coefficients</td><td><a href="#dioph">Type 2</a></td></tr>
+  <tr><td>"... and track a step" (no robustness asked)<div class="zh-line">还要求跟踪阶跃，但没要求鲁棒</div></td><td>$p=F_0/(B_0N_0)$</td><td><a href="#ptrack">Type 3</a></td></tr>
+  <tr><td>"Track robustly", "reject a disturbance $b+c\sin(\omega_0t+d)$"<div class="zh-line">要求鲁棒跟踪，或抑制已知频率的扰动</div></td><td>$\phi$ from the unstable poles, solve $AD\phi+BN=F$, $C=B/(A\phi)$</td><td><a href="#imp">Type 4</a></td></tr>
+  <tr><td>"Lowest-degree compensator", "$C(s)$ must contain $1/s$", plant already has $1/s$<div class="zh-line">要求补偿器阶数尽量低、补偿器含 $1/s$，或对象本身已含积分</div></td><td>$\deg A=n$ with $A_0=0$; put only the missing factors into $A$</td><td><a href="#embed">Type 5</a></td></tr>
+  <tr><td>State-space plant $\dot x=Ax+Bu+Ew$, constant disturbance, observer<div class="zh-line">状态空间对象带常值扰动，要求用观测器做输出反馈</div></td><td>$K_1$, $H_1,H_2$ by pole placement; $N$ and $K_2$ by (33)</td><td><a href="#servo">Type 6</a></td></tr>
+</table>
+</div>
+
+<div class="quiz" data-qid="c10-q1">
+  <div class="q-head">Quick check 1 <span class="tag">slide 4</span></div>
+  <p class="q-text">Unity feedback with $\hat g(s)=N(s)/D(s)$ and $C(s)=B(s)/A(s)$. The closed-loop poles are the roots of:</p>
+  <ol class="opts">
+    <li>$D(s)$</li>
+    <li>$B(s)N(s)$</li>
+    <li data-ok>$A(s)D(s)+B(s)N(s)$</li>
+    <li>$A(s)D(s)$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Clear the fractions in $pC\hat g/(1+C\hat g)$; the denominator that remains is $AD+BN$.</p><p class="zh-line">把闭环传递函数的分子分母同乘 $AD$，剩下的分母就是 $AD+BN$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\hat g_c(s)=\frac{p\,\frac{B}{A}\frac{N}{D}}{1+\frac{B}{A}\frac{N}{D}}=\frac{pB(s)N(s)}{A(s)D(s)+B(s)N(s)}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3, the roots of $F(s)=AD+BN$.</p><p class="zh-line">闭环极点是 $F(s)=AD+BN$ 的根。</p></div>
+    <div class="sol-not"><p>$BN$ gives the closed-loop <em>zeros</em>: the plant zeros plus the extra zeros of $B$. $D$ holds the open-loop poles.</p><p class="zh-line">$BN$ 的根是闭环零点（对象零点加上 $B$ 带来的新零点）；$D$ 的根是开环极点。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 1 ============================ -->
+<h2 id="config" data-toc="&#x1F500; Type 1: configurations">&#x1F500; Type 1: control configurations and zeros</h2>
+<p class="lede">Slides 1 and 2 list four ways to connect a compensator. Only the unity-feedback loop is designed in this chapter, but a short-answer question may ask you to name or compare them.</p>
+<p class="zh-line">第 1、2 页列出四种补偿器连接方式。本章只设计单位反馈回路，但简答题可能要求说出或比较这几种结构。</p>
+<ul class="recall">
+  <li>Unity feedback $u=C(s)[p\,r-y]$; two-parameter $u=C_1(s)r-C_2(s)y$ contains it with $C_1=pC$, $C_2=C$.<div class="zh-line">单位反馈是二自由度结构在 $C_1=pC$、$C_2=C$ 时的特例</div></li>
+  <li>Minimum-phase zeros: $\mathrm{Re}&lt;0$. Nonminimum-phase: $\mathrm{Re}\ge0$, the imaginary axis included.<div class="zh-line">最小相位零点实部为负；实部为零或为正都算非最小相位</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slide 1, Figure 9.1, equations (1) to (3)</div>
+  $$\begin{aligned}\text{(b) unity feedback:}\quad \hat u&=C(s)\big[p\,\hat r-\hat y\big]\\ \text{(c) controller-estimator:}\quad \hat u&=\frac{1}{1+C_1(s)}\,\hat r-\frac{C_2(s)}{1+C_1(s)}\,\hat y\\ \text{(d) two-parameter:}\quad \hat u&=C_1(s)\,\hat r-C_2(s)\,\hat y\end{aligned}$$
+  <div class="name">(a) open loop: $\hat u=C(s)\hat r$, no feedback at all</div>
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <tr><th>Configuration</th><th>What it looks like (Figure 9.1)</th><th>Comment</th></tr>
+  <tr><td>(a) Open loop<span class="zh">开环</span></td><td>$r\to C(s)\to\hat g(s)\to y$<div class="zh-line">参考信号经过补偿器直接驱动对象</div></td><td>Cannot stabilize or reject disturbances.<div class="zh-line">不能镇定，也不能抑制扰动</div></td></tr>
+  <tr><td>(b) Unity feedback<span class="zh">单位反馈</span></td><td>$p\,r-y$ into $C(s)$, then the plant<div class="zh-line">$p\,r-y$ 进入补偿器，再驱动对象</div></td><td>The loop of this chapter: one Diophantine equation.<div class="zh-line">本章设计的结构，只需解一个丢番图方程</div></td></tr>
+  <tr><td>(c) Controller-estimator<span class="zh">控制器加估计器</span></td><td>$C_1$ feeds back $u$, $C_2$ feeds back $y$ (plant input-output feedback)<div class="zh-line">$C_1$ 反馈输入 $u$，$C_2$ 反馈输出 $y$，即对象输入输出反馈</div></td><td>The transfer-function form of observer-based state feedback (Chapter 9).<div class="zh-line">相当于基于观测器的状态反馈的传递函数形式</div></td></tr>
+  <tr><td>(d) Two-parameter<span class="zh">二自由度</span></td><td>$C_1$ on $r$, $C_2$ on $y$<div class="zh-line">$C_1$ 作用于参考信号，$C_2$ 作用于输出</div></td><td>Most general of the four; (b) is the case $C_1=pC$, $C_2=C$.<div class="zh-line">四种中最一般；单位反馈是它的特例</div></td></tr>
+</table>
+</div>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>A zero at $s=0$ or on the imaginary axis is nonminimum-phase</strong> by the slide's definition ("zero or positive real parts").<div class="zh-line">按讲义定义，原点或虚轴上的零点也算非最小相位零点</div></li>
+    <li><strong>The compensator adds zeros.</strong> Closed-loop zeros are the roots of $B(s)N(s)$, not only those of $N(s)$ (slide 4).<div class="zh-line">补偿器会增加零点：闭环零点是 $B(s)N(s)$ 的根，不只是 $N(s)$ 的根</div></li>
+  </ul>
+</div>
+
+<div class="quiz" data-qid="c10-q2">
+  <div class="q-head">Quick check 2 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Which zeros of the plant below are nonminimum-phase?</p>
+    $$\hat g(s)=\frac{s\,(s-3)(s+1)}{(s+2)^4}$$</div>
+  <ol class="opts">
+    <li>Only $s=3$</li>
+    <li data-ok>$s=0$ and $s=3$</li>
+    <li>Only $s=-1$</li>
+    <li>All three</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Read the real part of each zero: negative is minimum-phase; zero or positive is nonminimum-phase.</p><p class="zh-line">逐个看零点实部：负的是最小相位，零或正的是非最小相位。</p></div>
+    <div class="sol-ans"><p>Option 2: $0$ (real part zero) and $3$ (positive). The zero at $-1$ is minimum-phase.</p><p class="zh-line">$0$ 和 $3$ 是非最小相位零点，$-1$ 是最小相位零点。</p></div>
+    <div class="sol-not"><p>Option 1 forgets that a real part of exactly zero also counts. Why it matters: a zero at $s=0$ blocks step tracking (Type 4, Quick check 14).</p><p class="zh-line">选项 1 漏掉了实部恰好为零的情况。原点处的零点会使阶跃跟踪无法实现（见题型 4）。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c10-q3">
+  <div class="q-head">Quick check 3 <span class="tag">slide 1</span></div>
+  <p class="q-text">Write the unity-feedback law $\hat u=C(s)[p\hat r-\hat y]$ in two-parameter form $\hat u=C_1(s)\hat r-C_2(s)\hat y$. Then:</p>
+  <ol class="opts">
+    <li>$C_1=C$, $C_2=pC$</li>
+    <li data-ok>$C_1=pC$, $C_2=C$</li>
+    <li>$C_1=p$, $C_2=C$</li>
+    <li>$C_1=1/(1+C)$, $C_2=C/(1+C)$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Multiply out the bracket and compare the coefficients of $\hat r$ and $\hat y$.</p><p class="zh-line">展开括号，比较 $\hat r$ 和 $\hat y$ 前面的系数。</p></div>
+    <ol class="sol-steps">
+      <li>$$C(s)\big[p\hat r-\hat y\big]=pC(s)\,\hat r-C(s)\,\hat y$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. The two-parameter form is more general: it lets the reference path differ from the feedback path.</p><p class="zh-line">$C_1=pC$，$C_2=C$。二自由度结构更一般，参考通道和反馈通道可以不同。</p></div>
+    <div class="sol-not"><p>Option 4 mixes in the controller-estimator form (2).</p><p class="zh-line">选项 4 混入了控制器加估计器结构的公式。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 2 ============================ -->
+<h2 id="dioph" data-toc="&#x1F3AF; Type 2: Diophantine">&#x1F3AF; Type 2: unity-feedback pole placement by the Diophantine equation <span class="tag hot">exam hot</span></h2>
+<p class="lede">Pick the closed-loop polynomial $F(s)$ from the desired poles, then find $A(s)$ and $B(s)$ with $AD+BN=F$. Matching coefficients turns this into a square linear system when $\deg A=\deg B=n-1$ (slides 3 to 8).</p>
+<p class="zh-line">由期望极点写出闭环多项式 $F(s)$，再求满足 $AD+BN=F$ 的 $A(s)$、$B(s)$。取 $\deg A=\deg B=n-1$ 时，比较系数得到一个方阵线性方程组。</p>
+<ul class="recall">
+  <li>Theorem 10.1: solvable for every $F$ $\iff$ $D$ and $N$ coprime. A common factor $s+a$ divides every $AD+BN$.<div class="zh-line">定理 10.1：对任意 $F$ 可解当且仅当互质；若有公因式，它必然出现在 $F$ 中</div></li>
+  <li>Degrees: $\deg A=\deg B=m\ge n-1$, $\deg F=n+m$; $m=n-1$ gives a unique solution, $m&gt;n-1$ leaves free parameters.<div class="zh-line">次数规则：$m\ge n-1$，$\deg F=n+m$；$m=n-1$ 时解唯一，$m&gt;n-1$ 时有自由参数</div></li>
+  <li>Proper for free: the top equation is $A_mD_n=F_{n+m}\neq0$ because $N_n=0$.<div class="zh-line">最高次方程 $A_mD_n=F_{n+m}\neq0$ 自动保证补偿器真有理</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 5 to 7, equations (13) and (14). Coefficients run from $s^0$ upward</div>
+  $$[\,A_0\;\;B_0\;\;A_1\;\;B_1\;\;\cdots\;\;A_m\;\;B_m\,]\;S_m=[\,F_0\;\;F_1\;\;\cdots\;\;F_{n+m}\,]$$
+  $$S_1=\bm{D_0 & D_1 & D_2 & 0\\ N_0 & N_1 & N_2 & 0\\ 0 & D_0 & D_1 & D_2\\ 0 & N_0 & N_1 & N_2}\qquad(n=2,\ m=1)$$
+  <div class="name">$S_m$ is $2(m+1)\times(n+m+1)$: row pair $i$ holds the coefficients of $D$ and $N$ shifted right by $i$. Full column rank needs $m\ge n-1$; $S_{n-1}$ is square ($2n\times2n$), the transposed Sylvester resultant, nonsingular $\iff$ $D,N$ coprime.</div>
+  <div class="name">Theorem 10.2: $\hat g=N/D$ strictly proper and coprime, $\deg D=n$, $m\ge n-1$. For every $F$ of degree $n+m$ there is a proper $C=B/A$ with $\deg B\le\deg A=m$ and $\hat g_c=pBN/F$; unique for $m=n-1$.</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Coprime test.</strong> Factor $D$ and $N$ (or compare their roots). A common root means some poles cannot be placed: say so and stop.<div class="zh-line">先判断互质：比较 $D$、$N$ 的根，有公共根就说明有极点无法配置，写明并停止</div></li>
+  <li><strong>Degrees.</strong> $m=n-1$, so $A=A_0+\dots+A_{n-1}s^{n-1}$, $B$ the same, and $\deg F=2n-1$: you need exactly $2n-1$ desired poles.<div class="zh-line">定次数：取 $m=n-1$，$F$ 的次数为 $2n-1$，需要恰好 $2n-1$ 个期望极点</div></li>
+  <li><strong>Desired $F(s)$</strong> as a monic product; complex pairs as $(s+\alpha)^2+\beta^2$.<div class="zh-line">写出首一的期望多项式 $F(s)$，共轭复根写成 $(s+\alpha)^2+\beta^2$</div></li>
+  <li><strong>Equations.</strong> Either build $S_m$ (rows: $D$, $N$, then both shifted by one, ...) or multiply out $AD+BN$ and collect powers. Both give the same $2n$ equations.<div class="zh-line">列方程：可以构造 $S_m$，也可以直接展开 $AD+BN$ 按幂次整理，二者得到同样的 $2n$ 个方程</div></li>
+  <li><strong>Solve from both ends.</strong> The $s^{2n-1}$ equation gives $A_m=F_{2n-1}/D_n$; the $s^0$ equation links $A_0$ and $B_0$. Then work inward.<div class="zh-line">从两端解：最高次方程直接给出 $A_m$，常数项方程联系 $A_0$ 与 $B_0$，再向中间推进</div></li>
+  <li><strong>Check</strong> by multiplying out $AD+BN$; write $C(s)=B(s)/A(s)$.<div class="zh-line">把 $AD+BN$ 乘出来验算，最后写出 $C(s)=B(s)/A(s)$</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Order of the unknowns.</strong> The row vector is interleaved, $[A_0\;B_0\;A_1\;B_1\cdots]$, and the columns run from $s^0$ up. Writing $D$ high to low inside $S_m$ scrambles everything.<div class="zh-line">未知量按 $A_0,B_0,A_1,B_1,\dots$ 交替排列，列从 $s^0$ 开始；把系数从高到低写进 $S_m$ 会全部错位</div></li>
+    <li><strong>$\deg F=n+m$, not $m$.</strong> Slide 8 prints "$\deg F(s)=m$"; the theorem on slide 7 and the count of columns both say $n+m$.<div class="zh-line">讲义第 8 页把 $\deg F$ 印成了 $m$，正确的是 $n+m$</div></li>
+    <li><strong>Wrong number of poles.</strong> For $n=2$ you need three poles, not two: the compensator adds $m=1$ pole of its own.<div class="zh-line">极点个数要对：$n=2$ 时需要 3 个极点，补偿器自身贡献 $m$ 个</div></li>
+    <li><strong>Common factor.</strong> If $D$ and $N$ share $s+a$, every $F$ contains it; with $a\le0$ the loop can never be stable.<div class="zh-line">若 $D$、$N$ 有公因式 $s+a$，它会出现在每个 $F$ 中；若该根不稳定，闭环永远不稳定</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Build $S_1$ and solve, slide style <span class="tag src">self-made</span></header>
+  <div class="given"><p>Plant and desired closed-loop poles:</p>
+    $$\hat g(s)=\frac{s+2}{s^2-1},\qquad\text{poles }-1\pm j,\ -5$$
+    <p>Find a proper unity-feedback compensator $C(s)=B(s)/A(s)$.</p></div>
+  <div class="step">
+    <h5>Coprime and degrees</h5>
+    <p class="think">$D=(s-1)(s+1)$ and $N=s+2$ share no root: coprime. $n=2$, so $m=1$ and $\deg F=3$: three poles, as given.</p>
+    <p class="zh-line">$D$ 的根是 $\pm1$，$N$ 的根是 $-2$，互质；$n=2$，取 $m=1$，$F$ 为 3 次，正好 3 个极点。</p>
+    $$F(s)=(s^2+2s+2)(s+5)=s^3+7s^2+12s+10$$
+  </div>
+  <div class="step pivot">
+    <h5>Coefficients and $S_1$</h5>
+    <p class="think">Low to high: $D=[-1\;\;0\;\;1]$, $N=[2\;\;1\;\;0]$. Row pair 0 is $D$, $N$; row pair 1 is the same shifted right by one.</p>
+    <p class="zh-line">系数从低到高排列；第一对行是 $D$、$N$，第二对行是二者右移一位。</p>
+    $$[\,A_0\;\;B_0\;\;A_1\;\;B_1\,]\bm{-1 & 0 & 1 & 0\\ 2 & 1 & 0 & 0\\ 0 & -1 & 0 & 1\\ 0 & 2 & 1 & 0}=[\,10\;\;12\;\;7\;\;1\,]$$
+  </div>
+  <div class="step">
+    <h5>Read off the four equations</h5>
+    $$\begin{aligned}s^3:&\quad A_1=1\\ s^2:&\quad A_0+B_1=7\\ s^1:&\quad B_0-A_1+2B_1=12\\ s^0:&\quad -A_0+2B_0=10\end{aligned}$$
+    <p class="think">Column $k$ of $S_1$ is the equation for $s^k$. With $A_1=1$: $A_0=7-B_1$ and $B_0=13-2B_1$. Put both into the $s^0$ line:</p>
+    <p class="zh-line">$S_1$ 的第 $k$ 列就是 $s^k$ 的方程。代入 $A_1=1$，把 $A_0$、$B_0$ 用 $B_1$ 表示，再代入常数项方程。</p>
+    $$-(7-B_1)+2(13-2B_1)=10\ \Rightarrow\ 19-3B_1=10\ \Rightarrow\ B_1=3,\quad A_0=4,\quad B_0=7$$
+  </div>
+  <div class="step">
+    <h5>Solve and check</h5>
+    <div class="result">$$A(s)=s+4,\qquad B(s)=3s+7,\qquad C(s)=\frac{3s+7}{s+4}$$</div>
+    $$(s+4)(s^2-1)+(3s+7)(s+2)=s^3+7s^2+12s+10\ \checkmark$$
+    <p class="zh-line">解得 $A=s+4$，$B=3s+7$；把 $AD+BN$ 乘出来与 $F$ 一致。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; The fast route: multiply out and match <span class="tag src">self-made</span></header>
+  <div class="given"><p>Place the closed-loop poles at $-2,\ -1\pm j$ for the motor-like plant</p>
+    $$\hat g(s)=\frac{1}{s(s+1)}.$$</div>
+  <div class="step">
+    <h5>Setup</h5>
+    <p class="think">Coprime ($N=1$ has no roots). $n=2$, $m=1$: $A=A_0+A_1s$, $B=B_0+B_1s$, $\deg F=3$.</p>
+    <p class="zh-line">$N=1$ 没有根，必然互质；$n=2$，$m=1$，$F$ 为 3 次。</p>
+    $$F(s)=(s+2)(s^2+2s+2)=s^3+4s^2+6s+4$$
+  </div>
+  <div class="step pivot">
+    <h5>Multiply out instead of writing $S_1$</h5>
+    <p class="think">With $N=1$ the $B$ terms only touch the two lowest powers, so the equations are almost solved already.</p>
+    <p class="zh-line">$N=1$ 时 $B$ 只出现在最低的两个幂次，方程几乎是现成的。</p>
+    $$(A_0+A_1s)(s^2+s)+B_0+B_1s=A_1s^3+(A_0+A_1)s^2+(A_0+B_1)s+B_0$$
+  </div>
+  <div class="step">
+    <h5>Match top-down</h5>
+    $$A_1=1,\qquad A_0=4-1=3,\qquad B_1=6-3=3,\qquad B_0=4$$
+    <div class="result">$$C(s)=\frac{3s+4}{s+3}$$</div>
+    <p>A lead compensator: zero at $-4/3$, pole at $-3$. Check: $(s+3)(s^2+s)+3s+4=s^3+4s^2+6s+4$ &#10003;</p>
+    <p class="zh-line">从最高次往下解；得到的是一个超前补偿器，零点 $-4/3$、极点 $-3$。乘出来验算无误。</p>
+  </div>
+</div>
+
+<div class="widget" id="dio-widget">
+  <header>&#x1F9EA; Try it: Diophantine solver for unity feedback (plant degree 1 to 3)</header>
+  <div class="body">
+    <p>Type the plant coefficients (highest power first; the plant must be strictly proper), the desired closed-loop poles (for example <code>-2, -1+1j, -1-1j</code> or <code>-1&#177;1j</code>), and pick an internal model. The page builds the matrix of the linear system (slide style, unknowns interleaved, columns from $s^0$ up), solves it, prints $C(s)$ and multiplies the loop back out. "In series" is Theorem 10.3 (Figure 9.2(a), $C=B/(A\phi)$); "embedded" puts $\phi$ inside $A(s)$ (Figure 9.2(b), Examples 10.2 and 10.3).</p>
+    <p class="zh-line">输入对象系数（从最高次开始，对象须严格真）、期望闭环极点，并选择内模。页面按讲义格式构造线性方程组的矩阵（未知量交替排列，列从 $s^0$ 开始），求解后给出 $C(s)$ 并回乘验算。“串联”对应定理 10.3（图 9.2(a)），“内嵌”把 $\phi$ 放进 $A(s)$（图 9.2(b)，例 10.2、10.3）。</p>
+    <div class="inputs">
+      <strong>Plant degree</strong>
+      <button class="btn" type="button" data-n="1">n = 1</button>
+      <button class="btn on" type="button" data-n="2">n = 2</button>
+      <button class="btn" type="button" data-n="3">n = 3</button>
+    </div>
+    <div class="mats">
+      <span class="lbl">$N(s)$: <span class="mat" id="dw-N" style="--cols:2"></span></span>
+      <span class="lbl">$D(s)$: <span class="mat" id="dw-D" style="--cols:3"></span></span>
+    </div>
+    <p class="hint" id="dw-hint"></p>
+    <div class="inputs">
+      <strong>Internal model</strong>
+      <button class="btn on" type="button" data-phi="none">none</button>
+      <button class="btn" type="button" data-phi="s">$\phi=s$</button>
+      <button class="btn" type="button" data-phi="sin">$\phi=s^2+\omega_0^2$</button>
+      <label>$\omega_0=$ <input class="w0" type="number" step="any" id="dw-w0" value="2" aria-label="omega 0"></label>
+    </div>
+    <div class="inputs">
+      <strong>Where</strong>
+      <button class="btn on" type="button" data-place="series">in series, $C=B/(A\phi)$</button>
+      <button class="btn" type="button" data-place="embed">embedded in $A(s)$</button>
+    </div>
+    <div class="inputs">
+      <label>desired poles <input type="text" id="dw-poles" value="-1+1j, -1-1j, -5" aria-label="desired closed-loop poles, comma separated"></label>
+      <span class="readout" id="dw-need"></span>
+    </div>
+    <div class="inputs">
+      <button class="btn" type="button" data-preset="t2a">Type 2 example ($S_1$)</button>
+      <button class="btn" type="button" data-preset="t2b">Type 2 fast route</button>
+      <button class="btn" type="button" data-preset="ex101">Example 10.1 (corrected)</button>
+      <button class="btn" type="button" data-preset="ex102">Example 10.2</button>
+      <button class="btn" type="button" data-preset="ex103">Example 10.3</button>
+      <button class="btn" type="button" data-preset="t4">Type 4 self-made</button>
+      <button class="btn" type="button" data-preset="bad">Common factor</button>
+    </div>
+    <div class="out" id="dw-sys"></div>
+    <div class="out" id="dw-S"></div>
+    <div class="out" id="dw-sol"></div>
+    <div class="out" id="dw-C"></div>
+    <div class="verdict" id="dw-verdict"></div>
+    <p class="readout" id="dw-note"></p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c10-f1">
+  <div class="q-head">Quick check 4 <span class="tag src">self-made</span></div>
+  <p class="q-text">A strictly proper, coprime plant has $\deg D=n=3$. For arbitrary pole placement with the smallest compensator, give $m=\deg A$, the size of $S_m$ (rows, columns) and $\deg F$.</p>
+  <div class="row">$m=$ <input data-ans="2" aria-label="m"> rows $=$ <input data-ans="6" aria-label="rows"> columns $=$ <input data-ans="6" aria-label="columns"> $\deg F=$ <input data-ans="5" aria-label="degree of F"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Smallest $m$ is $n-1$; $S_m$ has $2(m+1)$ rows and $n+m+1$ columns.</p><p class="zh-line">最小的 $m$ 是 $n-1$；$S_m$ 的行数为 $2(m+1)$，列数为 $n+m+1$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{gathered}m=n-1=2,\qquad \deg F=n+m=5\\ \text{rows }2(m+1)=6,\qquad \text{columns }n+m+1=6\end{gathered}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$m=2$, $S_2$ is $6\times6$ (square, nonsingular because coprime), $\deg F=5$: five desired poles.</p><p class="zh-line">$S_2$ 是 $6\times6$ 方阵，互质时非奇异；需要 5 个期望极点。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c10-q4">
+  <div class="q-head">Quick check 5 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Can a unity-feedback compensator with $m=1$ place the closed-loop poles at $-1,-2,-3$ for the plant below?</p>
+    $$\hat g(s)=\frac{s-1}{s^2+s-2}$$</div>
+  <ol class="opts">
+    <li>Yes: $m=n-1=1$ is enough for any $F$</li>
+    <li data-ok>No: $D=(s+2)(s-1)$ and $N=s-1$ share $s-1$, so every $AD+BN$ contains $s-1$</li>
+    <li>Yes, but only with $m=2$</li>
+    <li>No, because the plant is unstable and unity feedback cannot stabilize it</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Theorem 10.1, necessity part: a common factor of $D$ and $N$ divides $AD+BN$ for every $A$, $B$.</p><p class="zh-line">定理 10.1 的必要性：$D$、$N$ 的公因式整除任意 $AD+BN$。</p></div>
+    <ol class="sol-steps">
+      <li>$$A(s+2)(s-1)+B(s-1)=(s-1)\big[A(s+2)+B\big]$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. The root $s=1$ stays in $F$ whatever the compensator: the closed loop is never stable, and $F=(s+1)(s+2)(s+3)$ is out of reach.</p><p class="zh-line">根 $s=1$ 永远留在闭环多项式里，闭环不可能稳定，所以指定的 $F$ 无法实现。</p></div>
+    <div class="sol-not"><p>Raising $m$ does not help (option 3): the factor appears for every degree. Option 4 is wrong in general; unity feedback stabilizes any coprime plant.</p><p class="zh-line">提高 $m$ 也没用；选项 4 一般不成立，只要互质，单位反馈就能镇定任何对象。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c10-f2">
+  <div class="q-head">Quick check 6 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Find $A(s)=A_0+A_1s$ and $B(s)=B_0+B_1s$ that give $F(s)=(s+2)^3=s^3+6s^2+12s+8$ for</p>
+    $$\hat g(s)=\frac{1}{s^2-1}.$$</div>
+  <div class="row">$A_0=$ <input data-ans="6" aria-label="A0"> $A_1=$ <input data-ans="1" aria-label="A1"> $B_0=$ <input data-ans="14" aria-label="B0"> $B_1=$ <input data-ans="13" aria-label="B1"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Multiply out $AD+BN$ with $N=1$; $B$ only enters the two lowest powers.</p><p class="zh-line">$N=1$，把 $AD+BN$ 乘开，$B$ 只出现在最低两个幂次。</p></div>
+    <ol class="sol-steps">
+      <li>$$(A_0+A_1s)(s^2-1)+B_0+B_1s=A_1s^3+A_0s^2+(B_1-A_1)s+(B_0-A_0)$$</li>
+      <li>$$A_1=1,\quad A_0=6,\quad B_1=12+1=13,\quad B_0=8+6=14$$</li>
+    </ol>
+    <div class="sol-ans"><p>$A_0=6$, $A_1=1$, $B_0=14$, $B_1=13$:</p>$$C(s)=\frac{13s+14}{s+6}$$<p class="zh-line">补偿器为 $(13s+14)/(s+6)$。</p></div>
+    <div class="sol-check"><p>At $s=0$: $A_0D_0+B_0N_0=-6+14=8=F_0$ &#10003;</p><p class="zh-line">令 $s=0$ 验算常数项。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c10-q5">
+  <div class="q-head">Quick check 7 <span class="tag">slide 8</span></div>
+  <p class="q-text">Why is the compensator $C=B/A$ of Theorem 10.2 always proper?</p>
+  <ol class="opts">
+    <li>Because $S_m$ is square</li>
+    <li data-ok>Because the plant is strictly proper ($N_n=0$), the $s^{n+m}$ equation reads $A_mD_n=F_{n+m}\neq0$, so $A_m\neq0$</li>
+    <li>Because $F(s)$ is chosen stable</li>
+    <li>Because $D$ and $N$ are coprime</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Properness means $\deg B\le\deg A=m$, that is $A_m\neq0$. Look at the highest-power equation.</p><p class="zh-line">真有理等价于 $A_m\neq0$，看最高次方程即可。</p></div>
+    <ol class="sol-steps">
+      <li>$$A_mD_n+B_mN_n=F_{n+m},\qquad N_n=0\ \Rightarrow\ A_m=\frac{F_{n+m}}{D_n}\neq0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. (The slide's proof prints "$\deg F(s)=m$" here; it means $n+m$.)</p><p class="zh-line">讲义证明里写的 $\deg F(s)=m$ 应为 $n+m$。</p></div>
+    <div class="sol-not"><p>Coprimeness (option 4) gives existence, not properness. Stability of $F$ plays no role.</p><p class="zh-line">互质保证解存在，不保证真有理；$F$ 是否稳定与此无关。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c10-q6">
+  <div class="q-head">Quick check 8 <span class="tag">slides 6 and 7</span></div>
+  <p class="q-text">Plant with $n=2$, coprime. You choose $m=2$ instead of $m=1$. Then the linear system for $[A_0\;B_0\;A_1\;B_1\;A_2\;B_2]$:</p>
+  <ol class="opts">
+    <li>has no solution, because $S_2$ is not square</li>
+    <li>has exactly one solution</li>
+    <li data-ok>has infinitely many solutions: 6 unknowns, 5 equations, $S_2$ of full column rank 5</li>
+    <li>has a solution only if $F$ has degree 3</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>$S_2$ is $6\times5$ with full column rank $n+m+1=5$: every $F$ of degree 4 is reachable, with one free parameter.</p><p class="zh-line">$S_2$ 为 $6\times5$，列满秩，任意 4 次 $F$ 都可解，并且剩一个自由参数。</p></div>
+    <div class="sol-ans"><p>Option 3. Type 5 spends this free parameter on $A_0=0$, which builds $1/s$ into $C(s)$ (Example 10.2).</p><p class="zh-line">题型 5 正是用这个自由参数令 $A_0=0$，把 $1/s$ 放进补偿器（例 10.2）。</p></div>
+    <div class="sol-not"><p>With $m=2$, $F$ must have degree $n+m=4$, not 3 (option 4).</p><p class="zh-line">$m=2$ 时 $F$ 的次数是 4，不是 3。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 3 ============================ -->
+<h2 id="ptrack" data-toc="&#x1F4CF; Type 3: tracking with $p$">&#x1F4CF; Type 3: step tracking with the gain $p$, and why it is fragile</h2>
+<p class="lede">Pole placement makes the loop stable; the gain $p$ in front of the loop then fixes the final value for a step. It works only for the exact plant (slides 9 and 10).</p>
+<p class="zh-line">极点配置使闭环稳定；回路前的增益 $p$ 再把阶跃响应的终值调到正确值。但这只对精确的对象模型成立。</p>
+<ul class="recall">
+  <li>$y(\infty)=\hat g_c(0)\,a$ with $\hat g_c(0)=pB_0N_0/F_0$, so $p=F_0/(B_0N_0)$.<div class="zh-line">阶跃终值等于闭环直流增益乘以幅值，取 $p=F_0/(B_0N_0)$</div></li>
+  <li>Not robust: a change in $N_0$, $D_0$, $B_0$ or $p$ moves $y(\infty)$ away from $a$.<div class="zh-line">不鲁棒：任何一个系数变化，终值就偏离参考值</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slide 9, equation (15). Step reference $\hat r(s)=a/s$, all roots of $F$ stable</div>
+  $$\lim_{t\to\infty}y(t)=\lim_{s\to0}s\,\hat g_c(s)\frac as=\hat g_c(0)\,a=\frac{pB_0N_0}{F_0}\,a\qquad\Longrightarrow\qquad p=\frac{F_0}{B_0N_0}$$
+</div>
+
+<ol class="recipe">
+  <li><strong>Design $C=B/A$</strong> by Type 2, with all roots of $F$ stable.<div class="zh-line">先按题型 2 设计补偿器，$F$ 的根全部稳定</div></li>
+  <li><strong>Read the constant terms</strong> $F_0$, $B_0$, $N_0$.<div class="zh-line">读出常数项 $F_0$、$B_0$、$N_0$</div></li>
+  <li><strong>$p=F_0/(B_0N_0)$.</strong> If $N_0=0$ (plant zero at $s=0$) no $p$ works.<div class="zh-line">取 $p=F_0/(B_0N_0)$；若 $N_0=0$（对象在原点有零点），任何 $p$ 都不行</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Slide 9 writes $\hat g(0)$</strong> for the closed-loop DC gain; it means $\hat g_c(0)$, the value of $pBN/F$ at $s=0$.<div class="zh-line">讲义第 9 页写的 $\hat g(0)$ 应为闭环直流增益 $\hat g_c(0)$</div></li>
+    <li><strong>A plant integrator makes $p=1$ automatic</strong>: then $D_0=0$, so $F_0=B_0N_0$. The fast-route example above has $p=4/(4\cdot1)=1$.<div class="zh-line">对象含积分时 $D_0=0$，于是 $F_0=B_0N_0$，$p$ 自动等于 1</div></li>
+    <li><strong>"Robust" is the keyword.</strong> If the question says robustly, $p$ alone earns nothing: go to Type 4.<div class="zh-line">题目一旦出现“鲁棒”，只靠 $p$ 不得分，要用题型 4 的内模</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; A gain design, then the plant changes <span class="tag src">self-made</span></header>
+  <div class="given"><p>Plant $\hat g(s)=\dfrac{1}{s-1}$ (unstable, $n=1$). Place the closed-loop pole at $-3$, choose $p$ for unit-step tracking, then let the plant gain double.</p></div>
+  <div class="step">
+    <h5>Design, $m=0$</h5>
+    <p class="think">$n=1$ gives $m=0$: $C=B_0/A_0$ is a pure gain and $\deg F=1$.</p>
+    <p class="zh-line">$n=1$ 时 $m=0$，补偿器是纯增益，$F$ 为 1 次。</p>
+    $$A_0(s-1)+B_0=s+3\ \Rightarrow\ A_0=1,\ B_0=4,\qquad C(s)=4$$
+  </div>
+  <div class="step pivot">
+    <h5>Gain $p$</h5>
+    $$p=\frac{F_0}{B_0N_0}=\frac{3}{4\cdot1}=\frac34,\qquad \hat g_c(s)=\frac{3}{s+3},\quad \hat g_c(0)=1$$
+    <p class="zh-line">按公式 $p=3/4$，此时闭环直流增益为 1。</p>
+  </div>
+  <div class="step">
+    <h5>The plant gain doubles: $\hat g=2/(s-1)$</h5>
+    <p class="think">$C$ and $p$ stay; recompute the loop.</p>
+    <p class="zh-line">补偿器和 $p$ 不变，重新计算闭环。</p>
+    $$F'(s)=(s-1)+4\cdot2=s+7,\qquad y(\infty)=\frac{pB_0N_0'}{F_0'}=\frac{\frac34\cdot4\cdot2}{7}=\frac67$$
+    <div class="result">$$\text{a steady error of }1-\tfrac67=\tfrac17\approx14\%$$</div>
+    <p class="zh-line">对象增益翻倍后终值变为 $6/7$，稳态误差约 14%：这种设计不鲁棒。</p>
+  </div>
+</div>
+
+<div class="widget" id="rob-widget">
+  <header>&#x1F9EA; See it: gain $p$ versus internal model when the plant changes</header>
+  <div class="body">
+    <p>Plant $k/(s-1)$, designed for $k=1$. <strong>Dashed</strong>: the gain design above, $C=4$, $p=3/4$. <strong>Solid</strong>: the internal-model design of Type 4, $C=(18s+6)/\big(s(s+7)\big)$. A unit step in $r$ at $t=0$ and a step disturbance of size $w_0$ at the plant input at $t=6$ s. The internal-model loop overshoots more (its compensator zero at $-1/3$), but only it returns to exactly 1.</p>
+    <p class="zh-line">对象为 $k/(s-1)$，按 $k=1$ 设计。虚线：上面的增益设计；实线：题型 4 的内模设计。$t=0$ 加单位阶跃参考，$t=6$ 秒在对象输入端加幅值为 $w_0$ 的阶跃扰动。拖动 $k$ 改变对象增益。内模设计的超调更大（补偿器零点在 $-1/3$），但只有它最终准确回到 1。</p>
+    <div class="inputs">
+      <label>plant gain $k$ <input type="range" id="rb-k" min="0.5" max="2" step="0.05" value="1"></label>
+      <span class="readout" id="rb-kv"></span>
+    </div>
+    <div class="inputs">
+      <label>disturbance $w_0$ <input type="range" id="rb-w" min="0" max="1" step="0.05" value="0.5"></label>
+      <span class="readout" id="rb-wv"></span>
+    </div>
+    <svg id="rb-plot" viewBox="0 0 640 260" role="img" aria-label="Step responses of the gain design and the internal-model design"></svg>
+    <p class="readout" id="rb-note"></p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c10-f3">
+  <div class="q-head">Quick check 9 <span class="tag src">self-made</span></div>
+  <p class="q-text">Plant $\hat g(s)=\dfrac{2}{s+1}$, $m=0$, desired closed-loop pole $-5$. Give $B_0$ (with $A_0=1$) and the gain $p$ for unit-step tracking.</p>
+  <div class="row">$B_0=$ <input data-ans="2" aria-label="B0"> $p=$ <input data-ans="5/4" aria-label="p"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Match $A_0(s+1)+2B_0=s+5$, then apply (15).</p><p class="zh-line">先比较系数求 $B_0$，再用式 (15) 求 $p$。</p></div>
+    <ol class="sol-steps">
+      <li>$$A_0=1,\qquad 1+2B_0=5\ \Rightarrow\ B_0=2$$</li>
+      <li>$$p=\frac{F_0}{B_0N_0}=\frac{5}{2\cdot2}=\frac54$$</li>
+    </ol>
+    <div class="sol-ans"><p>$B_0=2$, $p=5/4=1.25$.</p><p class="zh-line">$B_0=2$，$p=5/4$。</p></div>
+    <div class="sol-check"><p>$\hat g_c=\dfrac{pBN}{F}=\dfrac{1.25\cdot2\cdot2}{s+5}$, which equals $1$ at $s=0$ &#10003;</p><p class="zh-line">闭环直流增益为 1，验算通过。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c10-f4">
+  <div class="q-head">Quick check 10 <span class="tag src">self-made</span></div>
+  <p class="q-text">Keep $C=2$ and $p=5/4$ from Quick check 9, but the plant gain drops: $\hat g=1/(s+1)$. Give the new closed-loop pole and $y(\infty)$ for a unit step.</p>
+  <div class="row">pole $=$ <input data-ans="-3" aria-label="new pole"> $y(\infty)=$ <input data-ans="5/6" aria-label="y infinity"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Recompute $F=AD+BN$ with the new $N$, then $\hat g_c(0)=pB_0N_0/F_0$.</p><p class="zh-line">用新的 $N$ 重算 $F$，再求闭环直流增益。</p></div>
+    <ol class="sol-steps">
+      <li>$$F'(s)=(s+1)+2\cdot1=s+3$$</li>
+      <li>$$y(\infty)=\frac{\frac54\cdot2\cdot1}{3}=\frac56$$</li>
+    </ol>
+    <div class="sol-ans"><p>Pole $-3$, $y(\infty)=5/6\approx0.833$: about 17% steady error.</p><p class="zh-line">极点变为 $-3$，终值 $5/6$，稳态误差约 17%。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c10-q7">
+  <div class="q-head">Quick check 11 <span class="tag">slide 10</span></div>
+  <p class="q-text">Why is the tracking design $p=F_0/(B_0N_0)$ called non-robust?</p>
+  <ol class="opts">
+    <li>Because the closed loop becomes unstable for small parameter changes</li>
+    <li data-ok>Because $y(\infty)=a$ holds only for the exact values of $N_0$, $B_0$, $F_0$ and $p$; any change leaves a steady error</li>
+    <li>Because it cannot place the closed-loop poles</li>
+    <li>Because $p$ must be negative for unstable plants</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>The final value is a ratio of plant and controller constants; perfect tracking needs that ratio to be exactly one.</p><p class="zh-line">终值是对象与控制器常数之比，完美跟踪要求这个比值恰好为 1。</p></div>
+    <div class="sol-ans"><p>Option 2. Small changes keep the loop stable (option 1 is wrong) but shift $y(\infty)$, as in Quick check 10.</p><p class="zh-line">参数小变化时闭环仍稳定，但终值会偏离，见小测 10。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 4 ============================ -->
+<h2 id="imp" data-toc="&#x1F6E1;&#xFE0F; Type 4: internal model">&#x1F6E1;&#xFE0F; Type 4: robust tracking and disturbance rejection, the internal model principle <span class="tag hot">exam hot</span></h2>
+<p class="lede">Model the signals: $\hat r=N_r/D_r$ and $\hat w=N_w/D_w$ with known denominators. Put their unstable poles, collected in $\phi(s)$, into the compensator. Then the error and the disturbance response have only the stable roots of $F$ as poles, for any plant that keeps the loop stable (slides 10 to 14).</p>
+<p class="zh-line">先给信号建模：参考和扰动的分母已知、分子未知。把它们的不稳定极点合成 $\phi(s)$ 放进补偿器。这样误差和扰动响应的极点只剩 $F$ 的稳定根，只要闭环稳定，对任何对象参数都成立。</p>
+<ul class="recall">
+  <li>$\phi$ = least common denominator of the unstable poles of $\hat r$ and $\hat w$: step $s$, ramp $s^2$, sinusoid $s^2+\omega_0^2$.<div class="zh-line">$\phi$ 取两信号不稳定极点的最小公分母：阶跃 $s$，斜坡 $s^2$，正弦 $s^2+\omega_0^2$</div></li>
+  <li>Condition (Theorem 10.3): no root of $\phi$ is a zero of $\hat g$, so $D\phi$ and $N$ stay coprime.<div class="zh-line">定理 10.3 的条件：$\phi$ 的根不能是对象零点，保证 $D\phi$ 与 $N$ 互质</div></li>
+  <li>Solve $A\,(D\phi)+BN=F$ like Type 2 with $\tilde D=D\phi$; then $C=B/(A\phi)$, strictly proper.<div class="zh-line">把 $\tilde D=D\phi$ 当作新分母按题型 2 求解，补偿器为 $B/(A\phi)$，严格真</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Theorem 10.3, slides 11 to 13, equations (21) and (22). Figure 9.2(a)</div>
+  $$A(s)\,D(s)\,\phi(s)+B(s)\,N(s)=F(s),\qquad C(s)=\frac{B(s)}{A(s)\,\phi(s)}$$
+  $$\hat y_w(s)=\frac{N\,A\,\phi}{F}\cdot\frac{N_w}{D_w},\qquad \hat e(s)=\hat r-\hat y_r=\frac{A\,D\,\phi}{F}\cdot\frac{N_r}{D_r}$$
+  <div class="name">$\phi$ cancels every unstable root of $D_w$ and $D_r$, so $y_w(t)\to0$ and $e(t)\to0$ whenever $F$ is stable. Degrees: $\tilde D=D\phi$ has degree $\tilde n=n+\deg\phi$, take $\deg A=\deg B=\tilde n-1$, $\deg F=2\tilde n-1$.</div>
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <tr><th>Signal (amplitude and phase unknown)</th><th>Unstable poles</th><th>Factor in $\phi(s)$</th></tr>
+  <tr><td>Step $a$<div class="zh-line">阶跃</div></td><td>$s=0$</td><td>$s$</td></tr>
+  <tr><td>Ramp $at$<div class="zh-line">斜坡</div></td><td>$s=0$ twice</td><td>$s^2$</td></tr>
+  <tr><td>Sinusoid $c\sin(\omega_0t+d)$, $\omega_0$ known<div class="zh-line">已知频率的正弦</div></td><td>$\pm j\omega_0$</td><td>$s^2+\omega_0^2$</td></tr>
+  <tr><td>$b+c\sin(\omega_0t+d)$ (slide 11)<div class="zh-line">常值加正弦</div></td><td>$0,\ \pm j\omega_0$</td><td>$s(s^2+\omega_0^2)$</td></tr>
+  <tr><td>Decaying part such as $e^{-2t}$<div class="zh-line">衰减分量</div></td><td>none (stable)</td><td>nothing: it dies out by itself</td></tr>
+</table>
+</div>
+
+<ol class="recipe">
+  <li><strong>Collect the unstable poles</strong> of $\hat r$ and $\hat w$ (real part $\ge0$, the imaginary axis included) and form their least common denominator $\phi(s)$.<div class="zh-line">收集参考和扰动信号实部不小于零的极点（含虚轴上的），取最小公分母得到 $\phi(s)$</div></li>
+  <li><strong>Check the condition:</strong> $N(\lambda)\neq0$ for every root $\lambda$ of $\phi$, and $D,N$ coprime. Write this line: it carries marks.<div class="zh-line">检查条件：$\phi$ 的每个根都不是对象零点，且 $D$、$N$ 互质；这一步要写出来，有分</div></li>
+  <li><strong>Degrees:</strong> $\tilde D=D\phi$, $\tilde n=\deg\tilde D$, $m=\tilde n-1$, choose $2\tilde n-1$ stable poles for $F$.<div class="zh-line">定次数：$\tilde D=D\phi$，取 $m=\tilde n-1$，选 $2\tilde n-1$ 个稳定极点</div></li>
+  <li><strong>Solve</strong> $A\tilde D+BN=F$ exactly as in Type 2 (build $S_m$ from $\tilde D$ and $N$).<div class="zh-line">按题型 2 解 $A\tilde D+BN=F$，$S_m$ 用 $\tilde D$ 和 $N$ 构造</div></li>
+  <li><strong>Compensator</strong> $C=B/(A\phi)$; say why it works: the poles of $\hat e$ and $\hat y_w$ are roots of $F$ only.<div class="zh-line">写出补偿器 $B/(A\phi)$，并说明理由：误差和扰动响应的极点只剩 $F$ 的根</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Least common denominator, not the product.</strong> A step reference and a step disturbance need $\phi=s$, not $s^2$.<div class="zh-line">取最小公分母而不是乘积：阶跃参考加阶跃扰动只需 $\phi=s$</div></li>
+    <li><strong>Only unstable poles.</strong> Stable parts of $r$ and $w$ decay anyway; adding them only raises the degree.<div class="zh-line">只取不稳定极点；稳定分量自己会衰减，加进去只会提高阶数</div></li>
+    <li><strong>The degree grows.</strong> Example 10.1: a second-order plant gets a third-order $C(s)$ and five closed-loop poles. Type 5 saves one order.<div class="zh-line">阶数会升高：例 10.1 中二阶对象配三阶补偿器、五个闭环极点；题型 5 可以省一阶</div></li>
+    <li><strong>Example 10.1 is misprinted.</strong> Slide 16 gives $A_1=0$; its own system gives $A_1=8$. With $A_1=0$ the loop polynomial has no $s^4$ term, so it is not even stable.<div class="zh-line">例 10.1 讲义印错：第 16 页写 $A_1=0$，但方程组本身给出 $A_1=8$；若 $A_1=0$，闭环多项式缺 $s^4$ 项，根本不稳定</div></li>
+    <li><strong>Robust has limits.</strong> It holds for every parameter change that keeps $F$ stable, but $\phi$ itself (for example $\omega_0$) must be exact.<div class="zh-line">鲁棒性有前提：参数变化后闭环须仍稳定，而且 $\phi$ 本身（如 $\omega_0$）必须准确</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 10.1, corrected <span class="tag">slides 15 and 16</span></header>
+  <div class="given"><p>Design a unity-feedback system that tracks any step reference robustly, with closed-loop poles $-2,\ -2\pm j,\ -1\pm j2$, for</p>
+    $$\hat g(s)=\frac{s-2}{s^2-1}.$$</div>
+  <div class="step">
+    <h5>Internal model and condition</h5>
+    <p class="think">Step reference: $\phi=s$. Its root $0$ is not a plant zero (the zero is $2$), and $D=(s-1)(s+1)$, $N=s-2$ are coprime.</p>
+    <p class="zh-line">阶跃参考取 $\phi=s$；根 $0$ 不是对象零点（零点为 $2$），且 $D$、$N$ 互质，条件满足。</p>
+    $$\tilde D=D\phi=(s^2-1)s=0-s+0s^2+s^3,\qquad N=-2+s$$
+  </div>
+  <div class="step">
+    <h5>Degrees and $F$</h5>
+    <p class="think">$\tilde n=3$, so $\deg A=\deg B=2$ and $\deg F=5$: five poles, as given.</p>
+    <p class="zh-line">$\tilde n=3$，$A$、$B$ 取 2 次，$F$ 为 5 次。</p>
+    $$\begin{aligned}F(s)&=(s+2)(s^2+4s+5)(s^2+2s+5)\\ &=s^5+8s^4+30s^3+66s^2+85s+50\end{aligned}$$
+  </div>
+  <div class="step">
+    <h5>The linear system of slide 16</h5>
+    $$[\,A_0\;B_0\;A_1\;B_1\;A_2\;B_2\,]\bm{0 & -1 & 0 & 1 & 0 & 0\\ -2 & 1 & 0 & 0 & 0 & 0\\ 0 & 0 & -1 & 0 & 1 & 0\\ 0 & -2 & 1 & 0 & 0 & 0\\ 0 & 0 & 0 & -1 & 0 & 1\\ 0 & 0 & -2 & 1 & 0 & 0}=[\,50\;85\;66\;30\;8\;1\,]$$
+    <p class="zh-line">按讲义格式写出 $6\times6$ 方程组；每一列对应一个幂次。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Column by column</h5>
+    <p class="think">The last two columns contain one unknown each. Column 5 ($s^4$) reads $A_1=8$: this is where the slide's $A_1=0$ fails.</p>
+    <p class="zh-line">最后两列各只含一个未知量；$s^4$ 列给出 $A_1=8$，讲义的 $A_1=0$ 正是在这里出错。</p>
+    $$\begin{aligned}s^5:&\quad A_2=1\\ s^4:&\quad A_1=8\\ s^0:&\quad -2B_0=50\ \Rightarrow\ B_0=-25\\ s^3:&\quad A_0-A_2+B_2=30\\ s^2:&\quad -A_1+B_1-2B_2=66\\ s^1:&\quad -A_0+B_0-2B_1=85\end{aligned}$$
+    $$B_2=-\tfrac{289}{3}\approx-96.3,\qquad B_1=-\tfrac{356}{3}\approx-118.7,\qquad A_0=\tfrac{382}{3}\approx127.3$$
+  </div>
+  <div class="step">
+    <h5>Compensator</h5>
+    <div class="result">$$C(s)=\frac{B(s)}{A(s)\,\phi(s)}=\frac{-96.3s^2-118.7s-25}{(s^2+8s+127.3)\,s}$$</div>
+    <p>The slide prints $[A_0\;B_0\;A_1\;B_1\;A_2\;B_2]=[127.3\;\;{-25}\;\;0\;\;{-118.7}\;\;1\;\;{-96.3}]$ and the denominator $(s^2+127.3)s$; both should have $A_1=8$. The other printed values are right. Check with the printed $A_1=0$:</p>
+    $$(s^2+127.3)\,\tilde D+BN\approx s^5+0\,s^4+30s^3+73.9s^2+85.1s+50\neq F$$
+    <p class="zh-line">讲义把 $A_1$ 印成 0、分母印成 $(s^2+127.3)s$，正确的是 $A_1=8$；其余数值无误。用讲义的值回乘，$s^4$ 系数为 0，与 $F$ 不符，而且缺项的多项式不可能稳定。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Unstable plant, step reference and step disturbance <span class="tag src">self-made</span></header>
+  <div class="given"><p>Plant $\hat g(s)=\dfrac{1}{s-1}$, the plant of Type 3. Track steps robustly and reject a constant input disturbance; closed-loop poles $-1,-2,-3$.</p></div>
+  <div class="step">
+    <h5>$\phi$ and degrees</h5>
+    <p class="think">Both signals are steps: one factor $s$ covers both. $N=1$ has no zeros, so the condition holds.</p>
+    <p class="zh-line">两个信号都是阶跃，一个因子 $s$ 就够；$N=1$ 没有零点，条件满足。</p>
+    $$\begin{gathered}\tilde D=s(s-1)=s^2-s,\qquad \tilde n=2,\qquad m=1\\ F=(s+1)(s+2)(s+3)=s^3+6s^2+11s+6\end{gathered}$$
+  </div>
+  <div class="step pivot">
+    <h5>Match</h5>
+    $$(A_0+A_1s)(s^2-s)+B_0+B_1s=A_1s^3+(A_0-A_1)s^2+(B_1-A_0)s+B_0$$
+    $$A_1=1,\qquad A_0=7,\qquad B_1=11+7=18,\qquad B_0=6$$
+    <div class="result">$$C(s)=\frac{18s+6}{s\,(s+7)}$$</div>
+    <p class="zh-line">逐项比较得 $A=s+7$，$B=18s+6$，补偿器含 $1/s$。</p>
+  </div>
+  <div class="step">
+    <h5>Why it is robust</h5>
+    <p class="think">Put the signals into (21) and (22): the $s$ of $\phi$ cancels the $1/s$ of each step.</p>
+    <p class="zh-line">代入式 (21)、(22)：$\phi$ 中的 $s$ 抵消了阶跃信号的 $1/s$。</p>
+    $$\hat y_w=\frac{1\cdot(s+7)\,s}{F}\cdot\frac{w_0}{s}=\frac{(s+7)w_0}{F},\qquad \hat e=\frac{(s+7)(s-1)\,s}{F}\cdot\frac1s=\frac{(s+7)(s-1)}{F}$$
+    <p>Both are stable rational functions, so $\lim s\hat y_w=\lim s\hat e=0$. If the plant gain changes to $k/(s-1)$, the loop polynomial becomes $s^3+6s^2+(18k-7)s+6k$, stable for $k&gt;7/17$, and the error still goes to zero. The widget in Type 3 shows this.</p>
+    <p class="zh-line">二者都是稳定有理函数，终值都为零。对象增益变为 $k$ 时，闭环多项式为 $s^3+6s^2+(18k-7)s+6k$，只要 $k&gt;7/17$ 就稳定，误差仍趋于零；可以在题型 3 的演示里拖动 $k$ 观察。</p>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c10-q8">
+  <div class="q-head">Quick check 12 <span class="tag src">self-made</span></div>
+  <p class="q-text">Reference: steps of unknown size. Disturbance: $w(t)=2+\sin(3t+d)$ with unknown $d$. Which $\phi(s)$?</p>
+  <ol class="opts">
+    <li data-ok>$s(s^2+9)$</li>
+    <li>$s^2(s^2+9)$</li>
+    <li>$s^2+9$</li>
+    <li>$s(s^2+3)$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Unstable poles: $0$ from the step and from the constant $2$, $\pm j3$ from the sinusoid. The least common denominator takes $s$ once.</p><p class="zh-line">不稳定极点为 $0$（阶跃和常数 2 共用）和 $\pm j3$，最小公分母中 $s$ 只取一次。</p></div>
+    <div class="sol-ans"><p>Option 1, $\phi=s(s^2+9)$.</p><p class="zh-line">$\phi=s(s^2+9)$。</p></div>
+    <div class="sol-not"><p>$s^2$ would be the product, not the least common denominator; $s^2+3$ forgets to square $\omega_0=3$.</p><p class="zh-line">$s^2$ 是乘积而不是最小公分母；$s^2+3$ 忘了把 $\omega_0=3$ 平方。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c10-q9">
+  <div class="q-head">Quick check 13 <span class="tag src">self-made</span></div>
+  <p class="q-text">Reference: a ramp $r=at$. Disturbance: $w=b+c\,e^{-t}$. Which $\phi(s)$?</p>
+  <ol class="opts">
+    <li>$s^3$</li>
+    <li>$s^2(s+1)$</li>
+    <li data-ok>$s^2$</li>
+    <li>$s$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>$\hat r=a/s^2$ needs $s^2$; the constant $b$ needs $s$, already inside $s^2$; $e^{-t}$ is stable.</p><p class="zh-line">斜坡需要 $s^2$，常数扰动需要的 $s$ 已包含在内，$e^{-t}$ 是稳定分量。</p></div>
+    <div class="sol-ans"><p>Option 3, $\phi=s^2$.</p><p class="zh-line">$\phi=s^2$。</p></div>
+    <div class="sol-not"><p>$s+1$ is a stable pole and does not belong in $\phi$; $s$ alone leaves a constant error for the ramp.</p><p class="zh-line">$s+1$ 是稳定极点不应放入；只用 $s$ 时斜坡会留下常值误差。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c10-q10">
+  <div class="q-head">Quick check 14 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Can unity feedback track steps robustly for the plant below?</p>
+    $$\hat g(s)=\frac{s}{(s+1)(s+2)}$$</div>
+  <ol class="opts">
+    <li>Yes, with $\phi=s$ as usual</li>
+    <li data-ok>No: the root $0$ of $\phi=s$ is a plant zero, so $D\phi$ and $N$ share $s$</li>
+    <li>Yes, but it needs $\phi=s^2$</li>
+    <li>No, because the plant is stable and needs no internal model</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Theorem 10.3 requires that no root of $\phi$ is a zero of $\hat g$. Here $N=s$ vanishes at $s=0$.</p><p class="zh-line">定理 10.3 要求 $\phi$ 的根不是对象零点，而这里 $N=s$ 在 $s=0$ 处为零。</p></div>
+    <ol class="sol-steps">
+      <li>$$A\,(s+1)(s+2)\,s+B\,s=s\big[A(s+1)(s+2)+B\big]$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. Every loop polynomial then contains the root $0$: the loop cannot be made stable. Physically, a zero at $s=0$ blocks DC, so no constant input produces a constant nonzero output.</p><p class="zh-line">闭环多项式总含根 0，无法稳定。物理上，原点零点阻断直流，任何常值输入都得不到非零常值输出。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c10-f5">
+  <div class="q-head">Quick check 15 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Plant $\hat g(s)=\dfrac{1}{s+1}$, robust step tracking with $\phi=s$, and</p>
+    $$F(s)=(s^2+2s+2)(s+3)=s^3+5s^2+8s+6.$$
+    <p>Find $A=A_0+A_1s$ and $B=B_0+B_1s$.</p></div>
+  <div class="row">$A_0=$ <input data-ans="4" aria-label="A0"> $A_1=$ <input data-ans="1" aria-label="A1"> $B_0=$ <input data-ans="6" aria-label="B0"> $B_1=$ <input data-ans="4" aria-label="B1"></div>
+  <div class="why">
+    <div class="sol-idea"><p>$\tilde D=s(s+1)=s^2+s$; multiply out and match from the top.</p><p class="zh-line">$\tilde D=s^2+s$，展开后从最高次开始比较。</p></div>
+    <ol class="sol-steps">
+      <li>$$(A_0+A_1s)(s^2+s)+B_0+B_1s=A_1s^3+(A_0+A_1)s^2+(A_0+B_1)s+B_0$$</li>
+      <li>$$A_1=1,\quad A_0=4,\quad B_1=8-4=4,\quad B_0=6$$</li>
+    </ol>
+    <div class="sol-ans"><p>$A=s+4$, $B=4s+6$:</p>$$C(s)=\frac{4s+6}{s\,(s+4)}$$<p class="zh-line">补偿器为 $(4s+6)/\big(s(s+4)\big)$。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c10-q11">
+  <div class="q-head">Quick check 16 <span class="tag">slide 12</span></div>
+  <p class="q-text">In $\hat y_w=\dfrac{NA\phi}{F}\cdot\dfrac{N_w}{D_w}$, why does $y_w(t)\to0$?</p>
+  <ol class="opts">
+    <li>Because $N_w$ is unknown and therefore averages to zero</li>
+    <li>Because $C(s)$ cancels the plant poles</li>
+    <li data-ok>Because $\phi$ cancels every unstable root of $D_w$, so all remaining poles are roots of $F$ or stable roots of $D_w$</li>
+    <li>Because $F$ has degree larger than $\deg N_w$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>A signal decays when all poles of its transform are in the open left half plane. $\phi$ in the numerator removes exactly the bad poles of $\hat w$.</p><p class="zh-line">拉氏变换的极点全在开左半平面时信号衰减；分子里的 $\phi$ 恰好消去 $\hat w$ 的不稳定极点。</p></div>
+    <div class="sol-ans"><p>Option 3. This uses only the stability of $F$, not the exact plant: that is why the result is robust. Slide 14 adds that there is no pole-zero cancellation in the loop transfer function, so the design can be implemented.</p><p class="zh-line">结论只用到 $F$ 稳定，与对象精确参数无关，所以是鲁棒的。讲义第 14 页还指出回路中没有零极点对消，可以实际实现。</p></div>
+    <div class="sol-not"><p>Option 2 is the opposite of the method: no plant pole is cancelled.</p><p class="zh-line">本方法并不对消对象极点。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 5 ============================ -->
+<h2 id="embed" data-toc="&#x1F9F3; Type 5: embedded model">&#x1F9F3; Type 5: embedding the internal model in $A(s)$</h2>
+<p class="lede">Theorem 10.3 puts $1/\phi$ in series with a full $B/A$. Cheaper: raise $\deg A$ to $n$, which frees one parameter, and spend it on $A_0=0$ so that $A(s)$ itself contains $s$ (slides 17 to 20, Section 9.2.3 of Chen).</p>
+<p class="zh-line">定理 10.3 把 $1/\phi$ 串在完整的 $B/A$ 后面。更省的做法：把 $\deg A$ 提高到 $n$，多出一个自由参数，用它令 $A_0=0$，让 $A(s)$ 自己含有因子 $s$。</p>
+<ul class="recall">
+  <li>Example 10.2: $\deg A=\deg B=n$, $\deg F=2n$, impose $A_0=0$: $C=B/A$ contains $1/s$ and has degree $n$ instead of $n+1$.<div class="zh-line">例 10.2：$A$、$B$ 取 $n$ 次，令 $A_0=0$，补偿器含 $1/s$，阶数为 $n$ 而不是 $n+1$</div></li>
+  <li>General form: $A=\tilde A\,\phi_c$, solve $\tilde A\,(D\phi_c)+BN=F$, where $\phi_c$ is the part that must sit in the compensator.<div class="zh-line">一般形式：令 $A=\tilde A\phi_c$，解 $\tilde A(D\phi_c)+BN=F$</div></li>
+  <li>Example 10.3: plant $1/s$ already tracks steps; only the disturbance model $s^2+4$ goes into $A$.<div class="zh-line">例 10.3：对象 $1/s$ 已能跟踪阶跃，只需把扰动模型 $s^2+4$ 放进 $A$</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 17 to 20, Figure 9.2(b). $\phi_c$ = the factors the compensator must supply</div>
+  $$A(s)=\tilde A(s)\,\phi_c(s),\qquad \tilde A\,\big(D\phi_c\big)+BN=F,\qquad C(s)=\frac{B(s)}{\tilde A(s)\,\phi_c(s)}$$
+  $$\deg\tilde A=n-1,\qquad \deg B=\deg A=n-1+\deg\phi_c,\qquad \deg F=2n-1+\deg\phi_c$$
+  <div class="name">Which factors go into $\phi_c$: for the error, $\hat e=\dfrac{AD}{F}\hat r$, a factor of $D_r$ may come from $D$ or $A$; for a disturbance at the plant input, $\hat y_w=\dfrac{NA}{F}\hat w$, it must come from $A$.</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>List what must be cancelled</strong>: the unstable poles of $\hat r$ (in $AD$) and of $\hat w$ (in $A$). Factors already in $D$ count for $r$ only.<div class="zh-line">列出需要抵消的极点：参考信号的不稳定极点可由 $AD$ 提供，输入端扰动的不稳定极点只能由 $A$ 提供；$D$ 中已有的因子只对参考信号有效</div></li>
+  <li><strong>Write $A=\tilde A\phi_c$</strong> with $\deg\tilde A=n-1$ and $\deg B=n-1+\deg\phi_c$. For $\phi_c=s$ this is "$\deg A=n$, $A_0=0$".<div class="zh-line">令 $A=\tilde A\phi_c$；当 $\phi_c=s$ 时就是“$A$ 取 $n$ 次且 $A_0=0$”</div></li>
+  <li><strong>Count</strong>: unknowns equal equations, $2n+\deg\phi_c$ each; choose that many minus one poles for $F$.<div class="zh-line">未知量与方程个数都是 $2n+\deg\phi_c$；$F$ 需要比它少一个的极点数</div></li>
+  <li><strong>Solve and check</strong> as in Type 2; $C=B/A$ is now proper, not strictly proper.<div class="zh-line">按题型 2 求解并验算；此时补偿器是真有理的，但不一定严格真</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Drop the row of $A_0$.</strong> With $A_0=0$ imposed, delete the first row of $S_m$ (and the unknown $A_0$); the system becomes square.<div class="zh-line">令 $A_0=0$ 后要删去 $S_m$ 的第一行和未知量 $A_0$，方程组才成为方阵</div></li>
+    <li><strong>A plant integrator does not reject a step disturbance at the plant input.</strong> $\hat y_w=NA\hat w/F$ contains no $D$; the factor $s$ must be in $A$.<div class="zh-line">对象自带积分并不能抑制输入端的阶跃扰动：扰动响应里没有 $D$，因子 $s$ 必须放在 $A$ 中</div></li>
+    <li><strong>Example 10.2 values are rounded</strong> on slide 18 ($34.8$, $-38.7$, $-28.8$); the exact values are $A_1=209/6\approx34.833$, $B_1=-116/3\approx-38.667$, $B_2=-173/6\approx-28.833$.<div class="zh-line">例 10.2 的数值在讲义中做了四舍五入，精确值如上</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 10.2 <span class="tag">slides 17 and 18</span></header>
+  <div class="given"><p>Same plant as Example 10.1, robust step tracking, but with $\deg A=n=2$ and closed-loop poles $-2\pm j,\ -1\pm j2$:</p>
+    $$\hat g(s)=\frac{s-2}{s^2-1}.$$</div>
+  <div class="step">
+    <h5>Degrees and $F$</h5>
+    <p class="think">$m=n=2$: six unknowns, $\deg F=4$, five equations. One parameter is free.</p>
+    <p class="zh-line">$m=n=2$：6 个未知量，$F$ 为 4 次，只有 5 个方程，剩一个自由参数。</p>
+    $$F(s)=(s^2+4s+5)(s^2+2s+5)=s^4+6s^3+18s^2+30s+25$$
+  </div>
+  <div class="step">
+    <h5>The $6\times5$ system</h5>
+    $$[\,A_0\;B_0\;A_1\;B_1\;A_2\;B_2\,]\bm{-1 & 0 & 1 & 0 & 0\\ -2 & 1 & 0 & 0 & 0\\ 0 & -1 & 0 & 1 & 0\\ 0 & -2 & 1 & 0 & 0\\ 0 & 0 & -1 & 0 & 1\\ 0 & 0 & -2 & 1 & 0}=[\,25\;30\;18\;6\;1\,]$$
+    <p class="zh-line">这里的行由 $D$ 和 $N$（不是 $D\phi$）构成，共 6 行 5 列。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Spend the free parameter: $A_0=0$</h5>
+    <p class="think">$A_0=0$ makes $s$ a factor of $A(s)$, so $C=B/A$ contains $1/s$. Delete the first row and solve the $5\times5$ system:</p>
+    <p class="zh-line">令 $A_0=0$，$A(s)$ 就含因子 $s$，补偿器含 $1/s$。删去第一行后解 $5\times5$ 方程组。</p>
+    $$\begin{aligned}s^4:&\quad A_2=1\\ s^3:&\quad A_1+B_2=6\\ s^2:&\quad B_1-A_2-2B_2=18\\ s^1:&\quad B_0-A_1-2B_1=30\\ s^0:&\quad -2B_0=25\end{aligned}$$
+    $$B_0=-12.5,\qquad A_1=\tfrac{209}{6}\approx34.83,\qquad B_1=-\tfrac{116}{3}\approx-38.67,\qquad B_2=-\tfrac{173}{6}\approx-28.83$$
+  </div>
+  <div class="step">
+    <h5>Compensator</h5>
+    <div class="result">$$C(s)=\frac{-28.8s^2-38.7s-12.5}{s^2+34.8s}=\frac{-28.8s^2-38.7s-12.5}{s\,(s+34.8)}$$</div>
+    <p>Degree 2 instead of 3 (Example 10.1), and only four closed-loop poles. The slide rounds to one decimal.</p>
+    <p class="zh-line">补偿器为 2 阶，比例 10.1 少一阶，闭环只有 4 个极点；讲义数值保留一位小数。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 10.3 <span class="tag">slides 19 and 20</span></header>
+  <div class="given"><p>Plant $\hat g(s)=1/s$. Track any step reference and reject $w(t)=a\sin(2t+\theta)$ ($a,\theta$ unknown) entering at the plant input. Closed-loop poles $-2,\ -1\pm j$.</p></div>
+  <div class="step">
+    <h5>What $A(s)$ must contain</h5>
+    <p class="think">Reference: $\hat e=AD\hat r/F$ and $D=s$ already cancels $1/s$. Disturbance: $\hat y_w=NA\hat w/F$ needs $s^2+4$ in $A$. So $\phi_c=s^2+4$ and $\tilde A=\tilde A_0$ (degree $n-1=0$).</p>
+    <p class="zh-line">参考信号：误差中的 $D=s$ 已经抵消 $1/s$；扰动：必须让 $A$ 含 $s^2+4$。所以 $\phi_c=s^2+4$，$\tilde A$ 是常数。</p>
+    $$A=\tilde A_0(s^2+4),\qquad B=B_0+B_1s+B_2s^2,\qquad \tilde D=s(s^2+4)=0+4s+0s^2+s^3$$
+  </div>
+  <div class="step pivot">
+    <h5>Four unknowns, four equations</h5>
+    $$[\,\tilde A_0\;B_0\;B_1\;B_2\,]\bm{0 & 4 & 0 & 1\\ 1 & 0 & 0 & 0\\ 0 & 1 & 0 & 0\\ 0 & 0 & 1 & 0}=[\,4\;6\;4\;1\,],\qquad F=(s+2)(s^2+2s+2)$$
+    <p class="think">Column by column: $s^0$: $B_0=4$; $s^1$: $4\tilde A_0+B_1=6$; $s^2$: $B_2=4$; $s^3$: $\tilde A_0=1$.</p>
+    <p class="zh-line">逐列读出：$B_0=4$，$\tilde A_0=1$，$B_1=2$，$B_2=4$。</p>
+  </div>
+  <div class="step">
+    <h5>Compensator</h5>
+    <div class="result">$$[\,\tilde A_0\;B_0\;B_1\;B_2\,]=[\,1\;4\;2\;4\,],\qquad C(s)=\frac{4s^2+2s+4}{s^2+4}$$</div>
+    $$s(s^2+4)+4s^2+2s+4=s^3+4s^2+6s+4\ \checkmark$$
+    <p class="zh-line">回乘验算与 $F$ 一致。补偿器分母就是扰动模型 $s^2+4$。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c10-f6">
+  <div class="q-head">Quick check 17 <span class="tag src">self-made</span></div>
+  <p class="q-text">Plant $\hat g(s)=\dfrac{1}{s+1}$. Use $\deg A=\deg B=n=1$ with $A_0=0$ and $F(s)=s^2+4s+8$. Find $A_1$, $B_0$, $B_1$.</p>
+  <div class="row">$A_1=$ <input data-ans="1" aria-label="A1"> $B_0=$ <input data-ans="8" aria-label="B0"> $B_1=$ <input data-ans="3" aria-label="B1"></div>
+  <div class="why">
+    <div class="sol-idea"><p>With $A=A_1s$ the equation is $A_1s(s+1)+B_0+B_1s=F$; three unknowns, three equations.</p><p class="zh-line">令 $A=A_1s$，三个未知量对应三个方程。</p></div>
+    <ol class="sol-steps">
+      <li>$$A_1s^2+(A_1+B_1)s+B_0=s^2+4s+8$$</li>
+      <li>$$A_1=1,\qquad B_1=3,\qquad B_0=8$$</li>
+    </ol>
+    <div class="sol-ans"><p>$A_1=1$, $B_0=8$, $B_1=3$:</p>$$C(s)=\frac{3s+8}{s}=3+\frac8s$$<p>A PI controller: the embedded internal model of a step is integral action.</p><p class="zh-line">得到 PI 控制器：阶跃信号的内嵌内模就是积分作用。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c10-f7">
+  <div class="q-head">Quick check 18 <span class="tag src">self-made</span></div>
+  <p class="q-text">Example 10.3 with a new disturbance: plant $1/s$, steps in $r$, $w=a\sin(t+\theta)$ at the plant input, $F(s)=(s+1)^3=s^3+3s^2+3s+1$. With $A=\tilde A_0(s^2+1)$ and $B=B_0+B_1s+B_2s^2$, find the coefficients.</p>
+  <div class="row">$\tilde A_0=$ <input data-ans="1" aria-label="A tilde 0"> $B_0=$ <input data-ans="1" aria-label="B0"> $B_1=$ <input data-ans="2" aria-label="B1"> $B_2=$ <input data-ans="3" aria-label="B2"></div>
+  <div class="why">
+    <div class="sol-idea"><p>$\tilde D=s(s^2+1)=s^3+s$; match $\tilde A_0\tilde D+B=F$.</p><p class="zh-line">$\tilde D=s^3+s$，比较 $\tilde A_0\tilde D+B=F$ 的系数。</p></div>
+    <ol class="sol-steps">
+      <li>$$\tilde A_0s^3+B_2s^2+(\tilde A_0+B_1)s+B_0=s^3+3s^2+3s+1$$</li>
+      <li>$$\tilde A_0=1,\qquad B_2=3,\qquad B_1=2,\qquad B_0=1$$</li>
+    </ol>
+    <div class="sol-ans">$$C(s)=\frac{3s^2+2s+1}{s^2+1}$$<p class="zh-line">补偿器分母是新的扰动模型 $s^2+1$。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c10-q12">
+  <div class="q-head">Quick check 19 <span class="tag src">self-made</span></div>
+  <p class="q-text">Plant $\hat g=1/s$, unity feedback as in Figure 9.2(b). A constant disturbance $w_0$ enters at the plant input. Must $A(s)$ contain the factor $s$?</p>
+  <ol class="opts">
+    <li>No: the plant integrator rejects it, just as it tracks steps</li>
+    <li data-ok>Yes: $\hat y_w=NA\hat w/F$ contains no $D$, so $y_w(\infty)=A(0)w_0/F(0)\neq0$ unless $A(0)=0$</li>
+    <li>No: a constant disturbance never needs an internal model</li>
+    <li>Yes, and $A$ must contain $s^2$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Compute the disturbance response: the plant integrator sits after the disturbance and appears only in the denominator.</p><p class="zh-line">计算扰动响应：对象的积分器在扰动之后，只出现在分母里。</p></div>
+    <ol class="sol-steps">
+      <li>$$\hat y_w=\frac{\hat g}{1+C\hat g}\,\hat w=\frac{N\,A}{AD+BN}\cdot\frac{w_0}{s}\ \Rightarrow\ y_w(\infty)=\frac{N(0)A(0)}{F(0)}\,w_0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. For a reference step the plant integrator is enough (Example 10.3), but an input disturbance needs $A(0)=0$.</p><p class="zh-line">对参考阶跃，对象积分器就够了；对输入端的常值扰动，必须 $A(0)=0$。</p></div>
+    <div class="sol-not"><p>Option 1 is the classic slip: where the signal enters decides which polynomial must carry the model.</p><p class="zh-line">选项 1 是典型错误：信号从哪里进入，决定了内模必须放在哪个多项式里。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 6 ============================ -->
+<h2 id="servo" data-toc="&#x2699;&#xFE0F; Type 6: servomechanism">&#x2699;&#xFE0F; Type 6: the servomechanism problem in state space</h2>
+<p class="lede">The same goal in state-space form: track a constant reference despite an unknown constant disturbance, using only $y$. Model the disturbance as a state, $\dot w=A_ww$, estimate $x$ and $w$ with one observer, and feed both estimates back (slides 21 to 28).</p>
+<p class="zh-line">同一目标的状态空间版本：只用输出 $y$，在未知常值扰动下跟踪常值参考。把扰动当作状态 $\dot w=A_ww$，用一个观测器同时估计 $x$ 和 $w$，再把两个估计值都反馈回去。</p>
+<ul class="recall">
+  <li>$u=K_1\hat x+K_2\hat w+Nr$ (plus signs). Poles: $\lambda(A+BK_1)$ and the augmented observer poles; $K_2$ and $N$ move none of them.<div class="zh-line">控制律带加号；闭环极点由 $A+BK_1$ 和增广观测器决定，$K_2$、$N$ 不影响极点</div></li>
+  <li>$N=-\big[C(A+BK_1)^{-1}B\big]^{-1}$, $K_2=NC(A+BK_1)^{-1}E-NF$ give $y(\infty)=r_0$.<div class="zh-line">按这两个公式取 $N$ 和 $K_2$，输出终值等于参考值</div></li>
+  <li>Needs $\bm{A & B\\ C & 0}$ invertible; for one input and one output: no plant zero at $s=0$.<div class="zh-line">要求该矩阵可逆；单输入单输出时等价于对象在原点没有零点</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 21 to 24, equations (23) to (29). $p=m$ inputs and outputs; $E$, $F$ here are disturbance matrices, not polynomials</div>
+  $$\dot x=\cA{A}x+\cB{B}u+Ew,\qquad y=\cC{C}x+Fw,\qquad \dot w=A_ww\quad(A_w=0\text{ for constants})$$
+  $$\bm{\dot{\hat x}\\ \dot{\hat w}}=\bm{\cA{A} & E\\ 0 & A_w}\bm{\hat x\\ \hat w}+\bm{\cB{B}\\ 0}u+\bm{H_1\\ H_2}\big(y-\cC{C}\hat x-F\hat w\big)$$
+  $$u=K_1\hat x+K_2\hat w+Nr,\qquad \det\big[sI-(\cA{A}+\cB{B}K_1)\big]\cdot\det\big[sI-(\bar A-H\bar C)\big]$$
+  <div class="name">$\bar A=\bm{A & E\\ 0 & A_w}$, $\bar C=[\,C\;\;F\,]$, $H=\bm{H_1\\ H_2}$. Slides 26 and 27, equations (31) and (33):</div>
+  $$\begin{gathered}N=-\big[\cC{C}(\cA{A}+\cB{B}K_1)^{-1}\cB{B}\big]^{-1},\qquad K_2=N\cC{C}(\cA{A}+\cB{B}K_1)^{-1}E-NF\\ \Longrightarrow\qquad y(\infty)=r_0\end{gathered}$$
+  <div class="name">Theorem 10.4: $(A,B)$ controllable, $(\bar A,\bar C)$ observable, $\bm{A & B\\ C & 0}$ invertible $(n+m)\times(n+m)$.</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Check Theorem 10.4</strong>: controllability of $(A,B)$, observability of the augmented pair $(\bar A,\bar C)$, and $\det\bm{A & B\\ C & 0}\neq0$.<div class="zh-line">检查定理 10.4 的三个条件：$(A,B)$ 能控、增广系统能观、该分块矩阵可逆</div></li>
+  <li><strong>$K_1$</strong>: place the eigenvalues of $A+BK_1$ (Chapter 9 methods, sign flipped).<div class="zh-line">用第 9 章的方法配置 $A+BK_1$ 的特征值，注意符号是加号</div></li>
+  <li><strong>$H_1$, $H_2$</strong>: place the $n+q$ eigenvalues of $\bar A-H\bar C$, an ordinary observer for the augmented system.<div class="zh-line">把增广系统当普通系统，配置 $\bar A-H\bar C$ 的 $n+q$ 个特征值</div></li>
+  <li><strong>$N$, then $K_2$</strong> from (33); both need $(A+BK_1)^{-1}$, which exists because $A+BK_1$ is stable.<div class="zh-line">再由式 (33) 求 $N$ 和 $K_2$；$A+BK_1$ 稳定，所以可逆</div></li>
+  <li><strong>State the result</strong>: closed-loop eigenvalues are the two sets, and $y(\infty)=r_0$ for every constant $r_0$, $w_0$.<div class="zh-line">写出结论：闭环特征值是两组之并，对任意常值参考和扰动输出终值都等于 $r_0$</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Plus sign.</strong> This deck writes $u=K_1\hat x$ and $A+BK_1$; Chapter 6 wrote $u=-Kx$ and $A-BK$. So $K_1=-K$: same poles, opposite signs.<div class="zh-line">本章控制律用加号，闭环矩阵是 $A+BK_1$；第 6 章用减号 $A-BK$，所以 $K_1=-K$</div></li>
+    <li><strong>Equation (30) on slide 25 is misprinted</strong>: its lower-right block drops $-A_w$ and its $BK_2$ entry has the wrong sign. Use (31) and (33), which are right.<div class="zh-line">讲义第 25 页式 (30) 有印刷错误（右下块漏了 $-A_w$，$BK_2$ 项符号错），请直接用正确的式 (31)、(33)</div></li>
+    <li><strong>The augmented pair can be unobservable</strong> even when $(A,C)$ is observable. Example: $\dot x=u$, $y=x+w$: a constant $w$ looks exactly like a shift of $x$.<div class="zh-line">即使 $(A,C)$ 能观，增广系统也可能不能观。例如 $\dot x=u$、$y=x+w$：常值扰动和状态的平移无法区分</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; A scalar servo, every gain <span class="tag src">self-made</span></header>
+  <div class="given"><p>Plant with a constant disturbance at the input ($A_w=0$):</p>
+    $$\dot x=x+u+w,\qquad y=x\qquad(A=B=C=E=1,\ F=0).$$
+    <p>Controller pole $-2$, observer poles $-4,-4$. Find $K_1$, $H_1$, $H_2$, $N$, $K_2$.</p></div>
+  <div class="step">
+    <h5>Conditions</h5>
+    $$\bar A=\bm{1 & 1\\ 0 & 0},\quad \bar C=\bm{1 & 0},\quad \mathcal{O}=\bm{1 & 0\\ 1 & 1};\qquad \det\bm{A & B\\ C & 0}=\det\bm{1 & 1\\ 1 & 0}=-1\neq0$$
+    <p class="zh-line">增广系统能观（能观性矩阵行列式为 1），分块矩阵可逆，$(A,B)$ 显然能控。</p>
+  </div>
+  <div class="step">
+    <h5>$K_1$ and the observer</h5>
+    $$A+BK_1=1+K_1=-2\ \Rightarrow\ K_1=-3$$
+    $$\det\big(sI-\bar A+H\bar C\big)=\det\bm{s-1+H_1 & -1\\ H_2 & s}=s^2+(H_1-1)s+H_2=(s+4)^2$$
+    $$H_1=9,\qquad H_2=16$$
+    <p class="zh-line">先配置控制器极点，再把增广观测器的特征多项式与 $(s+4)^2$ 比较。</p>
+  </div>
+  <div class="step pivot">
+    <h5>$N$ and $K_2$ from (33)</h5>
+    <p class="think">$(A+BK_1)^{-1}=-1/2$, so $C(A+BK_1)^{-1}B=-1/2$.</p>
+    <p class="zh-line">$(A+BK_1)^{-1}=-1/2$，代入公式。</p>
+    $$N=-\Big[-\tfrac12\Big]^{-1}=2,\qquad K_2=2\cdot\Big(-\tfrac12\Big)\cdot1-2\cdot0=-1$$
+    <div class="result">$$u=-3\hat x-\hat w+2r$$</div>
+  </div>
+  <div class="step">
+    <h5>Check with (31)</h5>
+    $$y(\infty)=-\Big(-\tfrac12\Big)\cdot2\,r_0+\Big[0+\tfrac12-\Big(-\tfrac12\Big)(-1)\Big]w_0=r_0$$
+    <p>Here $E=B$, so $K_2=-1$ simply cancels the estimated disturbance. The closed-loop polynomial of the full $3\times3$ system (28) is $(s+2)(s+4)^2=s^3+10s^2+32s+32$ (checked numerically for this guide).</p>
+    <p class="zh-line">终值等于 $r_0$。由于 $E=B$，$K_2=-1$ 恰好抵消估计出的扰动。完整三阶闭环的特征多项式为 $(s+2)(s+4)^2$，已数值验证。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c10-f8">
+  <div class="q-head">Quick check 20 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Double integrator with an input disturbance, $F=0$, $A_w=0$, and $K_1=[\,-2\;\;-3\,]$ (poles $-1,-2$):</p>
+    $$A=\bm{0 & 1\\ 0 & 0},\qquad B=E=\bm{0\\ 1},\qquad C=\bm{1 & 0}.$$
+    <p>Find $N$ and $K_2$.</p></div>
+  <div class="row">$N=$ <input data-ans="2" aria-label="N"> $K_2=$ <input data-ans="-1" aria-label="K2"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Invert $A+BK_1$ (a $2\times2$), then apply (33); $E=B$ makes both products equal.</p><p class="zh-line">先求 $A+BK_1$ 的逆，再代入式 (33)；因为 $E=B$，两项乘积相同。</p></div>
+    <ol class="sol-steps">
+      <li>$$A+BK_1=\bm{0 & 1\\ -2 & -3},\qquad (A+BK_1)^{-1}=\frac12\bm{-3 & -1\\ 2 & 0}$$</li>
+      <li>$$C(A+BK_1)^{-1}B=\frac12\cdot(-1)=-\frac12=C(A+BK_1)^{-1}E$$</li>
+      <li>$$N=2,\qquad K_2=2\cdot\Big(-\frac12\Big)-0=-1$$</li>
+    </ol>
+    <div class="sol-ans"><p>$N=2$, $K_2=-1$.</p><p class="zh-line">$N=2$，$K_2=-1$。</p></div>
+    <div class="sol-check"><p>DC gain of $C(sI-A-BK_1)^{-1}B=1/(s^2+3s+2)$ is $1/2$, and $N=2$ is its inverse.</p><p class="zh-line">闭环直流增益为 $1/2$，$N$ 正好是它的倒数。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c10-f9">
+  <div class="q-head">Quick check 21 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Same plant. The augmented system is a chain of three integrators:</p>
+    $$\bar A=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ 0 & 0 & 0},\qquad \bar C=\bm{1 & 0 & 0}.$$
+    <p>Place all three observer poles at $-3$: find $H_1=[\,h_1\;\;h_2\,]^T$ and $H_2=h_3$.</p></div>
+  <div class="row">$h_1=$ <input data-ans="9" aria-label="h1"> $h_2=$ <input data-ans="27" aria-label="h2"> $h_3=$ <input data-ans="27" aria-label="h3"></div>
+  <div class="why">
+    <div class="sol-idea"><p>$\bar C=e_1^T$, so $H\bar C$ fills column 1 and $\bar A-H\bar C$ is in observer companion form: its polynomial is $s^3+h_1s^2+h_2s+h_3$.</p><p class="zh-line">$\bar C$ 是第一个单位行向量，$H\bar C$ 只占第一列，特征多项式的系数就是 $h_1$、$h_2$、$h_3$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\bar A-H\bar C=\bm{-h_1 & 1 & 0\\ -h_2 & 0 & 1\\ -h_3 & 0 & 0},\qquad \det\big(sI-\bar A+H\bar C\big)=s^3+h_1s^2+h_2s+h_3$$</li>
+      <li>$$(s+3)^3=s^3+9s^2+27s+27$$</li>
+    </ol>
+    <div class="sol-ans"><p>$H_1=[\,9\;\;27\,]^T$, $H_2=27$. With $K_1$ from Quick check 20 the closed loop has the five eigenvalues $-1,-2,-3,-3,-3$.</p><p class="zh-line">闭环共有 5 个特征值：$-1,-2$ 和三个 $-3$。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c10-f10">
+  <div class="q-head">Quick check 22 <span class="tag src">self-made</span></div>
+  <p class="q-text">Now the disturbance is an output offset: $\dot x=x+u$, $y=x+w$ ($A=B=C=1$, $E=0$, $F=1$), again $K_1=-3$. Give $N$ and $K_2$.</p>
+  <div class="row">$N=$ <input data-ans="2" aria-label="N"> $K_2=$ <input data-ans="-2" aria-label="K2"></div>
+  <div class="why">
+    <div class="sol-idea"><p>$N$ depends only on $A,B,C,K_1$; with $E=0$ only the $-NF$ term of $K_2$ survives.</p><p class="zh-line">$N$ 只与 $A,B,C,K_1$ 有关；$E=0$ 时 $K_2$ 只剩 $-NF$ 一项。</p></div>
+    <ol class="sol-steps">
+      <li>$$N=-\Big[1\cdot\Big(-\frac12\Big)\cdot1\Big]^{-1}=2,\qquad K_2=0-2\cdot1=-2$$</li>
+    </ol>
+    <div class="sol-ans"><p>$N=2$, $K_2=-2$.</p><p class="zh-line">$N=2$，$K_2=-2$。</p></div>
+    <div class="sol-check"><p>Steady state with $\hat x=x$, $\hat w=w_0$: $0=x-3x-2w_0+2r_0$ gives $x=r_0-w_0$, so $y=x+w_0=r_0$ &#10003;. (Here $\bar A=\bm{1 & 0\\ 0 & 0}$, $\bar C=[1\;\;1]$ is observable because $A=1\neq0$; with $A=0$ it would not be.)</p><p class="zh-line">稳态验算：状态停在 $r_0-w_0$，输出正好是 $r_0$。这里增广系统能观是因为 $A=1\neq0$；若 $A=0$ 则不能观。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c10-q13">
+  <div class="q-head">Quick check 23 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>For the plant below ($\hat g(s)=s/(s^2+3s+2)$), what goes wrong in the servo design?</p>
+    $$A=\bm{0 & 1\\ -2 & -3},\qquad B=\bm{0\\ 1},\qquad C=\bm{0 & 1}$$</div>
+  <ol class="opts">
+    <li>Nothing: $(A,B)$ is controllable, so all of Theorem 10.4 holds</li>
+    <li>$A+BK_1$ cannot be made stable</li>
+    <li data-ok>$\bm{A & B\\ C & 0}$ is singular (rows 1 and 3 are equal), so $C(A+BK_1)^{-1}B=0$ and $N$ does not exist</li>
+    <li>The observer cannot be built because $C$ has a zero entry</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Write out the $3\times3$ matrix; for one input and one output, $\det\bm{A & B\\ C & 0}=(-1)^nN(0)$, here $N(s)=s$.</p><p class="zh-line">写出 $3\times3$ 矩阵；单输入单输出时其行列式等于 $(-1)^nN(0)$，这里 $N(s)=s$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\bm{A & B\\ C & 0}=\bm{0 & 1 & 0\\ -2 & -3 & 1\\ 0 & 1 & 0},\qquad\det=0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3. The zero at $s=0$ makes the closed-loop DC gain zero for every $K_1$: the same obstruction as Quick check 14 in the polynomial setting.</p><p class="zh-line">原点零点使任意 $K_1$ 下的闭环直流增益都为零，与小测 14 是同一个障碍。</p></div>
+    <div class="sol-not"><p>Pole placement still works (option 2 is wrong); only the steady-state part fails.</p><p class="zh-line">极点配置本身没问题，失败的是稳态跟踪部分。</p></div>
+  </div>
+</div>
+
+<!-- ============================ PRACTICE ============================ -->
+<h2 id="practice" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one plant, every step <span class="tag src">self-made</span></h2>
+<p class="lede">The slides have no exercise set for this chapter. This question strings Types 2 to 5 together the way an exam would. Try it on paper with a timer (about 20 minutes), fill in the boxes, then reveal the solution.</p>
+<p class="zh-line">本章讲义没有习题。下面这道综合题按考试的顺序把题型 2 到 5 串起来。建议计时约 20 分钟在纸上完成，先填答案，再看解答。</p>
+
+<div class="card">
+  <h4>Question</h4>
+  <p>An unstable first-order plant in unity feedback:</p>
+  $$\hat g(s)=\frac{1}{s-2}$$
+  <ol type="a">
+    <li>Design the smallest compensator that puts the closed-loop pole at $-3$, and the gain $p$ for unit-step tracking.<div class="zh-line">设计最低阶补偿器，使闭环极点为 $-3$，并求单位阶跃跟踪所需的增益 $p$</div></li>
+    <li>The plant gain doubles, $\hat g=2/(s-2)$, with $C$ and $p$ unchanged. Find $y(\infty)$ for a unit step.<div class="zh-line">对象增益翻倍，补偿器和 $p$ 不变，求单位阶跃的终值</div></li>
+    <li>Design for robust tracking of steps and rejection of constant disturbances at the plant input (Theorem 10.3), closed-loop poles $-1,-2,-3$.<div class="zh-line">按定理 10.3 设计鲁棒跟踪阶跃、抑制输入端常值扰动的补偿器，闭环极点为 $-1,-2,-3$</div></li>
+    <li>Redo (c) with the internal model embedded: $\deg A=1$, $A_0=0$, closed-loop poles $-2,-2$.<div class="zh-line">改用内嵌内模：$A$ 取 1 次且 $A_0=0$，闭环极点为两个 $-2$</div></li>
+    <li>For (d), let the plant gain double. Give the new loop polynomial and $y(\infty)$.<div class="zh-line">对 (d) 的设计，令对象增益翻倍，写出新的闭环多项式和终值</div></li>
+  </ol>
+</div>
+
+<div class="fill" data-qid="c10-f11">
+  <div class="q-head">Your answers</div>
+  <div class="row">(a) $p=$ <input data-ans="3/5" aria-label="p"> (b) $y(\infty)=$ <input data-ans="3/4" aria-label="y infinity after change"></div>
+  <div class="row">(c) $A_0=$ <input data-ans="8" aria-label="A0 part c"> $B_0=$ <input data-ans="6" aria-label="B0 part c"> $B_1=$ <input data-ans="27" aria-label="B1 part c"></div>
+  <div class="row">(d) $B_0=$ <input data-ans="4" aria-label="B0 part d"> $B_1=$ <input data-ans="6" aria-label="B1 part d"></div>
+  <div class="row">(e) $s^2+c_1s+c_0$: $c_1=$ <input data-ans="10" aria-label="c1"> $c_0=$ <input data-ans="8" aria-label="c0"> $y(\infty)=$ <input data-ans="1" aria-label="y infinity part e"></div>
+  <div class="why">
+    <div class="sol-idea"><p>(a) and (b) are Type 3, (c) is Type 4 with $\phi=s$, (d) and (e) are Type 5. The full solution with marks is below.</p><p class="zh-line">(a)(b) 属于题型 3，(c) 属于题型 4，(d)(e) 属于题型 5；完整解答见下方。</p></div>
+    <div class="sol-ans">$$\begin{gathered}C_a=5,\quad p=\tfrac35;\qquad y(\infty)=\tfrac34;\qquad C_c=\frac{27s+6}{s(s+8)}\\ C_d=\frac{6s+4}{s};\qquad F'=s^2+10s+8,\quad y(\infty)=1\end{gathered}$$<p class="zh-line">各小题答案如上。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution with the marks you would earn</header>
+  <div class="given">State the coprime test and the degrees before every design: that is where method marks sit.<p class="zh-line">每次设计前先写互质判断和次数选择，方法分就在这里。</p></div>
+  <div class="step">
+    <h5>(a) Plain design, $m=n-1=0$</h5>
+    $$A_0(s-2)+B_0=s+3\ \Rightarrow\ A_0=1,\ B_0=5,\qquad C(s)=5,\qquad p=\frac{F_0}{B_0N_0}=\frac{3}{5}$$
+    <p class="zh-line">$N=1$ 与 $D=s-2$ 互质；$m=0$，补偿器为增益 5，$p=3/5$。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Plant gain doubles</h5>
+    $$F'=(s-2)+5\cdot2=s+8,\qquad y(\infty)=\frac{pB_0N_0'}{F_0'}=\frac{\frac35\cdot5\cdot2}{8}=\frac34$$
+    <p class="zh-line">闭环仍稳定，但终值变为 $3/4$，误差 25%：增益设计不鲁棒。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(c) Internal model $\phi=s$</h5>
+    <p class="think">Steps in $r$ and $w$: $\phi=s$; the plant has no zeros, so $D\phi$ and $N$ are coprime. $\tilde D=s^2-2s$, $\tilde n=2$, $m=1$, $\deg F=3$.</p>
+    <p class="zh-line">阶跃参考和阶跃扰动共用 $\phi=s$；对象无零点，条件满足；$m=1$，$F$ 为 3 次。</p>
+    $$(A_0+A_1s)(s^2-2s)+B_0+B_1s=A_1s^3+(A_0-2A_1)s^2+(B_1-2A_0)s+B_0$$
+    $$=s^3+6s^2+11s+6\ \Rightarrow\ A_1=1,\ A_0=8,\ B_1=27,\ B_0=6$$
+    <div class="result">$$C(s)=\frac{27s+6}{s\,(s+8)}$$</div>
+  </div>
+  <div class="step">
+    <h5>(d) Embedded model</h5>
+    $$A_1s(s-2)+B_0+B_1s=A_1s^2+(B_1-2A_1)s+B_0=s^2+4s+4$$
+    $$A_1=1,\quad B_1=6,\quad B_0=4,\qquad C(s)=\frac{6s+4}{s}$$
+    <p class="zh-line">令 $A=A_1s$，比较系数得 PI 控制器 $(6s+4)/s$，比 (c) 低一阶。</p>
+  </div>
+  <div class="step">
+    <h5>(e) Robustness check</h5>
+    $$F'=s(s-2)+2(6s+4)=s^2+10s+8,\qquad s=-5\pm\sqrt{17}\approx-0.88,\ -9.12$$
+    <p>Still stable. Because $A(0)=0$, $F'(0)=B_0N_0'$, so $\hat g_c(0)=B_0N_0'/F_0'=1$: $y(\infty)=1$ for <em>any</em> gain that keeps the loop stable. Compare (b).</p>
+    <p class="zh-line">闭环仍稳定；由于 $A(0)=0$，闭环直流增益恒为 1，终值为 1，与 (b) 形成对比。</p>
+  </div>
+</div>
+
+<!-- ============================ SKIM ============================ -->
+<h2 id="skim" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only <span class="tag skim">low priority</span></h2>
+<p class="lede">Proofs and source corrections. Read once, do not memorize.</p>
+<p class="zh-line">证明和原始资料的勘误，看一遍即可，不必记忆。</p>
+
+<details class="note">
+  <summary>Proof of Theorem 10.1 (slide 3)</summary>
+  <p>Necessity: a common factor $s+a$ of $D$ and $N$ divides $AD+BN$, so an $F$ without that factor has no solution. Sufficiency: coprime $D,N$ admit $\bar A,\bar B$ with $\bar AD+\bar BN=1$ (the Bezout identity); multiplying by $F$ gives $(F\bar A)D+(F\bar B)N=F$. That solution usually has high degree; the $S_m$ route of slides 5 to 7 finds the one of degree $m$.</p>
+  <p class="zh-line">必要性：公因式整除 $AD+BN$。充分性：互质时存在贝祖恒等式 $\bar AD+\bar BN=1$，两边乘以 $F$ 即得一个解；这个解次数通常很高，第 5 到 7 页用 $S_m$ 求的是 $m$ 次的解。</p>
+</details>
+
+<details class="note">
+  <summary>Why $S_m$ has full column rank for $m\ge n-1$ (slides 6 and 7)</summary>
+  <p>$S_m$ has $2(m+1)$ rows and $n+m+1$ columns, so full column rank needs $2(m+1)\ge n+m+1$, that is $m\ge n-1$. For $m=n-1$ it is the $2n\times2n$ transposed Sylvester resultant, nonsingular exactly when $D$ and $N$ are coprime. Each extra row pair (larger $m$) adds one column and keeps full column rank because $D_n\neq0$. For $m&lt;n-1$ some $F$ can still be reached, but not all: arbitrary placement needs a compensator of degree at least $n-1$.</p>
+  <p class="zh-line">列满秩要求行数不少于列数，即 $m\ge n-1$；$m=n-1$ 时就是转置的西尔维斯特结式，互质时非奇异；$m$ 每增加 1，因 $D_n\neq0$ 仍保持列满秩。$m&lt;n-1$ 时只能达到部分 $F$。</p>
+</details>
+
+<details class="note">
+  <summary>Separation in the servo loop and the corrections to slides 24 and 25</summary>
+  <p>The change of variables $[x;\,e_x;\,-\hat w]$ turns (28) into (29), whose matrix is block upper triangular (slide 24 calls it "block-diagonal"), with diagonal blocks $A+BK_1$ and the augmented error matrix. So the characteristic polynomial is the product of $\det[sI-(A+BK_1)]$ and the observer determinant, and depends only on $K_1$, $H_1$, $H_2$. The output equation of (29) still lists the old state vector; since only $x$ is weighted, the value is the same.</p>
+  <p>Equation (30) on slide 25: the inverse should be of the block matrix with lower-right entry $sI-A_w+H_2F$ (the slide prints $sI+H_2F$, true only for $A_w=0$), and inside the bracket the second entry should be $+C[sI-(A+BK_1)]^{-1}BK_2$. With these, the final value theorem gives (31), which is printed correctly, and (33) follows.</p>
+  <p class="zh-line">变量替换后闭环矩阵是分块上三角（讲义写成“分块对角”），特征多项式只依赖 $K_1$、$H_1$、$H_2$。式 (30) 的右下块应为 $sI-A_w+H_2F$，括号内第二项应为正号；式 (31)、(33) 印刷正确。</p>
+</details>
+
+<details class="note">
+  <summary>The three invertibility conditions (slide 27) and a one-line test</summary>
+  <p>With $A+BK_1$ nonsingular, (*) $C(A+BK_1)^{-1}B$ invertible, (**) $\bm{A & B\\ C & 0}$ invertible and (***) $\bm{A+BK_1 & BN\\ C & 0}$ invertible are equivalent: multiply (**) on the right by $\bm{I & 0\\ K_1 & N}$ to get (***), and eliminate the lower-left block of (***) to get $-C(A+BK_1)^{-1}BN$. For one input and one output, $\det\bm{A & B\\ C & 0}=(-1)^nN(0)$ with $N(s)=\det(sI-A)\,\hat g(s)$, so (**) just says "no plant zero at $s=0$" (checked numerically for this guide).</p>
+  <p class="zh-line">三个可逆条件互相等价；单输入单输出时该分块矩阵的行列式等于 $(-1)^nN(0)$，所以条件就是“对象在原点没有零点”。</p>
+</details>
+
+<details class="note">
+  <summary>Minor typos on the slides</summary>
+  <p>"polynimials" (slide 3); $\hat r(t)$ for $\hat r(s)$ (slide 9); $\hat\omega_0(s)$ for $\hat w(s)$ (slide 11); "$S^5$" with a capital $S$ in Example 10.1; "an full-order observer" (slide 22); "Theorem 15.9" for Theorem 10.4 (slide 28).</p>
+  <p class="zh-line">其余小笔误：拼写错误、$\hat r(t)$ 应为 $\hat r(s)$、$\hat\omega_0(s)$ 应为 $\hat w(s)$、例 10.1 中大写的 $S^5$、定理编号 15.9 应为 10.4。</p>
+</details>
+
+<!-- ============================ CHEAT SHEET ============================ -->
+<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<p class="lede">What has to be in your head for a closed-book paper.</p>
+<p class="zh-line">闭卷考试必须记住的内容。</p>
+
+<div class="sheet">
+  <h3>Formulas<span class="zh">公式</span></h3>
+  <ul>
+    <li>Unity feedback: $\hat g_c=\dfrac{pBN}{AD+BN}$; poles $=$ roots of $F=AD+BN$, zeros $=$ roots of $BN$.<div class="zh-line">单位反馈：闭环极点是 $F$ 的根，闭环零点是 $BN$ 的根</div></li>
+    <li>Solvable for every $F$ $\iff$ $D,N$ coprime (Theorem 10.1).<div class="zh-line">对任意 $F$ 可解当且仅当 $D$、$N$ 互质</div></li>
+    <li>$[A_0\;B_0\;\cdots\;A_m\;B_m]\,S_m=[F_0\;\cdots\;F_{n+m}]$, $S_m$ is $2(m+1)\times(n+m+1)$; $m=n-1$: unique, $\deg F=2n-1$.<div class="zh-line">线性方程组形式；$m=n-1$ 时解唯一，$F$ 为 $2n-1$ 次</div></li>
+    <li>Proper: $A_mD_n=F_{n+m}\neq0$.<div class="zh-line">最高次方程保证补偿器真有理</div></li>
+    <li>Step tracking: $p=F_0/(B_0N_0)$, not robust.<div class="zh-line">阶跃跟踪增益 $p=F_0/(B_0N_0)$，不鲁棒</div></li>
+    <li>Internal model: $\phi=$ lcd of unstable poles of $\hat r,\hat w$; $AD\phi+BN=F$; $C=B/(A\phi)$; needs no root of $\phi$ to be a plant zero.<div class="zh-line">内模：$\phi$ 取不稳定极点的最小公分母，解方程后 $C=B/(A\phi)$；要求 $\phi$ 的根不是对象零点</div></li>
+    <li>$\hat y_w=\dfrac{NA\phi}{F}\hat w$, $\hat e=\dfrac{AD\phi}{F}\hat r$: $\phi$ cancels the unstable poles.<div class="zh-line">扰动响应和误差中 $\phi$ 抵消不稳定极点</div></li>
+    <li>Embedded: $A=\tilde A\phi_c$, $\deg\tilde A=n-1$; for $\phi_c=s$: $\deg A=n$, $A_0=0$.<div class="zh-line">内嵌内模：$\phi_c=s$ 时就是 $A$ 取 $n$ 次且 $A_0=0$</div></li>
+    <li>Servo: $u=K_1\hat x+K_2\hat w+Nr$, $N=-[C(A+BK_1)^{-1}B]^{-1}$, $K_2=NC(A+BK_1)^{-1}E-NF$.<div class="zh-line">伺服问题的控制律以及 $N$、$K_2$ 的公式</div></li>
+  </ul>
+  <h3>Decision flow<span class="zh">拿到题目如何选方法</span></h3>
+  <ol>
+    <li>Coprime? Plant zeros versus the roots of $\phi$? Write both checks first.<div class="zh-line">先写互质判断，以及 $\phi$ 的根是否为对象零点</div></li>
+    <li>Only poles asked: $m=n-1$, Type 2. Step tracking, exact plant: add $p$.<div class="zh-line">只要求极点：取 $m=n-1$；要求阶跃跟踪且对象精确：再加 $p$</div></li>
+    <li>"Robust" or a disturbance model: $\phi$ in series (Type 4) or embedded (Type 5).<div class="zh-line">出现“鲁棒”或扰动模型：串联内模或内嵌内模</div></li>
+    <li>State-space plant with $E$, $F$: $K_1$, $H$, then $N$ and $K_2$.<div class="zh-line">状态空间对象：先 $K_1$ 和 $H$，再 $N$ 和 $K_2$</div></li>
+  </ol>
+  <h3>Self-checks that cost ten seconds<span class="zh">十秒钟自检</span></h3>
+  <ul>
+    <li>Number of desired poles $=\deg F=\deg\tilde D+m$.<div class="zh-line">期望极点个数等于 $F$ 的次数</div></li>
+    <li>At $s=0$: $A_0\tilde D_0+B_0N_0=F_0$; at the top: $A_m\tilde D_{\tilde n}=F_{\deg F}$.<div class="zh-line">代 $s=0$ 检查常数项，检查最高次项</div></li>
+    <li>A loop polynomial with a zero or negative coefficient is not stable: recheck (Example 10.1 as printed fails this).<div class="zh-line">闭环多项式出现零或负系数就不稳定，要重新检查（讲义印刷的例 10.1 就不满足）</div></li>
+    <li>With $\phi(0)=0$ or $A(0)=0$ the closed-loop DC gain is exactly 1.<div class="zh-line">$\phi(0)=0$ 或 $A(0)=0$ 时闭环直流增益恰为 1</div></li>
+  </ul>
+</div>
+
+</main>
+
+<script>
+/* Page-specific widgets for Chapter 10. Polynomials are arrays with the s^0 coefficient first. */
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+
+  function el(id) { return document.getElementById(id); }
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svgEl(name, attrs, text) {
+    var node = document.createElementNS(SVGNS, name);
+    Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (text !== undefined) { node.textContent = text; }
+    return node;
+  }
+  function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+  function pill(kind, text) { return "<span class=\"pill " + kind + "\">" + text + "</span>"; }
+
+  /* ----- polynomial and number helpers ----- */
+  function pmul(a, b) {
+    var r = [], i, j;
+    for (i = 0; i < a.length + b.length - 1; i += 1) { r.push(0); }
+    for (i = 0; i < a.length; i += 1) { for (j = 0; j < b.length; j += 1) { r[i + j] += a[i] * b[j]; } }
+    return r;
+  }
+  function padd(a, b) {
+    var n = Math.max(a.length, b.length), r = [], i;
+    for (i = 0; i < n; i += 1) { r.push((a[i] || 0) + (b[i] || 0)); }
+    return r;
+  }
+  function fmt(v) {
+    var r = Number(Math.abs(v) >= 100 ? v.toFixed(2) : v.toFixed(4));
+    return String(Object.is(r, -0) ? 0 : r);
+  }
+  /* p/q with a small denominator, or null */
+  function frac(v) {
+    var q, p;
+    for (q = 1; q <= 12; q += 1) {
+      p = Math.round(v * q);
+      if (Math.abs(v * q - p) < 1e-7 * Math.max(1, Math.abs(v * q))) { return { p: p, q: q }; }
+    }
+    return null;
+  }
+  function texNum(v) {
+    var f = frac(v);
+    if (f && f.q > 1) { return (f.p < 0 ? "-" : "") + "\\tfrac{" + Math.abs(f.p) + "}{" + f.q + "}"; }
+    return fmt(v);
+  }
+  /* TeX of a low-first polynomial, highest power first */
+  function texPoly(p) {
+    var out = "", k, c, mag, body;
+    for (k = p.length - 1; k >= 0; k -= 1) {
+      c = p[k]; mag = Math.abs(c);
+      if (mag < 1e-9) { continue; }
+      body = (Math.abs(mag - 1) < 1e-9 && k > 0 ? "" : fmt(mag)) + (k > 1 ? "s^" + k : (k === 1 ? "s" : ""));
+      out += (c < 0 ? (out ? "-" : "-") : (out ? "+" : "")) + body;
+    }
+    return out || "0";
+  }
+  function terms(p) { return p.filter(function (c) { return Math.abs(c) > 1e-9; }).length; }
+  function isOne(p) { return terms(p) === 1 && Math.abs(p[0] - 1) < 1e-9; }
+  /* product of factors, each multi-term factor in parentheses (unless it stands alone), constant 1 dropped */
+  function texProd(list) {
+    var kept = list.filter(function (p) { return !isOne(p); });
+    var parts = kept.map(function (p) {
+      return terms(p) > 1 && kept.length > 1 ? "(" + texPoly(p) + ")" : texPoly(p);
+    });
+    return parts.length ? parts.join("\\,") : "1";
+  }
+  /* Gaussian elimination with partial pivoting; null when singular */
+  function solveLin(M, v) {
+    var n = v.length, A = M.map(function (r, i) { return r.concat([v[i]]); }), c, r, p, f, k, t;
+    var big = Math.max.apply(null, M.map(function (row) { return Math.max.apply(null, row.map(Math.abs)); }).concat([1]));
+    for (c = 0; c < n; c += 1) {
+      p = c;
+      for (r = c + 1; r < n; r += 1) { if (Math.abs(A[r][c]) > Math.abs(A[p][c])) { p = r; } }
+      if (Math.abs(A[p][c]) < 1e-9 * big) { return null; }
+      t = A[c]; A[c] = A[p]; A[p] = t;
+      for (r = 0; r < n; r += 1) {
+        if (r !== c) { f = A[r][c] / A[c][c]; for (k = c; k <= n; k += 1) { A[r][k] -= f * A[c][k]; } }
+      }
+    }
+    return A.map(function (row, i) { return row[n] / row[i]; });
+  }
+  /* "-2, -1+1j, -1-1j", "-1+-1j" or the plus-minus sign for a pair, slide style "-1+-j1" */
+  function parsePoles(text) {
+    var out = [], ok = true;
+    text.split(",").forEach(function (raw) {
+      var t = raw.replace(/\s+/g, "").split(String.fromCharCode(0x2212)).join("-").split(String.fromCharCode(0xb1)).join("+-");
+      t = t.replace(/(^|[+-])[ij]((?:\d+\.?\d*|\.\d+))$/, "$1$2j");
+      if (!t) { return; }
+      var m = t.match(/^([+-]?(?:\d+\.?\d*|\.\d+))?(?:(\+-|[+-])((?:\d+\.?\d*|\.\d+)?)[ij])?$/);
+      var mi = t.match(/^([+-]?(?:\d+\.?\d*|\.\d+)?)[ij]$/);
+      if (mi) {
+        var v = mi[1] === "" || mi[1] === "+" ? 1 : (mi[1] === "-" ? -1 : Number(mi[1]));
+        out.push({ re: 0, im: v });
+        return;
+      }
+      if (!m || (m[1] === undefined && m[2] === undefined)) { ok = false; return; }
+      var re = m[1] === undefined ? 0 : Number(m[1]);
+      if (m[2] === undefined) { out.push({ re: re, im: 0 }); return; }
+      var im = m[3] === "" ? 1 : Number(m[3]);
+      if (m[2] === "+-") { out.push({ re: re, im: im }, { re: re, im: -im }); }
+      else { out.push({ re: re, im: m[2] === "-" ? -im : im }); }
+    });
+    return ok ? out : null;
+  }
+  /* monic polynomial from complex roots; low-first real and imaginary parts */
+  function polyFromRoots(list) {
+    var re = [1], im = [0];
+    list.forEach(function (z) {
+      var nr = [0].concat(re), ni = [0].concat(im), i;
+      for (i = 0; i < re.length; i += 1) {
+        nr[i] -= z.re * re[i] - z.im * im[i];
+        ni[i] -= z.re * im[i] + z.im * re[i];
+      }
+      re = nr; im = ni;
+    });
+    return { re: re, im: im };
+  }
+
+  /* ----- widget 1: Diophantine solver ----- */
+  function initDioph() {
+    var PRESETS = {
+      t2a: { n: 2, N: [1, 2], D: [1, 0, -1], phi: "none", place: "series", poles: "-1+1j, -1-1j, -5" },
+      t2b: { n: 2, N: [0, 1], D: [1, 1, 0], phi: "none", place: "series", poles: "-2, -1+1j, -1-1j" },
+      ex101: { n: 2, N: [1, -2], D: [1, 0, -1], phi: "s", place: "series", poles: "-2, -2+1j, -2-1j, -1+2j, -1-2j" },
+      ex102: { n: 2, N: [1, -2], D: [1, 0, -1], phi: "s", place: "embed", poles: "-2+1j, -2-1j, -1+2j, -1-2j" },
+      ex103: { n: 1, N: [1], D: [1, 0], phi: "sin", w0: 2, place: "embed", poles: "-2, -1+1j, -1-1j" },
+      t4: { n: 1, N: [1], D: [1, -1], phi: "s", place: "series", poles: "-1, -2, -3" },
+      bad: { n: 2, N: [1, -1], D: [1, 1, -2], phi: "none", place: "series", poles: "-1, -2, -3" }
+    };
+    var hostN = el("dw-N"), hostD = el("dw-D"), polesIn = el("dw-poles"), w0In = el("dw-w0");
+    var n = 2, phiMode = "none", place = "series";
+
+    function grid(host, values, label) {
+      clear(host);
+      host.style.setProperty("--cols", values.length);
+      values.forEach(function (v, i) {
+        var inp = document.createElement("input");
+        inp.type = "number";
+        inp.step = "any";
+        inp.value = v;
+        inp.setAttribute("aria-label", label + " coefficient of s to the power " + (values.length - 1 - i));
+        inp.addEventListener("input", compute);
+        host.appendChild(inp);
+      });
+    }
+    function read(host) {
+      return Array.prototype.map.call(host.querySelectorAll("input"), function (i) { return parseFloat(i.value) || 0; });
+    }
+    function setButtons(attr, value) {
+      document.querySelectorAll("#dio-widget [" + attr + "]").forEach(function (b) { b.classList.toggle("on", b.getAttribute(attr) === String(value)); });
+    }
+    function load(sys) {
+      n = sys.n; phiMode = sys.phi; place = sys.place;
+      if (sys.w0 !== undefined) { w0In.value = sys.w0; }
+      setButtons("data-n", n); setButtons("data-phi", phiMode); setButtons("data-place", place);
+      grid(hostN, sys.N, "N");
+      grid(hostD, sys.D, "D");
+      polesIn.value = sys.poles;
+      var hint = "Highest power first: $N(s)$ has " + (n > 1 ? n + " coefficients ($s^{" + (n - 1) + "}$ down to $s^0$)" : "1 coefficient ($s^0$)") +
+        ", $D(s)$ has " + (n + 1) + " ($s^{" + n + "}$ down to $s^0$). The plant is strictly proper, so $N$ has no $s^{" + n + "}$ term.";
+      el("dw-hint").innerHTML = hint;
+      window.Study.renderMath(el("dw-hint"));
+      compute();
+    }
+    function blank(msg) {
+      ["dw-S", "dw-sol", "dw-C"].forEach(function (id) { el(id).textContent = ""; });
+      el("dw-verdict").innerHTML = "";
+      el("dw-note").innerHTML = msg ? "<span class=\"err\">" + msg + "</span>" : "";
+      window.Study.renderMath(el("dw-note"));
+    }
+
+    function compute() {
+      var Nh = read(hostN), Dh = read(hostD);
+      var N = Nh.slice().reverse(), D = Dh.slice().reverse();
+      var w0 = parseFloat(w0In.value);
+      var phi = phiMode === "s" ? [0, 1] : (phiMode === "sin" ? [w0 * w0, 0, 1] : [1]);
+      var q = phi.length - 1;
+      var mode = phiMode === "none" ? "none" : place;
+      var Dt = pmul(D, phi);
+      var ma = mode === "series" ? n + q - 1 : n - 1;
+      var mb = n + q - 1;
+      var degF = ma + n + q;
+      el("dw-need").textContent = "needs " + degF + " poles";
+      var phiTex = phiMode === "s" ? "s" : "s^2+" + fmt(w0 * w0);
+      var aName = mode === "embed" ? "\\tilde A" : "A";
+
+      if (Math.abs(D[n]) < 1e-12) { el("dw-sys").textContent = ""; blank("The leading coefficient of D(s) must not be zero."); return; }
+      if (N.every(function (c) { return Math.abs(c) < 1e-12; })) { el("dw-sys").textContent = ""; blank("N(s) must not be zero."); return; }
+      if (phiMode === "sin" && !(w0 > 0)) { el("dw-sys").textContent = ""; blank("Give a frequency greater than 0."); return; }
+
+      var sysTex = mode === "none"
+        ? "D(s)=" + texPoly(D) + ",\\quad N(s)=" + texPoly(N) + ",\\qquad m=n-1=" + ma + ",\\quad \\deg F=" + degF
+        : "\\tilde D=D\\phi=" + texProd([D, phi]) + "=" + texPoly(Dt) + ",\\quad N(s)=" + texPoly(N) +
+          ",\\qquad \\deg " + aName + "=" + ma + ",\\ \\deg B=" + mb + ",\\ \\deg F=" + degF;
+      window.Study.renderTex(sysTex, el("dw-sys"), true);
+
+      /* unknowns interleaved as on the slides: A_0 B_0 A_1 B_1 ..., then the remaining B_i */
+      var unk = [], i, k;
+      for (i = 0; i <= Math.max(ma, mb); i += 1) {
+        if (i <= ma) { unk.push({ a: true, i: i }); }
+        if (i <= mb) { unk.push({ a: false, i: i }); }
+      }
+      var S = unk.map(function (u) {
+        var src = u.a ? Dt : N, row = [];
+        for (k = 0; k <= degF; k += 1) { row.push(src[k - u.i] || 0); }
+        return row;
+      });
+      var labels = unk.map(function (u) { return (u.a ? aName : "B") + "_" + u.i; });
+
+      var poles = parsePoles(polesIn.value);
+      if (!poles) { blank("Could not read the pole list. Use numbers such as -2, -1+1j, -1-1j or -1+-1j."); return; }
+      if (poles.length !== degF) { blank("Give exactly " + degF + " poles (you gave " + poles.length + ")."); return; }
+      var fp = polyFromRoots(poles);
+      if (fp.im.some(function (v) { return Math.abs(v) > 1e-9; })) { blank("Complex poles must come in conjugate pairs."); return; }
+      var F = fp.re;
+
+      var Stex = "[\\," + labels.join("\\;\\;") + "\\,]\\bm{" + S.map(function (r) { return r.map(fmt).join(" & "); }).join(" \\\\ ") + "}=[\\," + F.map(fmt).join("\\;\\;") + "\\,]";
+      window.Study.renderTex(Stex, el("dw-S"), true);
+
+      var MT = F.map(function (_, col) { return S.map(function (row) { return row[col]; }); });
+      var x = solveLin(MT, F);
+      var verdict = el("dw-verdict"), note = el("dw-note");
+      if (!x) {
+        el("dw-sol").textContent = "";
+        el("dw-C").textContent = "";
+        var zeroHit = false;
+        if (phiMode === "s") { zeroHit = Math.abs(N[0]) < 1e-9; }
+        if (phiMode === "sin") {
+          var re = 0, im = 0, pw = { re: 1, im: 0 };
+          N.forEach(function (c) { re += c * pw.re; im += c * pw.im; pw = { re: -pw.im * w0, im: pw.re * w0 }; });
+          zeroHit = Math.hypot(re, im) < 1e-9;
+        }
+        verdict.innerHTML = pill("bad", "matrix singular") + pill("bad", mode === "none" ? "$D$ and $N$ not coprime" : "$D\\phi$ and $N$ not coprime");
+        note.innerHTML = zeroHit
+          ? "A root of $\\phi$ is a zero of the plant, so $\\tilde D$ and $N$ share it (the condition of Theorem 10.3 fails). No compensator places these poles."
+          : "$D$ and $N$ have a common root (Theorem 10.1): it appears in every $AD+BN$, so a general $F$ cannot be reached.";
+        window.Study.renderMath(verdict);
+        window.Study.renderMath(note);
+        return;
+      }
+      var At = [], B = [];
+      unk.forEach(function (u, j) { (u.a ? At : B)[u.i] = x[j]; });
+      var Afull = mode === "none" ? At : pmul(At, phi);
+      var closed = padd(pmul(Afull, D), pmul(B, N));
+      var match = F.every(function (v, j) { return Math.abs((closed[j] || 0) - v) < 1e-6 * (1 + Math.abs(v)); });
+
+      var solTex = "[\\," + labels.join("\\;\\;") + "\\,]=[\\," + x.map(fmt).join("\\;\\;") + "\\,]";
+      var exact = [];
+      x.forEach(function (v, j) { var f = frac(v); if (f && f.q > 1) { exact.push(labels[j] + "=" + texNum(v)); } });
+      if (exact.length) { solTex += "\\\\[2pt]\\text{exact: }" + exact.join(",\\ "); }
+      window.Study.renderTex("\\begin{gathered}" + solTex + "\\end{gathered}", el("dw-sol"), true);
+
+      var den = mode === "series" ? texProd([At, phi]) : (mode === "embed" ? texProd([At, phi]) : texProd([At]));
+      var cForm = mode === "series" ? "\\dfrac{B}{A\\,\\phi}" : (mode === "embed" ? "\\dfrac{B}{\\tilde A\\,\\phi}" : "\\dfrac{B}{A}");
+      var loopTex = mode === "none" ? "AD+BN" : (mode === "series" ? "A D\\phi+BN" : "\\tilde A D\\phi+BN");
+      window.Study.renderTex("\\begin{gathered}C(s)=" + cForm + "=\\dfrac{" + texPoly(B) + "}{" + den + "}\\\\[2pt]" + loopTex + "=" + texPoly(closed) + "\\end{gathered}", el("dw-C"), true);
+
+      var degB = B.length - 1;
+      while (degB > 0 && Math.abs(B[degB]) < 1e-9) { degB -= 1; }
+      var strict = degB < Afull.length - 1;
+      var unstable = poles.some(function (z) { return z.re > -1e-9; });
+      var pills = [pill("ok", mode === "none" ? "$D$, $N$ coprime" : "$D\\phi$, $N$ coprime"),
+        pill(match ? "ok" : "bad", match ? "loop polynomial = F" : "check failed"),
+        pill("info", strict ? "strictly proper C(s)" : "proper C(s)")];
+      if (unstable) { pills.push(pill("bad", "some desired poles are not stable")); }
+      if (mode !== "none") { pills.push(pill(unstable ? "bad" : "ok", phiMode === "s" ? "steps tracked and rejected robustly" : "sinusoids at $\\omega_0$ handled robustly")); }
+      verdict.innerHTML = pills.join("");
+
+      var msg;
+      if (mode === "none") {
+        var b0n0 = B[0] * N[0];
+        msg = Math.abs(b0n0) < 1e-12
+          ? "$B_0N_0=0$: the closed-loop DC gain is zero, so no gain $p$ makes a step tracked."
+          : "Step tracking with the gain of slide 9: $p=F_0/(B_0N_0)=" + texNum(F[0] / b0n0) + "$. It is exact only for this plant (Type 3).";
+      } else if (mode === "series") {
+        msg = "Theorem 10.3: $\\hat e$ and $\\hat y_w$ carry the factor $\\phi=" + phiTex + "$, which cancels the unstable poles of the signals; only the roots of $F$ remain.";
+      } else {
+        msg = "Embedded model: $A(s)=\\tilde A(s)\\," + (phiMode === "s" ? "s" : "(" + phiTex + ")") + "=" + texPoly(Afull) + "$" + (phiMode === "s" ? ", so $A_0=0$ (for $\\phi=s$ this is the slide system with the $A_0$ row deleted)." : ".") +
+          " The compensator has degree " + (Afull.length - 1) + ", " + q + " less than in series.";
+      }
+      note.innerHTML = msg;
+      window.Study.renderMath(verdict);
+      window.Study.renderMath(note);
+    }
+
+    document.querySelectorAll("#dio-widget [data-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () { load(PRESETS[btn.getAttribute("data-preset")]); });
+    });
+    document.querySelectorAll("#dio-widget [data-n]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var m = Number(btn.getAttribute("data-n"));
+        var base = m === 1 ? { N: [1], D: [1, -1], poles: "-3" }
+          : (m === 2 ? { N: [1, 2], D: [1, 0, -1], poles: "-1+1j, -1-1j, -5" } : { N: [0, 0, 1], D: [1, 0, 0, -1], poles: "-1, -2, -3, -4, -5" });
+        load({ n: m, N: base.N, D: base.D, phi: "none", place: place, poles: base.poles });
+      });
+    });
+    document.querySelectorAll("#dio-widget [data-phi]").forEach(function (btn) {
+      btn.addEventListener("click", function () { phiMode = btn.getAttribute("data-phi"); setButtons("data-phi", phiMode); compute(); });
+    });
+    document.querySelectorAll("#dio-widget [data-place]").forEach(function (btn) {
+      btn.addEventListener("click", function () { place = btn.getAttribute("data-place"); setButtons("data-place", place); compute(); });
+    });
+    polesIn.addEventListener("input", compute);
+    w0In.addEventListener("input", compute);
+    load(PRESETS.t2a);
+  }
+
+  /* ----- widget 2: gain design versus internal model under a plant change ----- */
+  function initRobust() {
+    var kIn = el("rb-k"), wIn = el("rb-w"), plot = el("rb-plot");
+    var TMAX = 14, TDIST = 6, STEPS = 1400;
+
+    /* unit step response of num/den (low-first, den monic of higher degree), controllable canonical form, RK4 */
+    function stepResp(num, den) {
+      var nd = den.length - 1, h = TMAX / STEPS, x = [], out = [], i, s;
+      for (i = 0; i < nd; i += 1) { x.push(0); }
+      function f(v) {
+        var d = v.slice(1), last = 1;
+        for (i = 0; i < nd; i += 1) { last -= den[i] * v[i]; }
+        d.push(last);
+        return d;
+      }
+      function yOf(v) { var y = 0; for (i = 0; i < nd; i += 1) { y += (num[i] || 0) * v[i]; } return y; }
+      function axpy(a, v, w) { return v.map(function (vi, j) { return vi + a * w[j]; }); }
+      out.push(yOf(x));
+      for (s = 0; s < STEPS; s += 1) {
+        var k1 = f(x), k2 = f(axpy(h / 2, x, k1)), k3 = f(axpy(h / 2, x, k2)), k4 = f(axpy(h, x, k3));
+        x = x.map(function (xi, j) { return xi + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]); });
+        out.push(yOf(x));
+      }
+      return out;
+    }
+    function combine(yr, yw, w0) {
+      var lag = Math.round(TDIST / TMAX * STEPS);
+      return yr.map(function (v, i) { return v + (i >= lag ? w0 * yw[i - lag] : 0); });
+    }
+
+    function draw() {
+      var k = Number(kIn.value), w0 = Number(wIn.value);
+      window.Study.renderTex("k=" + k.toFixed(2), el("rb-kv"), false);
+      window.Study.renderTex("w_0=" + w0.toFixed(2), el("rb-wv"), false);
+      var den1 = [4 * k - 1, 1];
+      var y1 = combine(stepResp([3 * k], den1), stepResp([k], den1), w0);
+      var den2 = [6 * k, 18 * k - 7, 6, 1];
+      var y2 = combine(stepResp([6 * k, 18 * k], den2), stepResp([0, 7 * k, k], den2), w0);
+      var all = y1.concat(y2);
+      var ymax = Math.max(1.6, Math.min(4, 1.1 * Math.max.apply(null, all)));
+      var ymin = Math.min(0, 1.1 * Math.min.apply(null, all));
+      var x0 = 46, x1 = 630, yb = 228, yt = 16;
+      function X(t) { return x0 + (x1 - x0) * t / TMAX; }
+      function Y(v) { return yb - (yb - yt) * (Math.max(ymin, Math.min(ymax, v)) - ymin) / (ymax - ymin); }
+      clear(plot);
+      plot.appendChild(svgEl("line", { x1: x0, y1: Y(0), x2: x1, y2: Y(0), stroke: "#9aa7ba" }));
+      plot.appendChild(svgEl("line", { x1: x0, y1: yt, x2: x0, y2: yb, stroke: "#9aa7ba" }));
+      plot.appendChild(svgEl("line", { x1: x0, y1: Y(1), x2: x1, y2: Y(1), stroke: "#9aa7ba", "stroke-dasharray": "4 4" }));
+      plot.appendChild(svgEl("line", { x1: X(TDIST), y1: yt, x2: X(TDIST), y2: yb, stroke: "#c8324b", "stroke-dasharray": "3 5" }));
+      plot.appendChild(svgEl("text", { x: X(TDIST) + 4, y: yt + 12, "font-size": 12, fill: "#c8324b" }, "disturbance step"));
+      [0, 1].forEach(function (v) { plot.appendChild(svgEl("text", { x: 22, y: Y(v) + 4, "font-size": 11, fill: "#5b6b84" }, String(v))); });
+      [2, 4, 6, 8, 10, 12].forEach(function (t) { plot.appendChild(svgEl("text", { x: X(t) - 8, y: yb + 16, "font-size": 11, fill: "#5b6b84" }, t + " s")); });
+      function path(y, color, dash) {
+        var d = y.map(function (v, i) { return (i ? "L" : "M") + X(TMAX * i / STEPS).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
+        plot.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2.5, "stroke-dasharray": dash }));
+      }
+      path(y1, "#c9711a", "7 5");
+      path(y2, "#1f8a70", "");
+      plot.appendChild(svgEl("text", { x: x1 - 230, y: yb - 10, "font-size": 12, fill: "#c9711a" }, "dashed: gain design C = 4, p = 3/4"));
+      plot.appendChild(svgEl("text", { x: x1 - 230, y: yb - 26, "font-size": 12, fill: "#1f8a70" }, "solid: internal model, C has 1/s"));
+      var fin1 = (3 * k + k * w0) / (4 * k - 1);
+      el("rb-note").innerHTML = "Final values: gain design $y(\\infty)=\\dfrac{3k+k\\,w_0}{4k-1}=" + fmt(fin1) +
+        "$; internal-model design $y(\\infty)=1$ for every $k&gt;7/17$. Loop polynomials: $s+" + fmt(4 * k - 1) + "$ and $" + texPoly(den2) + "$.";
+      window.Study.renderMath(el("rb-note"));
+    }
+    kIn.addEventListener("input", draw);
+    wIn.addEventListener("input", draw);
+    draw();
+  }
+
+  [initDioph, initRobust].forEach(function (init) {
+    try { init(); } catch (e) { console.error(e); }
+  });
+});
+</script>
+</body>
+</html>

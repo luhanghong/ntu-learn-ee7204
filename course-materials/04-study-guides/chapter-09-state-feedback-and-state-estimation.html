@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Ch.9 Speed Guide: State Feedback and Estimation</title>
+<!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE). -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+<style>
+/* Page-specific additions for Chapter 9 (shared files stay untouched). */
+.widget .mat input[type="number"] { width: 62px; text-align: center; padding: 4px 2px; }
+.widget .btn.on { background: var(--ink); color: #fff; }
+.widget .mats { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 10px 0; }
+.widget .mats > span.lbl { display: inline-flex; align-items: center; gap: 8px; }
+.widget input[type="text"] { font: inherit; font-size: 15px; width: min(300px, 100%); padding: 4px 8px; border: 1.5px solid var(--rule); border-radius: 4px; }
+.widget .nums input[type="number"] { font: inherit; font-size: 15px; width: 72px; padding: 3px 6px; border: 1.5px solid var(--rule); border-radius: 4px; }
+.widget .err { color: var(--bad); font-size: 15px; }
+.widget .route { border-left: 3px solid var(--rule); padding-left: 10px; margin: 8px 0; }
+.widget .route > b { font-family: var(--font-head); font-weight: 600; font-size: 15px; color: var(--muted); display: block; }
+.verdict { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.pill { font-family: var(--font-head); font-size: 14.5px; padding: 3px 12px; border-radius: 14px; border: 1.5px solid; }
+.pill.ok { color: var(--ok); background: var(--tip-bg); }
+.pill.bad { color: var(--bad); background: var(--trap-bg); }
+.pill.info { color: var(--mX); background: #e9f0fc; }
+.numnote { background: var(--note-bg); border-radius: 6px; padding: 8px 14px; font-size: 15px; color: #3d4a61; margin: 14px 0 0; max-width: 760px; }
+table.cmp td, table.cmp th { font-size: 15px; }
+.trk-legend { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body data-page="ch09">
+
+<aside class="side"></aside>
+
+<main>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="kicker">Chapter 9 (Part II, Prof. Su Rong), slides 1 to 45</div>
+  <h1>Move the poles, kill the offset, estimate the state</h1>
+  <div class="hero-eq">$u=r-kx$ $\Delta_f(s)=s\bar D(s)+k_a\bar N(s)$ $\dot e=(\cA{A}-l\cC{c})\,e$</div>
+  <p class="sub">Chapter 6 already placed poles for a single-input plant. This deck proves <em>why</em> it always works when $(A,b)$ is controllable, adds two more gain formulas (the <strong>eigenvector formula</strong><span class="zh">特征向量公式</span> and the <strong>Lyapunov-equation method</strong><span class="zh">李雅普诺夫方程法</span>), and then does what Chapter 6 did not: <strong>integral action</strong><span class="zh">积分作用</span> that tracks a step and rejects a step disturbance robustly. It ends with estimators, the separation property and the multi-input case.</p>
+  <p class="zh-line">第 6 章已经讲过单输入系统的极点配置。本章证明了“只要 $(A,b)$ 能控就一定能任意配置”，又给出两种新的增益公式（特征向量公式和李雅普诺夫方程法），并加入第 6 章没有的积分作用：鲁棒地跟踪阶跃参考输入并抑制阶跃扰动。最后讲状态估计器、分离性质和多输入情形。</p>
+  <p class="numnote">&#x1F516; <strong>Numbering note.</strong> The first slide says "Lecture 9"; this page calls it Ch.9 and keeps the slide labels: Examples 9.1 to 9.3, Theorems 9.1 to 9.8, Procedures 9.1 to 9.3. The scanned figures carry textbook captions, "Figure 8.2", "8.3" and "8.4" (C. T. Chen, <em>Linear System Theory and Design</em>, Chapter 8), and the equation numbers skip (for example (17) is followed by (20), and (44) by (51)). Notation: lowercase $k$, $b$, $c$ for one input and one output, capital $K$, $B$, $C$ for the multivariable sections. Sign: sections 9.1, 9.3 and 9.4 use $u=r-kx$ (closed loop $A-bk$, the same sign as Ch.6's $u=-Kx+v$), but section 9.2.1 switches to $u=[\,k\;\;k_a\,]\,[x;\,x_a]$ with a <strong>plus</strong> sign (closed loop $A+bk$); see the trap in <a href="#track">Type 5</a>. For the Part I basics (Prof. Xie Lihua) see <a href="chapter-06-time-domain-synthesis.html">Ch.6</a>.<span class="zh">讲义首页写“Lecture 9”，本页称 Ch.9，例题、定理、步骤沿用讲义编号；扫描图沿用教材（C. T. Chen 第 8 章）的图号 8.2、8.3、8.4，公式编号有跳号。单输入单输出用小写 $k$、$b$、$c$，多变量用大写。9.1、9.3、9.4 节用 $u=r-kx$（闭环矩阵 $A-bk$），9.2.1 节改用 $u=kx+k_ax_a$，是加号（闭环矩阵 $A+bk$）</span></p>
+
+  <figure>
+    <svg viewBox="0 0 860 300" role="img" aria-label="Integral action as in Figure 8.4(a). The reference r minus the output y is integrated to give x_a, which goes through the gain k_a to a summing junction. The state feedback k x enters the same junction with a plus sign, giving u. A disturbance w is added to u before the plant. The plant output y is fed back with a minus sign to the first junction.">
+      <defs>
+        <marker id="h9-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14213d"/></marker>
+        <marker id="h9-ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9711a"/></marker>
+        <marker id="h9-ahC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f8a70"/></marker>
+        <marker id="h9-ahX" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d5fd0"/></marker>
+        <marker id="h9-ahD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b4fbb"/></marker>
+      </defs>
+      <g fill="none" stroke-width="3">
+        <path class="flow" d="M28 90H56" stroke="#14213d" marker-end="url(#h9-ah)"/>
+        <path class="flow" d="M94 90H128" stroke="#6b4fbb" marker-end="url(#h9-ahD)"/>
+        <path class="flow" d="M182 90H218" stroke="#6b4fbb" marker-end="url(#h9-ahD)"/>
+        <path class="flow" d="M272 90H302" stroke="#6b4fbb" marker-end="url(#h9-ahD)"/>
+        <path class="flow" d="M340 90H382" stroke="#c9711a" marker-end="url(#h9-ahB)"/>
+        <path class="flow" d="M402 28V70" stroke="#c8324b" stroke-width="2.5" marker-end="url(#h9-ah)"/>
+        <path class="flow" d="M420 90H456" stroke="#c9711a" marker-end="url(#h9-ahB)"/>
+        <path class="flow" d="M662 90H828" stroke="#1f8a70" marker-end="url(#h9-ahC)"/>
+        <path class="flow" d="M560 124V210H494" stroke="#1d5fd0" stroke-width="2.5" marker-end="url(#h9-ahX)"/>
+        <path class="flow" d="M432 210H322V110" stroke="#1d5fd0" stroke-width="2.5" marker-end="url(#h9-ahX)"/>
+        <path class="flow" d="M760 90V282H76V110" stroke="#1f8a70" stroke-width="2.5" marker-end="url(#h9-ahC)"/>
+      </g>
+      <circle cx="760" cy="90" r="4" fill="#1f8a70"/>
+      <circle cx="76" cy="90" r="18" fill="#fff" stroke="#14213d" stroke-width="2.5"/>
+      <circle cx="322" cy="90" r="18" fill="#fff" stroke="#14213d" stroke-width="2.5"/>
+      <circle cx="402" cy="90" r="18" fill="#fff" stroke="#14213d" stroke-width="2.5"/>
+      <g font-family="Bahnschrift, Segoe UI, sans-serif" font-size="22" text-anchor="middle" fill="#14213d">
+        <text x="76" y="98">&#931;</text><text x="322" y="98">&#931;</text><text x="402" y="98">&#931;</text>
+      </g>
+      <g font-family="Bahnschrift, Segoe UI, sans-serif" text-anchor="middle" stroke-width="2.5">
+        <rect x="130" y="68" width="50" height="44" rx="5" fill="#fff" stroke="#6b4fbb"/>
+        <text x="155" y="96" fill="#6b4fbb" font-size="18">1/s</text>
+        <rect x="220" y="68" width="50" height="44" rx="5" fill="#fff" stroke="#6b4fbb"/>
+        <text x="245" y="96" fill="#6b4fbb" font-size="18">ka</text>
+        <rect x="458" y="56" width="202" height="68" rx="5" fill="#14213d" stroke="#14213d"/>
+        <text x="559" y="82" fill="#fff" font-size="17">plant</text>
+        <text x="559" y="106" fill="#ffe45c" font-size="14">x' = Ax + b(u + w),  y = cx</text>
+        <rect x="434" y="190" width="58" height="40" rx="5" fill="#fff" stroke="#1d5fd0"/>
+        <text x="463" y="216" fill="#1d5fd0" font-size="18">k</text>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="16" fill="#14213d" font-style="italic">
+        <text x="12" y="82">r</text><text x="96" y="80">xa'</text><text x="190" y="80">xa</text><text x="280" y="80">v</text>
+        <text x="352" y="80">u</text><text x="410" y="26">w</text><text x="836" y="86">y</text><text x="566" y="160">x</text>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#14213d">
+        <text x="44" y="82">+</text><text x="84" y="130">&#8722;</text>
+        <text x="296" y="82">+</text><text x="330" y="130">+</text>
+        <text x="376" y="82">+</text><text x="410" y="66">+</text>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="13" fill="#5b6b84">
+        <text x="112" y="140">integral of the error r &#8722; y:</text>
+        <text x="112" y="156">the internal model of a step</text>
+        <text x="500" y="250">u = k x + ka xa  (both plus, section 9.2.1)</text>
+        <text x="430" y="40">step disturbance</text>
+        <text x="748" y="274" text-anchor="end">y fed back with a minus sign</text>
+      </g>
+    </svg>
+    <figcaption>Integral action, drawn after Figure 8.4(a) on slide 23. The <span class="hl-D">violet</span> path integrates the tracking error, the <span class="hl-X">blue</span> path is ordinary state feedback (with a plus sign here), <span class="hl-B">amber</span> is the input side and <span class="hl-C">teal</span> the output. Delete the violet path and write the blue gain with a minus sign: that is plain state feedback $u=r-kx$ of section 9.1 (Figure 8.2).<span class="zh">按讲义第 23 页图 8.4(a) 重画。紫色通路对跟踪误差积分，蓝色通路是状态反馈（这里是加号）。去掉紫色通路、把蓝色增益改成减号，就是 9.1 节的普通状态反馈 $u=r-kx$（图 8.2）</span></figcaption>
+  </figure>
+</section>
+
+<!-- ============================ EXAM MAP ============================ -->
+<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">Eight question types. Stars show how likely each type is to carry marks<span class="zh">星级表示该题型的得分概率</span>. Types 2 and 7 overlap with Ch.6; this page links there for the basics and spends its space on what this deck adds.</p>
+<p class="zh-line">共八种题型。题型 2 和 7 与第 6 章有重叠，基础部分请看第 6 章，本页重点讲本章新增的内容。</p>
+
+<div class="map">
+  <a href="#effect"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 1: what feedback changes</span><span class="d">Controllability kept, observability can be lost, zeros never move (Theorem 9.1, Example 9.1)</span><span class="d zh-line">状态反馈改变什么：能控性不变，能观性可能丢失，零点不动</span></a>
+  <a href="#place"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: SISO pole placement, four routes</span><span class="d">Matching, $k=\bar k\,\bar{\mathcal{C}}\mathcal{C}^{-1}$, Ackermann, $k=[1\cdots1][\xi_1\cdots\xi_n]^{-1}$</span><span class="d zh-line">单输入极点配置的四种方法：直接比较系数、标准型、Ackermann、特征向量公式</span></a>
+  <a href="#lyap"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: Lyapunov-equation method</span><span class="d">$AT-TF=b\bar k$, $k=\bar kT^{-1}$; why $A$ and $F$ must not share eigenvalues</span><span class="d zh-line">李雅普诺夫方程法；为什么 $A$ 与 $F$ 不能有公共特征值</span></a>
+  <a href="#region"><span class="stars">&#9733;</span><span class="t">Type 4: where to put the poles</span><span class="d">$\sigma=\zeta\omega_n$, $r=\omega_n$, damping about 0.7, effort grows with $\sigma$ and $r$</span><span class="d zh-line">期望极点区域：阻尼约 0.7，$\sigma$、$r$ 越大控制量越大</span></a>
+  <a href="#track"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 5: robust tracking, integral action</span><span class="d">Augmented system, Theorem 9.5, $\Delta_f=s\bar D+k_a\bar N$, Example 9.3 (corrected)</span><span class="d zh-line">鲁棒跟踪与积分作用：增广系统、定理 9.5、例 9.3（已改正）</span></a>
+  <a href="#stab"><span class="stars">&#9733;</span><span class="t">Type 6: stabilization</span><span class="d">Enough that the uncontrollable part is stable</span><span class="d zh-line">镇定：不能控部分稳定即可</span></a>
+  <a href="#observer"><span class="stars">&#9733;&#9733;</span><span class="t">Type 7: state estimator</span><span class="d">$\dot e=(A-lc)e$, duality, Lyapunov observer $TA-FT=lc$</span><span class="d zh-line">状态估计器：误差方程、对偶性、李雅普诺夫观测器</span></a>
+  <a href="#sep"><span class="stars">&#9733;&#9733;</span><span class="t">Type 8: separation, MIMO</span><span class="d">Block triangular (55), observer invisible in $G_f(s)$, $K$ is $p\times n$</span><span class="d zh-line">分离性质与多变量情形</span></a>
+  <a href="#practice"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Exam-style question</span><span class="d">One plant: tests, $k$, $l$, separation, integral action</span><span class="d zh-line">综合题：一个系统走完全部步骤</span></a>
+</div>
+
+<div class="call tip">
+  <h4>&#x1F3AF; How to use this page</h4>
+  <p>Learn the one-line idea of each type, do each worked example <em>before</em> revealing its steps, then the quick checks. The calculator in Type 2 runs all of this deck's gain formulas on any 2 or 3 state system (and the dual observer problem); the simulator in Type 5 shows integral action beating a fixed reference gain when the plant drifts. Questions marked <span class="tag src">self-made</span> were written for this guide; the others come from the slides.</p>
+  <p class="zh-line">先记住每种题型的一句话思路，再先自己做例题、逐步揭示答案，最后做小测。题型 2 的计算器可对任意二阶或三阶系统运行本章所有增益公式（也可算对偶的观测器问题）；题型 5 的仿真器展示对象参数漂移时积分作用为什么比固定参考增益更可靠。标注 self-made 的为自编题，其余来自讲义。</p>
+</div>
+
+<!-- ============================ CONCEPTS ============================ -->
+<h2 id="defs" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
+<p class="lede">Short-answer material first, then the decision table.</p>
+<p class="zh-line">先是简答题素材，然后是方法选择表。</p>
+<ul class="recall">
+  <li>$u=r-kx$ gives $\dot x=(A-bk)x+br$; arbitrary eigenvalues $\iff(A,b)$ controllable (Theorem 9.3).<div class="zh-line">闭环矩阵为 $A-bk$；能控当且仅当特征值可任意配置</div></li>
+  <li>Feedback keeps controllability and the zeros; it can destroy observability.<div class="zh-line">状态反馈保持能控性和零点不变，但可能破坏能观性</div></li>
+  <li>Integral action $\dot x_a=r-y$ gives zero steady-state error for step $r$ and step $w$, robustly, if $\hat g(0)\neq0$.<div class="zh-line">积分作用：只要对象在原点没有零点，就能鲁棒地消除阶跃参考和阶跃扰动下的稳态误差</div></li>
+</ul>
+
+<div class="tbl-wrap">
+<table>
+  <tr><th>Term</th><th>Meaning</th><th>Condition</th></tr>
+  <tr><td><strong>State feedback</strong><span class="zh">状态反馈</span></td><td>$u=r-kx$, $k\in\mathbb{R}^{1\times n}$; closed loop $(A-bk,\,b,\,c)$, Figure 8.2.<div class="zh-line">控制量是参考输入减去状态的线性组合，闭环为 $(A-bk,b,c)$</div></td><td>all states measured</td></tr>
+  <tr><td><strong>Eigenvalue assignment</strong><span class="zh">特征值配置</span></td><td>Choose $k$ so that $A-bk$ has given eigenvalues, complex ones in conjugate pairs (Theorem 9.3).<div class="zh-line">选 $k$ 使 $A-bk$ 具有指定特征值，复数特征值成对给出</div></td><td>arbitrary $\iff(A,b)$ controllable</td></tr>
+  <tr><td><strong>Lyapunov (Sylvester) equation</strong><span class="zh">李雅普诺夫方程</span></td><td>$AT-TF=b\bar k$; then $k=\bar kT^{-1}$ makes $A-bk=TFT^{-1}$.<div class="zh-line">解出 $T$ 后取 $k=\bar kT^{-1}$，闭环矩阵与 $F$ 相似</div></td><td>unique $T$: no common eigenvalue; $T$ invertible $\iff$ $(A,b)$ ctrb. and $(F,\bar k)$ obsv.</td></tr>
+  <tr><td><strong>Regulation, tracking, servo</strong><span class="zh">调节、跟踪、伺服</span></td><td>Regulation: $r=0$, kill the initial-condition response. Tracking: constant $r$, $y\to r$. Servomechanism: time-varying $r(t)$ (slide 22).<div class="zh-line">调节：$r=0$，让初始状态响应衰减；跟踪：常值 $r$，使 $y\to r$；伺服：跟踪时变的 $r(t)$</div></td><td>closed loop stable</td></tr>
+  <tr><td><strong>Integral action, internal model</strong><span class="zh">积分作用、内模原理</span></td><td>$\dot x_a=r-y$, $u=kx+k_ax_a$. The integrator is a model of a constant signal inside the loop (slide 30).<div class="zh-line">对误差积分；积分器就是环路内部的“常值信号模型”</div></td><td>$(A,b)$ ctrb. and $\hat g(0)\neq0$ (Theorem 9.5)</td></tr>
+  <tr><td><strong>Stabilizable</strong><span class="zh">可镇定</span></td><td>The uncontrollable part $\bar A_{\bar c}$ is stable; feedback stabilizes the rest.<div class="zh-line">不能控部分本身稳定，其余部分用反馈镇定</div></td><td>$\bar A_{\bar c}$ Hurwitz</td></tr>
+  <tr><td><strong>Luenberger estimator</strong><span class="zh">龙伯格估计器</span></td><td>$\dot{\hat x}=(A-lc)\hat x+bu+ly$, error $\dot e=(A-lc)e$.<div class="zh-line">闭环状态估计器，误差由 $A-lc$ 决定</div></td><td>arbitrary $\iff(A,c)$ observable (Theorem 9.6)</td></tr>
+  <tr><td><strong>Separation property</strong><span class="zh">分离性质</span></td><td>With $u=r-k\hat x$ the closed-loop eigenvalues are those of $A-bk$ and of $A-lc$ (55).<div class="zh-line">用估计状态反馈时，闭环特征值是两组的并集</div></td><td>always (LTI)</td></tr>
+</table>
+</div>
+
+<div class="call key">
+  <h4>&#x1F511; Three facts that carry the chapter</h4>
+  <ul>
+    <li><mark>Feedback moves poles, never zeros</mark>: in canonical coordinates only the denominator of (17) changes, so a pole placed on a zero cancels it and the closed loop is unobservable.<div class="zh-line">反馈只移动极点，不改变零点；把极点放到零点上就会对消，闭环变得不能观</div></li>
+    <li><mark>Every SISO gain formula gives the same $k$</mark>: for one input the gain that places $n$ given poles is unique, so use two routes as a check.<div class="zh-line">单输入时配置给定极点的增益是唯一的，各种公式结果必然相同，可以互相验算</div></li>
+    <li><mark>An integrator in the loop makes $y(\infty)=r$ whatever the plant parameters</mark>, as long as the loop stays stable and $\hat g(0)\neq0$ (slides 28 and 29).<div class="zh-line">环路中有积分器时，只要闭环稳定且对象在原点无零点，无论对象参数如何变化，稳态输出都等于 $r$</div></li>
+  </ul>
+</div>
+
+<h3>Which method when <span class="tag must">must know</span></h3>
+<div class="tbl-wrap">
+<table>
+  <tr><th>What the question looks like</th><th>Fastest tool</th><th>Go to</th></tr>
+  <tr><td>"Is the closed loop still controllable / observable?", "does feedback change the zeros?"<div class="zh-line">问反馈后能控性、能观性、零点是否改变</div></td><td>Theorem 9.1; compare roots of $\Delta_f(s)$ with the zeros of $\hat g(s)$</td><td><a href="#effect">Type 1</a></td></tr>
+  <tr><td>$n=2$, or a sparse $A$<div class="zh-line">二阶或 $A$ 很稀疏</div></td><td>Match $\det(sI-A+bk)$ with $\Delta_f(s)$</td><td><a href="#place">Type 2</a></td></tr>
+  <tr><td>"Use Theorem 9.3", "transform to controllable canonical form"<div class="zh-line">要求用定理 9.3 或能控标准型</div></td><td>$\bar k=[\bar\alpha_i-\alpha_i]$, $k=\bar kP$, $P=\bar{\mathcal{C}}\mathcal{C}^{-1}$</td><td><a href="#place">Type 2</a></td></tr>
+  <tr><td>"Use Ackermann's formula" or "the diagonal (eigenvector) formula"<div class="zh-line">要求用 Ackermann 公式或对角标准型公式</div></td><td>$[0\cdots1]\mathcal{C}^{-1}\Delta_f(A)$, or $[1\cdots1][\xi_1\cdots\xi_n]^{-1}$ (distinct poles)</td><td><a href="#place">Type 2</a></td></tr>
+  <tr><td>"Solve the Lyapunov equation", a matrix $F$ is given<div class="zh-line">要求解李雅普诺夫方程，或题目给出 $F$</div></td><td>Procedure 9.1; diagonal $F$ decouples the columns</td><td><a href="#lyap">Type 3</a></td></tr>
+  <tr><td>"Track any step reference", "reject a step disturbance", "robust"<div class="zh-line">要求跟踪任意阶跃参考、抑制阶跃扰动、鲁棒</div></td><td>Integral action: augmented $(n+1)$-state design, $\Delta_f=s\bar D+k_a\bar N$</td><td><a href="#track">Type 5</a></td></tr>
+  <tr><td>$(A,b)$ not controllable<div class="zh-line">系统不能控</div></td><td>Is $\bar A_{\bar c}$ stable?</td><td><a href="#stab">Type 6</a></td></tr>
+  <tr><td>"Only $y$ is measured", "design an observer"<div class="zh-line">只能测量输出，要求设计观测器</div></td><td>Match $\det(sI-A+lc)$, duality, or Procedure 9.2</td><td><a href="#observer">Type 7</a></td></tr>
+  <tr><td>"Closed-loop eigenvalues with the observer", "several inputs"<div class="zh-line">问带观测器的闭环特征值，或多输入系统</div></td><td>(55): both sets; MIMO: Procedure 9.3 or canonical form</td><td><a href="#sep">Type 8</a></td></tr>
+</table>
+</div>
+
+<div class="quiz" data-qid="c9-q1">
+  <div class="q-head">Quick check 1 <span class="tag">slides 1 and 24</span></div>
+  <p class="q-text">Section 9.2.1 uses $\dot x_a=r-y$ and $u=[\,k\;\;k_a\,]\,[x;\,x_a]$. The top-left block of the augmented system matrix (29) is:</p>
+  <ol class="opts">
+    <li>$A-bk$</li>
+    <li data-ok>$A+bk$</li>
+    <li>$A+bk_a$</li>
+    <li>$A-bk-bk_a$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Substitute $u=kx+k_ax_a$ into $\dot x=Ax+bu$: the gain enters with a plus sign, unlike $u=r-kx$ of section 9.1.</p><p class="zh-line">把 $u=kx+k_ax_a$ 代入状态方程，增益前面是加号，与 9.1 节的 $u=r-kx$ 相反。</p></div>
+    <ol class="sol-steps">
+      <li>$$\dot x=Ax+b(kx+k_ax_a)=(A+bk)x+bk_a\,x_a$$</li>
+      <li>$$\dot x_a=r-cx\quad\Longrightarrow\quad\bm{\dot x\\ \dot x_a}=\bm{A+bk & bk_a\\ -c & 0}\bm{x\\ x_a}+\bm{0\\1}r$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2, $A+bk$. A gain found in this convention is the negative of the gain in the $u=r-kx$ convention.</p><p class="zh-line">答案是 $A+bk$。在这种约定下求出的增益，换成 $u=r-kx$ 的约定时要变号。</p></div>
+    <div class="sol-not"><p>$A-bk$ is the closed-loop matrix of section 9.1; $bk_a$ is the coupling to $x_a$, not part of the top-left block.</p><p class="zh-line">$A-bk$ 是 9.1 节的闭环矩阵；$bk_a$ 是与 $x_a$ 的耦合项，在右上块。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 1 ============================ -->
+<h2 id="effect" data-toc="&#x1F50D; Type 1: what feedback changes">&#x1F50D; Type 1: what state feedback changes, and what it cannot <span class="tag hot">exam hot</span></h2>
+<p class="lede">A favorite short-answer question. Theorem 9.1 says controllability survives any $k$; Example 9.1 shows observability does not; equations (16) and (17) show that only the poles move (slides 2 to 4 and 12).</p>
+<p class="zh-line">简答题常考。定理 9.1：任何 $k$ 都不改变能控性；例 9.1：能观性可能丢失；式 (16)、(17)：只有极点移动，零点不动。</p>
+<ul class="recall">
+  <li>$(A-bk,\,b)$ controllable $\iff(A,b)$ controllable: $r$ still reaches the state through $u=r-kx$.<div class="zh-line">反馈不改变能控性：$r$ 仍然可以通过 $u$ 作用到状态</div></li>
+  <li>Same numerator: zeros of $\hat g_f(s)$ $=$ zeros of $\hat g(s)$; only the denominator becomes $\Delta_f(s)$.<div class="zh-line">分子不变，零点不变，只有分母变成 $\Delta_f(s)$</div></li>
+  <li>A closed-loop pole on a zero cancels it, and the closed loop is <strong>unobservable</strong> (it is still controllable).<div class="zh-line">闭环极点落在零点上就会对消，闭环不能观（但仍能控）</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 2, 10 and 12. Proof of Theorem 9.1 and the transfer functions in canonical coordinates</div>
+  $$\begin{aligned}\mathcal{C}_f&=[\,\cB{b}\;\;(\cA{A}-\cB{b}k)\cB{b}\;\cdots\;(\cA{A}-\cB{b}k)^{n-1}\cB{b}\,]\\ &=[\,\cB{b}\;\;\cA{A}\cB{b}\;\cdots\;\cA{A}^{n-1}\cB{b}\,]\,M,\qquad M\ \text{unit upper triangular}\end{aligned}$$
+  $$\hat g(s)=\frac{\beta_1s^{n-1}+\cdots+\beta_n}{s^n+\alpha_1s^{n-1}+\cdots+\alpha_n}\qquad\hat g_f(s)=\frac{\beta_1s^{n-1}+\cdots+\beta_n}{s^n+\bar\alpha_1s^{n-1}+\cdots+\bar\alpha_n}$$
+  <div class="name">Alternative form (slide 10): $\Delta_f(s)=\Delta(s)\big[1+k(sI-A)^{-1}b\big]$</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Controllability:</strong> always preserved. Quote Theorem 9.1 and one reason: $\mathcal{C}_f=\mathcal{C}M$ with $\det M=1$, or "the input $r_1=u_1+kx$ does what $u_1$ did".<div class="zh-line">能控性总是保持：引用定理 9.1 并给出理由，$\mathcal{C}_f=\mathcal{C}M$ 且 $\det M=1$，或者“取 $r_1=u_1+kx$ 即可完成原来 $u_1$ 的转移”</div></li>
+  <li><strong>Observability:</strong> build $\mathcal{O}_f=[\,c;\;c(A-bk);\;\dots]$, or compare the roots of $\Delta_f(s)$ with the zeros of $\hat g(s)$: a common root means unobservable.<div class="zh-line">能观性：构造闭环能观性矩阵，或者比较 $\Delta_f(s)$ 的根与 $\hat g(s)$ 的零点，有公共根就不能观</div></li>
+  <li><strong>Zeros and poles:</strong> the numerator never changes; the poles are the roots of $\Delta_f(s)$.<div class="zh-line">零点与极点：分子不变，极点是 $\Delta_f(s)$ 的根</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Unobservable, not uncontrollable.</strong> Feedback cannot cost controllability, so a cancellation in $\hat g_f(s)$ always means a lost observability.<div class="zh-line">反馈不会破坏能控性，所以 $\hat g_f(s)$ 中出现对消，丢失的一定是能观性</div></li>
+    <li><strong>Slide 2, equation (4)</strong> prints the factor as $[\,b,\,Ab,\,\dots,\,A^nb\,]$; it has $n$ columns and ends with $A^{n-1}b$.<div class="zh-line">讲义第 2 页式 (4) 印成 $A^nb$，应为 $A^{n-1}b$（共 $n$ 列）</div></li>
+    <li><strong>Slides 11 and 12</strong> print the numerators with leading term $s^n$; a strictly proper $\hat g$ has numerator degree at most $n-1$, so read $\beta_1s^{n-1}$ (and $\bar k_1s^{n-1}$ in (15)).<div class="zh-line">讲义第 11、12 页分子最高次印成 $s^n$，应为 $s^{n-1}$</div></li>
+    <li><strong>Slide 3</strong> prints the closed-loop input as $u(t)$; after feedback the external input is $r(t)$.<div class="zh-line">讲义第 3 页闭环方程的输入印成 $u(t)$，应为 $r(t)$</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 9.1 <span class="tag">slides 3 and 4</span></header>
+  <div class="given">$$\dot x=\cA{\bm{1 & 2\\ 3 & 1}}x+\cB{\bm{0\\1}}u,\qquad y=\cC{\bm{1 & 2}}x,\qquad u=r-[\,3\;\;1\,]\,x$$<p>Show that the closed loop is controllable but not observable, and explain why.</p></div>
+  <div class="step">
+    <h5>Closed-loop matrix</h5>
+    <p class="think">$b=e_2$, so $bk$ only changes row 2 of $A$.</p>
+    <p class="zh-line">$b$ 是第二个单位向量，$bk$ 只改变 $A$ 的第二行。</p>
+    $$A-bk=\bm{1 & 2\\ 3-3 & 1-1}=\bm{1 & 2\\ 0 & 0}$$
+  </div>
+  <div class="step">
+    <h5>Both rank tests</h5>
+    $$\mathcal{C}_f=[\,b\;\;(A-bk)b\,]=\bm{0 & 2\\ 1 & 0},\quad\det=-2\neq0$$
+    $$\mathcal{O}_f=\bm{c\\ c(A-bk)}=\bm{1 & 2\\ 1 & 2},\quad\det=0$$
+    <p>Controllable, as Theorem 9.1 promises; not observable.</p>
+    <p class="zh-line">闭环能控（符合定理 9.1），但不能观。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Why: a pole landed on the zero</h5>
+    <p class="think">Before feedback the plant was observable: $\mathcal{O}=[\,c;\,cA\,]$ has rows $[1\;\;2]$ and $[7\;\;4]$, $\det\mathcal{O}=-10$. Compare the transfer functions:</p>
+    <p class="zh-line">反馈前系统能观（$\det\mathcal{O}=-10$）。比较两个传递函数：分子都是 $2s$，而反馈把一个闭环极点放在了 $s=0$，正好与零点对消。</p>
+    $$\hat g(s)=\frac{2s}{s^2-2s-5},\qquad \hat g_f(s)=\frac{2s}{s(s-1)}=\frac{2}{s-1}$$
+    <div class="result"><p>The numerator $2s$ is unchanged; $k=[3\;\;1]$ puts the closed-loop poles at $0$ and $1$, and the pole at $0$ cancels the zero at $0$. That mode can no longer be seen at $y$.</p></div>
+    <p class="zh-line">分子 $2s$ 不变；$k=[3\;\;1]$ 把闭环极点放在 $0$ 和 $1$，极点 $0$ 与零点 $0$ 对消，这个模态在输出端再也看不到。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c9-f1">
+  <div class="q-head">Quick check 2 <span class="tag">Example 9.1</span></div>
+  <p class="q-text">For Example 9.1 give $\det\mathcal{O}$ of the open loop $(A,c)$, $\det\mathcal{O}_f$ of the closed loop $(A-bk,c)$, and $\det\mathcal{C}_f$.</p>
+  <div class="row">$\det\mathcal{O}=$ <input data-ans="-10" aria-label="det O open loop"> $\det\mathcal{O}_f=$ <input data-ans="0" aria-label="det O closed loop"> $\det\mathcal{C}_f=$ <input data-ans="-2" aria-label="det C closed loop"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Build each matrix row by row (or column by column) and take the $2\times2$ determinant.</p><p class="zh-line">逐行（逐列）构造矩阵，再求二阶行列式。</p></div>
+    <ol class="sol-steps">
+      <li>$$cA=[\,1\;\;2\,]\bm{1 & 2\\ 3 & 1}=[\,7\;\;4\,],\qquad\det\bm{1 & 2\\ 7 & 4}=-10$$</li>
+      <li>$$c(A-bk)=[\,1\;\;2\,]\bm{1 & 2\\ 0 & 0}=[\,1\;\;2\,],\qquad\det\mathcal{O}_f=0$$</li>
+      <li>$$(A-bk)b=\bm{2\\0},\qquad\det\bm{0 & 2\\ 1 & 0}=-2$$</li>
+    </ol>
+    <div class="sol-ans"><p>$-10$, $0$, $-2$: observable before, unobservable after, controllable after.</p><p class="zh-line">反馈前能观，反馈后不能观但仍能控。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c9-q2">
+  <div class="q-head">Quick check 3 <span class="tag">slide 12</span></div>
+  <p class="q-text">Which quantity is the same for $(A,b,c)$ and $(A-bk,b,c)$, for every $k$?</p>
+  <ol class="opts">
+    <li>The poles of the transfer function</li>
+    <li data-ok>The zeros of the transfer function (before any cancellation)</li>
+    <li>Observability</li>
+    <li>The DC gain $\hat g(0)$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>In canonical coordinates feedback only rewrites the first row of $\bar A$; $\bar c$, which holds the numerator coefficients $\beta_i$, is untouched.</p><p class="zh-line">在标准型坐标下反馈只改变 $\bar A$ 的第一行，存放分子系数的 $\bar c$ 不变。</p></div>
+    <div class="sol-ans"><p>Option 2. The numerator $\beta_1s^{n-1}+\cdots+\beta_n$ is common to (16) and (17).</p><p class="zh-line">分子多项式在 (16) 和 (17) 中完全相同。</p></div>
+    <div class="sol-not"><p>Poles move by design; observability can be lost (Example 9.1); the DC gain $\beta_n/\bar\alpha_n$ changes with $\bar\alpha_n$.</p><p class="zh-line">极点按设计移动；能观性可能丢失；直流增益 $\beta_n/\bar\alpha_n$ 随 $\bar\alpha_n$ 改变。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c9-q3">
+  <div class="q-head">Quick check 4 <span class="tag src">self-made</span></div>
+  <p class="q-text">$\hat g(s)=\dfrac{s+3}{(s-1)(s+2)}$ is realized in controllable canonical form. For which closed-loop pole set is $(A-bk,\,c)$ unobservable?</p>
+  <ol class="opts">
+    <li>$\{-1,\,-2\}$</li>
+    <li data-ok>$\{-3,\,-4\}$</li>
+    <li>$\{-2\pm j\}$</li>
+    <li>$\{-1,\,-4\}$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>The zero stays at $-3$; the closed loop is unobservable exactly when a closed-loop pole sits on it.</p><p class="zh-line">零点始终在 $-3$；闭环极点落在 $-3$ 上时闭环不能观。</p></div>
+    <ol class="sol-steps">
+      <li><p>For $\{-3,-4\}$, with $\bar A=\bm{-1 & 2\\ 1 & 0}$, $\bar c=[1\;\;3]$, the gain is $k=[6\;\;14]$ and</p>$$\mathcal{O}_f=\bm{1 & 3\\ -4 & -12},\qquad\det\mathcal{O}_f=0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2: $\hat g_f(s)=\dfrac{s+3}{(s+3)(s+4)}$.</p><p class="zh-line">闭环传递函数中 $(s+3)$ 对消。</p></div>
+    <div class="sol-not"><p>Placing a pole at $-2$ (an open-loop pole) or at $-1$ is harmless: they are not zeros.</p><p class="zh-line">把极点放在 $-2$ 或 $-1$ 没有问题，它们不是零点。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 2 ============================ -->
+<h2 id="place" data-toc="&#x1F3AF; Type 2: four routes to $k$">&#x1F3AF; Type 2: SISO pole placement, four routes to the same $k$ <span class="tag hot">exam hot</span></h2>
+<p class="lede">Theorem 9.3 guarantees a gain when $(A,b)$ is controllable. The deck gives four ways to compute it: direct matching (slide 14), the canonical-form route of the proof (slides 6 to 10), Ackermann's formula (slide 12) and the diagonal canonical form, or eigenvector, formula (slide 13). Ch.6 drilled the first and third; the <a href="chapter-06-time-domain-synthesis.html#direct">direct method</a> and <a href="chapter-06-time-domain-synthesis.html#canon">Ackermann</a> are explained there step by step.</p>
+<p class="zh-line">定理 9.3 保证能控时一定存在增益。讲义给出四种求法：直接比较系数、定理证明中的标准型法、Ackermann 公式、对角标准型（特征向量）公式。第 6 章已详细练习了直接法和 Ackermann 公式。</p>
+<ul class="recall">
+  <li>Canonical route: $\bar k=[\,\bar\alpha_1-\alpha_1\;\cdots\;\bar\alpha_n-\alpha_n\,]$, then $k=\bar k\,\bar{\mathcal{C}}\,\mathcal{C}^{-1}$.<div class="zh-line">标准型法：逐项相减得 $\bar k$，再乘 $\bar{\mathcal{C}}\mathcal{C}^{-1}$</div></li>
+  <li>Ackermann: $k=[\,0\;\cdots\;0\;1\,]\,\mathcal{C}^{-1}\Delta_f(A)$.<div class="zh-line">Ackermann：能控性矩阵逆的最后一行乘 $\Delta_f(A)$</div></li>
+  <li>Eigenvector: $\xi_i=(A-\mu_iI)^{-1}b$, $k=[\,1\;\cdots\;1\,][\,\xi_1\;\cdots\;\xi_n\,]^{-1}$; distinct $\mu_i$ only.<div class="zh-line">特征向量公式只适用于互不相同的期望极点</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 6 to 14. $\Delta(s)=s^n+\alpha_1s^{n-1}+\cdots+\alpha_n$ (open loop), $\Delta_f(s)=s^n+\bar\alpha_1s^{n-1}+\cdots+\bar\alpha_n$ (desired)</div>
+  $$\det(sI-\cA{A}+\cB{b}k)=\Delta_f(s)\qquad\qquad k=[\,0\;\cdots\;0\;\;1\,]\,[\,\cB{b}\;\;\cA{A}\cB{b}\;\cdots\;\cA{A}^{n-1}\cB{b}\,]^{-1}\,\Delta_f(\cA{A})$$
+  $$\bar k=[\,\bar\alpha_1-\alpha_1\;\;\cdots\;\;\bar\alpha_n-\alpha_n\,],\qquad k=\bar kP=\bar k\,\bar{\mathcal{C}}\,\mathcal{C}^{-1},\qquad \bar{\mathcal{C}}^{-1}=\bm{1 & \alpha_1 & \alpha_2 & \cdots\\ & 1 & \alpha_1 & \ddots\\ & & \ddots & \alpha_1\\ & & & 1}$$
+  $$k=[\,1\;\;1\;\cdots\;1\,]\,[\,\xi_1\;\;\xi_2\;\cdots\;\xi_n\,]^{-1},\qquad \xi_i=(\cA{A}-\mu_iI)^{-1}\cB{b},\qquad (A-bk)\,\xi_i=\mu_i\,\xi_i$$
+  <div class="name">Canonical form (7) of Theorem 9.2: coefficients in the <em>first</em> row, $\bar x=Px$</div>
+  $$\bar A=\bm{-\alpha_1 & -\alpha_2 & \cdots & -\alpha_n\\ 1 & 0 & \cdots & 0\\ & \ddots & & \vdots\\ 0 & \cdots & 1 & 0},\qquad \bar b=\bm{1\\ 0\\ \vdots\\ 0},\qquad \bar c=[\,\beta_1\;\cdots\;\beta_n\,]$$
+</div>
+
+<div class="call key">
+  <h4>&#x1F511; This deck versus Ch.6: same gain, different bookkeeping</h4>
+  <div class="tbl-wrap">
+  <table class="cmp">
+    <tr><th></th><th>Ch.6 (Part I)</th><th>Ch.9 (this deck)</th></tr>
+    <tr><td>control law</td><td>$u=-Kx+v$</td><td>$u=r-kx$ (same sign)</td></tr>
+    <tr><td>coefficients</td><td>$s^n+a_{n-1}s^{n-1}+\cdots+a_0$</td><td>$s^n+\alpha_1s^{n-1}+\cdots+\alpha_n$</td></tr>
+    <tr><td>canonical form</td><td>last row $[-a_0\;\cdots\;-a_{n-1}]$, $\bar b=e_n$</td><td>first row $[-\alpha_1\;\cdots\;-\alpha_n]$, $\bar b=e_1$</td></tr>
+    <tr><td>canonical gain</td><td>$[\,a_0^*-a_0\;\cdots\,]$, constant term first</td><td>$[\,\bar\alpha_1-\alpha_1\;\cdots\,]$, $s^{n-1}$ term first</td></tr>
+    <tr><td>coordinates</td><td>$x=P\bar x$, $K=\bar KP^{-1}$</td><td>$\bar x=Px$, $k=\bar kP$</td></tr>
+  </table>
+  </div>
+  <p class="zh-line">两章符号约定不同：第 6 章的标准型系数在最后一行、$\bar b=e_n$、$x=P\bar x$、$K=\bar KP^{-1}$、增益从常数项开始排；本章系数在第一行、$\bar b=e_1$、$\bar x=Px$、$k=\bar kP$、增益从 $s^{n-1}$ 项开始排。最终的 $k$ 完全相同。</p>
+</div>
+
+<ol class="recipe">
+  <li><strong>Test controllability</strong> $\det\mathcal{C}\neq0$ and write it down; you need $\mathcal{C}$ for routes 2 and 3 anyway.<div class="zh-line">检验能控性并写出结论；标准型法和 Ackermann 公式都要用到 $\mathcal{C}$</div></li>
+  <li><strong>Both polynomials:</strong> $\Delta(s)=\det(sI-A)$ gives $\alpha_i$, the desired poles give $\bar\alpha_i$.<div class="zh-line">求开环特征多项式（得 $\alpha_i$）和期望多项式（得 $\bar\alpha_i$）</div></li>
+  <li><strong>Pick a route.</strong> $n=2$: direct matching. "Use the canonical form": $\bar k$ by subtraction, then $k=\bar kP$; instead of inverting, you may solve $kQ=\bar k$ with $Q=P^{-1}=\mathcal{C}\,\bar{\mathcal{C}}^{-1}$ from (6).<div class="zh-line">选方法：二阶用直接法；要求标准型法时先相减得 $\bar k$，再 $k=\bar kP$；也可以不求逆，直接解 $kQ=\bar k$，其中 $Q=\mathcal{C}\bar{\mathcal{C}}^{-1}$</div></li>
+  <li><strong>Eigenvector route:</strong> solve $(A-\mu_iI)\xi_i=b$ for each desired pole, then solve $k\,[\xi_1\cdots\xi_n]=[1\cdots1]$.<div class="zh-line">特征向量法：对每个期望极点解 $(A-\mu_iI)\xi_i=b$，再解 $k[\xi_1\cdots\xi_n]=[1\cdots1]$</div></li>
+  <li><strong>Check:</strong> $\mathrm{tr}(A-bk)=-\bar\alpha_1$ (sum of the desired poles) and, for $n=2$, $\det(A-bk)=\bar\alpha_2$.<div class="zh-line">验算：迹等于 $-\bar\alpha_1$；二阶时行列式等于 $\bar\alpha_2$</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Mixing the two canonical forms.</strong> With this deck's form, $\bar k_1$ pairs with $\bar\alpha_1-\alpha_1$ (the $s^{n-1}$ coefficients) and $k=\bar kP$; with Ch.6's form the order is reversed and $K=\bar KP^{-1}$, because there $P$ maps the other way.<div class="zh-line">不要混用两种标准型：本章 $\bar k_1$ 对应 $s^{n-1}$ 项、$k=\bar kP$；第 6 章顺序相反、$K=\bar KP^{-1}$，因为两章的 $P$ 方向相反</div></li>
+    <li><strong>Do not normalize $\xi_i$.</strong> The scale is fixed by $k\xi_i=1$; an eigenvector of another length gives a wrong $k$.<div class="zh-line">$\xi_i$ 不能随意归一化，它的长度由 $k\xi_i=1$ 确定</div></li>
+    <li><strong>Eigenvector formula limits:</strong> desired poles must be distinct, and none may equal an eigenvalue of $A$ (then $A-\mu_iI$ is singular). Complex $\mu_i$ are allowed; $k$ still comes out real.<div class="zh-line">特征向量公式要求期望极点互不相同，且都不是 $A$ 的特征值；可以是复数，结果仍为实数</div></li>
+    <li><strong>Ackermann evaluates the desired polynomial at the open-loop $A$</strong>, and the constant term multiplies $I$.<div class="zh-line">Ackermann 公式是把开环矩阵 $A$ 代入期望多项式，常数项要乘单位阵</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 9.2 <span class="tag">slide 5</span></header>
+  <div class="given">$$\dot x=\cA{\bm{1 & 3\\ 3 & 1}}x+\cB{\bm{1\\0}}u$$<p>Place the closed-loop poles at $-1\pm j2$ with $u=r-[\,k_1\;\;k_2\,]\,x$.</p></div>
+  <div class="step">
+    <h5>Open loop and controllability</h5>
+    $$\Delta(s)=(s-1)^2-9=(s-4)(s+2),\qquad\mathcal{C}=\bm{1 & 1\\ 0 & 3},\ \det\mathcal{C}=3$$
+    <p>Unstable (pole at $4$) but controllable.</p>
+    <p class="zh-line">开环有极点 $4$，不稳定；但能控，可以任意配置极点。</p>
+  </div>
+  <div class="step">
+    <h5>Closed-loop polynomial</h5>
+    <p class="think">$b=e_1$: the gains only enter row 1.</p>
+    <p class="zh-line">$b$ 是第一个单位向量，增益只出现在第一行。</p>
+    $$A-bk=\bm{1-k_1 & 3-k_2\\ 3 & 1}$$
+    $$\Delta_f(s)=(s-1+k_1)(s-1)-3(3-k_2)=s^2+(k_1-2)s+(3k_2-k_1-8)$$
+  </div>
+  <div class="step pivot">
+    <h5>Match with $(s+1)^2+4=s^2+2s+5$</h5>
+    $$k_1-2=2\ \Rightarrow\ k_1=4,\qquad 3k_2-4-8=5\ \Rightarrow\ k_2=\frac{17}{3}$$
+    <div class="result">$$k=\Big[\,4\;\;\;\frac{17}{3}\,\Big]$$</div>
+    <p class="zh-line">比较系数得 $k_1=4$，$k_2=17/3$，增益不是整数也完全正常。</p>
+  </div>
+  <div class="step">
+    <h5>Cross-check with Ackermann</h5>
+    $$\mathcal{C}^{-1}=\bm{1 & -\tfrac13\\ 0 & \tfrac13},\qquad\Delta_f(A)=A^2+2A+5I=\bm{17 & 12\\ 12 & 17}$$
+    $$k=\Big[\,0\;\;\tfrac13\,\Big]\bm{17 & 12\\ 12 & 17}=\Big[\,4\;\;\tfrac{17}{3}\,\Big]\ \checkmark$$
+    <p class="think">Canonical route for comparison: $\alpha=(-2,-8)$, $\bar\alpha=(2,5)$, so $\bar k=[4\;\;13]$, and $P=\bar{\mathcal{C}}\mathcal{C}^{-1}$ gives the same $k$:</p>
+    $$P=\bm{1 & 2\\ 0 & 1}\bm{1 & -\tfrac13\\ 0 & \tfrac13}=\bm{1 & \tfrac13\\ 0 & \tfrac13},\qquad \bar kP=\Big[\,4\;\;\tfrac{17}{3}\,\Big]$$
+    <p class="zh-line">用 Ackermann 公式和标准型法验算，结果相同。迹的验算：$\mathrm{tr}(A-bk)=-3+1=-2$，等于两个期望极点之和。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; One plant, all four routes <span class="tag src">self-made</span></header>
+  <div class="given"><p>Place the closed-loop poles at $-1$ and $-3$ for</p>
+    $$\cA{A=\bm{2 & 2\\ -2 & -3}},\qquad \cB{b=\bm{1\\0}}.$$</div>
+  <div class="step">
+    <h5>Tests and polynomials</h5>
+    $$\mathcal{C}=[\,b\;\;Ab\,]=\bm{1 & 2\\ 0 & -2},\qquad\det\mathcal{C}=-2\neq0$$
+    $$\begin{gathered}\Delta(s)=s^2+s-2=(s-1)(s+2):\quad\alpha_1=1,\ \alpha_2=-2\\ \Delta_f(s)=(s+1)(s+3)=s^2+4s+3:\quad\bar\alpha_1=4,\ \bar\alpha_2=3\end{gathered}$$
+    <p class="zh-line">能控；开环极点 $1$ 和 $-2$（不稳定），期望多项式 $s^2+4s+3$。</p>
+  </div>
+  <div class="step">
+    <h5>Route 1: direct matching</h5>
+    $$\det\bm{s-2+k_1 & -2+k_2\\ 2 & s+3}=s^2+(1+k_1)s+(3k_1-2k_2-2)$$
+    $$1+k_1=4\ \Rightarrow\ k_1=3,\qquad 9-2k_2-2=3\ \Rightarrow\ k_2=2$$
+    <p class="zh-line">直接法：$k=[3\;\;2]$。</p>
+  </div>
+  <div class="step">
+    <h5>Route 2: canonical form (Theorem 9.3)</h5>
+    <p class="think">Subtract in this deck's order ($s^{1}$ coefficient first), then multiply by $P=\bar{\mathcal{C}}\mathcal{C}^{-1}$; for $n=2$, $\bar{\mathcal{C}}=\bm{1 & -\alpha_1\\ 0 & 1}$.</p>
+    <p class="zh-line">按本章顺序相减（先一次项），再乘 $P=\bar{\mathcal{C}}\mathcal{C}^{-1}$。</p>
+    $$\bar k=[\,4-1\;\;\;3-(-2)\,]=[\,3\;\;5\,],\qquad P=\bm{1 & -1\\ 0 & 1}\bm{1 & 1\\ 0 & -\tfrac12}=\bm{1 & \tfrac32\\ 0 & -\tfrac12}$$
+    $$k=\bar kP=\Big[\,3\;\;\;\tfrac92-\tfrac52\,\Big]=[\,3\;\;2\,]$$
+  </div>
+  <div class="step">
+    <h5>Route 3: Ackermann</h5>
+    $$\Delta_f(A)=A^2+4A+3I=\bm{0 & -2\\ 2 & 5}+\bm{8 & 8\\ -8 & -12}+\bm{3 & 0\\ 0 & 3}=\bm{11 & 6\\ -6 & -4}$$
+    $$k=\Big[\,0\;\;-\tfrac12\,\Big]\bm{11 & 6\\ -6 & -4}=[\,3\;\;2\,]$$
+    <p class="zh-line">$\mathcal{C}^{-1}$ 的最后一行是 $[0\;\;-\tfrac12]$，乘 $\Delta_f(A)$ 得 $[3\;\;2]$。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Route 4: eigenvector formula</h5>
+    <p class="think">Solve $(A-\mu_iI)\xi_i=b$ for $\mu_1=-1$ and $\mu_2=-3$; then $k$ maps each $\xi_i$ to 1.</p>
+    <p class="zh-line">对 $\mu_1=-1$、$\mu_2=-3$ 分别解 $(A-\mu_iI)\xi_i=b$，再要求 $k\xi_i=1$。</p>
+    $$\bm{3 & 2\\ -2 & -2}\xi_1=\bm{1\\0}\Rightarrow\xi_1=\bm{1\\-1},\qquad \bm{5 & 2\\ -2 & 0}\xi_2=\bm{1\\0}\Rightarrow\xi_2=\bm{0\\ \tfrac12}$$
+    $$k=[\,1\;\;1\,]\bm{1 & 0\\ -1 & \tfrac12}^{-1}=[\,1\;\;1\,]\bm{1 & 0\\ 2 & 2}=[\,3\;\;2\,]$$
+    <div class="result">$$k=[\,3\;\;2\,],\qquad A-bk=\bm{-1 & 0\\ -2 & -3}$$</div>
+    <p>Lower triangular: eigenvalues $-1$ and $-3$ at a glance. &#10003;</p>
+    <p class="zh-line">四种方法结果相同；闭环矩阵是下三角阵，特征值一眼可见。</p>
+  </div>
+</div>
+
+<div class="widget" id="pp-widget">
+  <header>&#x1F9EA; Try it: every gain formula of the deck (SISO, $n=2$ or $3$)</header>
+  <div class="body">
+    <p>Type the plant and the desired poles (for example <code>-2, -1+2j, -1-2j</code>, <code>-1&#177;2j</code>, or the slide style <code>-1&#177;j2</code>). The page runs the canonical route ($\bar k$, $P=\bar{\mathcal{C}}\mathcal{C}^{-1}$), Ackermann's formula and, for distinct poles, the eigenvector formula, then checks $\det(sI-A+bk)$ and the eigenvalues of $A-bk$. The observer mode applies the same algorithms to $(A^T,c^T)$ and transposes (Theorem 9.6, duality).</p>
+    <p class="zh-line">输入系统和期望极点（复数可写成 <code>-1+2j</code>、<code>-1&#177;2j</code> 或讲义写法 <code>-1&#177;j2</code>）。页面依次用标准型法、Ackermann 公式和特征向量公式（极点互异时）求增益，并验算闭环多项式和闭环特征值。观测器模式对 $(A^T,c^T)$ 用同样算法再转置。</p>
+    <div class="inputs">
+      <strong>Design</strong>
+      <button class="btn on" type="button" data-mode="K">state feedback $k$</button>
+      <button class="btn" type="button" data-mode="L">observer $l$</button>
+      <strong>Size</strong>
+      <button class="btn on" type="button" data-n="2">n = 2</button>
+      <button class="btn" type="button" data-n="3">n = 3</button>
+    </div>
+    <div class="mats">
+      <span class="lbl">$\cA{A}=$ <span class="mat" id="pp-A" style="--cols:2"></span></span>
+      <span class="lbl">$\cB{b}=$ <span class="mat" id="pp-B" style="--cols:1"></span></span>
+      <span class="lbl">$\cC{c}=$ <span class="mat" id="pp-C" style="--cols:2"></span></span>
+    </div>
+    <div class="inputs">
+      <label>desired poles <input type="text" id="pp-poles" value="-1, -3" aria-label="desired poles, comma separated"></label>
+    </div>
+    <div class="inputs">
+      <button class="btn" type="button" data-preset="ex92">Example 9.2</button>
+      <button class="btn" type="button" data-preset="ex91">Example 9.1 ($k=[3\;1]$)</button>
+      <button class="btn" type="button" data-preset="sm">Four-route plant</button>
+      <button class="btn" type="button" data-preset="ex93">Example 9.3 augmented</button>
+      <button class="btn" type="button" data-preset="obs">Observer, Type 7</button>
+      <button class="btn" type="button" data-preset="lyo">Lyapunov observer plant</button>
+      <button class="btn" type="button" data-preset="unc">Uncontrollable</button>
+    </div>
+    <div class="out" id="pp-test"></div>
+    <div class="out" id="pp-poly"></div>
+    <div class="route"><b>Route 2: canonical form</b><div class="out" id="pp-canon"></div></div>
+    <div class="route"><b>Route 3: Ackermann</b><div class="out" id="pp-ack"></div></div>
+    <div class="route"><b>Route 4: eigenvector formula</b><div class="out" id="pp-eig"></div></div>
+    <div class="out" id="pp-gain"></div>
+    <div class="verdict" id="pp-verdict"></div>
+    <p class="readout" id="pp-note"></p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c9-f2">
+  <div class="q-head">Quick check 5 <span class="tag src">self-made</span></div>
+  <p class="q-text">Same plant as Example 9.2, but place the poles at $-2$ and $-3$.</p>
+  <div class="row">$k=$ <span class="mat" style="--cols:2"><input data-ans="7" aria-label="k1"><input data-ans="7" aria-label="k2"></span></div>
+  <div class="why">
+    <div class="sol-idea"><p>Reuse the closed-loop polynomial of Example 9.2 and match it with $(s+2)(s+3)=s^2+5s+6$.</p><p class="zh-line">直接沿用例 9.2 的闭环多项式，与 $s^2+5s+6$ 比较系数。</p></div>
+    <ol class="sol-steps">
+      <li>$$k_1-2=5\ \Rightarrow\ k_1=7$$</li>
+      <li>$$3k_2-7-8=6\ \Rightarrow\ k_2=7$$</li>
+    </ol>
+    <div class="sol-ans">$$k=[\,7\;\;7\,]$$<p class="zh-line">$k=[7\;\;7]$。</p></div>
+    <div class="sol-check"><p>$\mathrm{tr}(A-bk)=(1-7)+1=-5$ and $\det(A-bk)=(-6)(1)-(-4)(3)=6$. &#10003;</p><p class="zh-line">迹为 $-5$，行列式为 6，与 $s^2+5s+6$ 一致。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c9-q4">
+  <div class="q-head">Quick check 6 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>A system is already in this deck's canonical form (7) with $n=3$ and</p>
+    $$\Delta(s)=s^3+s^2+3s+5.$$
+    <p>The desired polynomial is $\Delta_f(s)=s^3+6s^2+12s+8$. Then $k=$</p></div>
+  <ol class="opts">
+    <li data-ok>$[\,5\;\;9\;\;3\,]$</li>
+    <li>$[\,3\;\;9\;\;5\,]$</li>
+    <li>$[\,6\;\;12\;\;8\,]$</li>
+    <li>$[\,-5\;\;-9\;\;-3\,]$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>In canonical coordinates $P=I$, so $k=\bar k=[\,\bar\alpha_1-\alpha_1\;\;\bar\alpha_2-\alpha_2\;\;\bar\alpha_3-\alpha_3\,]$, the $s^2$ coefficients first.</p><p class="zh-line">已经是标准型，$k=\bar k$，按 $s^2$、$s$、常数项的顺序逐项相减。</p></div>
+    <ol class="sol-steps">
+      <li>$$\bar k=[\,6-1\;\;\;12-3\;\;\;8-5\,]=[\,5\;\;9\;\;3\,]$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 1. The first row of $\bar A-\bar b\bar k$ becomes $[-6\;\;-12\;\;-8]$.</p><p class="zh-line">闭环矩阵第一行变为 $[-6\;\;-12\;\;-8]$。</p></div>
+    <div class="sol-not"><p>$[3\;\;9\;\;5]$ is the Ch.6 ordering (constant term first); applied to form (7) it gives $s^3+4s^2+12s+10$. $[6\;\;12\;\;8]$ forgets to subtract the open-loop coefficients.</p><p class="zh-line">$[3\;\;9\;\;5]$ 是第 6 章的顺序，用在本章的标准型上会得到错误的多项式；$[6\;\;12\;\;8]$ 忘了减去原系数。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c9-f3">
+  <div class="q-head">Quick check 7 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Use Ackermann's formula with desired poles $-2$ and $-3$ for</p>
+    $$A=\bm{1 & 1\\ 0 & -1},\qquad b=\bm{0\\1}.$$
+    <p>Give the last row of $\mathcal{C}^{-1}$ and $k$.</p></div>
+  <div class="row">last row $=$ <span class="mat" style="--cols:2"><input data-ans="1" aria-label="last row entry 1"><input data-ans="0" aria-label="last row entry 2"></span> $k=$ <span class="mat" style="--cols:2"><input data-ans="12" aria-label="k1"><input data-ans="5" aria-label="k2"></span></div>
+  <div class="why">
+    <div class="sol-idea"><p>$\mathcal{C}=[\,b\;\;Ab\,]$, invert, take the last row, and multiply by $\Delta_f(A)=A^2+5A+6I$.</p><p class="zh-line">求能控性矩阵的逆，取最后一行，再乘 $\Delta_f(A)$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\mathcal{C}=\bm{0 & 1\\ 1 & -1},\qquad\mathcal{C}^{-1}=\bm{1 & 1\\ 1 & 0}$$</li>
+      <li>$$A^2=I,\qquad\Delta_f(A)=I+5A+6I=\bm{12 & 5\\ 0 & 2}$$</li>
+      <li>$$k=[\,1\;\;0\,]\,\Delta_f(A)=[\,12\;\;5\,]$$</li>
+    </ol>
+    <div class="sol-ans"><p>Last row $[1\;\;0]$, $k=[\,12\;\;5\,]$.</p><p class="zh-line">最后一行是 $[1\;\;0]$，所以 $k$ 就是 $\Delta_f(A)$ 的第一行。</p></div>
+    <div class="sol-check">$$A-bk=\bm{1 & 1\\ -12 & -6}:\quad\mathrm{tr}=-5,\ \det=6\ \checkmark$$<p class="zh-line">迹 $-5$、行列式 6，对应 $s^2+5s+6$。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c9-q5">
+  <div class="q-head">Quick check 8 <span class="tag">slide 13</span></div>
+  <p class="q-text">For the four-route plant above ($A$ has eigenvalues $1$ and $-2$), which desired pole set can the eigenvector formula $k=[1\;\;1][\xi_1\;\;\xi_2]^{-1}$ <strong>not</strong> handle?</p>
+  <ol class="opts">
+    <li>$\{-1,\,-3\}$</li>
+    <li>$\{-1\pm j\}$</li>
+    <li data-ok>$\{-3,\,-3\}$</li>
+    <li>$\{-4,\,-5\}$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>The formula builds one eigenvector per desired pole; a repeated pole gives $\xi_1=\xi_2$ and a singular matrix $[\xi_1\;\;\xi_2]$.</p><p class="zh-line">重极点时两个 $\xi_i$ 相同，矩阵 $[\xi_1\;\;\xi_2]$ 奇异，公式失效。</p></div>
+    <ol class="sol-steps">
+      <li>$$\xi_1=\xi_2=(A+3I)^{-1}b=\bm{0\\ \tfrac12}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3. Use matching or Ackermann instead: both still work for repeated poles.</p><p class="zh-line">重极点改用直接法或 Ackermann 公式。</p></div>
+    <div class="sol-not"><p>Complex distinct poles are fine: the $\xi_i$ are complex conjugates and $k$ comes out real (try it in the calculator). $\{-4,-5\}$ avoids the eigenvalues $1$ and $-2$ of $A$.</p><p class="zh-line">互异的共轭复极点可以用，结果仍为实数；$\{-4,-5\}$ 也不与 $A$ 的特征值重合。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 3 ============================ -->
+<h2 id="lyap" data-toc="&#x1F9EE; Type 3: Lyapunov equation">&#x1F9EE; Type 3: the Lyapunov-equation method (Procedure 9.1)</h2>
+<p class="lede">Instead of polynomials, pick a matrix $F$ that already has the wanted eigenvalues and solve a linear matrix equation for a similarity $T$ that turns $A-bk$ into $F$ (slides 17 to 21). New in this deck; it is also the method that generalizes to several inputs (Type 8).</p>
+<p class="zh-line">不用多项式，而是先选一个具有期望特征值的矩阵 $F$，再解一个线性矩阵方程得到相似变换 $T$，使 $A-bk$ 与 $F$ 相似。这是本章新内容，也是能推广到多输入情形的方法。</p>
+<ul class="recall">
+  <li>Solve $AT-TF=b\bar k$, then $k=\bar kT^{-1}$ gives $A-bk=TFT^{-1}$.<div class="zh-line">解出 $T$，取 $k=\bar kT^{-1}$，闭环矩阵与 $F$ 相似</div></li>
+  <li>Unique $T$ needs $\lambda_i(A)-\mu_j(F)\neq0$ for all $i,j$: no shared eigenvalue.<div class="zh-line">$A$ 与 $F$ 没有公共特征值时解唯一</div></li>
+  <li>$T$ invertible $\iff(A,b)$ controllable and $(F,\bar k)$ observable (Theorem 9.4).<div class="zh-line">$T$ 可逆当且仅当 $(A,b)$ 能控且 $(F,\bar k)$ 能观</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 17 to 21. $F\in\mathbb{R}^{n\times n}$ with the desired eigenvalues $\mu_j$, $\bar k\in\mathbb{R}^{1\times n}$</div>
+  $$\cA{A}T-TF=\cB{b}\bar k,\qquad k=\bar kT^{-1}\qquad\Longrightarrow\qquad(\cA{A}-\cB{b}k)\,T=TF$$
+  $$\mathcal{A}(T)=AT-TF\ \ \text{has the } n^2 \text{ eigenvalues }\ \lambda_i(A)-\mu_j(F)$$
+  <div class="name">Theorem 9.4: if $A$ and $F$ share no eigenvalue, $T$ is nonsingular $\iff$ $(A,b)$ controllable and $(F,\bar k)$ observable</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Choose $F$</strong> with the desired eigenvalues, none of them an eigenvalue of $A$. Distinct real poles: $F=\mathrm{diag}(\mu_1,\dots,\mu_n)$; a complex pair $\sigma\pm j\omega$: the real block $\bm{\sigma & \omega\\ -\omega & \sigma}$.<div class="zh-line">选 $F$：期望极点互异且为实数时取对角阵；共轭复极点 $\sigma\pm j\omega$ 用实数块；都不能是 $A$ 的特征值</div></li>
+  <li><strong>Choose $\bar k$</strong> with $(F,\bar k)$ observable. For a diagonal $F$ with distinct entries: every entry of $\bar k$ nonzero.<div class="zh-line">选 $\bar k$ 使 $(F,\bar k)$ 能观；$F$ 为对角阵时 $\bar k$ 的每个元素都不能为零</div></li>
+  <li><strong>Solve $AT-TF=b\bar k$</strong> ($n^2$ linear equations). With a diagonal $F$ it splits by columns: $(A-\mu_jI)\,t_j=b\,\bar k_j$.<div class="zh-line">解方程；$F$ 为对角阵时按列分解为 $(A-\mu_jI)t_j=b\bar k_j$</div></li>
+  <li><strong>$k=\bar kT^{-1}$</strong>, then check the trace or the eigenvalues of $A-bk$.<div class="zh-line">求 $k=\bar kT^{-1}$，再用迹或特征值验算</div></li>
+</ol>
+
+<div class="call key">
+  <h4>&#x1F511; Link to the eigenvector formula</h4>
+  <p>With $F=\mathrm{diag}(\mu_j)$ the columns are $t_j=\bar k_j\,\xi_j$, so $T=[\,\xi_1\cdots\xi_n\,]\,\mathrm{diag}(\bar k_j)$ and $k=\bar kT^{-1}=[\,1\cdots1\,][\,\xi_1\cdots\xi_n\,]^{-1}$: exactly Route 4 of Type 2, whatever nonzero $\bar k_j$ you pick. For one input the gain is unique, so $\bar k$ only changes $T$, never $k$.</p>
+  <p class="zh-line">$F$ 取对角阵时 $T$ 的各列就是 $\bar k_j\xi_j$，于是 $k=\bar kT^{-1}$ 恰好等于特征向量公式的结果。单输入时增益唯一，$\bar k$ 的选择只影响 $T$，不影响 $k$。</p>
+</div>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Order of the products.</strong> Controller: $AT-TF=b\bar k$ and $k=\bar kT^{-1}$. Observer (Type 7): $TA-FT=lc$. Writing $TA$ in the controller equation breaks the similarity.<div class="zh-line">乘法顺序：控制器是 $AT-TF=b\bar k$，观测器才是 $TA-FT=lc$，不要混淆</div></li>
+    <li><strong>A desired pole equal to an eigenvalue of $A$</strong> makes the operator singular: this method is then not applicable, use Type 2.<div class="zh-line">期望极点与 $A$ 的特征值相同时此法不适用，改用题型 2 的方法</div></li>
+    <li><strong>Slide 18 signs.</strong> The slide studies $AM+MB$ with eigenvalues $\lambda_i+\mu_j$; here $B=-F$, so the eigenvalues are $\lambda_i-\mu_j$. (Slide 18 also writes $y_j\in\mathbb{R}^{1\times n}$ where $1\times m$ is meant.)<div class="zh-line">讲义第 18 页研究的是 $AM+MB$，特征值为 $\lambda_i+\mu_j$；这里 $B=-F$，所以是 $\lambda_i-\mu_j$；该页 $y_j$ 的维数应为 $1\times m$</div></li>
+    <li><strong>Slide 20 sign slip:</strong> $A^2T-TF^2=Ab\bar k+b\bar kF$ (plus), because $(AT-TF)F=b\bar kF$; the slide's own list below it is right.<div class="zh-line">讲义第 20 页一处符号印错：应为 $Ab\bar k+b\bar kF$，同页下面的列表是对的</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Procedure 9.1 on the four-route plant <span class="tag src">self-made</span></header>
+  <div class="given"><p>Poles $-1$ and $-3$ again, now with $F=\mathrm{diag}(-1,-3)$ and $\bar k=[\,1\;\;2\,]$:</p>
+    $$\cA{A=\bm{2 & 2\\ -2 & -3}},\qquad \cB{b=\bm{1\\0}}$$</div>
+  <div class="step">
+    <h5>Conditions</h5>
+    <p>$\lambda(A)=\{1,-2\}$ and $\lambda(F)=\{-1,-3\}$ share nothing, so $T$ is unique. $(F,\bar k)$ is observable:</p>
+    $$\bm{\bar k\\ \bar kF}=\bm{1 & 2\\ -1 & -6},\qquad\det=-4\neq0$$
+    <p class="zh-line">$A$ 与 $F$ 无公共特征值，解唯一；$(F,\bar k)$ 能观，加上 $(A,b)$ 能控，由定理 9.4 知 $T$ 可逆。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Solve column by column</h5>
+    <p class="think">Column $j$ of $AT-TF=b\bar k$ reads $(A-\mu_jI)\,t_j=b\,\bar k_j$.</p>
+    <p class="zh-line">$F$ 是对角阵，方程按列分解，每列解一个二阶线性方程组。</p>
+    $$\bm{3 & 2\\ -2 & -2}t_1=\bm{1\\0}\ \Rightarrow\ t_1=\bm{1\\-1},\qquad \bm{5 & 2\\ -2 & 0}t_2=\bm{2\\0}\ \Rightarrow\ t_2=\bm{0\\1}$$
+    $$T=\bm{1 & 0\\ -1 & 1},\qquad T^{-1}=\bm{1 & 0\\ 1 & 1}$$
+  </div>
+  <div class="step">
+    <h5>Gain</h5>
+    <div class="result">$$k=\bar kT^{-1}=[\,1\;\;2\,]\bm{1 & 0\\ 1 & 1}=[\,3\;\;2\,]$$</div>
+    <p>The same gain as all four routes of Type 2. With $\bar k=[\,1\;\;0\,]$ instead, $t_2=0$ and $T$ is singular: $(F,\bar k)$ is then unobservable, exactly as Theorem 9.4 predicts.</p>
+    <p class="zh-line">结果与题型 2 的四种方法相同。若取 $\bar k=[1\;\;0]$，则 $t_2=0$，$T$ 奇异，因为此时 $(F,\bar k)$ 不能观，与定理 9.4 一致。</p>
+  </div>
+</div>
+
+<details class="note">
+  <summary>Why the eigenvalues of $T\mapsto AT-TF$ are $\lambda_i-\mu_j$ (slides 18 and 19)</summary>
+  <p>Take $Ax_i=\lambda_ix_i$ (column) and $y_jF=\mu_jy_j$ (row). Then $M=x_iy_j$ satisfies $AM-MF=(\lambda_i-\mu_j)M$, so each pair gives an eigenvalue of the linear map on $\mathbb{R}^{n\times n}$. The map is invertible exactly when no product of these is zero, that is, when $A$ and $F$ share no eigenvalue; then $AT-TF=b\bar k$ has one solution. Theorem 9.4's proof (slides 19 to 21) multiplies the identities $A^iT-TF^i=\sum A^{i-1-m}b\bar kF^m$ by the coefficients of $\Delta(s)$ and uses $\Delta(A)=0$ to get $-T\Delta(F)=\mathcal{C}\,H\,\mathcal{O}_F$, with $H$ a Hankel matrix of the $\alpha_i$ (always invertible) and $\mathcal{O}_F$ the observability matrix of $(F,\bar k)$. Since $\Delta(F)$ is invertible, $T$ is invertible iff $\mathcal{C}$ and $\mathcal{O}_F$ are.</p>
+  <p class="zh-line">取 $A$ 的右特征向量 $x_i$ 和 $F$ 的左特征向量 $y_j$，$M=x_iy_j$ 满足 $AM-MF=(\lambda_i-\mu_j)M$。无公共特征值时该线性映射可逆，方程有唯一解。定理 9.4 的证明利用 $\Delta(A)=0$ 得到 $-T\Delta(F)=\mathcal{C}H\mathcal{O}_F$，所以 $T$ 可逆当且仅当能控性矩阵和 $(F,\bar k)$ 的能观性矩阵都可逆。</p>
+</details>
+
+<div class="quiz" data-qid="c9-q6">
+  <div class="q-head">Quick check 9 <span class="tag">slides 17 to 19</span></div>
+  <p class="q-text">Why must $F$ and $A$ have no eigenvalue in common in Procedure 9.1?</p>
+  <ol class="opts">
+    <li>Otherwise $A-bk$ could not be stable</li>
+    <li data-ok>The map $T\mapsto AT-TF$ has eigenvalues $\lambda_i-\mu_j$; a common eigenvalue makes it singular, so $AT-TF=b\bar k$ has no unique solution</li>
+    <li>Otherwise $(F,\bar k)$ cannot be observable</li>
+    <li>Because $T$ must be symmetric</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>The equation is linear in $T$; it has exactly one solution when the linear map is invertible.</p><p class="zh-line">方程对 $T$ 是线性的，线性映射可逆时才有唯一解。</p></div>
+    <div class="sol-ans"><p>Option 2. If $\lambda_i=\mu_j$, one eigenvalue of the map is zero.</p><p class="zh-line">若 $\lambda_i=\mu_j$，映射有零特征值，不可逆。</p></div>
+    <div class="sol-not"><p>Stability is decided by the eigenvalues of $F$ alone; observability of $(F,\bar k)$ is a separate condition that only concerns invertibility of $T$; $T$ is not symmetric in general.</p><p class="zh-line">稳定性只由 $F$ 的特征值决定；$(F,\bar k)$ 的能观性是另一个条件，关系到 $T$ 是否可逆；$T$ 一般不对称。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c9-f4">
+  <div class="q-head">Quick check 10 <span class="tag src">self-made</span></div>
+  <p class="q-text">Scalar case: $\dot x=2x+u$ ($A=2$, $b=1$), $F=-3$, $\bar k=1$. Solve $AT-TF=b\bar k$ and give $k$.</p>
+  <div class="row">$T=$ <input data-ans="1/5" aria-label="T"> $k=$ <input data-ans="5" aria-label="k"></div>
+  <div class="why">
+    <div class="sol-idea"><p>For $1\times1$ matrices the equation is $(a-f)T=b\bar k$.</p><p class="zh-line">标量情形方程化为 $(a-f)T=b\bar k$。</p></div>
+    <ol class="sol-steps">
+      <li>$$2T-T(-3)=5T=1\quad\Rightarrow\quad T=\frac15$$</li>
+      <li>$$k=\bar kT^{-1}=5$$</li>
+    </ol>
+    <div class="sol-ans"><p>$T=1/5$, $k=5$.</p><p class="zh-line">$T=1/5$，$k=5$。</p></div>
+    <div class="sol-check"><p>$A-bk=2-5=-3=F$. &#10003; The coefficient $a-f=5$ is the operator's eigenvalue $\lambda-\mu$; it would be $0$ for $F=2$.</p><p class="zh-line">闭环为 $-3$；系数 $a-f$ 就是算子的特征值，若 $F=2$ 则为零，方程无唯一解。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c9-q7">
+  <div class="q-head">Quick check 11 <span class="tag src">self-made</span></div>
+  <p class="q-text">Four-route plant, $F=\mathrm{diag}(-1,-3)$. Which choice of $\bar k$ makes the solution $T$ of $AT-TF=b\bar k$ singular?</p>
+  <ol class="opts">
+    <li data-ok>$[\,1\;\;0\,]$</li>
+    <li>$[\,1\;\;1\,]$</li>
+    <li>$[\,2\;\;-1\,]$</li>
+    <li>$[\,1\;\;3\,]$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Theorem 9.4: $T$ is singular exactly when $(F,\bar k)$ is unobservable; for a diagonal $F$ with distinct entries that happens when an entry of $\bar k$ is zero.</p><p class="zh-line">由定理 9.4，$(F,\bar k)$ 不能观时 $T$ 奇异；对角 $F$ 时就是 $\bar k$ 有零元素。</p></div>
+    <ol class="sol-steps">
+      <li>$$t_2=(A+3I)^{-1}b\cdot0=0\quad\Rightarrow\quad T=\bm{1 & 0\\ -1 & 0}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 1. Every other choice gives an invertible $T$ and the same $k=[\,3\;\;2\,]$.</p><p class="zh-line">其余选择都得到可逆的 $T$，且 $k$ 都是 $[3\;\;2]$。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 4 ============================ -->
+<h2 id="region" data-toc="&#x1F5FA;&#xFE0F; Type 4: where to put the poles">&#x1F5FA;&#xFE0F; Type 4: the preferred region for eigenvalues</h2>
+<p class="lede">Slides 15 and 16 (Figure 8.3) give the rules of thumb for choosing the desired poles. Short checks only; the full specification formulas (overshoot, settling time) are in <a href="chapter-06-time-domain-synthesis.html#specs">Ch.6, Type 1</a>.</p>
+<p class="zh-line">讲义第 15、16 页（图 8.3）给出选择期望极点的经验规则，这里只做简单练习；超调、调节时间等完整公式见第 6 章题型 1。</p>
+<ul class="recall">
+  <li>$s=-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$: real part $\sigma=\zeta\omega_n$, distance from the origin $r=\omega_n$.<div class="zh-line">实部大小 $\sigma=\zeta\omega_n$，到原点距离 $r=\omega_n$</div></li>
+  <li>Damping about $0.7$; larger $\sigma$ or larger $r$ means a larger control signal $u$.<div class="zh-line">阻尼取 0.7 左右；$\sigma$ 或 $r$ 越大，所需控制量越大</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slide 15. A pole at angle $\varphi$ from the negative real axis has $\zeta=\cos\varphi$</div>
+  $$s=-\zeta\omega_n\pm j\,\omega_n\sqrt{1-\zeta^2},\qquad \sigma=\zeta\omega_n,\qquad r=\omega_n$$
+  <figure style="margin:10px 0 0">
+    <svg viewBox="0 0 420 220" style="max-width:460px;display:block;margin:0 auto" role="img" aria-label="s-plane sketch: a sector symmetric about the negative real axis, a vertical line at minus sigma and a circle of radius r; the region C lies inside the sector, left of the line and inside the circle.">
+      <path d="M150 78 L60 30 A170 170 0 0 0 60 190 L150 142 Z" fill="#cdeee0" stroke="none"/>
+      <line x1="10" y1="110" x2="410" y2="110" stroke="#9aa7ba" stroke-width="1.2"/>
+      <line x1="210" y1="5" x2="210" y2="215" stroke="#9aa7ba" stroke-width="1.2"/>
+      <line x1="210" y1="110" x2="30" y2="14" stroke="#1d5fd0" stroke-width="2"/>
+      <line x1="210" y1="110" x2="30" y2="206" stroke="#1d5fd0" stroke-width="2"/>
+      <line x1="150" y1="20" x2="150" y2="200" stroke="#c9711a" stroke-width="2" stroke-dasharray="6 5"/>
+      <circle cx="210" cy="110" r="170" fill="none" stroke="#6b4fbb" stroke-width="2" stroke-dasharray="4 5"/>
+      <g font-family="Segoe UI, sans-serif" font-size="14" fill="#14213d">
+        <text x="90" y="116" font-weight="700">C</text>
+        <text x="138" y="128" fill="#c9711a">&#8722;&#963;</text>
+        <text x="300" y="104">Re s</text><text x="216" y="18">Im s</text>
+        <text x="36" y="10" fill="#1d5fd0">constant &#950;</text>
+        <text x="352" y="28" fill="#6b4fbb" text-anchor="end">circle of radius r</text>
+      </g>
+    </svg>
+    <figcaption>Region C (shaded): enough damping (inside the sector), fast enough decay (left of $-\sigma$), and limited speed (inside the circle $r$), so the control signal stays moderate.<span class="zh">区域 C：在扇形内（阻尼足够），在 $-\sigma$ 左侧（衰减足够快），在半径 $r$ 的圆内（速度有限，控制量不致过大）</span></figcaption>
+  </figure>
+</div>
+
+<div class="call tip">
+  <h4>&#x1F4DD; Slide 16 in four lines</h4>
+  <ul>
+    <li>The larger $|\sigma|$ (poles further left), the larger the actuating signal.<div class="zh-line">极点越靠左，执行信号越大</div></li>
+    <li>Good damping range: around $0.7$.<div class="zh-line">合适的阻尼比约为 0.7</div></li>
+    <li>Clustering the poles usually gives a slow response and a large $u$; spread them evenly on a circle of radius $r$ inside the region.<div class="zh-line">极点扎堆通常响应慢且控制量大，应在区域内沿半径 $r$ 的圆均匀分布</div></li>
+    <li>The larger the radius $r$, the larger the actuating signal.<div class="zh-line">半径 $r$ 越大，执行信号越大</div></li>
+  </ul>
+</div>
+
+<div class="fill" data-qid="c9-f5">
+  <div class="q-head">Quick check 12 <span class="tag src">self-made</span></div>
+  <p class="q-text">$\zeta=0.6$, $\omega_n=5$. Give $\sigma$, the imaginary part $\omega_n\sqrt{1-\zeta^2}$ of the upper pole, and $r$.</p>
+  <div class="row">$\sigma=$ <input data-ans="3" aria-label="sigma"> imaginary part $=$ <input data-ans="4" aria-label="imaginary part"> $r=$ <input data-ans="5" aria-label="r"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Read the three numbers off $s=-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$.</p><p class="zh-line">直接由极点表达式读出。</p></div>
+    <ol class="sol-steps">
+      <li>$$\sigma=0.6\cdot5=3,\qquad \omega_n\sqrt{1-0.36}=5\cdot0.8=4,\qquad r=5$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\sigma=3$, imaginary part $4$, $r=5$: the poles are $-3\pm j4$.</p><p class="zh-line">极点为 $-3\pm j4$，正好是 3、4、5 直角三角形。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c9-q8">
+  <div class="q-head">Quick check 13 <span class="tag">slide 16</span></div>
+  <p class="q-text">You move all desired poles twice as far from the origin (same damping). Which statement is right?</p>
+  <ol class="opts">
+    <li>The response is slower but the control signal is smaller</li>
+    <li data-ok>The response is faster, and the control signal $u$ needed is larger</li>
+    <li>The zeros of the closed loop move as well</li>
+    <li>Nothing changes, only the damping matters</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Doubling $r=\omega_n$ at fixed $\zeta$ doubles $\sigma$: decay is faster, and slide 16 says both a larger $\sigma$ and a larger $r$ cost a larger actuating signal.</p><p class="zh-line">$\zeta$ 不变时 $r$ 加倍，$\sigma$ 也加倍：响应更快，但控制量更大。</p></div>
+    <div class="sol-ans"><p>Option 2.</p><p class="zh-line">选第 2 项。</p></div>
+    <div class="sol-not"><p>State feedback never moves zeros (Type 1).</p><p class="zh-line">状态反馈不改变零点。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 5 ============================ -->
+<h2 id="track" data-toc="&#x1F3C1; Type 5: robust tracking">&#x1F3C1; Type 5: robust tracking and disturbance rejection with integral action <span class="tag hot">exam hot</span></h2>
+<p class="lede">Ch.6 reached zero steady-state error with a reference gain $h$, which is exact only for the nominal plant and fails under a disturbance. Section 9.2.1 integrates the error instead: $\dot x_a=r-y$. The loop then tracks any step $r$ and rejects any step $w$, even when the plant parameters drift (slides 22 to 32).</p>
+<p class="zh-line">第 6 章用参考增益 $h$ 消除稳态误差，但只对标称对象准确，遇到扰动也会失效。9.2.1 节改为对误差积分：$\dot x_a=r-y$。这样即使对象参数漂移，也能跟踪任意阶跃参考并抑制任意阶跃扰动。</p>
+<ul class="recall">
+  <li>$\dot x_a=r-y$, $u=kx+k_ax_a$ (plus sign); augmented matrix $\bm{A+bk & bk_a\\ -c & 0}$, degree $n+1$.<div class="zh-line">增广系统共 $n+1$ 阶，注意控制律是加号</div></li>
+  <li>$\Delta_f(s)=s\bar D(s)+k_a\bar N(s)$ with $\bar N=N$ (zeros unchanged); needs $(A,b)$ controllable and $N(0)\neq0$ (Theorem 9.5).<div class="zh-line">闭环多项式 $s\bar D+k_a\bar N$，其中 $\bar N$ 就是对象分子；条件：能控且原点无零点</div></li>
+  <li>$T_{yw}=s\bar N/\Delta_f$ vanishes at $s=0$, and $\hat g_{yr}(0)=1$: robust, the integrator is the internal model.<div class="zh-line">扰动传递函数在 $s=0$ 处为零，参考到输出的直流增益为 1，这是内模原理</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 24 to 29. Plant (26) with input disturbance $w$; $\bar N/\bar D$ is the loop with the state feedback closed</div>
+  $$\bm{\dot x\\ \dot x_a}=\bm{\cA{A}+\cB{b}k & \cB{b}k_a\\ -\cC{c} & 0}\bm{x\\ x_a}+\bm{0\\1}r+\bm{\cB{b}\\0}w,\qquad y=[\,\cC{c}\;\;0\,]\bm{x\\ x_a}$$
+  $$\frac{\bar N(s)}{\bar D(s)}=\cC{c}\,(sI-\cA{A}-\cB{b}k)^{-1}\cB{b},\qquad \Delta_f(s)=s\bar D(s)+k_a\bar N(s)$$
+  $$T_{yw}(s)=\frac{s\bar N(s)}{\Delta_f(s)},\qquad\hat g_{yr}(s)=\frac{k_a\bar N(s)}{\Delta_f(s)},\qquad\hat g_{yr}(0)=\frac{k_a\bar N(0)}{0+k_a\bar N(0)}=1$$
+  <div class="name">Shortcut for $n=2$ in the form of slide 31: $A=\bm{0 & 1\\ -\alpha_2 & -\alpha_1}$, $b=\bm{0\\1}$, $c=[\,\beta_2\;\;\beta_1\,]$, $\hat g=\dfrac{\beta_1s+\beta_2}{s^2+\alpha_1s+\alpha_2}$</div>
+  $$\Delta_f(s)=s^3+(\alpha_1-k_2)\,s^2+(\alpha_2-k_1+k_a\beta_1)\,s+k_a\beta_2$$
+</div>
+
+<ol class="recipe">
+  <li><strong>Realize the plant</strong> in a controllable form. Example 9.3 uses the companion form of slide 31 (ones above the diagonal, $b=e_2$), not form (7).<div class="zh-line">把对象写成能控形式；例 9.3 用的是第 31 页的友矩阵形式（$b=e_2$），不是式 (7) 的形式</div></li>
+  <li><strong>Check Theorem 9.5</strong> in writing: controllable, and $N(0)=\beta_n\neq0$ (no plant zero at $s=0$).<div class="zh-line">书面检查定理 9.5：能控，且 $N(0)\neq0$（原点无零点）</div></li>
+  <li><strong>Write the augmented matrix</strong> with the plus sign: top row $[\,A+bk\;\;bk_a\,]$, bottom row $[\,-c\;\;0\,]$.<div class="zh-line">写出增广矩阵，注意是 $A+bk$，最后一行是 $[-c\;\;0]$</div></li>
+  <li><strong>Get $\Delta_f(s)$</strong>, degree $n+1$: expand $\det(sI-A_c)$ carefully, or use $s\bar D(s)+k_aN(s)$ with $\bar D=\det(sI-A-bk)$.<div class="zh-line">求 $n+1$ 阶闭环多项式：小心展开行列式，或者用 $s\bar D+k_aN$ 交叉验算</div></li>
+  <li><strong>Match</strong> with the desired polynomial; the constant term gives $k_a=\bar\alpha_{n+1}/N(0)$ at once.<div class="zh-line">比较系数；常数项直接给出 $k_a$</div></li>
+  <li><strong>State the payoff:</strong> $\hat g_{yr}(0)=1$ and $T_{yw}(0)=0$, for any parameter change that keeps $\Delta_f$ stable.<div class="zh-line">写出结论：直流增益为 1，扰动在稳态被完全抑制，且对保持稳定的参数变化都成立</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>The sign switch.</strong> Here $u=+kx+k_ax_a$; gains come out with the opposite sign of the $u=r-kx$ convention. Example 9.3's $k=[-5\;\;2]$ means $u=-5x_1+2x_2-8x_a$.<div class="zh-line">符号约定切换：这里是 $u=+kx+k_ax_a$，增益与 $u=r-kx$ 约定下的符号相反</div></li>
+    <li><strong>Slide 32 sign slip.</strong> The slide expands $|sI-A_c|$ as $s[s^2+(8-k_2)s-k_a]+\cdots$ and gets $(15-k_1-k_a)s$; the correct term is $(15-k_1+k_a)s$. Its answer $k_1=11$ gives $s^3+6s^2-4s+8$, which is <strong>unstable</strong>. Correct: $k_1=-5$ ($k_2=2$, $k_a=-8$ are right).<div class="zh-line">讲义第 32 页展开行列式时符号出错，应为 $(15-k_1+k_a)s$；讲义的 $k_1=11$ 会得到不稳定的 $s^3+6s^2-4s+8$，正确答案是 $k_1=-5$</div></li>
+    <li><strong>Other slips:</strong> slide 24 "$x_a=r-y$" means $\dot x_a=r-y$; slide 27 "Figure 8.4(a)" means 8.4(b) (the two summers interchanged); slide 29 prints the inner fraction as $\bar N/\Delta_f$, it is $\bar N/\bar D$; slide 28 has an extra closing parenthesis.<div class="zh-line">其他笔误：第 24 页应为 $\dot x_a=r-y$；第 27 页应为图 8.4(b)；第 29 页内层分式应为 $\bar N/\bar D$；第 28 页多了一个右括号</div></li>
+    <li><strong>Zero at $s=0$ is fatal, a pole at $s=0$ is not.</strong> Theorem 9.5 forbids $N(0)=0$ (the zero would cancel the integrator); a plant that already has an integrator is fine.<div class="zh-line">原点处的零点不允许（会与积分器对消），原点处的极点没有问题</div></li>
+    <li><strong>Example 9.3 puts the disturbance at the output</strong> ($y=Cx+w$), not at the input as in (26): the $w$ column becomes $[\,0;\,-1\,]$ and $T_{yw}=s\bar D/\Delta_f$, still zero at $s=0$.<div class="zh-line">例 9.3 的扰动加在输出端，不是式 (26) 的输入端；扰动传递函数变为 $s\bar D/\Delta_f$，在原点仍为零</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 9.3, corrected <span class="tag">slides 30 to 32</span></header>
+  <div class="given"><p>$\hat y(s)=G(s)\hat u(s)+\hat w(s)$ with</p>
+    $$G(s)=\frac{s-1}{(s+3)(s+5)}.$$
+    <p>(a) Construct a minimal realization. (b) With the state measured, design a controller so that $y$ tracks any step $r$ despite an unknown step $w$, with all closed-loop poles left of $s=-1$ (take all three at $-2$).</p></div>
+  <div class="step">
+    <h5>(a) Realization</h5>
+    $$G(s)=\frac{s-1}{s^2+8s+15}:\qquad \dot x=\bm{0 & 1\\ -15 & -8}x+\bm{0\\1}u,\qquad y=[\,-1\;\;1\,]\,x+w$$
+    <p>Order 2 equals the degree of the coprime denominator (zero $1$, poles $-3,-5$), so it is minimal.</p>
+    <p class="zh-line">分子分母互质，二阶实现就是最小实现。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Augment</h5>
+    <p class="think">$N(0)=-1\neq0$: Theorem 9.5 applies. With $\dot x_a=r-y=-cx+r-w$ and $u=Kx+k_ax_a$, $K=[\,k_1\;\;k_2\,]$:</p>
+    <p class="zh-line">$N(0)=-1\neq0$，定理 9.5 成立。积分误差，控制律取加号：</p>
+    $$A_c=\bm{A+bK & bk_a\\ -c & 0}=\bm{0 & 1 & 0\\ -15+k_1 & -8+k_2 & k_a\\ 1 & -1 & 0},\qquad w\text{ column }\bm{0\\0\\-1}$$
+  </div>
+  <div class="step pivot">
+    <h5>Characteristic polynomial, done carefully</h5>
+    <p class="think">Expand $\det(sI-A_c)$ along row 1. The $(2,2)$ minor is $s(s+8-k_2)-(-k_a)(1)=s(s+8-k_2)+k_a$: this is where the slide drops a sign.</p>
+    <p class="zh-line">沿第一行展开；$(1,1)$ 元素的余子式是 $s(s+8-k_2)+k_a$，讲义正是在这里把符号写反了。</p>
+    $$sI-A_c=\bm{s & -1 & 0\\ 15-k_1 & s+8-k_2 & -k_a\\ -1 & 1 & s}$$
+    $$\begin{aligned}\Delta_f(s)&=s\big[s(s+8-k_2)+k_a\big]+\big[(15-k_1)s-k_a\big]\\ &=s^3+(8-k_2)s^2+(15-k_1+k_a)s-k_a\end{aligned}$$
+    <p class="think">Cross-check with $s\bar D+k_aN$: $\bar D=s^2+(8-k_2)s+(15-k_1)$ and $N=s-1$ give the same polynomial.</p>
+    <p class="zh-line">用 $s\bar D+k_aN$ 交叉验算，结果一致。</p>
+  </div>
+  <div class="step">
+    <h5>Match with $(s+2)^3=s^3+6s^2+12s+8$</h5>
+    $$\begin{aligned}-k_a&=8 &&\Rightarrow\ k_a=-8\\ 8-k_2&=6 &&\Rightarrow\ k_2=2\\ 15-k_1-8&=12 &&\Rightarrow\ k_1=-5\end{aligned}$$
+    <div class="result">$$k_1=-5,\quad k_2=2,\quad k_a=-8:\qquad u=-5x_1+2x_2-8x_a$$</div>
+    <p>The slide prints $k_1=11$. With it, $\Delta_f(s)=s^3+6s^2-4s+8$: a negative coefficient, so the loop is unstable (roots near $0.38\pm1.02j$ and $-6.77$).</p>
+    <p class="zh-line">讲义给出 $k_1=11$，代入后闭环多项式有负系数，系统不稳定；正确答案是 $k_1=-5$。</p>
+  </div>
+  <div class="step">
+    <h5>Check the promised properties</h5>
+    $$\bar D(s)=s^2+6s+20,\qquad\hat g_{yr}(s)=\frac{-8(s-1)}{(s+2)^3},\qquad\hat g_{yr}(0)=\frac{8}{8}=1$$
+    $$T_{yw}(s)=1-\hat g_{yr}(s)=\frac{s\,(s^2+6s+20)}{(s+2)^3},\qquad T_{yw}(0)=0$$
+    <p>Output disturbance: $y=w+\hat g_{yr}(r-w)$ here, so $T_{yw}=1-\hat g_{yr}=s\bar D/\Delta_f$. Step $r$ tracked, step $w$ rejected. (All numbers checked numerically for this guide.)</p>
+    <p class="zh-line">扰动在输出端时 $T_{yw}=1-\hat g_{yr}=s\bar D/\Delta_f$，在原点为零：阶跃参考被跟踪，阶跃扰动被抑制。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Unstable plant, input disturbance <span class="tag src">self-made</span></header>
+  <div class="given"><p>Design integral action with all three poles at $-2$ for</p>
+    $$G(s)=\frac{s+4}{s^2-s-2}=\frac{s+4}{(s-2)(s+1)},\qquad\dot x=Ax+b(u+w)\ \text{as in (26)}.$$</div>
+  <div class="step">
+    <h5>Realization and Theorem 9.5</h5>
+    $$A=\bm{0 & 1\\ 2 & 1},\quad b=\bm{0\\1},\quad c=[\,4\;\;1\,]\qquad(\alpha_1=-1,\ \alpha_2=-2,\ \beta_1=1,\ \beta_2=4)$$
+    <p>$N(0)=4\neq0$ and the pair is controllable: all three poles can be placed.</p>
+    <p class="zh-line">$N(0)=4\neq0$，且能控，三个极点都可以任意配置。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Shortcut polynomial and matching</h5>
+    $$\Delta_f(s)=s^3+(-1-k_2)s^2+(-2-k_1+k_a)s+4k_a$$
+    $$4k_a=8\Rightarrow k_a=2,\qquad -1-k_2=6\Rightarrow k_2=-7,\qquad -2-k_1+2=12\Rightarrow k_1=-12$$
+    <p class="zh-line">先由常数项得 $k_a=2$，再依次求 $k_2$、$k_1$。</p>
+  </div>
+  <div class="step">
+    <h5>Check</h5>
+    $$A+bk=\bm{0 & 1\\ -10 & -6},\qquad\bar D=s^2+6s+10,\qquad s\bar D+2(s+4)=(s+2)^3\ \checkmark$$
+    <div class="result">$$k=[\,-12\;\;-7\,],\quad k_a=2,\qquad T_{yw}(s)=\frac{s(s+4)}{(s+2)^3},\quad \hat g_{yr}(s)=\frac{2(s+4)}{(s+2)^3}$$</div>
+    <p class="zh-line">$T_{yw}(0)=0$，$\hat g_{yr}(0)=1$。可以在下面的仿真器里加入参数漂移验证鲁棒性。</p>
+  </div>
+</div>
+
+<div class="widget" id="trk-widget">
+  <header>&#x1F9EA; See it: integral action versus a fixed reference gain</header>
+  <div class="body">
+    <p>Plant $\hat g(s)=\dfrac{\beta_1s+\beta_2}{s^2+\alpha_1s+\alpha_2}$ in the form of slide 31. The page designs $k_1,k_2,k_a$ for the three desired poles with the shortcut above, and, for comparison, a plain loop $u=-k_px+hr$ (Ch.6 style) that places the remaining quadratic factor and sets $h$ for unit DC gain on the <em>nominal</em> plant. Then it runs a unit step $r$ at $t=0$ and a step $w$ halfway. The drift slider changes the true $\alpha_2$ after the design.</p>
+    <p class="zh-line">对象写成第 31 页的形式。页面按上面的捷径公式设计积分控制器，并设计一个第 6 章式的对照控制器 $u=-k_px+hr$（$h$ 按标称对象使直流增益为 1）。仿真：$t=0$ 加单位阶跃参考，中途加阶跃扰动。“漂移”滑块在设计完成后改变真实的 $\alpha_2$。</p>
+    <div class="inputs nums">
+      <label>$\alpha_1$ <input type="number" step="any" id="tk-a1" value="8"></label>
+      <label>$\alpha_2$ <input type="number" step="any" id="tk-a2" value="15"></label>
+      <label>$\beta_1$ <input type="number" step="any" id="tk-b1" value="1"></label>
+      <label>$\beta_2$ <input type="number" step="any" id="tk-b2" value="-1"></label>
+    </div>
+    <div class="inputs">
+      <label>desired poles (3) <input type="text" id="tk-poles" value="-2, -2, -2" aria-label="three desired poles"></label>
+    </div>
+    <div class="inputs">
+      <strong>Disturbance at</strong>
+      <button class="btn" type="button" data-wat="in">input, as in (26)</button>
+      <button class="btn on" type="button" data-wat="out">output, as in Example 9.3</button>
+      <label>$\bar w$ <input type="range" id="tk-w" min="-2" max="2" step="0.25" value="1"></label>
+      <span class="readout" id="tk-wv"></span>
+    </div>
+    <div class="inputs">
+      <label>$\alpha_2$&nbsp;drift <input type="range" id="tk-d" min="-8" max="8" step="0.5" value="0"></label>
+      <span class="readout" id="tk-dv"></span>
+    </div>
+    <div class="inputs">
+      <button class="btn" type="button" data-tpreset="ex93">Example 9.3</button>
+      <button class="btn" type="button" data-tpreset="sm">Unstable plant above</button>
+      <button class="btn" type="button" data-tpreset="zero">Zero at $s=0$</button>
+    </div>
+    <div class="out" id="tk-gain"></div>
+    <svg id="tk-plot" viewBox="0 0 640 260" role="img" aria-label="Output y versus time for integral action and for a fixed reference gain"></svg>
+    <p class="trk-legend">solid: integral action; dashed: fixed gain $h$; dotted: reference $r=1$; vertical mark: the disturbance step.</p>
+    <div class="verdict" id="tk-verdict"></div>
+    <p class="readout" id="tk-note"></p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c9-f6">
+  <div class="q-head">Quick check 14 <span class="tag src">self-made</span></div>
+  <p class="q-text">Example 9.3 again, but with closed-loop poles $-2,\,-2,\,-3$. Give $k_1$, $k_2$, $k_a$ (convention $u=Kx+k_ax_a$).</p>
+  <div class="row">$k_1=$ <input data-ans="-13" aria-label="k1"> $k_2=$ <input data-ans="1" aria-label="k2"> $k_a=$ <input data-ans="-12" aria-label="ka"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Use the corrected polynomial $s^3+(8-k_2)s^2+(15-k_1+k_a)s-k_a$ and match it with $(s+2)^2(s+3)$.</p><p class="zh-line">用改正后的闭环多项式，与 $(s+2)^2(s+3)$ 比较系数。</p></div>
+    <ol class="sol-steps">
+      <li>$$(s+2)^2(s+3)=s^3+7s^2+16s+12$$</li>
+      <li>$$-k_a=12\Rightarrow k_a=-12,\qquad 8-k_2=7\Rightarrow k_2=1$$</li>
+      <li>$$15-k_1-12=16\Rightarrow k_1=-13$$</li>
+    </ol>
+    <div class="sol-ans"><p>$k_1=-13$, $k_2=1$, $k_a=-12$.</p><p class="zh-line">$k_1=-13$，$k_2=1$，$k_a=-12$。</p></div>
+    <div class="sol-check"><p>With the slide's wrong sign you would get $k_1=11$ again here; plug back into $\det(sI-A_c)$ to catch it.</p><p class="zh-line">若沿用讲义的错误符号，会得到 $k_1=11$；把结果代回行列式即可发现问题。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c9-q9">
+  <div class="q-head">Quick check 15 <span class="tag">Theorem 9.5</span></div>
+  <p class="q-text">For which plant can integral action <strong>not</strong> place all $n+1$ closed-loop poles?</p>
+  <ol class="opts">
+    <li data-ok>$\hat g(s)=\dfrac{s}{s^2+3s+2}$</li>
+    <li>$\hat g(s)=\dfrac{s-1}{(s+3)(s+5)}$</li>
+    <li>$\hat g(s)=\dfrac{1}{s(s+1)}$</li>
+    <li>$\hat g(s)=\dfrac{s+4}{s^2-s-2}$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Theorem 9.5 needs $N(0)\neq0$. A plant zero at $s=0$ cancels the integrator, so the augmented pair loses controllability (slide 27).</p><p class="zh-line">定理 9.5 要求原点无零点；原点零点会与积分器对消，增广系统不能控。</p></div>
+    <ol class="sol-steps">
+      <li><p>With $N(s)=s$ the constant term of the shortcut polynomial is $k_a\beta_2=0$ for every $k_a$:</p>$$\Delta_f(0)=0\cdot\bar D(0)+k_a\cdot0=0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 1: a closed-loop pole is stuck at $s=0$.</p><p class="zh-line">总有一个闭环极点停在原点。</p></div>
+    <div class="sol-not"><p>A right-half-plane zero (option 2) or a pole at the origin (option 3) is allowed; option 4 is the unstable example above.</p><p class="zh-line">右半平面零点、原点极点都不影响；第 4 项就是上面的例子。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c9-f7">
+  <div class="q-head">Quick check 16 <span class="tag src">self-made</span></div>
+  <p class="q-text">Motor $\hat g(s)=\dfrac{1}{s(s+1)}$, realized as $A=\bm{0 & 1\\ 0 & -1}$, $b=\bm{0\\1}$, $c=[\,1\;\;0\,]$. Integral action with poles $-1,\,-2,\,-3$.</p>
+  <div class="row">$k_1=$ <input data-ans="-11" aria-label="k1"> $k_2=$ <input data-ans="-5" aria-label="k2"> $k_a=$ <input data-ans="6" aria-label="ka"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Shortcut with $\alpha_1=1$, $\alpha_2=0$, $\beta_1=0$, $\beta_2=1$.</p><p class="zh-line">代入捷径公式：$\alpha_1=1$，$\alpha_2=0$，$\beta_1=0$，$\beta_2=1$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\Delta_f(s)=s^3+(1-k_2)s^2-k_1s+k_a$$</li>
+      <li>$$(s+1)(s+2)(s+3)=s^3+6s^2+11s+6$$</li>
+    </ol>
+    <div class="sol-ans"><p>$k_a=6$, $k_2=-5$, $k_1=-11$.</p><p class="zh-line">$k_a=6$，$k_2=-5$，$k_1=-11$。</p></div>
+    <div class="sol-check"><p>The plant pole at $s=0$ is no obstacle: Theorem 9.5 only rules out a zero there.</p><p class="zh-line">对象在原点有极点不影响设计。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c9-q10">
+  <div class="q-head">Quick check 17 <span class="tag">slides 29 and 30</span></div>
+  <p class="q-text">After the integral design, $\alpha_2$ of the real plant turns out 10% off, but $\Delta_f$ stays stable. For a step $r=a$ and a step $w$, the steady-state output is:</p>
+  <ol class="opts">
+    <li data-ok>$y(\infty)=a$ exactly</li>
+    <li>$a$ plus an offset proportional to the parameter error</li>
+    <li>$0$, because the disturbance is rejected</li>
+    <li>$a$ only if $w=0$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>The DC gain $\hat g_{yr}(0)=k_a\bar N(0)/(k_a\bar N(0))=1$ and $T_{yw}(0)=0$ hold for any parameters, since the factor $s$ comes from the integrator, not from the plant.</p><p class="zh-line">直流增益为 1 和扰动传递函数在原点为零，都来自积分器带来的因子 $s$，与对象参数无关。</p></div>
+    <div class="sol-ans"><p>Option 1: robust tracking (internal model principle).</p><p class="zh-line">这就是鲁棒跟踪，也就是内模原理。</p></div>
+    <div class="sol-not"><p>Option 2 describes the fixed reference gain $h$ of Ch.6; try it with the drift slider above.</p><p class="zh-line">第 2 项描述的是第 6 章的固定参考增益 $h$，可以用上面的漂移滑块试一试。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 6 ============================ -->
+<h2 id="stab" data-toc="&#x1F6DF; Type 6: stabilization">&#x1F6DF; Type 6: stabilization</h2>
+<p class="lede">Controllability is sufficient for stabilization but not necessary: it is enough that the uncontrollable part is already stable (slide 33). The PBH test and worked examples are in <a href="chapter-06-time-domain-synthesis.html#stab">Ch.6, Type 4</a>.</p>
+<p class="zh-line">能控是可镇定的充分条件而非必要条件：只要不能控部分本身稳定就够了。PBH 判据和例题见第 6 章题型 4。</p>
+<ul class="recall">
+  <li>Kalman form (36): $\bar A_{\bar c}$ never moves; stabilizable $\iff\bar A_{\bar c}$ stable.<div class="zh-line">不能控部分 $\bar A_{\bar c}$ 的特征值不动；它稳定则系统可镇定</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slide 33, (36) and (37). $u=r-\bar k\bar x=r-[\,\bar k_1\;\;\bar k_2\,]\,\bar x$</div>
+  $$\bm{\dot{\bar x}_c\\ \dot{\bar x}_{\bar c}}=\bm{\bar A_c-\bar b_c\bar k_1 & \bar A_{12}-\bar b_c\bar k_2\\ 0 & \bar A_{\bar c}}\bm{\bar x_c\\ \bar x_{\bar c}}+\bm{\bar b_c\\ 0}r$$
+</div>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Two small traps</h4>
+  <ul>
+    <li><strong>Slide 33 prints $u=r-ku$</strong>; the feedback is on the state, $u=r-kx$.<div class="zh-line">讲义第 33 页把 $u=r-kx$ 印成了 $u=r-ku$</div></li>
+    <li><strong>$\bar k_2$ is free</strong>: it only changes the coupling block $\bar A_{12}-\bar b_c\bar k_2$, never an eigenvalue.<div class="zh-line">$\bar k_2$ 只影响耦合块，不影响特征值，可以任取</div></li>
+  </ul>
+</div>
+
+<div class="quiz" data-qid="c9-q11">
+  <div class="q-head">Quick check 18 <span class="tag src">self-made</span></div>
+  <p class="q-text">A system in the form (36) has $\bar A_{\bar c}=-2$ and $(\bar A_c,\bar b_c)$ controllable. Which statement is right?</p>
+  <ol class="opts">
+    <li>It is controllable, so every eigenvalue can be placed</li>
+    <li data-ok>It is stabilizable, but $-2$ is a closed-loop eigenvalue for every $k$</li>
+    <li>It is not stabilizable, because it is not controllable</li>
+    <li>It can be stabilized only with an observer</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>The closed-loop matrix (37) is block triangular; its eigenvalues are those of $\bar A_c-\bar b_c\bar k_1$ plus $\bar A_{\bar c}=-2$.</p><p class="zh-line">(37) 是分块上三角矩阵，特征值是两个对角块的特征值。</p></div>
+    <div class="sol-ans"><p>Option 2.</p><p class="zh-line">可镇定，但 $-2$ 永远是闭环特征值。</p></div>
+    <div class="sol-not"><p>Option 3 confuses "not controllable" with "not stabilizable": the uncontrollable part is stable here.</p><p class="zh-line">不能控不等于不可镇定，这里不能控部分本身是稳定的。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 7 ============================ -->
+<h2 id="observer" data-toc="&#x1F52D; Type 7: state estimator">&#x1F52D; Type 7: state estimator, Luenberger and Lyapunov (slides 34 and 35)</h2>
+<p class="lede">Only $y$ is measured. An open-loop copy of the plant would need a stable $A$; feeding back the output error $y-c\hat x$ lets you choose how fast the error dies. The direct and duality routes are drilled in <a href="chapter-06-time-domain-synthesis.html#observer">Ch.6, Type 5</a>; this deck adds the Lyapunov observer (Procedure 9.2).</p>
+<p class="zh-line">只能测量 $y$。开环副本要求 $A$ 稳定；加入输出误差反馈后，误差衰减速度可以任意设计。直接法和对偶法在第 6 章题型 5 已练过，本章新增李雅普诺夫观测器（步骤 9.2）。</p>
+<ul class="recall">
+  <li>Open loop $\dot e=Ae$; Luenberger $\dot e=(A-lc)e$, arbitrary poles $\iff(A,c)$ observable (Theorem 9.6).<div class="zh-line">开环估计器误差按 $A$ 演化；闭环估计器误差按 $A-lc$ 演化，能观时极点可任意配置</div></li>
+  <li>Duality: $\lambda(A-lc)=\lambda(A^T-c^Tl^T)$, so place $k_d$ for $(A^T,c^T)$ and set $l=k_d^T$.<div class="zh-line">对偶性：对 $(A^T,c^T)$ 设计反馈增益再转置</div></li>
+  <li>Procedure 9.2: $TA-FT=lc$ with $(F,l)$ controllable; $\dot z=Fz+Tbu+ly$, $\hat x=T^{-1}z$.<div class="zh-line">李雅普诺夫观测器：$(F,l)$ 要能控，$z$ 估计的是 $Tx$</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 34 and 35, (39) to (44). $e=x-\hat x$, $l\in\mathbb{R}^{n\times1}$ is a column</div>
+  $$\begin{gathered}\dot{\hat x}=\cA{A}\hat x+\cB{b}u\ \Rightarrow\ \dot e=\cA{A}e\\ \dot{\hat x}=(\cA{A}-l\cC{c})\hat x+\cB{b}u+ly\ \Rightarrow\ \dot e=(\cA{A}-l\cC{c})\,e\end{gathered}$$
+  $$\begin{gathered}TA-FT=l\cC{c},\qquad\dot z=Fz+T\cB{b}u+ly,\qquad\hat x=T^{-1}z\\ \tfrac{d}{dt}(z-Tx)=F\,(z-Tx)\ \Rightarrow\ z-Tx\to0\end{gathered}$$
+  <div class="name">Equivalent Luenberger gain of the Lyapunov observer: $T^{-1}l$, since $T^{-1}FT=A-T^{-1}lc$</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Check observability</strong> of $(A,c)$ and write it down; $b$ plays no role in choosing $l$.<div class="zh-line">检查 $(A,c)$ 的能观性并写出结论；$b$ 与 $l$ 的选择无关</div></li>
+  <li><strong>Direct:</strong> $l=[\,l_1\;\cdots\;l_n\,]^T$; $lc$ puts $l$ into the columns where $c$ is nonzero; match $\det(sI-A+lc)$ with the desired polynomial.<div class="zh-line">直接法：$lc$ 把 $l$ 放进 $c$ 非零的列，展开后比较系数</div></li>
+  <li><strong>Duality:</strong> run any route of Type 2 on $(A^T,c^T)$, then transpose.<div class="zh-line">对偶法：对 $(A^T,c^T)$ 用题型 2 的任一方法，再转置</div></li>
+  <li><strong>Lyapunov (Procedure 9.2):</strong> $F$ with the desired eigenvalues (none of $A$), $l$ with $(F,l)$ controllable, solve $TA-FT=lc$; for diagonal $F$ row $i$ reads $t_i\,(A-\mu_iI)=l_i\,c$.<div class="zh-line">李雅普诺夫法：选 $F$ 和 $l$，解 $TA-FT=lc$；$F$ 为对角阵时按行分解</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Procedure 9.2 needs $(F,l)$ controllable</strong>, the dual of "$(F,\bar k)$ observable" in Procedure 9.1.<div class="zh-line">步骤 9.2 要求 $(F,l)$ 能控，与步骤 9.1 中 $(F,\bar k)$ 能观对偶</div></li>
+    <li><strong>$z$ estimates $Tx$, not $x$.</strong> Always finish with $\hat x=T^{-1}z$; the input enters as $Tbu$, not $bu$.<div class="zh-line">$z$ 估计的是 $Tx$，最后要用 $\hat x=T^{-1}z$；输入项是 $Tbu$</div></li>
+    <li><strong>The open-loop estimator (39)</strong> works only for a stable $A$, and even then the error decays at the plant's own rate.<div class="zh-line">开环估计器只在 $A$ 稳定时可用，且误差只能按对象自身的速度衰减</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Observer for the plant of Example 9.2 <span class="tag src">self-made</span></header>
+  <div class="given"><p>Measure $y=x_1$ and place the observer poles at $-4$ and $-5$:</p>
+    $$\cA{A=\bm{1 & 3\\ 3 & 1}},\qquad \cC{c=\bm{1 & 0}}$$</div>
+  <div class="step">
+    <h5>Observability</h5>
+    $$\mathcal{O}=\bm{c\\ cA}=\bm{1 & 0\\ 1 & 3},\qquad\det\mathcal{O}=3\neq0$$
+    <p class="zh-line">能观，观测器极点可以任意配置。</p>
+  </div>
+  <div class="step pivot">
+    <h5>$l$ fills column 1</h5>
+    <p class="think">$c=e_1^T$, so $lc=[\,l\;\;0\,]$ and only the first column of $sI-A$ gains $+l_i$.</p>
+    <p class="zh-line">$c$ 是第一个单位行向量，$lc$ 只占第一列。</p>
+    $$\det\bm{s-1+l_1 & -3\\ -3+l_2 & s-1}=s^2+(l_1-2)s+(3l_2-l_1-8)$$
+  </div>
+  <div class="step">
+    <h5>Match $(s+4)(s+5)=s^2+9s+20$</h5>
+    $$l_1-2=9\Rightarrow l_1=11,\qquad 3l_2-11-8=20\Rightarrow l_2=13$$
+    <div class="result">$$l=\bm{11\\13}$$</div>
+    <p class="think">Duality check: $A^T=A$ and $c^T=b$ of Example 9.2, so this is exactly the state-feedback polynomial of Example 9.2 with $k$ replaced by $l^T$.</p>
+    <p class="zh-line">对偶验算：这里 $A^T=A$、$c^T$ 就是例 9.2 的 $b$，所以多项式与例 9.2 完全相同，只是 $k$ 换成了 $l^T$。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Procedure 9.2, the Lyapunov observer <span class="tag src">self-made</span></header>
+  <div class="given"><p>Design $\dot z=Fz+Tbu+ly$ with $F=\mathrm{diag}(-1,-3)$ and $l=[\,1\;\;2\,]^T$ for</p>
+    $$\cA{A=\bm{2 & -2\\ 2 & -3}},\qquad\cB{b=\bm{0\\1}},\qquad\cC{c=\bm{1 & 0}}$$
+    <p>($A$ is the transpose of the four-route plant, with eigenvalues $1$ and $-2$.)</p></div>
+  <div class="step">
+    <h5>Conditions</h5>
+    $$\mathcal{O}=\bm{1 & 0\\ 2 & -2}\ (\det=-2),\qquad [\,l\;\;Fl\,]=\bm{1 & -1\\ 2 & -6}\ (\det=-4)$$
+    <p>$(A,c)$ observable, $(F,l)$ controllable, no shared eigenvalue: $T$ exists, is unique and invertible.</p>
+    <p class="zh-line">$(A,c)$ 能观，$(F,l)$ 能控，且无公共特征值，所以 $T$ 唯一且可逆。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Solve $TA-FT=lc$ row by row</h5>
+    <p class="think">Row $i$: $t_iA-\mu_it_i=l_ic$, that is $t_i=l_i\,c\,(A-\mu_iI)^{-1}$.</p>
+    <p class="zh-line">$F$ 是对角阵，方程按行分解：$t_i=l_ic(A-\mu_iI)^{-1}$。</p>
+    $$t_1=1\cdot[\,1\;\;0\,]\bm{3 & -2\\ 2 & -2}^{-1}=[\,1\;\;-1\,],\qquad t_2=2\cdot[\,1\;\;0\,]\bm{5 & -2\\ 2 & 0}^{-1}=[\,0\;\;1\,]$$
+    $$T=\bm{1 & -1\\ 0 & 1},\qquad T^{-1}=\bm{1 & 1\\ 0 & 1},\qquad Tb=\bm{-1\\1}$$
+  </div>
+  <div class="step">
+    <h5>The observer and its equivalent gain</h5>
+    <div class="result">$$\dot z=\bm{-1 & 0\\ 0 & -3}z+\bm{-1\\1}u+\bm{1\\2}y,\qquad\hat x=\bm{1 & 1\\ 0 & 1}z$$</div>
+    <p>Equivalent Luenberger gain $T^{-1}l=[\,3\;\;2\,]^T$: indeed $A-[3\;\;2]^Tc=\bm{-1 & -2\\ 0 & -3}$ has eigenvalues $-1,-3$. It is the transpose of $k=[3\;\;2]$ from Types 2 and 3, as duality says.</p>
+    <p class="zh-line">等效的龙伯格增益为 $T^{-1}l=[3\;\;2]^T$，正好是题型 2、3 中 $k=[3\;\;2]$ 的转置，与对偶性一致。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c9-f8">
+  <div class="q-head">Quick check 19 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Observer poles at $-2$ and $-3$ for</p>
+    $$A=\bm{1 & 1\\ 0 & -1},\qquad c=\bm{1 & 0}.$$</div>
+  <div class="row">$l=$ <span class="mat" style="--cols:1"><input data-ans="5" aria-label="l1"><input data-ans="2" aria-label="l2"></span></div>
+  <div class="why">
+    <div class="sol-idea"><p>$c=e_1^T$: $l$ fills column 1; expand the $2\times2$ determinant and match $s^2+5s+6$.</p><p class="zh-line">$l$ 占第一列，展开二阶行列式后与 $s^2+5s+6$ 比较系数。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det\bm{s-1+l_1 & -1\\ l_2 & s+1}=s^2+l_1s+(l_1+l_2-1)$$</li>
+      <li>$$l_1=5,\qquad 5+l_2-1=6\ \Rightarrow\ l_2=2$$</li>
+    </ol>
+    <div class="sol-ans">$$l=\bm{5\\2}$$<p class="zh-line">$l=[5\;\;2]^T$。</p></div>
+    <div class="sol-check"><p>$\mathrm{tr}(A-lc)=(1-5)+(-1)=-5$, the sum of $-2$ and $-3$. &#10003;</p><p class="zh-line">迹为 $-5$，验算通过。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c9-q12">
+  <div class="q-head">Quick check 20 <span class="tag">Procedure 9.2</span></div>
+  <p class="q-text">In the Lyapunov observer design $TA-FT=lc$, which condition must $l$ satisfy (besides $F$ sharing no eigenvalue with $A$)?</p>
+  <ol class="opts">
+    <li>$(F,l)$ observable</li>
+    <li data-ok>$(F,l)$ controllable</li>
+    <li>$(A,b)$ controllable</li>
+    <li>$l=c^T$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Transpose $TA-FT=lc$: $A^TT^T-T^TF^T=c^Tl^T$, which is Procedure 9.1 for the dual pair; "$(F^T,l^T)$ observable" is "$(F,l)$ controllable".</p><p class="zh-line">把方程转置就是对偶系统的步骤 9.1；$(F^T,l^T)$ 能观等价于 $(F,l)$ 能控。</p></div>
+    <div class="sol-ans"><p>Option 2; together with $(A,c)$ observable it makes $T$ invertible.</p><p class="zh-line">再加上 $(A,c)$ 能观，$T$ 就可逆。</p></div>
+    <div class="sol-not"><p>$(A,b)$ matters for the controller, not for the observer.</p><p class="zh-line">$(A,b)$ 的能控性只与控制器有关。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c9-q13">
+  <div class="q-head">Quick check 21 <span class="tag">slide 34</span></div>
+  <p class="q-text">Why does the deck prefer the closed-loop estimator (41) over the open-loop one (39)?</p>
+  <ol class="opts">
+    <li>The open-loop estimator needs the derivative of $y$</li>
+    <li data-ok>With (39) the error obeys $\dot e=Ae$: it needs $A$ stable and decays only at the plant's own rate</li>
+    <li>(41) does not need the input $u$</li>
+    <li>(39) changes the plant's poles</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Subtract (39) from the plant: the unknown initial error evolves with $A$ itself.</p><p class="zh-line">两式相减，未知的初始误差按 $A$ 本身演化。</p></div>
+    <div class="sol-ans"><p>Option 2. With (41), $\dot e=(A-lc)e$ and you choose its poles.</p><p class="zh-line">加入输出修正后误差由 $A-lc$ 决定，极点可以自己选。</p></div>
+    <div class="sol-not"><p>(41) still uses $bu$; an estimator never acts on the plant, so it cannot change its poles.</p><p class="zh-line">(41) 仍然要用 $bu$；估计器不作用于对象，不会改变对象的极点。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 8 ============================ -->
+<h2 id="sep" data-toc="&#x1F517; Type 8: separation, MIMO">&#x1F517; Type 8: feedback from estimated states, separation, and the multivariable case</h2>
+<p class="lede">Feed the estimate: $u=r-k\hat x$. In the coordinates $(x,e)$ the closed loop (55) is block triangular, so $k$ and $l$ are designed independently, and the observer does not appear in the transfer function (slides 36 to 38). Sections 9.5 to 9.7 repeat everything for $p$ inputs; mostly concept questions.</p>
+<p class="zh-line">用估计状态反馈。在 $(x,e)$ 坐标下闭环矩阵是分块上三角的，所以 $k$ 和 $l$ 可以分开设计，观测器也不出现在传递函数中。9.5 到 9.7 节把这些推广到多输入情形，以概念题为主。</p>
+<ul class="recall">
+  <li>(55): eigenvalues of $A-bk$ together with those of $A-lc$, $2n$ in all.<div class="zh-line">闭环特征值是两组之并，共 $2n$ 个</div></li>
+  <li>$e$ is uncontrollable from $r$; $G_f(s)=c(sI-A+bk)^{-1}b$, the observer is invisible.<div class="zh-line">误差对 $r$ 不能控，传递函数中看不到观测器</div></li>
+  <li>MIMO: $K$ is $p\times n$ (more freedom than needed); Procedure 9.3 may give a singular $T$, then retry with another $\bar K$.<div class="zh-line">多输入时 $K$ 为 $p\times n$；李雅普诺夫法的 $T$ 可能奇异，需换一个 $\bar K$ 重试</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slide 37, (54) and (55). Transformation $\bm{x\\ e}=\bm{I & 0\\ I & -I}\bm{x\\ \hat x}$</div>
+  $$\begin{gathered}\bm{\dot x\\ \dot{\hat x}}=\bm{\cA{A} & -\cB{b}k\\ l\cC{c} & \cA{A}-l\cC{c}-\cB{b}k}\bm{x\\ \hat x}+\bm{\cB{b}\\ \cB{b}}r\\[4pt] \Longrightarrow\quad\bm{\dot x\\ \dot e}=\bm{\cA{A}-\cB{b}k & \cB{b}k\\ 0 & \cA{A}-l\cC{c}}\bm{x\\ e}+\bm{\cB{b}\\ 0}r\end{gathered}$$
+  <div class="name">Slides 38 to 42. MIMO: $u=r-Kx$, $K\in\mathbb{R}^{p\times n}$; Procedure 9.3 and the canonical-form gain</div>
+  $$\cA{A}T-TF=\cB{B}\bar K,\quad K=\bar KT^{-1}\ \ (\text{if } T \text{ is singular, pick another }\bar K)$$
+  $$\bar K=\bm{1 & b_{12}\\ 0 & 1}^{-1}\bm{\bar\alpha_{11j}-\alpha_{11j}\ (j\le4) & -\alpha_{12j}\\ \bar\alpha_{21j}-\alpha_{21j} & \bar\alpha_{22j}-\alpha_{22j}}$$
+</div>
+
+<ol class="recipe">
+  <li><strong>Design $k$</strong> as if $x$ were measured (Types 2, 3), and <strong>$l$</strong> separately (Type 7).<div class="zh-line">先假设状态可测设计 $k$，再单独设计 $l$</div></li>
+  <li><strong>Closed-loop eigenvalues:</strong> list both sets; the characteristic polynomial is the product of the two.<div class="zh-line">闭环特征值：两组都要列出，特征多项式是两者之积</div></li>
+  <li><strong>Transfer function:</strong> $c(sI-A+bk)^{-1}b$, the same as with measured states (zero initial conditions).<div class="zh-line">传递函数与直接状态反馈时相同</div></li>
+  <li><strong>Several inputs:</strong> Procedure 9.3 (check $T$), or the canonical-form method: with controllability indices $\mu_1,\mu_2$ ($\mu_1+\mu_2=n$), choose $\bar K$ so that the closed loop becomes block triangular with factors of degree $\mu_1$ and $\mu_2$.<div class="zh-line">多输入：用步骤 9.3 并检查 $T$；或用标准型法，按能控性指数把闭环化成分块三角，期望多项式分成 $\mu_1$ 阶和 $\mu_2$ 阶两个因子</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Theorem 9.7 prints "$p\times m$"</strong> for $K$; by (57) $K$ is $p\times n$.<div class="zh-line">定理 9.7 把 $K$ 的维数印成 $p\times m$，应为 $p\times n$</div></li>
+    <li><strong>Invisible is not irrelevant.</strong> The observer poles do not appear in $G_f(s)$, but an initial error $e(0)\neq0$ excites them and disturbs $x$ through $bke$.<div class="zh-line">观测器极点虽不出现在传递函数中，但初始误差会激发它们，并通过 $bke$ 影响状态</div></li>
+    <li><strong>MIMO Lyapunov:</strong> unlike the SISO case, $T$ is not guaranteed invertible even with $(A,B)$ controllable and $(F,\bar K)$ observable (slide 40; in practice it almost always is).<div class="zh-line">多输入时即使满足能控、能观条件，$T$ 也不保证可逆（但几乎总是可逆）</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; From (54) to (55) in two lines <span class="tag">slide 37</span></header>
+  <div class="given">Plant (51), observer (52), $u=r-k\hat x$. Show that the closed loop is block triangular in $(x,e)$ with $e=x-\hat x$.</div>
+  <div class="step">
+    <h5>Plant equation</h5>
+    $$\dot x=Ax-bk\hat x+br=Ax-bk(x-e)+br=(A-bk)x+bke+br$$
+    <p class="zh-line">代入 $\hat x=x-e$，出现耦合项 $bke$。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Error equation</h5>
+    $$\begin{aligned}\dot e&=\big[Ax-bk\hat x+br\big]-\big[lcx+(A-lc-bk)\hat x+br\big]\\ &=(A-lc)(x-\hat x)=(A-lc)\,e\end{aligned}$$
+    <p class="think">Both $br$ and $bk\hat x$ cancel: plant and observer get the same input. So $r$ cannot reach $e$.</p>
+    <p class="zh-line">$br$ 和 $bk\hat x$ 都被消掉了，因为对象和观测器接收同一个输入，所以 $r$ 影响不到 $e$。</p>
+    <div class="result">$$\bm{\dot x\\ \dot e}=\bm{A-bk & bk\\ 0 & A-lc}\bm{x\\ e}+\bm{b\\0}r$$</div>
+  </div>
+</div>
+
+<details class="note">
+  <summary>Why the canonical-form $\bar K$ of slide 42 works</summary>
+  <p>In the multi-input canonical form (slide 41, $\mu_1=4$, $\mu_2=2$) only rows 1 and 5 of $A$ carry free coefficients, and $B$ has rows $[1\;\;b_{12}]$ and $[0\;\;1]$ there. Choosing $\bar K$ as on slide 42 makes $B\bar K$ replace row 1 by $[-\bar\alpha_{111}\;\cdots\;-\bar\alpha_{114}\;\;0\;\;0]$ (the coupling entries $-\alpha_{12j}$ are cancelled) and row 5 by $[-\bar\alpha_{211}\;\cdots\;-\bar\alpha_{222}]$. The closed loop is then block lower triangular, so its characteristic polynomial is the product of the two companion polynomials of degrees 4 and 2. The entries $\bar\alpha_{21j}$ only fill the off-diagonal block and can be chosen freely (zero is simplest). Checked numerically for this guide.</p>
+  <p class="zh-line">多输入标准型中只有第 1 行和第 5 行含自由系数。按讲义第 42 页选 $\bar K$，可以把第 1 行的耦合项消成零，第 5 行换成期望系数，闭环变成分块下三角，特征多项式等于 4 阶和 2 阶两个友矩阵多项式之积；$\bar\alpha_{21j}$ 只出现在非对角块，可以任取（取零最简单）。</p>
+</details>
+
+<div class="quiz" data-qid="c9-q14">
+  <div class="q-head">Quick check 22 <span class="tag">slide 38</span></div>
+  <p class="q-text">With $u=r-k\hat x$ and zero initial conditions, the transfer function from $r$ to $y$ is:</p>
+  <ol class="opts">
+    <li>$c(sI-A+lc)^{-1}b$</li>
+    <li data-ok>$c(sI-A+bk)^{-1}b$</li>
+    <li>$c(sI-A+bk+lc)^{-1}b$</li>
+    <li>the product $c(sI-A+bk)^{-1}b\cdot c(sI-A+lc)^{-1}b$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>In (55) the input matrix $[b;\,0]$ never reaches $e$, and the output $[c\;\;0]$ ignores it; only the top-left block survives.</p><p class="zh-line">输入矩阵的下半部分为零，输出也不看 $e$，只剩左上块。</p></div>
+    <ol class="sol-steps">
+      <li>$$[\,c\;\;0\,]\bm{sI-A+bk & -bk\\ 0 & sI-A+lc}^{-1}\bm{b\\0}=c(sI-A+bk)^{-1}b$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2: "the observer dynamics is totally absent in the input-output description".</p><p class="zh-line">观测器动态完全不出现在输入输出描述中。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c9-q15">
+  <div class="q-head">Quick check 23 <span class="tag">Procedure 9.3</span></div>
+  <p class="q-text">In the multi-input Lyapunov method you solve $AT-TF=B\bar K$ and find that $T$ is singular. What does slide 40 tell you to do?</p>
+  <ol class="opts">
+    <li>Conclude that $(A,B)$ is not controllable</li>
+    <li>Use $T^T$ instead</li>
+    <li data-ok>Choose another $\bar K$ (with $(F,\bar K)$ observable) and repeat</li>
+    <li>Add the eigenvalues of $A$ to $F$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>For $p&gt;1$ Theorem 9.4 no longer guarantees an invertible $T$; a different $\bar K$ almost surely works.</p><p class="zh-line">多输入时定理 9.4 的保证不再成立，换一个 $\bar K$ 几乎一定可行。</p></div>
+    <div class="sol-ans"><p>Option 3.</p><p class="zh-line">换一个 $\bar K$ 重新求解。</p></div>
+    <div class="sol-not"><p>A singular $T$ does not prove uncontrollability for $p&gt;1$; putting eigenvalues of $A$ into $F$ breaks uniqueness.</p><p class="zh-line">多输入时 $T$ 奇异并不说明不能控；让 $F$ 含 $A$ 的特征值会破坏解的唯一性。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c9-f9">
+  <div class="q-head">Quick check 24 <span class="tag">slides 39 and 41</span></div>
+  <p class="q-text">A controllable system with $n=6$ states and $p=2$ inputs has controllability index $\mu_1=4$. Give $\mu_2$ and the number of entries of $K$.</p>
+  <div class="row">$\mu_2=$ <input data-ans="2" aria-label="mu2"> entries of $K=$ <input data-ans="12" aria-label="number of entries of K"></div>
+  <div class="why">
+    <div class="sol-idea"><p>For a controllable pair the controllability indices add up to $n$; $K$ is $p\times n$.</p><p class="zh-line">能控时能控性指数之和等于 $n$；$K$ 是 $p\times n$ 矩阵。</p></div>
+    <ol class="sol-steps">
+      <li>$$\mu_2=n-\mu_1=6-4=2,\qquad p\cdot n=2\cdot6=12$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\mu_2=2$; $K$ has 12 entries, while only 6 eigenvalues need placing: the extra freedom of slide 39.</p><p class="zh-line">$K$ 有 12 个元素，但只需配置 6 个特征值，这就是讲义所说的多余自由度。</p></div>
+  </div>
+</div>
+
+<!-- ============================ PRACTICE ============================ -->
+<h2 id="practice" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one plant, every step <span class="tag src">self-made</span></h2>
+<p class="lede">The deck has no exercise set. This question strings the chapter together in exam order. Give it about 25 minutes on paper, fill in the boxes, then reveal the solution.</p>
+<p class="zh-line">讲义没有习题。下面这道综合题按考试顺序串起整章。建议在纸上计时约 25 分钟，先填答案，再看解答。</p>
+
+<div class="card">
+  <h4>Question</h4>
+  <p>A plant has transfer function</p>
+  $$\hat g(s)=\frac{s+2}{s^2-1}.$$
+  <ol>
+    <li>Write the controllable canonical form (7) of the deck and check controllability and observability.<div class="zh-line">写出讲义式 (7) 的能控标准型，检查能控性与能观性</div></li>
+    <li>Find $k$ in $u=r-kx$ that places the poles at $-1\pm j$, and give the closed-loop transfer function.<div class="zh-line">求 $u=r-kx$ 中的 $k$，使极点为 $-1\pm j$，并写出闭环传递函数</div></li>
+    <li>Only $y$ is measured. Design a Luenberger observer with both poles at $-5$.<div class="zh-line">只能测量 $y$，设计两个极点都在 $-5$ 的龙伯格观测器</div></li>
+    <li>For $u=r-k\hat x$, give all closed-loop eigenvalues and the transfer function from $r$ to $y$.<div class="zh-line">用估计状态反馈时，写出全部闭环特征值和从 $r$ 到 $y$ 的传递函数</div></li>
+    <li>Replace the design of (b) by integral action $u=kx+k_ax_a$, $\dot x_a=r-y$, with closed-loop poles $-3$ and $-1\pm j$. Find $k_1,k_2,k_a$ and the DC gain from $r$ to $y$.<div class="zh-line">改用积分作用，闭环极点为 $-3$ 和 $-1\pm j$，求 $k_1,k_2,k_a$ 以及从 $r$ 到 $y$ 的直流增益</div></li>
+  </ol>
+</div>
+
+<div class="fill" data-qid="c9-p1">
+  <div class="q-head">Your answers</div>
+  <div class="row">(b) $k=$ <span class="mat" style="--cols:2"><input data-ans="2" aria-label="k1"><input data-ans="3" aria-label="k2"></span>
+    (c) $l=$ <span class="mat" style="--cols:1"><input data-ans="14" aria-label="l1"><input data-ans="-2" aria-label="l2"></span>
+    (e) $k_1=$ <input data-ans="-5" aria-label="integral design k1"> $k_2=$ <input data-ans="-6" aria-label="integral design k2"> $k_a=$ <input data-ans="3" aria-label="integral design ka"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Canonical form makes (b) a subtraction; (c) is coefficient matching; (d) is separation; (e) uses $\Delta_f=s\bar D+k_aN$ with the plant numerator $N=s+2$. Full solution below.</p><p class="zh-line">(b) 在标准型下直接相减；(c) 比较系数；(d) 用分离性质；(e) 用 $\Delta_f=s\bar D+k_aN$。完整解答见下方。</p></div>
+    <div class="sol-ans">$$k=[\,2\;\;3\,],\qquad l=\bm{14\\-2},\qquad k_1=-5,\ k_2=-6,\ k_a=3$$<p class="zh-line">答案如上。</p></div>
+    <div class="sol-check"><p>$\mathrm{tr}(A-bk)=-2$, $\mathrm{tr}(A-lc)=-10$; the integral loop has trace $k_1=-5$, the sum of $-3,-1\pm j$.</p><p class="zh-line">三个闭环矩阵的迹都等于对应极点之和。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution with the marks you would earn</header>
+  <div class="given">Write each test result before the design step that needs it: that is where method marks sit.<p class="zh-line">每一步设计之前先写出判据结论，方法分就在这里。</p></div>
+  <div class="step">
+    <h5>(a) Realization and tests</h5>
+    <p class="think">$\Delta(s)=s^2-1$: $\alpha_1=0$, $\alpha_2=-1$; numerator $s+2$: $\beta_1=1$, $\beta_2=2$.</p>
+    <p class="zh-line">由分母得 $\alpha_1=0$、$\alpha_2=-1$，由分子得 $\beta_1=1$、$\beta_2=2$。</p>
+    $$A=\bm{0 & 1\\ 1 & 0},\quad b=\bm{1\\0},\quad c=[\,1\;\;2\,];\qquad\mathcal{C}=I,\qquad\mathcal{O}=\bm{1 & 2\\ 2 & 1},\ \det\mathcal{O}=-3$$
+    <p>Controllable and observable (no cancellation: the zero $-2$ is not a pole). Poles $\pm1$: unstable.</p>
+    <p class="zh-line">能控且能观（零点 $-2$ 不是极点，无对消）；开环极点 $\pm1$，不稳定。</p>
+  </div>
+  <div class="step">
+    <h5>(b) State feedback</h5>
+    $$\Delta_f(s)=(s+1)^2+1=s^2+2s+2,\qquad k=\bar k=[\,2-0\;\;\;2-(-1)\,]=[\,2\;\;3\,]$$
+    $$A-bk=\bm{-2 & -2\\ 1 & 0},\qquad\hat g_f(s)=\frac{s+2}{s^2+2s+2}$$
+    <p class="zh-line">已经是标准型，$k=\bar k=[2\;\;3]$；零点 $-2$ 保持不变。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(c) Observer</h5>
+    $$sI-A+lc=\bm{s+l_1 & -1+2l_1\\ -1+l_2 & s+2l_2}$$
+    $$\det=s^2+(l_1+2l_2)s+(2l_1+l_2-1)$$
+    $$\begin{gathered}(s+5)^2=s^2+10s+25:\qquad l_1+2l_2=10,\quad 2l_1+l_2=26\\ \Rightarrow\quad l_1=14,\quad l_2=-2\end{gathered}$$
+    <p class="zh-line">$c=[1\;\;2]$ 两个元素都非零，$lc$ 占满两列；展开后得到关于 $l_1,l_2$ 的线性方程组。</p>
+  </div>
+  <div class="step">
+    <h5>(d) Separation</h5>
+    <p>Closed-loop eigenvalues: $-1\pm j$ (from $A-bk$) and $-5,-5$ (from $A-lc$); characteristic polynomial, checked against the full $4\times4$ matrix (54):</p>
+    $$(s^2+2s+2)(s+5)^2=s^4+12s^3+47s^2+70s+50$$
+    <p>Transfer function from $r$ to $y$: $\dfrac{s+2}{s^2+2s+2}$, the observer is invisible.</p>
+    <p class="zh-line">闭环特征值为 $-1\pm j$ 和 $-5,-5$；传递函数与 (b) 相同，看不到观测器。</p>
+  </div>
+  <div class="step">
+    <h5>(e) Integral action</h5>
+    <p class="think">Theorem 9.5: controllable and $N(0)=2\neq0$. Feedback keeps the numerator, $\bar N=s+2$; with $u=kx+\cdots$:</p>
+    <p class="zh-line">定理 9.5 成立；反馈不改变分子，$\bar N=s+2$。注意这里是加号约定。</p>
+    $$A+bk=\bm{k_1 & 1+k_2\\ 1 & 0},\qquad\bar D(s)=s^2-k_1s-(1+k_2)$$
+    $$\Delta_f(s)=s\bar D+k_a(s+2)=s^3-k_1s^2+(k_a-1-k_2)s+2k_a$$
+    $$\begin{gathered}(s+3)(s^2+2s+2)=s^3+5s^2+8s+6\\ \Rightarrow\quad k_1=-5,\quad k_a=3,\quad k_2=-6\end{gathered}$$
+    <div class="result">$$\hat g_{yr}(s)=\frac{3(s+2)}{s^3+5s^2+8s+6},\qquad\hat g_{yr}(0)=\frac{6}{6}=1$$</div>
+    <p class="zh-line">闭环直流增益为 1，且对保持稳定的参数变化都成立。增广矩阵 $\bm{-5 & -5 & 3\\ 1 & 0 & 0\\ -1 & -2 & 0}$ 的特征值已数值验证为 $-3$、$-1\pm j$。</p>
+  </div>
+</div>
+
+<!-- ============================ SKIM ============================ -->
+<h2 id="skim" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only <span class="tag skim">low priority</span></h2>
+<p class="lede">Proofs and the list of slide misprints. Read once.</p>
+<p class="zh-line">定理证明和讲义勘误，看一遍即可。</p>
+
+<details class="note">
+  <summary>Theorem 9.2: the transformation to canonical form (slides 6 to 8)</summary>
+  <p>For one input $\mathcal{C}$ and $\bar{\mathcal{C}}$ are square and $\bar{\mathcal{C}}=P\mathcal{C}$, so $P=\bar{\mathcal{C}}\mathcal{C}^{-1}$ and $Q=P^{-1}=\mathcal{C}\bar{\mathcal{C}}^{-1}$. For form (7), $\bar{\mathcal{C}}$ is unit upper triangular (first row $1,\,-\alpha_1,\,\alpha_1^2-\alpha_2,\dots$) and its inverse is the upper triangular Toeplitz matrix of $1,\alpha_1,\dots,\alpha_{n-1}$, which gives (6). Slide 7 writes the last numerator coefficient of (8) as $\beta_n$ where $\beta_4$ is meant, and the output lines of (7) and (12) omit the trailing $\bar x(t)$.</p>
+  <p class="zh-line">单输入时 $P=\bar{\mathcal{C}}\mathcal{C}^{-1}$；标准型的能控性矩阵是单位上三角阵，其逆为由 $1,\alpha_1,\dots$ 组成的上三角 Toeplitz 矩阵，从而得到式 (6)。讲义 (8) 中 $\beta_n$ 应为 $\beta_4$，(7)、(12) 的输出方程漏写了 $\bar x(t)$。</p>
+</details>
+
+<details class="note">
+  <summary>Theorem 9.3, alternative proof (slides 10 and 11)</summary>
+  <p>$\det(sI-A+bk)=\det(sI-A)\det\big(I+(sI-A)^{-1}bk\big)=\Delta(s)\big(1+k(sI-A)^{-1}b\big)$, using $\det(I+uv)=1+vu$. Hence $\Delta_f(s)-\Delta(s)=\Delta(s)\,\bar k(sI-\bar A)^{-1}\bar b=\bar k_1s^{n-1}+\cdots+\bar k_n$ in canonical coordinates, and comparing coefficients gives $\bar k_i=\bar\alpha_i-\alpha_i$. The slide's "Figure 2" is Figure 8.2, and the leading powers there should be $s^{n-1}$.</p>
+  <p class="zh-line">利用 $\det(I+uv)=1+vu$ 得 $\Delta_f=\Delta(1+k(sI-A)^{-1}b)$，在标准型坐标下比较系数即得 $\bar k_i=\bar\alpha_i-\alpha_i$。讲义中的“Figure 2”指图 8.2，最高次应为 $s^{n-1}$。</p>
+</details>
+
+<details class="note">
+  <summary>Theorem 9.5: why $N(0)\neq0$ is the condition (slides 25 to 27)</summary>
+  <p>In canonical coordinates the controllability matrix of the augmented pair $\big(\bm{A & 0\\ -c & 0},\bm{b\\0}\big)$ can be row-reduced to a triangular matrix (31) whose last diagonal entry is $-\beta_n$, so the pair is controllable iff $\beta_n=N(0)\neq0$. Equivalently, a zero at $s=0$ would cancel the integrator in Figure 8.4 and an uncontrollable mode at $0$ would remain.</p>
+  <p class="zh-line">增广系统的能控性矩阵经行变换化为三角阵，最后一个对角元是 $-\beta_n$，所以能控当且仅当 $N(0)\neq0$；也可以理解为原点零点会与积分器对消。</p>
+</details>
+
+<details class="note">
+  <summary>All slide misprints handled on this page</summary>
+  <ul>
+    <li>Slide 2, (4): the factor ends with $A^nb$; it should be $A^{n-1}b$ (and the last entry of the second row of the triangular matrix repeats the exponent $n-2$).</li>
+    <li>Slide 3: the closed-loop input is printed $u(t)$; it is $r(t)$.</li>
+    <li>Slides 6, 7, 10: output lines of (7) and (12) lack $\bar x(t)$; (8) prints $\beta_n$ for $\beta_4$.</li>
+    <li>Slides 11 and 12: leading terms $s^n$ in (15) to (17) should be $s^{n-1}$.</li>
+    <li>Slide 18: $y_j\in\mathbb{R}^{1\times n}$ should be $\mathbb{R}^{1\times m}$.</li>
+    <li>Slide 20: $A^2T-TF^2=Ab\bar k-b\bar kF$ should be $+\,b\bar kF$.</li>
+    <li>Slide 24: "$x_a=r-y$" means $\dot x_a=r-y$, as (27) says.</li>
+    <li>Slide 27: "Figure 8.4(a)" should be 8.4(b) (summers interchanged). Slide 28: one extra closing parenthesis.</li>
+    <li>Slide 29: the inner fractions of $\hat g_{yr}$ should be $\bar N/\bar D$, not $\bar N/\Delta_f$.</li>
+    <li>Slide 32 (Example 9.3): the expansion should read $s[s^2+(8-k_2)s+k_a]+(15-k_1)s-k_a$, giving $(15-k_1+k_a)s$ and $k_1=-5$, not $11$.</li>
+    <li>Slide 33: "$u=r-ku$" should be $u=r-kx$.</li>
+    <li>Slide 39, Theorem 9.7: "$p\times m$" should be $p\times n$. Slide 45: "in dependently" means independently.</li>
+  </ul>
+  <p class="zh-line">本页处理过的全部讲义笔误如上；会改变答案的只有第 32 页例 9.3（$k_1=-5$，不是 11）。</p>
+</details>
+
+<!-- ============================ CHEAT SHEET ============================ -->
+<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<p class="lede">What has to be in your head for a closed-book paper.</p>
+<p class="zh-line">闭卷考试必须记住的内容。</p>
+
+<div class="sheet">
+  <h3>Formulas<span class="zh">公式</span></h3>
+  <ul>
+    <li>$u=r-kx$: $\dot x=(A-bk)x+br$; controllability and zeros unchanged, observability may be lost (pole on a zero).<div class="zh-line">状态反馈：能控性和零点不变，能观性可能因零极点对消而丢失</div></li>
+    <li>Canonical (7): $\bar k=[\,\bar\alpha_i-\alpha_i\,]$, $k=\bar k\,\bar{\mathcal{C}}\,\mathcal{C}^{-1}$; Ackermann $k=[0\cdots1]\,\mathcal{C}^{-1}\Delta_f(A)$.<div class="zh-line">标准型法与 Ackermann 公式</div></li>
+    <li>Eigenvector: $k=[1\cdots1][\xi_1\cdots\xi_n]^{-1}$, $\xi_i=(A-\mu_iI)^{-1}b$, distinct $\mu_i\notin\lambda(A)$.<div class="zh-line">特征向量公式：期望极点互异且不是 $A$ 的特征值</div></li>
+    <li>Lyapunov: $AT-TF=b\bar k$, $k=\bar kT^{-1}$; unique iff $\lambda_i(A)\neq\mu_j(F)$; invertible iff $(A,b)$ ctrb. and $(F,\bar k)$ obsv.<div class="zh-line">李雅普诺夫法的唯一性与可逆性条件</div></li>
+    <li>Integral action: $\dot x_a=r-y$, $u=kx+k_ax_a$, $\Delta_f=s\bar D+k_aN$; needs $N(0)\neq0$; $T_{yw}(0)=0$, $\hat g_{yr}(0)=1$.<div class="zh-line">积分作用：加号约定，闭环多项式 $s\bar D+k_aN$，原点无零点，扰动抑制、直流增益为 1</div></li>
+    <li>$n=2$ shortcut (slide 31 form): $\Delta_f=s^3+(\alpha_1-k_2)s^2+(\alpha_2-k_1+k_a\beta_1)s+k_a\beta_2$.<div class="zh-line">二阶对象的捷径公式</div></li>
+    <li>Observer: $\dot e=(A-lc)e$, $l=k_d^T$ for $(A^T,c^T)$; Lyapunov: $TA-FT=lc$, $(F,l)$ ctrb., $\hat x=T^{-1}z$.<div class="zh-line">观测器：误差方程、对偶法、李雅普诺夫观测器</div></li>
+    <li>Separation (55): $\lambda=\lambda(A-bk)\cup\lambda(A-lc)$, $G_f=c(sI-A+bk)^{-1}b$.<div class="zh-line">分离性质：特征值两组之并，传递函数中看不到观测器</div></li>
+    <li>Region: $\sigma=\zeta\omega_n$, $r=\omega_n$, $\zeta\approx0.7$; larger $\sigma$, $r$ cost a larger $u$.<div class="zh-line">期望极点区域与控制量的关系</div></li>
+  </ul>
+  <h3>Decision flow<span class="zh">拿到题目如何选方法</span></h3>
+  <ol>
+    <li>Test controllability (observability for an observer) and write the result.<div class="zh-line">先检验能控性（观测器则检验能观性）并写出结论</div></li>
+    <li>"Track a step robustly" or "reject a step disturbance"? Integral action, $n+1$ poles, check $N(0)\neq0$.<div class="zh-line">要求鲁棒跟踪或抑制扰动：用积分作用，配置 $n+1$ 个极点，检查 $N(0)\neq0$</div></li>
+    <li>$n=2$: match coefficients. Named method: canonical, Ackermann, eigenvector or Lyapunov as asked.<div class="zh-line">二阶直接比较系数；题目指定方法时按要求做</div></li>
+    <li>Not controllable: is $\bar A_{\bar c}$ stable? State not measured: design $l$ separately and list $2n$ poles.<div class="zh-line">不能控就看不能控部分是否稳定；状态不可测就单独设计 $l$ 并列出 $2n$ 个极点</div></li>
+  </ol>
+  <h3>Self-checks that cost ten seconds<span class="zh">十秒钟自检</span></h3>
+  <ul>
+    <li>$\mathrm{tr}(A-bk)=-\bar\alpha_1$ = sum of desired poles; same for $A-lc$ and for the augmented matrix.<div class="zh-line">闭环矩阵的迹等于期望极点之和</div></li>
+    <li>Two routes give the same SISO gain; if not, one has a sign or ordering slip.<div class="zh-line">单输入增益唯一，两种方法结果不同说明有符号或顺序错误</div></li>
+    <li>Integral design: every coefficient of $\Delta_f$ positive (a negative one, as with the slide's $k_1=11$, means unstable).<div class="zh-line">积分设计后闭环多项式系数应全为正，出现负系数就说明不稳定</div></li>
+  </ul>
+</div>
+
+</main>
+
+<script>
+/* Page-specific widgets for Chapter 9. */
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+
+  var TOL = 1e-8;
+
+  /* ----- matrix and polynomial helpers ----- */
+  function eye(n) { return Array.from({ length: n }, function (_, i) { return Array.from({ length: n }, function (_, j) { return i === j ? 1 : 0; }); }); }
+  function mul(A, B) { return A.map(function (r) { return B[0].map(function (_, j) { return r.reduce(function (s, v, k) { return s + v * B[k][j]; }, 0); }); }); }
+  function sub(A, B) { return A.map(function (r, i) { return r.map(function (v, j) { return v - B[i][j]; }); }); }
+  function tr(A) { return A[0].map(function (_, j) { return A.map(function (r) { return r[j]; }); }); }
+  function trace(A) { return A.reduce(function (s, r, i) { return s + r[i]; }, 0); }
+  function rank(M) {
+    var A = M.map(function (r) { return r.slice(); }), rows = A.length, cols = A[0].length, rk = 0, c, r, k, p, f;
+    var big = Math.max.apply(null, A.map(function (row) { return Math.max.apply(null, row.map(Math.abs)); }).concat([1]));
+    for (c = 0; c < cols && rk < rows; c += 1) {
+      p = rk;
+      for (r = rk + 1; r < rows; r += 1) { if (Math.abs(A[r][c]) > Math.abs(A[p][c])) { p = r; } }
+      if (Math.abs(A[p][c]) < TOL * big) { continue; }
+      k = A[rk]; A[rk] = A[p]; A[p] = k;
+      for (r = 0; r < rows; r += 1) {
+        if (r !== rk) { f = A[r][c] / A[rk][c]; for (k = c; k < cols; k += 1) { A[r][k] -= f * A[rk][k]; } }
+      }
+      rk += 1;
+    }
+    return rk;
+  }
+  function inv(M) {
+    var n = M.length, A = M.map(function (r, i) { return r.concat(eye(n)[i]); }), c, r, p, d, f, t;
+    for (c = 0; c < n; c += 1) {
+      p = c;
+      for (r = c + 1; r < n; r += 1) { if (Math.abs(A[r][c]) > Math.abs(A[p][c])) { p = r; } }
+      t = A[c]; A[c] = A[p]; A[p] = t;
+      d = A[c][c];
+      A[c] = A[c].map(function (v) { return v / d; });
+      for (r = 0; r < n; r += 1) {
+        if (r !== c) { f = A[r][c]; A[r] = A[r].map(function (v, k) { return v - f * A[c][k]; }); }
+      }
+    }
+    return A.map(function (r) { return r.slice(n); });
+  }
+  /* Faddeev-LeVerrier: coefficients of det(sI - A), highest power first. */
+  function charpoly(A) {
+    var n = A.length, M = eye(n), coef = [1], k, AM, c;
+    for (k = 1; k <= n; k += 1) {
+      AM = mul(A, M);
+      c = -trace(AM) / k;
+      coef.push(c);
+      M = AM.map(function (r, i) { return r.map(function (v, j) { return v + (i === j ? c : 0); }); });
+    }
+    return coef;
+  }
+  /* Monic polynomial from a list of complex roots {re, im}; returns real and imaginary coefficient parts. */
+  function polyFromRoots(list) {
+    var re = [1], im = [0];
+    list.forEach(function (z) {
+      var nr = re.concat([0]), ni = im.concat([0]), i;
+      for (i = 1; i < nr.length; i += 1) {
+        nr[i] -= z.re * re[i - 1] - z.im * im[i - 1];
+        ni[i] -= z.re * im[i - 1] + z.im * re[i - 1];
+      }
+      re = nr; im = ni;
+    });
+    return { re: re, im: im };
+  }
+  function polyOfMatrix(c, A) { /* Horner: c[0] A^n + ... + c[n] I */
+    var n = A.length, R = eye(n).map(function (r) { return r.map(function () { return 0; }); });
+    c.forEach(function (ci) { R = mul(R, A).map(function (r, i) { return r.map(function (v, j) { return v + (i === j ? ci : 0); }); }); });
+    return R;
+  }
+  function polyval(p, x) { return p.reduce(function (s, c) { return s * x + c; }, 0); }
+  function deflate(p, d) {
+    var out = [], rem = p.slice(), i, j, f;
+    for (i = 0; i + d.length <= p.length; i += 1) {
+      f = rem[i] / d[0];
+      out.push(f);
+      for (j = 0; j < d.length; j += 1) { rem[i + j] -= f * d[j]; }
+    }
+    return out;
+  }
+  function roots(p) { /* monic, degree 1, 2 or 3 */
+    if (p.length === 2) { return [{ re: -p[1], im: 0 }]; }
+    if (p.length === 3) {
+      var disc = p[1] * p[1] - 4 * p[2];
+      if (disc >= 0) { return [{ re: (-p[1] + Math.sqrt(disc)) / 2, im: 0 }, { re: (-p[1] - Math.sqrt(disc)) / 2, im: 0 }]; }
+      return [{ re: -p[1] / 2, im: Math.sqrt(-disc) / 2 }, { re: -p[1] / 2, im: -Math.sqrt(-disc) / 2 }];
+    }
+    var bound = 1 + Math.max.apply(null, p.slice(1).map(Math.abs)), lo = -bound, hi = bound, i, mid, r, d;
+    for (i = 0; i < 200; i += 1) {
+      mid = (lo + hi) / 2;
+      if (polyval(p, lo) * polyval(p, mid) <= 0) { hi = mid; } else { lo = mid; }
+    }
+    r = (lo + hi) / 2;
+    for (i = 0; i < 4; i += 1) {
+      d = 3 * r * r + 2 * p[1] * r + p[2];
+      if (Math.abs(d) > 1e-12) { r -= polyval(p, r) / d; }
+    }
+    return [{ re: r, im: 0 }].concat(roots(deflate(p, [1, -r])));
+  }
+
+  /* ----- complex helpers (eigenvector formula with complex poles) ----- */
+  function cx(re, im) { return { re: re, im: im || 0 }; }
+  function cadd(a, b) { return cx(a.re + b.re, a.im + b.im); }
+  function csub(a, b) { return cx(a.re - b.re, a.im - b.im); }
+  function cmul(a, b) { return cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re); }
+  function cdiv(a, b) { var d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); }
+  function cabs(a) { return Math.sqrt(a.re * a.re + a.im * a.im); }
+  /* Solve M v = rhs (complex), Gauss-Jordan with partial pivoting; null if singular. */
+  function csolve(M, rhs) {
+    var n = M.length, A = M.map(function (r, i) { return r.concat([rhs[i]]); }), c, r, p, t, f, k;
+    var big = Math.max.apply(null, A.map(function (row) { return Math.max.apply(null, row.map(cabs)); }).concat([1]));
+    for (c = 0; c < n; c += 1) {
+      p = c;
+      for (r = c + 1; r < n; r += 1) { if (cabs(A[r][c]) > cabs(A[p][c])) { p = r; } }
+      if (cabs(A[p][c]) < 1e-10 * big) { return null; }
+      t = A[c]; A[c] = A[p]; A[p] = t;
+      for (r = 0; r < n; r += 1) {
+        if (r !== c) {
+          f = cdiv(A[r][c], A[c][c]);
+          for (k = c; k <= n; k += 1) { A[r][k] = csub(A[r][k], cmul(f, A[c][k])); }
+        }
+      }
+    }
+    return A.map(function (row, i) { return cdiv(row[n], row[i]); });
+  }
+  function cpolyval(p, z) { return p.reduce(function (s, c) { return cadd(cmul(s, z), cx(c)); }, cx(0)); }
+
+  function fmt(v) {
+    var r = Number(Math.abs(v) >= 100 ? v.toFixed(2) : v.toFixed(4));
+    return String(Object.is(r, -0) ? 0 : r);
+  }
+  function texMat(M) { return "\\bm{" + M.map(function (r) { return r.map(fmt).join(" & "); }).join(" \\\\ ") + "}"; }
+  function texPoly(p) {
+    var n = p.length - 1, out = "";
+    p.forEach(function (c, i) {
+      var k = n - i, mag = Math.abs(c);
+      if (mag < 1e-9) { return; }
+      var body = (Math.abs(mag - 1) < 1e-9 && k > 0 ? "" : fmt(mag)) + (k > 1 ? "s^" + k : (k === 1 ? "s" : ""));
+      out += (c < 0 ? (out ? " - " : "-") : (out ? " + " : "")) + body;
+    });
+    return out || "0";
+  }
+  /* Repeated roots come back with tiny imaginary parts; show them as real when they round to zero. */
+  function texEig(e) { return (Math.abs(e.im) < 1e-6 || fmt(Math.abs(e.im)) === "0") ? fmt(e.re) : fmt(e.re) + (e.im > 0 ? " + " : " - ") + "j" + fmt(Math.abs(e.im)); }
+  function texCvec(v) { return "\\bm{" + v.map(texEig).join(" \\\\ ") + "}"; }
+  function pill(kind, text) { return "<span class=\"pill " + kind + "\">" + text + "</span>"; }
+  function el(id) { return document.getElementById(id); }
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svgEl(name, attrs, text) {
+    var node = document.createElementNS(SVGNS, name);
+    Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (text !== undefined) { node.textContent = text; }
+    return node;
+  }
+  function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+
+  /* "-2, -1+1j, -1-1j" or "-1+-1j" for a pair (the plus-minus sign also works);
+     the slide style with j first ("-1+-j2", "-2.3+j5.5") is rewritten to "-1+-2j" form */
+  function parsePoles(text) {
+    var out = [], ok = true;
+    text.split(",").forEach(function (raw) {
+      var t = raw.replace(/\s+/g, "").split(String.fromCharCode(0x2212)).join("-").split(String.fromCharCode(0xb1)).join("+-");
+      t = t.replace(/(^|[+-])[ij]((?:\d+\.?\d*|\.\d+))$/, "$1$2j");
+      if (!t) { return; }
+      var m = t.match(/^([+-]?(?:\d+\.?\d*|\.\d+))?(?:(\+-|[+-])((?:\d+\.?\d*|\.\d+)?)[ij])?$/);
+      var mi = t.match(/^([+-]?(?:\d+\.?\d*|\.\d+)?)[ij]$/);
+      if (mi) {
+        var v = mi[1] === "" || mi[1] === "+" ? 1 : (mi[1] === "-" ? -1 : Number(mi[1]));
+        out.push({ re: 0, im: v });
+        return;
+      }
+      if (!m || (m[1] === undefined && m[2] === undefined)) { ok = false; return; }
+      var re = m[1] === undefined ? 0 : Number(m[1]);
+      if (m[2] === undefined) { out.push({ re: re, im: 0 }); return; }
+      var im = m[3] === "" ? 1 : Number(m[3]);
+      if (m[2] === "+-") { out.push({ re: re, im: im }, { re: re, im: -im }); }
+      else { out.push({ re: re, im: m[2] === "-" ? -im : im }); }
+    });
+    return ok ? out : null;
+  }
+  /* Parse and validate a pole list of the given length; returns { poles, poly } or { err }. */
+  function readPoles(text, count) {
+    var poles = parsePoles(text);
+    if (!poles) { return { err: "Could not read the pole list. Use numbers such as -2, -1+2j, -1-2j or -1+-2j." }; }
+    if (poles.length !== count) { return { err: "Give exactly " + count + " poles (you gave " + poles.length + ")." }; }
+    var dp = polyFromRoots(poles);
+    if (dp.im.some(function (v) { return Math.abs(v) > 1e-9; })) { return { err: "Complex poles must come in conjugate pairs, otherwise the gain would be complex." }; }
+    return { poles: poles, poly: dp.re };
+  }
+
+  /* Orthonormalize a list of vectors (modified Gram-Schmidt, run twice); vectors whose
+     remainder is negligible against the largest input norm are dropped. */
+  function orth(vecs) {
+    var scale = Math.max.apply(null, vecs.map(function (v) { return Math.sqrt(v.reduce(function (s, x) { return s + x * x; }, 0)); }).concat([1]));
+    var basis = [];
+    vecs.forEach(function (v0) {
+      var v = v0.slice(), pass, nrm;
+      for (pass = 0; pass < 2; pass += 1) {
+        basis.forEach(function (q) {
+          var d = q.reduce(function (s, x, i) { return s + x * v[i]; }, 0);
+          v = v.map(function (x, i) { return x - d * q[i]; });
+        });
+      }
+      nrm = Math.sqrt(v.reduce(function (s, x) { return s + x * x; }, 0));
+      if (nrm > 1e-8 * scale) { basis.push(v.map(function (x) { return x / nrm; })); }
+    });
+    return basis;
+  }
+  /* Uncontrollable eigenvalues: eigenvalues of A22 = Q2^T A Q2, where Q2 completes an
+     orthonormal basis of the controllable subspace (range of the controllability matrix). */
+  function stuckEigs(A, cols, rc) {
+    var size = A.length;
+    var q1 = orth(cols.map(function (c) { return c.map(function (r) { return r[0]; }); })).slice(0, rc);
+    var q2 = orth(q1.concat(eye(size))).slice(q1.length);
+    if (!q2.length) { return []; }
+    var A22 = q2.map(function (qi) { return q2.map(function (qj) { return qi.reduce(function (s, x, i) { return s + x * A[i].reduce(function (t, a, k) { return t + a * qj[k]; }, 0); }, 0); }); });
+    return roots(charpoly(A22));
+  }
+
+  /* ----- widget 1: every gain formula of the deck ----- */
+  function initPlacement() {
+    var PRESETS = {
+      ex92: { mode: "K", A: [[1, 3], [3, 1]], B: [1, 0], C: [1, 0], poles: "-1+2j, -1-2j",
+        note: "Example 9.2: the slide's k = [4, 17/3]." },
+      ex91: { mode: "K", A: [[1, 2], [3, 1]], B: [0, 1], C: [1, 2], poles: "0, 1",
+        note: "Example 9.1: these poles give k = [3, 1]. The pole at 0 sits on the zero of 2s/(s^2 - 2s - 5), so the closed loop is unobservable (Type 1)." },
+      sm: { mode: "K", A: [[2, 2], [-2, -3]], B: [1, 0], C: [1, 0], poles: "-1, -3",
+        note: "The four-route plant of Type 2: every route gives k = [3, 2]." },
+      ex93: { mode: "K", A: [[0, 1, 0], [-15, -8, 0], [1, -1, 0]], B: [0, 1, 0], C: [-1, 1, 0], poles: "-2, -2, -2",
+        note: "Example 9.3 as plain pole placement for the augmented pair: states (x1, x2, xa), A_hat = [A 0; -c 0], b_hat = [b; 0], with u = r - k_hat (x, xa). The slide's gains in u = Kx + ka xa are minus this: k1 = -5, k2 = 2, ka = -8. The poles are repeated, so the eigenvector formula is skipped." },
+      obs: { mode: "L", A: [[1, 3], [3, 1]], B: [1, 0], C: [1, 0], poles: "-4, -5",
+        note: "Observer worked example of Type 7: l = [11, 13]^T." },
+      lyo: { mode: "L", A: [[2, -2], [2, -3]], B: [0, 1], C: [1, 0], poles: "-1, -3",
+        note: "Plant of the Lyapunov observer example: the equivalent Luenberger gain T^{-1} l is [3, 2]^T." },
+      unc: { mode: "K", A: [[-3, 1], [0, 1]], B: [1, 0], C: [1, 0], poles: "-1, -2",
+        note: "x2 obeys x2' = x2 whatever u is: the eigenvalue 1 is uncontrollable and unstable (Type 6)." }
+    };
+    var hostA = el("pp-A"), hostB = el("pp-B"), hostC = el("pp-C"), polesIn = el("pp-poles");
+    var n = 2, mode = "K", presetNote = "";
+
+    function grid(host, rows, cols, values, label) {
+      clear(host);
+      host.style.setProperty("--cols", cols);
+      var r, c, inp;
+      for (r = 0; r < rows; r += 1) {
+        for (c = 0; c < cols; c += 1) {
+          inp = document.createElement("input");
+          inp.type = "number";
+          inp.step = "any";
+          inp.value = values[r][c];
+          inp.setAttribute("aria-label", label + " row " + (r + 1) + " column " + (c + 1));
+          inp.addEventListener("input", function () { presetNote = ""; compute(); });
+          host.appendChild(inp);
+        }
+      }
+    }
+    function readGrid(host, rows, cols) {
+      var vals = Array.prototype.map.call(host.querySelectorAll("input"), function (i) { return parseFloat(i.value) || 0; });
+      return Array.from({ length: rows }, function (_, r) { return vals.slice(r * cols, (r + 1) * cols); });
+    }
+    function setMode(m) {
+      mode = m;
+      document.querySelectorAll("#pp-widget [data-mode]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === m); });
+    }
+    function load(sys) {
+      n = sys.A.length;
+      setMode(sys.mode);
+      document.querySelectorAll("#pp-widget [data-n]").forEach(function (b) { b.classList.toggle("on", Number(b.getAttribute("data-n")) === n); });
+      grid(hostA, n, n, sys.A, "A");
+      grid(hostB, n, 1, sys.B.map(function (v) { return [v]; }), "b");
+      grid(hostC, 1, n, [sys.C], "c");
+      polesIn.value = sys.poles;
+      presetNote = sys.note || "";
+      compute();
+    }
+    function clearRoutes() { ["pp-poly", "pp-canon", "pp-ack", "pp-eig", "pp-gain"].forEach(function (id) { el(id).textContent = ""; }); }
+
+    function compute() {
+      var A0 = readGrid(hostA, n, n), B0 = readGrid(hostB, n, 1), C0 = readGrid(hostC, 1, n);
+      var A = mode === "K" ? A0 : tr(A0), b = mode === "K" ? B0 : tr(C0);
+      var g = mode === "K" ? "k" : "k_d";
+      var cols = [b], i;
+      for (i = 1; i < n; i += 1) { cols.push(mul(A, cols[i - 1])); }
+      var Cm = A.map(function (_, r) { return cols.map(function (c) { return c[r][0]; }); });
+      var rc = rank(Cm);
+      var testTex = mode === "K" ? "\\mathcal{C}=[\\,b\\;\\;Ab" + (n === 3 ? "\\;\\;A^2b" : "") + "\\,]=" + texMat(Cm)
+        : "\\mathcal{O}^T=[\\,c^T\\;\\;A^Tc^T" + (n === 3 ? "\\;\\;(A^T)^2c^T" : "") + "\\,]=" + texMat(Cm);
+      window.Study.renderTex(testTex + ",\\qquad\\mathrm{rank}=" + rc, el("pp-test"), true);
+      var verdict = el("pp-verdict"), note = el("pp-note");
+      var dOpen = charpoly(A);
+      clearRoutes();
+
+      if (rc < n) {
+        var stuck = stuckEigs(A, cols, rc);
+        window.Study.renderTex("\\Delta(s)=" + texPoly(dOpen) + ",\\qquad\\text{eigenvalues no gain can move: }" + stuck.map(texEig).join(",\\ "), el("pp-poly"), true);
+        var bad = stuck.some(function (e) { return e.re > -1e-7; });
+        verdict.innerHTML = pill("bad", mode === "K" ? "not controllable" : "not observable") +
+          pill(bad ? "bad" : "info", mode === "K" ? (bad ? "not stabilizable" : "stabilizable") : (bad ? "not detectable" : "detectable"));
+        note.textContent = (presetNote ? presetNote + " " : "") + "Arbitrary placement is impossible; every achievable pole set contains the eigenvalues listed above.";
+        return;
+      }
+      var pr = readPoles(polesIn.value, n);
+      if (pr.err) {
+        verdict.innerHTML = "";
+        note.innerHTML = "<span class=\"err\">" + pr.err + "</span>";
+        return;
+      }
+      var dStar = pr.poly, poles = pr.poles;
+      window.Study.renderTex("\\Delta(s)=" + texPoly(dOpen) + ",\\qquad\\Delta_f(s)=" + texPoly(dStar), el("pp-poly"), true);
+
+      /* Route 2: canonical form (7), first-row coefficients, bbar = e1, k = kbar P with P = Cbar C^{-1} */
+      var alpha = dOpen.slice(1), abar = dStar.slice(1);
+      var kbar = [abar.map(function (v, j) { return v - alpha[j]; })];
+      var Abar = Array.from({ length: n }, function (_, r) {
+        return Array.from({ length: n }, function (_, c) { return r === 0 ? -alpha[c] : (c === r - 1 ? 1 : 0); });
+      });
+      var bbar = Array.from({ length: n }, function (_, r) { return [r === 0 ? 1 : 0]; }), cb = [bbar];
+      for (i = 1; i < n; i += 1) { cb.push(mul(Abar, cb[i - 1])); }
+      var Cbar = Abar.map(function (_, r) { return cb.map(function (c) { return c[r][0]; }); });
+      var P = mul(Cbar, inv(Cm));
+      var K = mul(kbar, P);
+      window.Study.renderTex("\\begin{gathered}\\bar " + g + "=" + texMat(kbar) + ",\\qquad P=\\bar{\\mathcal{C}}\\mathcal{C}^{-1}=" + texMat(P) +
+        "\\\\ " + g + "=\\bar " + g + "P=" + texMat(K) + "\\end{gathered}", el("pp-canon"), true);
+
+      /* Route 3: Ackermann */
+      var Cinv = inv(Cm), last = [Cinv[n - 1]], phi = polyOfMatrix(dStar, A);
+      var Kack = mul(last, phi);
+      window.Study.renderTex("\\begin{gathered}[\\,0\\;\\cdots\\;1\\,]\\,\\mathcal{C}^{-1}=" + texMat(last) + ",\\qquad\\Delta_f(A)=" + texMat(phi) +
+        "\\\\ " + g + "=" + texMat(Kack) + "\\end{gathered}", el("pp-ack"), true);
+
+      /* Route 4: eigenvector formula, distinct poles that are not eigenvalues of A */
+      var distinct = poles.every(function (p, a) { return poles.every(function (q, c) { return a === c || cabs(csub(p, q)) > 1e-6; }); });
+      var scaleA = 1 + Math.max.apply(null, dOpen.map(Math.abs));
+      var clash = poles.some(function (p) { return cabs(cpolyval(dOpen, p)) < 1e-9 * scaleA; });
+      var eigAgree = null, eigNote = "";
+      if (!distinct) { eigNote = "skipped: the desired poles are not distinct, so two vectors xi would coincide."; }
+      else if (clash) { eigNote = "skipped: a desired pole equals an eigenvalue of A, so A - mu I is singular."; }
+      else {
+        var bcx = b.map(function (r) { return cx(r[0]); });
+        var xis = poles.map(function (mu) {
+          var M = A.map(function (row, r) { return row.map(function (v, c) { return r === c ? csub(cx(v), mu) : cx(v); }); });
+          return csolve(M, bcx);
+        });
+        if (xis.some(function (v) { return v === null; })) { eigNote = "skipped: a linear system was singular."; }
+        else {
+          var XT = xis.map(function (v) { return v.slice(); });      /* rows of X^T are the xi */
+          var ksol = csolve(XT, poles.map(function () { return cx(1); }));
+          if (!ksol) { eigNote = "skipped: [xi_1 ... xi_n] is singular."; }
+          else {
+            var imax = Math.max.apply(null, ksol.map(function (z) { return Math.abs(z.im); }));
+            var Keig = [ksol.map(function (z) { return z.re; })];
+            eigAgree = imax < 1e-6 && Keig[0].every(function (v, j) { return Math.abs(v - K[0][j]) < 1e-6 * (1 + Math.abs(v)); });
+            window.Study.renderTex("\\begin{gathered}" + xis.map(function (v, j) { return "\\xi_" + (j + 1) + "=" + texCvec(v); }).join(",\\quad ") +
+              "\\\\ " + g + "=[\\," + (n === 2 ? "1\\;\\;1" : "1\\;\\;1\\;\\;1") + "\\,][\\," + (n === 2 ? "\\xi_1\\;\\;\\xi_2" : "\\xi_1\\;\\;\\xi_2\\;\\;\\xi_3") + "\\,]^{-1}=" + texMat(Keig) + "\\end{gathered}", el("pp-eig"), true);
+          }
+        }
+      }
+      if (eigNote) { el("pp-eig").textContent = eigNote; }
+
+      var closed = charpoly(sub(A, mul(b, K)));
+      var eigs = roots(closed);
+      var gainTex = mode === "K" ? "k=" + texMat(K) : "l=k_d^T=" + texMat(tr(K));
+      window.Study.renderTex("\\begin{gathered}" + gainTex + ",\\qquad\\det(sI-" + (mode === "K" ? "A+bk" : "A+lc") + ")=" + texPoly(closed) +
+        "\\\\ \\lambda(" + (mode === "K" ? "A-bk" : "A-lc") + ")=" + eigs.map(texEig).join(",\\ ") + "\\end{gathered}", el("pp-gain"), true);
+
+      var match = closed.every(function (v, j) { return Math.abs(v - dStar[j]) < 1e-6 * (1 + Math.abs(dStar[j])); });
+      var agree = K[0].every(function (v, j) { return Math.abs(v - Kack[0][j]) < 1e-6 * (1 + Math.abs(v)); });
+      verdict.innerHTML = pill("ok", mode === "K" ? "controllable" : "observable") +
+        pill(match ? "ok" : "bad", match ? "closed-loop polynomial matches" : "check failed") +
+        pill(agree ? "info" : "bad", agree ? "Ackermann agrees" : "Ackermann differs") +
+        (eigAgree === null ? pill("info", "eigenvector formula skipped") : pill(eigAgree ? "info" : "bad", eigAgree ? "eigenvector formula agrees" : "eigenvector formula differs"));
+      note.textContent = (presetNote ? presetNote + " " : "") + (mode === "K"
+        ? "All routes use the deck's convention u = r - kx."
+        : "Every route was applied to the dual pair (A^T, c^T); the observer gain is the transpose, as in Theorem 9.6.");
+    }
+
+    document.querySelectorAll("#pp-widget [data-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () { load(PRESETS[btn.getAttribute("data-preset")]); });
+    });
+    document.querySelectorAll("#pp-widget [data-n]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var keep = mode;
+        load(Number(btn.getAttribute("data-n")) === 2 ? PRESETS.sm : PRESETS.ex93);
+        if (keep !== mode) { setMode(keep); presetNote = ""; compute(); }
+      });
+    });
+    document.querySelectorAll("#pp-widget [data-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setMode(btn.getAttribute("data-mode")); presetNote = ""; compute(); });
+    });
+    polesIn.addEventListener("input", function () { presetNote = ""; compute(); });
+    load(PRESETS.sm);
+  }
+
+  /* ----- widget 2: integral action versus a fixed reference gain ----- */
+  function initTracking() {
+    var PRE = {
+      ex93: { a1: 8, a2: 15, b1: 1, b2: -1, poles: "-2, -2, -2", wat: "out" },
+      sm: { a1: -1, a2: -2, b1: 1, b2: 4, poles: "-2, -2, -2", wat: "in" },
+      zero: { a1: 3, a2: 2, b1: 1, b2: 0, poles: "-2, -2, -2", wat: "in" }
+    };
+    var plot = el("tk-plot"), wat = "out";
+    function num(id) { var v = parseFloat(el(id).value); return isFinite(v) ? v : 0; }
+    function setWat(w) {
+      wat = w;
+      document.querySelectorAll("#trk-widget [data-wat]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-wat") === w); });
+    }
+    function rk4(f, x0, T, steps) {
+      var h = T / steps, x = x0.slice(), out = [x.slice()], i, k1, k2, k3, k4, t;
+      function axpy(a, v, w) { return v.map(function (vi, j) { return vi + a * w[j]; }); }
+      for (i = 0; i < steps; i += 1) {
+        t = i * h;
+        k1 = f(x, t); k2 = f(axpy(h / 2, x, k1), t + h / 2); k3 = f(axpy(h / 2, x, k2), t + h / 2); k4 = f(axpy(h, x, k3), t + h);
+        x = x.map(function (xi, j) { return xi + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]); });
+        out.push(x.slice());
+      }
+      return out;
+    }
+
+    function compute() {
+      var a1 = num("tk-a1"), a2 = num("tk-a2"), b1 = num("tk-b1"), b2 = num("tk-b2");
+      var wbar = Number(el("tk-w").value), drift = Number(el("tk-d").value);
+      window.Study.renderTex("\\bar w=" + fmt(wbar), el("tk-wv"), false);
+      window.Study.renderTex("\\alpha_2^{\\text{true}}=" + fmt(a2 + drift), el("tk-dv"), false);
+      var verdict = el("tk-verdict"), note = el("tk-note");
+      var pr = readPoles(el("tk-poles").value, 3);
+      if (pr.err) {
+        clear(plot); el("tk-gain").textContent = ""; verdict.innerHTML = "";
+        note.innerHTML = "<span class=\"err\">" + pr.err + "</span>";
+        return;
+      }
+      if (Math.abs(b2) < 1e-9) {
+        clear(plot); el("tk-gain").textContent = "";
+        verdict.innerHTML = pill("bad", "Theorem 9.5 fails");
+        note.textContent = "The plant has a zero at s = 0 (beta2 = 0). The constant term of Delta_f is ka*beta2 = 0 for every gain, so one closed-loop pole is stuck at s = 0: the zero cancels the integrator.";
+        return;
+      }
+      var d = pr.poly;
+      var ka = d[3] / b2, k2 = a1 - d[1], k1 = a2 + ka * b1 - d[2];
+      /* fixed-gain loop: place the quadratic left after removing one real desired pole; h for unit DC gain (nominal) */
+      var realPole = pr.poles.filter(function (p) { return Math.abs(p.im) < 1e-9; })[0];
+      var q = deflate(d, [1, -realPole.re]);
+      var kp1 = q[2] - a2, kp2 = q[1] - a1, h = q[2] / b2;
+      var a2t = a2 + drift;
+      var Mi = [[0, 1, 0], [k1 - a2t, k2 - a1, ka], [-b2, -b1, 0]];
+      var Mp = [[0, 1], [-a2t - kp1, -a1 - kp2]];
+      var eigI = roots(charpoly(Mi)), eigP = roots(charpoly(Mp));
+      var stI = eigI.every(function (e) { return e.re < -1e-9; }), stP = eigP.every(function (e) { return e.re < -1e-9; });
+      window.Study.renderTex("\\begin{gathered}k_1=" + fmt(k1) + ",\\quad k_2=" + fmt(k2) + ",\\quad k_a=" + fmt(ka) +
+        ",\\qquad\\Delta_f(s)=" + texPoly(d) + "\\\\ \\text{fixed gain: } k_p=[\\," + fmt(kp1) + "\\;\\;" + fmt(kp2) + "\\,],\\quad h=" + fmt(h) + "\\end{gathered}", el("tk-gain"), true);
+
+      var sig = Math.min.apply(null, pr.poles.map(function (p) { return Math.max(Math.abs(p.re), 1e-3); }));
+      var T = Math.max(8, Math.min(40, 24 / sig)), tw = T / 2, steps = 2000;
+      function wAt(t) { return t >= tw ? wbar : 0; }
+      var trI = rk4(function (s, t) {
+        var w = wAt(t), u = k1 * s[0] + k2 * s[1] + ka * s[2];
+        var y = b2 * s[0] + b1 * s[1] + (wat === "out" ? w : 0);
+        return [s[1], -a2t * s[0] - a1 * s[1] + u + (wat === "in" ? w : 0), 1 - y];
+      }, [0, 0, 0], T, steps);
+      var trP = rk4(function (s, t) {
+        var w = wAt(t), u = -kp1 * s[0] - kp2 * s[1] + h;
+        return [s[1], -a2t * s[0] - a1 * s[1] + u + (wat === "in" ? w : 0)];
+      }, [0, 0], T, steps);
+      function yOut(s, i) { return b2 * s[0] + b1 * s[1] + (wat === "out" ? wAt(T * i / steps) : 0); }
+      var yI = trI.map(yOut), yP = trP.map(yOut);
+
+      var lo = Math.min(0, Math.min.apply(null, yI.concat(yP))), hi = Math.max(1.2, Math.max.apply(null, yI.concat(yP)));
+      lo = Math.max(lo, -4); hi = Math.min(hi, 5);
+      var x0 = 46, x1 = 630, y0 = 236, y1 = 14;
+      function X(t) { return x0 + (x1 - x0) * t / T; }
+      function Y(v) { return y0 - (y0 - y1) * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo); }
+      clear(plot);
+      plot.appendChild(svgEl("line", { x1: x0, y1: Y(0), x2: x1, y2: Y(0), stroke: "#9aa7ba" }));
+      plot.appendChild(svgEl("line", { x1: x0, y1: y1, x2: x0, y2: y0, stroke: "#9aa7ba" }));
+      plot.appendChild(svgEl("line", { x1: x0, y1: Y(1), x2: x1, y2: Y(1), stroke: "#14213d", "stroke-dasharray": "2 4" }));
+      plot.appendChild(svgEl("line", { x1: X(tw), y1: y1, x2: X(tw), y2: y0, stroke: "#c8324b", "stroke-dasharray": "4 4" }));
+      plot.appendChild(svgEl("text", { x: X(tw) + 4, y: y0 - 6, "font-size": 12, fill: "#c8324b" }, "w steps in"));
+      [lo, 0, 1, hi].filter(function (v, j, arr) { return arr.indexOf(v) === j; }).forEach(function (v) {
+        plot.appendChild(svgEl("text", { x: 4, y: Y(v) + 4, "font-size": 11, fill: "#5b6b84" }, fmt(Number(v.toFixed(2)))));
+      });
+      plot.appendChild(svgEl("text", { x: x1 - 60, y: y0 + 18, "font-size": 11, fill: "#5b6b84" }, "t = " + fmt(Number(T.toFixed(1))) + " s"));
+      [[yP, "#c9711a", "7 5"], [yI, "#1f8a70", ""]].forEach(function (cfg) {
+        var dpath = cfg[0].map(function (v, j) { return (j ? "L" : "M") + X(T * j / steps).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
+        plot.appendChild(svgEl("path", { d: dpath, fill: "none", stroke: cfg[1], "stroke-width": 2.5, "stroke-dasharray": cfg[2] }));
+      });
+
+      var endI = yI[yI.length - 1], endP = yP[yP.length - 1];
+      verdict.innerHTML = pill(stI ? (Math.abs(endI - 1) < 0.02 ? "ok" : "info") : "bad", stI ? "integral: y(end) = " + fmt(Number(endI.toFixed(3))) : "integral loop unstable") +
+        pill(stP ? (Math.abs(endP - 1) < 0.02 ? "ok" : "bad") : "bad", stP ? "fixed gain: y(end) = " + fmt(Number(endP.toFixed(3))) : "fixed-gain loop unstable");
+      var msg = "Fixed-gain loop: y(end) = beta2 (h + w_in) / (alpha2_true + kp1) + w_out, which is 1 only with no drift and no disturbance. ";
+      if (!stI) { msg = "The drift is so large that the integral loop is no longer stable; robustness only holds while Delta_f stays stable (slide 29). "; }
+      else { msg += "The integral loop returns to y = 1 after the disturbance and for any drift that keeps it stable: the integrator is the internal model of a step."; }
+      note.textContent = msg;
+    }
+
+    function load(p) {
+      el("tk-a1").value = p.a1; el("tk-a2").value = p.a2; el("tk-b1").value = p.b1; el("tk-b2").value = p.b2;
+      el("tk-poles").value = p.poles; setWat(p.wat); el("tk-d").value = 0;
+      compute();
+    }
+    ["tk-a1", "tk-a2", "tk-b1", "tk-b2", "tk-poles", "tk-w", "tk-d"].forEach(function (id) { el(id).addEventListener("input", compute); });
+    document.querySelectorAll("#trk-widget [data-wat]").forEach(function (b) {
+      b.addEventListener("click", function () { setWat(b.getAttribute("data-wat")); compute(); });
+    });
+    document.querySelectorAll("#trk-widget [data-tpreset]").forEach(function (b) {
+      b.addEventListener("click", function () { load(PRE[b.getAttribute("data-tpreset")]); });
+    });
+    load(PRE.ex93);
+  }
+
+  [initPlacement, initTracking].forEach(function (init) {
+    try { init(); } catch (e) { console.error(e); }
+  });
+});
+</script>
+</body>
+</html>

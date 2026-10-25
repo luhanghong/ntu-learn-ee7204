@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Ch.7 Speed Guide: Polynomial Fraction Description</title>
+<!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE). -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+<style>
+/* Page-specific additions for Chapter 7 (shared files stay untouched). */
+.widget .btn.on { background: var(--ink); color: #fff; }
+.widget .mats { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 10px 0; }
+.widget .mats > span.lbl { display: inline-flex; align-items: center; gap: 8px; }
+.widget .mat input[type="text"] { font: inherit; font-size: 15px; width: 128px; max-width: 34vw; text-align: center; padding: 4px 4px; border: 1.5px solid var(--rule); border-radius: 4px; background: #fafbfd; }
+.widget .mat input.bad { border-color: var(--bad); background: var(--trap-bg); }
+.widget .err { color: var(--bad); font-size: 15px; }
+.verdict { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.pill { font-family: var(--font-head); font-size: 14.5px; padding: 3px 12px; border-radius: 14px; border: 1.5px solid; }
+.pill.ok { color: var(--ok); background: var(--tip-bg); }
+.pill.bad { color: var(--bad); background: var(--trap-bg); }
+.pill.info { color: var(--mX); background: #e9f0fc; }
+table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
+.numnote { background: var(--note-bg); border-radius: 6px; padding: 8px 14px; font-size: 15px; color: #3d4a61; margin: 14px 0 0; max-width: 760px; }
+</style>
+</head>
+<body data-page="ch07">
+
+<aside class="side"></aside>
+
+<main>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="kicker">Chapter 7 (Part II, Prof. Su Rong), slides 1 to 50</div>
+  <h1>Write a transfer matrix as a fraction, then cancel</h1>
+  <div class="hero-eq">$G(s)=N(s)D^{-1}(s)=D_L^{-1}(s)N_L(s)$ $\mathrm{rank}\bm{D(s_0)\\ N(s_0)}=m\ \ \forall s_0\in\mathbb{C}$ $\deg\det D=\textstyle\sum_j c_j[D]\iff\det D_{hc}\neq0$</div>
+  <p class="sub">Part II starts by treating a $p\times m$ transfer matrix like a scalar fraction: a polynomial matrix <strong>numerator</strong> $N(s)$ times the inverse of a polynomial matrix <strong>denominator</strong> $D(s)$, the <strong>right polynomial fraction</strong><span class="zh">右多项式分式</span>. A fraction is only useful when it is as small as possible. So the chapter teaches you to test whether $N$ and $D$ share a right factor (<strong>coprimeness</strong><span class="zh">互质</span>), to divide out the <strong>greatest common right divisor</strong><span class="zh">最大公右因子</span>, and to make $D$ <strong>column reduced</strong><span class="zh">列既约</span>. Chapter 8 then reads a minimal realization, the poles and the zeros off such a fraction.</p>
+  <p class="zh-line">第二部分从“把传递函数矩阵写成分式”开始：分子是多项式矩阵 $N(s)$，分母是多项式矩阵 $D(s)$ 的逆，即右多项式分式。分式要尽量“约到最简”才有用，所以本章教你：判断 $N$ 与 $D$ 是否有公共右因子（互质性），有的话就除掉最大公右因子，再把 $D$ 化成列既约形式。第 8 章用这样的分式直接求最小实现、极点和零点。</p>
+  <p class="numnote">&#x1F516; <strong>Numbering note.</strong> The first slide says "Lecture 7" and NTULearn calls the deck Chapter 7, so here the numbers agree, and the results are numbered 7.x. The definitions jump from 7.8 to 7.10 (there is no Definition 7.9). The proof of Theorem 7.9 (slides 37 and 38) cites "Lemma 8.18", "Theorem 8.16" and "Theorem 8.17": numbers left over from the text the slides were adapted from. In this deck they are Lemma 7.1 (block inverse), Theorem 7.7 (left coprimeness) and Theorem 7.8 (coprime left fractions are unique up to a unimodular factor). Abbreviations: RPF and LPF for right and left polynomial fraction, CRPFD and CLPFD for coprime right and left polynomial fraction description, GCRD and GCLD for greatest common right and left divisor.<span class="zh">讲义首页写“Lecture 7”，NTULearn 也称第 7 章，两者一致。定义编号从 7.8 直接跳到 7.10。定理 7.9 的证明中引用的 Lemma 8.18、Theorem 8.16、Theorem 8.17 是原教材的编号，分别对应本讲义的引理 7.1、定理 7.7、定理 7.8</span></p>
+
+  <figure>
+    <svg viewBox="0 0 860 300" role="img" aria-label="The method of the chapter as a loop of six boxes. Top row, left to right: a proper rational matrix G of size p by m; an easy fraction N times D inverse with D equal to d of s times the identity; the stacked matrix D over N, which is row reduced. Bottom row, right to left: the result R over zero, where R is a greatest common right divisor; the coprime fraction N R inverse and D R inverse; and column operations that make D column reduced, which leads to Chapter 8.">
+      <defs>
+        <marker id="h-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14213d"/></marker>
+        <marker id="h-ahX" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d5fd0"/></marker>
+        <marker id="h-ahD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b4fbb"/></marker>
+      </defs>
+      <g fill="none" stroke-width="3">
+        <path class="flow" d="M240 70H312" stroke="#14213d" marker-end="url(#h-ah)"/>
+        <path class="flow" d="M570 70H632" stroke="#14213d" marker-end="url(#h-ah)"/>
+        <path class="flow" d="M740 112V172" stroke="#1d5fd0" marker-end="url(#h-ahX)"/>
+        <path class="flow" d="M640 214H578" stroke="#1d5fd0" marker-end="url(#h-ahX)"/>
+        <path class="flow" d="M320 214H248" stroke="#6b4fbb" marker-end="url(#h-ahD)"/>
+      </g>
+      <g font-family="Bahnschrift, Segoe UI, sans-serif" text-anchor="middle" stroke-width="2.5">
+        <rect x="20" y="28" width="220" height="84" rx="5" fill="#14213d" stroke="#14213d"/>
+        <text x="130" y="62" fill="#fff" font-size="17">G(s), size p x m</text>
+        <text x="130" y="88" fill="#ffe45c" font-size="14">proper rational matrix</text>
+        <rect x="320" y="28" width="250" height="84" rx="5" fill="#fff" stroke="#14213d"/>
+        <text x="445" y="58" fill="#14213d" font-size="16">easy fraction N(s) D(s)<tspan dy="-7" font-size="11">-1</tspan></text>
+        <text x="445" y="86" fill="#5b6b84" font-size="14">D = d(s) I, or one lcm per column</text>
+        <rect x="640" y="28" width="200" height="84" rx="5" fill="#fff" stroke="#1d5fd0"/>
+        <text x="740" y="58" fill="#1d5fd0" font-size="16">stack [ D ; N ]</text>
+        <text x="740" y="86" fill="#14213d" font-size="14">row operations</text>
+        <rect x="640" y="172" width="200" height="84" rx="5" fill="#fff" stroke="#1d5fd0"/>
+        <text x="740" y="204" fill="#1d5fd0" font-size="16">[ R ; 0 ]</text>
+        <text x="740" y="230" fill="#14213d" font-size="14">R = GCRD</text>
+        <rect x="328" y="172" width="250" height="84" rx="5" fill="#fff" stroke="#1f8a70"/>
+        <text x="453" y="202" fill="#1f8a70" font-size="16">coprime: N R<tspan dy="-7" font-size="11">-1</tspan><tspan dy="7">, D R</tspan><tspan dy="-7" font-size="11">-1</tspan></text>
+        <text x="453" y="230" fill="#14213d" font-size="14">deg det D = McMillan degree</text>
+        <rect x="20" y="172" width="228" height="84" rx="5" fill="#fff" stroke="#6b4fbb"/>
+        <text x="134" y="202" fill="#6b4fbb" font-size="16">column reduced D U</text>
+        <text x="134" y="230" fill="#14213d" font-size="14">then Chapter 8</text>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="13" fill="#5b6b84">
+        <text x="250" y="58">write</text>
+        <text x="576" y="58">test</text>
+        <text x="752" y="148">U [D; N]</text>
+        <text x="584" y="204">divide</text>
+        <text x="262" y="204">fix</text>
+        <text x="20" y="290">coprime test at any stage: rank [ D(s0) ; N(s0) ] = m at every root s0 of det D(s)</text>
+      </g>
+    </svg>
+    <figcaption>The chapter as one loop. Start from any easy fraction, row reduce the stacked matrix to find the greatest common right divisor $R$, divide it out, then fix the column degrees of $D$ with unimodular column operations. <span class="hl-X">Blue</span> = right divisor work (Types 3 to 5), <span class="hl-D">violet</span> = column degrees (Type 6).<span class="zh">先写出任意一个容易的分式，对堆叠矩阵做行变换求出最大公右因子 $R$，除掉它得到互质分式，最后用幺模列变换把 $D$ 化成列既约</span></figcaption>
+  </figure>
+</section>
+
+<!-- ============================ EXAM MAP ============================ -->
+<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">The slides say nothing about how Part II is assessed. The stars are this guide's estimate from where the deck spends its worked examples and from what such courses usually ask: short classification questions, a McMillan degree, a coprimeness test, one GCRD by row operations, and column degrees<span class="zh">列次数</span>.</p>
+<p class="zh-line">讲义没有说明第二部分怎么考。星级是本指南根据讲义例题的分布和此类课程的常见考法估计的：判断题、求 McMillan 阶、判断互质、用行变换求一个最大公右因子、求列次数。</p>
+
+<div class="map">
+  <a href="#basics"><span class="stars">&#9733;&#9733;</span><span class="t">Type 1: nonsingular, unimodular, rank</span><span class="d">Classify a square polynomial matrix by $\det P(s)$; rank from minors</span><span class="d zh-line">用行列式判断非奇异、幺模、奇异；用子式求秩</span></a>
+  <a href="#mcmillan"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: McMillan degree</span><span class="d">Least common denominator of all minors of $G(s)$, not only of its entries</span><span class="d zh-line">特征多项式是所有阶子式的最小公分母，不只是元素的分母</span></a>
+  <a href="#gcrd"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: fractions and GCRD</span><span class="d">Row reduce $[D;\,N]$ to $[R;\,0]$; degree of a fraction $=\deg\det D$</span><span class="d zh-line">对 $[D;\,N]$ 做行变换得到 $[R;\,0]$；分式的阶等于 $\deg\det D$</span></a>
+  <a href="#coprime"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 4: coprimeness tests</span><span class="d">Rank of $[D(s_0);\,N(s_0)]$ at the roots of $\det D$, Bezout identity</span><span class="d zh-line">在 $\det D$ 的根处检查秩，或用 Bezout 恒等式</span></a>
+  <a href="#crpfd"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: coprime fractions, left fractions</span><span class="d">$NR^{-1}$, $DR^{-1}$; unique up to unimodular $U$; $\det D=\alpha\det D_L$</span><span class="d zh-line">除掉最大公右因子得到互质分式；唯一到幺模因子；左右分母行列式只差常数</span></a>
+  <a href="#colred"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 6: column degrees, column reduced</span><span class="d">$c_j[D]$, $D_{hc}$, $\det D_{hc}\neq0$; strict properness needs $c_j[N]&lt;c_j[D]$</span><span class="d zh-line">列次数、最高列次系数矩阵、列既约判据；严格真需要 $c_j[N]&lt;c_j[D]$</span></a>
+  <a href="#practice"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Exam-style question</span><span class="d">One $G(s)$, all steps: degree, test, GCRD, coprime fraction, column degrees</span><span class="d zh-line">综合题：一个 $G(s)$ 走完全部步骤</span></a>
+</div>
+
+<div class="call tip">
+  <h4>&#x1F3AF; How to use this page</h4>
+  <p>Learn the one-line idea of each type, then do the worked examples <em>before</em> revealing each step, then the quick checks. The tool in Type 4 takes any $2\times2$ $D(s)$ with a one- or two-row $N(s)$ and shows $\det D$, its roots, the coprimeness test, the column degrees and $D_{hc}$, so you can check homework. Questions marked <span class="tag src">self-made</span> were written for this guide; the others come from the lecture slides.</p>
+  <p class="zh-line">先记住每种题型的一句话思路，然后先自己做例题、再逐步揭示答案，最后做小测。题型 4 的工具可以分析任意 $2\times2$ 的 $D(s)$ 和一行或两行的 $N(s)$，给出行列式、根、互质检验、列次数和 $D_{hc}$，可用于核对作业。标注 self-made 的为本指南自编题，其余来自讲义。</p>
+</div>
+
+<!-- ============================ CONCEPTS ============================ -->
+<h2 id="defs" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
+<p class="lede">Short-answer material first, then the decision table. Throughout, $G(s)$ is $p\times m$ ($p$ outputs, $m$ inputs); the slides call the input count $r$ in Theorems 7.1 to 7.3 and $m$ from Theorem 7.4 on.</p>
+<p class="zh-line">先是简答题素材，然后是方法选择表。全文 $G(s)$ 为 $p\times m$（$p$ 个输出、$m$ 个输入）；讲义在定理 7.1 到 7.3 中把输入个数记为 $r$，从定理 7.4 起记为 $m$。</p>
+<ul class="recall">
+  <li>$G=ND^{-1}$ with $D$ $m\times m$ nonsingular; its degree is $\deg\det D$; it is coprime iff every common right divisor is unimodular.<div class="zh-line">右分式中 $D$ 为 $m\times m$ 非奇异；分式的阶是 $\deg\det D$；互质指公共右因子都是幺模的</div></li>
+  <li>Unimodular $\iff\det$ is a nonzero constant $\iff$ the inverse is again polynomial.<div class="zh-line">幺模等价于行列式为非零常数，也等价于逆矩阵仍是多项式矩阵</div></li>
+  <li>Column reduced $\iff\deg\det D=\sum_jc_j[D]\iff D_{hc}$ invertible.<div class="zh-line">列既约等价于行列式次数等于列次数之和，也等价于 $D_{hc}$ 可逆</div></li>
+</ul>
+
+<div class="tbl-wrap">
+<table>
+  <tr><th>Term</th><th>Meaning</th><th>Test or fact</th></tr>
+  <tr><td><strong>Polynomial matrix</strong><span class="zh">多项式矩阵</span></td><td>Entries are real-coefficient polynomials in $s$ (Definition 7.1).<div class="zh-line">元素都是 $s$ 的实系数多项式</div></td><td>add, multiply as usual</td></tr>
+  <tr><td><strong>Nonsingular</strong><span class="zh">非奇异</span> / <strong>unimodular</strong><span class="zh">幺模</span></td><td>Square, $\det P(s)\not\equiv0$ / $\det P(s)=c\neq0$ constant.<div class="zh-line">方阵且行列式不恒为零 / 行列式为非零常数</div></td><td>unimodular $\iff P^{-1}(s)$ polynomial</td></tr>
+  <tr><td><strong>Rank</strong><span class="zh">秩</span></td><td>Largest order of a minor that is not the zero polynomial (Definition 7.2).<div class="zh-line">不恒为零的子式的最高阶数</div></td><td>$\mathrm{rank}\,P(s_0)$ can drop at isolated $s_0$</td></tr>
+  <tr><td><strong>RPF</strong> / <strong>LPF</strong></td><td>$G=N D^{-1}$, $D$ $m\times m$ / $G=D_L^{-1}N_L$, $D_L$ $p\times p$ (Definition 7.3). Degree $=\deg\det D$ or $\deg\det D_L$.<div class="zh-line">右分式 / 左分式；分式的阶是分母行列式的次数</div></td><td>never unique</td></tr>
+  <tr><td><strong>Characteristic polynomial</strong><span class="zh">特征多项式</span>, <strong>McMillan degree</strong><span class="zh">McMillan 阶</span></td><td>Least common denominator of all minors of $G$; $\delta G$ is its degree (Definition 7.4).<div class="zh-line">$G$ 所有子式的最小公分母，它的次数是 McMillan 阶 $\delta G$</div></td><td>$=\deg\det D$ of any coprime fraction</td></tr>
+  <tr><td><strong>Right divisor</strong><span class="zh">右因子</span>, <strong>GCRD</strong><span class="zh">最大公右因子</span></td><td>$P=\tilde PR$. A GCRD of $N,D$ is a common right divisor that every other one divides from the right (Definitions 7.5, 7.6).<div class="zh-line">$P$ 可写成 $\tilde PR$；最大公右因子是能被其他所有公共右因子右整除的那个</div></td><td>row reduce $[D;\,N]\to[R;\,0]$</td></tr>
+  <tr><td><strong>Right coprime</strong><span class="zh">右互质</span></td><td>All common right divisors are unimodular.<div class="zh-line">所有公共右因子都是幺模矩阵</div></td><td>$\mathrm{rank}[D(s_0);N(s_0)]=m$ for all $s_0$</td></tr>
+  <tr><td><strong>Column degree</strong><span class="zh">列次数</span>, $D_{hc}$</td><td>$c_j[D]$ = highest degree in column $j$; $D_{hc}$ holds the coefficients of $s^{c_j}$ (Definition 7.10).<div class="zh-line">第 $j$ 列中最高的次数；$D_{hc}$ 由各列 $s^{c_j}$ 的系数组成</div></td><td>column reduced $\iff\det D_{hc}\neq0$</td></tr>
+</table>
+</div>
+
+<div class="call key">
+  <h4>&#x1F511; Three facts that carry the chapter</h4>
+  <ul>
+    <li><mark>A common right factor can always be divided out</mark>: $NR^{-1}$ and $DR^{-1}$ give the same $G$ with degree lower by $\deg\det R$ (slides 9 and 10).<div class="zh-line">公共右因子总可以除掉：$NR^{-1}$ 与 $DR^{-1}$ 给出同一个 $G$，阶数减少 $\deg\det R$</div></li>
+    <li><mark>Coprime $\iff$ no rank drop</mark>: $[D(s_0);\,N(s_0)]$ keeps full column rank at every complex $s_0$ (Theorem 7.3).<div class="zh-line">互质等价于堆叠矩阵在任何复数点都不降秩</div></li>
+    <li><mark>Column reduced $\iff D_{hc}$ invertible</mark>, and only then do the column degrees tell you $\deg\det D$ and strict properness (Theorems 7.10, 7.11).<div class="zh-line">列既约等价于 $D_{hc}$ 可逆；只有这时列次数才能直接给出 $\deg\det D$ 并判断严格真</div></li>
+  </ul>
+</div>
+
+<h3>Which method when <span class="tag must">must know</span></h3>
+<div class="tbl-wrap">
+<table>
+  <tr><th>What the question looks like</th><th>Fastest tool</th><th>Go to</th></tr>
+  <tr><td>"Is $P(s)$ nonsingular / unimodular?", "find the rank"<div class="zh-line">判断是否非奇异、幺模，或求秩</div></td><td>$\det P(s)$, factor it; minors for the rank</td><td><a href="#basics">Type 1</a></td></tr>
+  <tr><td>"Characteristic polynomial", "McMillan degree of $G(s)$"<div class="zh-line">求特征多项式或 McMillan 阶</div></td><td>All minors, cancel each, lcm of the denominators</td><td><a href="#mcmillan">Type 2</a></td></tr>
+  <tr><td>"Find a GCRD of $N$ and $D$"<div class="zh-line">求 $N$ 与 $D$ 的最大公右因子</div></td><td>Row operations on $[D;\,N]$ (row Hermite form)</td><td><a href="#gcrd">Type 3</a></td></tr>
+  <tr><td>"Are $N$ and $D$ right coprime?"<div class="zh-line">判断是否右互质</div></td><td>Rank of $[D(s_0);\,N(s_0)]$ at each root of $\det D$</td><td><a href="#coprime">Type 4</a></td></tr>
+  <tr><td>"Find a coprime fraction of $G(s)$", "poles of $G$"<div class="zh-line">求互质分式或 $G$ 的极点</div></td><td>Easy fraction, test, divide out the GCRD; roots of $\det D$</td><td><a href="#crpfd">Type 5</a></td></tr>
+  <tr><td>"Column degrees", "is $D$ column reduced?", "is $ND^{-1}$ strictly proper?"<div class="zh-line">求列次数、判断列既约或严格真</div></td><td>$D_{hc}$ and its determinant; then compare $c_j[N]$ with $c_j[D]$</td><td><a href="#colred">Type 6</a></td></tr>
+</table>
+</div>
+
+<div class="quiz" data-qid="c7-q1">
+  <div class="q-head">Quick check 1 <span class="tag">slide 4</span></div>
+  <p class="q-text">$G(s)$ is $2\times3$. In a right fraction $G=ND^{-1}$, the sizes of $N(s)$ and $D(s)$ are:</p>
+  <ol class="opts">
+    <li>$N$ is $2\times2$, $D$ is $2\times3$</li>
+    <li data-ok>$N$ is $2\times3$, $D$ is $3\times3$</li>
+    <li>$N$ is $2\times3$, $D$ is $2\times2$</li>
+    <li>$N$ is $3\times3$, $D$ is $2\times3$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>$D^{-1}$ sits on the right, so it must be square with as many rows as $G$ has columns; $N$ has the size of $G$.</p><p class="zh-line">$D^{-1}$ 右乘，必须是方阵且阶数等于 $G$ 的列数；$N$ 与 $G$ 同型。</p></div>
+    <ol class="sol-steps">
+      <li>$$\underbrace{G}_{2\times3}=\underbrace{N}_{2\times3}\,\underbrace{D^{-1}}_{3\times3}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. In a left fraction $G=D_L^{-1}N_L$ it is the other way round: $D_L$ is $2\times2$ and $N_L$ is $2\times3$ (option 3).</p><p class="zh-line">右分式中 $D$ 为 $m\times m$；左分式中 $D_L$ 为 $p\times p$，即选项 3 描述的是左分式。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 1 ============================ -->
+<h2 id="basics" data-toc="&#x1F9EE; Type 1: unimodular, rank">&#x1F9EE; Type 1: nonsingular, unimodular, rank <span class="tag hot">exam hot</span></h2>
+<p class="lede">Everything in the chapter is built from square polynomial matrices whose determinant is either a real polynomial or a nonzero constant. Classifying one takes a single determinant (slides 1 to 3).</p>
+<p class="zh-line">本章的一切都建立在多项式方阵上：行列式要么是非零多项式，要么是非零常数。判断它属于哪一类，只需要算一个行列式。</p>
+<ul class="recall">
+  <li>$\det P(s)\equiv0$: singular; a nonzero polynomial: nonsingular; a nonzero constant: unimodular.<div class="zh-line">行列式恒为零是奇异；是非零多项式是非奇异；是非零常数是幺模</div></li>
+  <li>Unimodular $\iff P^{-1}=\operatorname{adj}P/c$ is polynomial $\iff\det P(s_0)\neq0$ at every complex $s_0$.<div class="zh-line">幺模矩阵的逆仍是多项式矩阵，且在每个复数点都可逆</div></li>
+  <li>Rank $=$ largest order of a minor that is not the zero polynomial.<div class="zh-line">秩等于不恒为零的子式的最高阶数</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Definitions 7.1 and 7.2, slides 1 and 3</div>
+  $$\begin{gathered}\text{nonsingular: }\det P(s)\not\equiv0\qquad\text{unimodular: }\det P(s)=c\neq0\\ P\text{ unimodular}\iff P^{-1}(s)=\frac{\operatorname{adj}P(s)}{c}\ \text{is polynomial}\end{gathered}$$
+  $$\mathrm{rank}\,P(s)=\max\{k:\text{ some }k\times k\text{ minor}\not\equiv0\},\qquad 1\le\mathrm{rank}\,P(s)\le\min(p,r)$$
+  <div class="name">Three elementary row (or column) operations, each a unimodular factor: swap two rows; multiply a row by a nonzero <em>real number</em>; add a <em>polynomial</em> multiple of one row to another (slides 12 and 13)</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Factor before you expand.</strong> Pull common factors out of a row or column first; $\det P_1$ in Example 7.1 is then one line.<div class="zh-line">先提取行或列的公因式再展开，例 7.1 的行列式一行就能算完</div></li>
+  <li><strong>Read the determinant.</strong> Zero polynomial: singular. Nonzero constant: unimodular. Anything else: nonsingular.<div class="zh-line">看行列式：恒为零是奇异，非零常数是幺模，其余是非奇异</div></li>
+  <li><strong>Singular: find the rank</strong> from the largest minor that is not identically zero.<div class="zh-line">奇异时用子式求秩：找不恒为零的最高阶子式</div></li>
+  <li><strong>Unimodular: the inverse</strong> is $\operatorname{adj}P/c$, a polynomial matrix. A nonsingular but not unimodular $P$ has a rational inverse and loses rank exactly at the roots of $\det P$.<div class="zh-line">幺模时逆矩阵就是伴随矩阵除以常数；非奇异但非幺模的矩阵，其逆是有理矩阵，并在行列式的根处降秩</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>"Unimodular" is about the determinant, not the entries.</strong> $P_3$ in Example 7.1 has entries of degree 1 and is unimodular; a diagonal matrix with entries $s$ and $1$ is not.<div class="zh-line">幺模看的是行列式，不是元素是否简单</div></li>
+    <li><strong>Multiplying a row by $s$ is not elementary.</strong> It multiplies the determinant by $s$; only nonzero real constants are allowed as row multipliers.<div class="zh-line">把一行乘以 $s$ 不是初等变换，它会把行列式乘以 $s$；只能乘非零实常数</div></li>
+    <li><strong>Rank of $P(s)$ versus rank of $P(s_0)$.</strong> $P_1$ has rank 2 as a polynomial matrix, yet $P_1(-1)$ has rank 1. Rank tests in Type 4 use the pointwise rank.<div class="zh-line">多项式矩阵的秩与某点处常数矩阵的秩不同：$P_1$ 的秩为 2，但 $P_1(-1)$ 的秩为 1</div></li>
+    <li><strong>Slide misprints.</strong> Slide 2 says "$P_1(s)$ is nonlinear": <em>nonsingular</em> is meant. Slide 3 (Example 7.2) speaks of the minors "of $N(s)$" for the matrix $P(s)$.<div class="zh-line">讲义第 2 页“nonlinear”应为“nonsingular”；第 3 页的 $N(s)$ 应为 $P(s)$</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Examples 7.1 and 7.2 <span class="tag">slides 2 and 3</span></header>
+  <div class="given">$$\begin{gathered}P_1=\bm{s+1 & s+3\\ s^2+3s+2 & s^2+5s+4},\qquad P_2=\bm{s+1 & s+3\\ s^2+3s+2 & s^2+5s+6}\\[4pt] P_3=\bm{s+1 & s+2\\ s+3 & s+4}\end{gathered}$$<p>Classify each matrix; give the rank of the singular one and the inverse of the unimodular one.</p></div>
+  <div class="step pivot">
+    <h5>$P_1$: factor the columns first</h5>
+    <p class="think">$s^2+3s+2=(s+1)(s+2)$ and $s^2+5s+4=(s+1)(s+4)$: row 2 shares the factor $(s+1)$, and column 1 is $(s+1)[\,1;\ s+2\,]$.</p>
+    <p class="zh-line">先因式分解：第一列是 $(s+1)$ 乘 $[\,1;\ s+2\,]$，行列式里可以提出 $(s+1)$。</p>
+    $$\begin{aligned}\det P_1&=(s+1)(s+1)(s+4)-(s+3)(s+1)(s+2)\\ &=(s+1)\big[(s^2+5s+4)-(s^2+5s+6)\big]=-2(s+1)\end{aligned}$$
+    <p>A nonzero polynomial: <strong>nonsingular</strong> (the slide prints "nonlinear"). At $s_0=-1$ the constant matrix $P_1(-1)$ is singular.</p>
+    <p class="zh-line">行列式是非零多项式，所以 $P_1$ 非奇异（讲义误印为 nonlinear）；但在 $s_0=-1$ 处 $P_1(-1)$ 奇异。</p>
+  </div>
+  <div class="step">
+    <h5>$P_2$: proportional columns</h5>
+    $$P_2=\bm{(s+1)\cdot1 & (s+3)\cdot1\\ (s+1)(s+2) & (s+3)(s+2)},\qquad \det P_2=0$$
+    <p>Column 2 is $\frac{s+3}{s+1}$ times column 1, so $\det P_2\equiv0$: <strong>singular</strong>. Every entry (a $1\times1$ minor) is nonzero, so $\mathrm{rank}\,P_2(s)=1$ (Example 7.2).</p>
+    <p class="zh-line">第二列是第一列的 $\frac{s+3}{s+1}$ 倍，行列式恒为零，奇异；一阶子式不全为零，所以秩为 1。</p>
+  </div>
+  <div class="step">
+    <h5>$P_3$: constant determinant</h5>
+    $$\det P_3=(s+1)(s+4)-(s+2)(s+3)=-2$$
+    <div class="result">$$P_3^{-1}=-\frac12\bm{s+4 & -(s+2)\\ -(s+3) & s+1}\quad\text{(polynomial: unimodular)}$$</div>
+    <p class="zh-line">行列式是非零常数 $-2$，所以 $P_3$ 是幺模矩阵，逆矩阵仍是多项式矩阵。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Spot a unimodular matrix and invert it <span class="tag src">self-made</span></header>
+  <div class="given">$$P(s)=\bm{s+1 & s\\ s & s-1}$$<p>Is $P$ unimodular? If so, give $P^{-1}(s)$ and check it.</p></div>
+  <div class="step pivot">
+    <h5>Determinant</h5>
+    $$\det P=(s+1)(s-1)-s^2=-1$$
+    <p class="think">The $s^2$ terms cancel: a nonzero constant, so $P$ is unimodular even though every entry depends on $s$.</p>
+    <p class="zh-line">$s^2$ 项相消，行列式为 $-1$，所以是幺模矩阵。</p>
+  </div>
+  <div class="step">
+    <h5>Inverse by the adjugate</h5>
+    <div class="result">$$P^{-1}=\frac{1}{-1}\bm{s-1 & -s\\ -s & s+1}=\bm{1-s & s\\ s & -s-1}$$</div>
+    <p>Check the $(1,1)$ entry of $PP^{-1}$: $(s+1)(1-s)+s\cdot s=1$; the $(1,2)$ entry: $(s+1)s-s(s+1)=0$. &#10003;</p>
+    <p class="zh-line">伴随矩阵除以 $-1$；验算 $PP^{-1}$ 的元素，得到单位阵。</p>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c7-q2">
+  <div class="q-head">Quick check 2 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Classify</p>
+    $$Q(s)=\bm{s & 1\\ s^2+1 & s}.$$</div>
+  <ol class="opts">
+    <li>Singular</li>
+    <li>Nonsingular but not unimodular</li>
+    <li data-ok>Unimodular</li>
+    <li>Cannot be decided without computing $Q^{-1}$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>One determinant decides it.</p><p class="zh-line">算一个行列式就能判断。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det Q=s\cdot s-1\cdot(s^2+1)=-1$$</li>
+      <li>$$Q^{-1}=\bm{-s & 1\\ s^2+1 & -s}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3: $\det Q=-1$, a nonzero constant, and the inverse is polynomial.</p><p class="zh-line">行列式为 $-1$，是幺模矩阵，逆也是多项式矩阵。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f1">
+  <div class="q-head">Quick check 3 <span class="tag">Example 7.1</span></div>
+  <p class="q-text">For $P_1(s)$ of Example 7.1 write $\det P_1(s)=as+b$, and give the point $s_0$ at which the constant matrix $P_1(s_0)$ is singular.</p>
+  <div class="row">$a=$ <input data-ans="-2" aria-label="a"> $b=$ <input data-ans="-2" aria-label="b"> $s_0=$ <input data-ans="-1" aria-label="s0"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Factor $(s+1)$ out of column 1 and expand what is left.</p><p class="zh-line">从第一列提出 $(s+1)$，再展开剩下的部分。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det P_1=(s+1)\big[(s+1)(s+4)-(s+3)(s+2)\big]=-2(s+1)=-2s-2$$</li>
+    </ol>
+    <div class="sol-ans"><p>$a=-2$, $b=-2$, $s_0=-1$.</p><p class="zh-line">行列式为 $-2s-2$，在 $s_0=-1$ 处为零。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f2">
+  <div class="q-head">Quick check 4 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>How many $2\times2$ minors does this $3\times2$ matrix have, and what is its rank?</p>
+    $$P(s)=\bm{s & s^2\\ 1 & s\\ s+1 & s^2+s}$$</div>
+  <div class="row">number of $2\times2$ minors $=$ <input data-ans="3" aria-label="number of minors"> $\mathrm{rank}\,P(s)=$ <input data-ans="1" aria-label="rank"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Choose 2 of the 3 rows; column 2 is $s$ times column 1, so every $2\times2$ minor vanishes.</p><p class="zh-line">三行中取两行共 3 个二阶子式；第二列是第一列的 $s$ 倍，所以全为零。</p></div>
+    <ol class="sol-steps">
+      <li>$$\binom32=3,\qquad \bm{s^2\\ s\\ s^2+s}=s\bm{s\\ 1\\ s+1}$$</li>
+      <li><p>All three minors are $0$, while the entries are not all zero.</p>$$\mathrm{rank}\,P(s)=1$$</li>
+    </ol>
+    <div class="sol-ans"><p>3 minors, rank 1.</p><p class="zh-line">3 个二阶子式全为零，一阶子式不全为零，秩为 1。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c7-q3">
+  <div class="q-head">Quick check 5 <span class="tag">slides 12 and 13</span></div>
+  <p class="q-text">Which of these row operations is <em>not</em> an elementary (unimodular) operation?</p>
+  <ol class="opts">
+    <li>Swap rows 1 and 3</li>
+    <li>Add $s^3-2s$ times row 1 to row 2</li>
+    <li data-ok>Multiply row 2 by $s+1$</li>
+    <li>Multiply row 2 by $-5$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>An elementary matrix must have a nonzero constant determinant.</p><p class="zh-line">初等矩阵的行列式必须是非零常数。</p></div>
+    <ol class="sol-steps">
+      <li><p>Scaling row 2 by $s+1$ is left multiplication by</p>$$E=\bm{1 & 0\\ 0 & s+1},\qquad\det E=s+1$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3. Its inverse would contain $\frac1{s+1}$, so it is not unimodular.</p><p class="zh-line">它的逆含有 $\frac1{s+1}$，不是多项式矩阵，因此不是幺模变换。</p></div>
+    <div class="sol-not"><p>A swap has determinant $-1$, adding a polynomial multiple of another row has determinant $1$, and scaling by $-5$ has determinant $-5$.</p><p class="zh-line">交换两行行列式为 $-1$，加另一行的多项式倍行列式为 1，乘 $-5$ 行列式为 $-5$，都是非零常数。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 2 ============================ -->
+<h2 id="mcmillan" data-toc="&#x1F522; Type 2: McMillan degree">&#x1F522; Type 2: characteristic polynomial and McMillan degree <span class="tag hot">exam hot</span></h2>
+<p class="lede">For a scalar $n(s)/d(s)$ in lowest terms the "order" is $\deg d$. For a matrix you need the denominators of <em>all</em> its minors (Definition 7.4, slides 4 to 6).</p>
+<p class="zh-line">标量传递函数约分后的阶就是分母次数；矩阵则要看它所有阶子式的分母。</p>
+<ul class="recall">
+  <li>Characteristic polynomial $=$ least common denominator of all minors of all orders, each reduced first; $\delta G=$ its degree.<div class="zh-line">特征多项式是所有阶子式（先约分）的最小公分母，它的次数是 McMillan 阶</div></li>
+  <li>The entries alone are not enough: all entries of $G_2$ have denominator $s+1$, yet $\delta G_2=2$.<div class="zh-line">只看元素不够：$G_2$ 的元素分母都是 $s+1$，但 McMillan 阶为 2</div></li>
+  <li>A minor that is $0$, or cancels down, adds nothing new.<div class="zh-line">为零或约分后分母变简单的子式不会带来新的因子</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Definition 7.4, slide 4</div>
+  $$\Delta_G(s)=\operatorname{lcd}\big\{\text{every }k\times k\text{ minor of }G(s),\ k=1,\dots,\min(p,m)\big\},\qquad \delta G=\deg\Delta_G(s)$$
+  <div class="name">Elementary fraction (3), slide 7: $d(s)=$ lcm of the denominators of the entries</div>
+  $$\begin{gathered}G(s)=N_d(s)\,[\,d(s)I_m\,]^{-1}=[\,d(s)I_p\,]^{-1}N_d(s)\\ N_d(s)=d(s)G(s),\qquad\text{degree }m\deg d\ \ge\ \delta G\end{gathered}$$
+</div>
+
+<ol class="recipe">
+  <li><strong>Reduce every entry</strong> to lowest terms.<div class="zh-line">先把每个元素约到最简</div></li>
+  <li><strong>Order 1:</strong> the minors are the entries; note their denominators.<div class="zh-line">一阶子式就是各元素，记下分母</div></li>
+  <li><strong>Higher orders:</strong> compute every $k\times k$ minor, bring it to one fraction and <em>cancel</em> before you read its denominator.<div class="zh-line">高阶子式：逐个计算，通分后先约分，再读分母</div></li>
+  <li><strong>Take the lcm</strong> of all denominators (monic): that is $\Delta_G(s)$, and $\delta G=\deg\Delta_G$.<div class="zh-line">所有分母的最小公倍式（首一）就是特征多项式，次数即 McMillan 阶</div></li>
+  <li><strong>Sanity bounds:</strong> $\delta G$ is at least the degree of the lcm of the entry denominators and at most $\sum_j\deg(\text{lcm of column }j)$, the degree of the column-wise fraction used in Example 7.9 (a standard bound, not on the slides).<div class="zh-line">合理性检查：McMillan 阶不小于元素分母最小公倍式的次数，不大于各列分母最小公倍式次数之和（这是常用结论，讲义未列）</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Stopping at the entries.</strong> The $2\times2$ minor can bring in a higher power: $\det G_2=\frac1{(s+1)^2}$.<div class="zh-line">只看元素就停下：二阶子式可能带来更高次的因子</div></li>
+    <li><strong>Not cancelling a minor.</strong> In Example 7.4 the first $2\times2$ minor is $\frac{s+1}{(s+1)^2(s+2)}=\frac1{(s+1)(s+2)}$; reading the uncancelled denominator would add a spurious $(s+1)$ (here harmless, in general not).<div class="zh-line">子式不约分：例 7.4 的第一个二阶子式约分后分母是 $(s+1)(s+2)$</div></li>
+    <li><strong>Slide 7 overstates $d(s)$.</strong> It calls the lcm of the entry denominators "the characteristic polynomial according to Definition 7.4". That holds only when no higher minor adds a factor; for $G_2$, $d=s+1$ but $\Delta_{G_2}=(s+1)^2$. So the elementary fraction $N_d(dI)^{-1}$ usually has degree $m\deg d&gt;\delta G$ and is not coprime.<div class="zh-line">讲义第 7 页把元素分母的最小公倍式说成特征多项式，这只在高阶子式不带来新因子时成立；对 $G_2$ 就不成立。所以基本分式的阶通常大于 McMillan 阶，不是互质的</div></li>
+    <li><strong>Slide 5 misprint:</strong> for $G_2$ it writes "$\det G_1(s)=\frac1{(s+1)^2}$"; $\det G_2$ is meant ($\det G_1=0$).<div class="zh-line">讲义第 5 页把 $\det G_2$ 误写成 $\det G_1$</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 7.3: same entries, different degree <span class="tag">slide 5</span></header>
+  <div class="given">$$G_1=\bm{\frac1{s+1} & \frac1{s+1}\\[2pt] \frac1{s+1} & \frac1{s+1}},\qquad G_2=\bm{\frac2{s+1} & \frac1{s+1}\\[2pt] \frac1{s+1} & \frac1{s+1}}$$<p>Find the characteristic polynomials and McMillan degrees.</p></div>
+  <div class="step">
+    <h5>Order 1</h5>
+    <p>Every entry of both matrices has denominator $s+1$.</p>
+    <p class="zh-line">两个矩阵所有元素的分母都是 $s+1$。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Order 2</h5>
+    $$\det G_1=\frac{1-1}{(s+1)^2}=0,\qquad \det G_2=\frac{2-1}{(s+1)^2}=\frac1{(s+1)^2}$$
+    <p class="think">The zero minor adds nothing; the nonzero one brings $(s+1)^2$.</p>
+    <p class="zh-line">$G_1$ 的二阶子式为零，不带来新因子；$G_2$ 的二阶子式带来 $(s+1)^2$。</p>
+  </div>
+  <div class="step">
+    <h5>Least common denominators</h5>
+    <div class="result">$$\Delta_{G_1}=s+1,\ \ \delta G_1=1;\qquad \Delta_{G_2}=(s+1)^2,\ \ \delta G_2=2$$</div>
+    <p class="zh-line">$G_1$ 的 McMillan 阶为 1，$G_2$ 为 2：元素一样“简单”，阶却不同。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 7.4: a $2\times3$ matrix <span class="tag">slide 6</span></header>
+  <div class="given">$$G_3=\bm{\frac{s}{s+1} & \frac1{(s+1)(s+2)} & \frac1{s+3}\\[2pt] \frac{-1}{s+1} & \frac1{(s+1)(s+2)} & \frac1s}$$</div>
+  <div class="step">
+    <h5>Order 1: the six entries</h5>
+    <p>Denominators $s+1$, $(s+1)(s+2)$, $s+3$, $s$; their lcm is $s(s+1)(s+2)(s+3)$ already.</p>
+    <p class="zh-line">六个元素的分母的最小公倍式已经是 $s(s+1)(s+2)(s+3)$。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Order 2: three minors (columns 12, 13, 23)</h5>
+    $$\begin{aligned}\text{cols }1,2&:\ \frac{s+1}{(s+1)^2(s+2)}=\frac1{(s+1)(s+2)}\\ \text{cols }1,3&:\ \frac{s}{s+1}\cdot\frac1s+\frac1{(s+1)(s+3)}=\frac{s+4}{(s+1)(s+3)}\\ \text{cols }2,3&:\ \frac1{s(s+1)(s+2)}-\frac1{(s+1)(s+2)(s+3)}=\frac{3}{s(s+1)(s+2)(s+3)}\end{aligned}$$
+    <p class="think">Cancel before reading denominators; no new factor appears.</p>
+    <p class="zh-line">三个二阶子式约分后，分母都没有超出 $s(s+1)(s+2)(s+3)$。</p>
+  </div>
+  <div class="step">
+    <h5>Result</h5>
+    <div class="result">$$\Delta_{G_3}=s(s+1)(s+2)(s+3),\qquad \delta G_3=4$$</div>
+    <p>Bound check: the column lcms $s+1$, $(s+1)(s+2)$, $s(s+3)$ give $1+2+2=5\ge4$. &#10003;</p>
+    <p class="zh-line">McMillan 阶为 4；各列分母最小公倍式次数之和为 5，不小于 4，合理。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f3">
+  <div class="q-head">Quick check 6 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Give $\delta G$ and the degree $m\deg d$ of the elementary fraction $N_d(dI)^{-1}$ for</p>
+    $$G(s)=\bm{\frac1s & \frac1{s(s+1)}\\[2pt] 0 & \frac1{s+1}}.$$</div>
+  <div class="row">$\delta G=$ <input data-ans="2" aria-label="McMillan degree"> $m\deg d=$ <input data-ans="4" aria-label="degree of the elementary fraction"></div>
+  <div class="why">
+    <div class="sol-idea"><p>The matrix is triangular, so its determinant is the product of the diagonal entries.</p><p class="zh-line">上三角矩阵，行列式是对角元之积。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det G=\frac1s\cdot\frac1{s+1}=\frac1{s(s+1)},\qquad d(s)=\operatorname{lcm}\{s,\ s(s+1),\ s+1\}=s(s+1)$$</li>
+      <li>$$\Delta_G=s(s+1),\qquad m\deg d=2\cdot2=4$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\delta G=2$, while the elementary fraction has degree 4: it cannot be coprime.</p><p class="zh-line">McMillan 阶为 2，而基本分式的阶为 4，所以基本分式一定不是互质的。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f4">
+  <div class="q-head">Quick check 7 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Find $\delta G$ and $\Delta_G(0)$ (the constant term of the monic characteristic polynomial) for</p>
+    $$G(s)=\bm{\frac1{s+1} & \frac1{s+2}\\[2pt] \frac1{s+2} & \frac1{s+1}}.$$</div>
+  <div class="row">$\delta G=$ <input data-ans="4" aria-label="McMillan degree"> $\Delta_G(0)=$ <input data-ans="4" aria-label="Delta at zero"></div>
+  <div class="why">
+    <div class="sol-idea"><p>The entries only give $(s+1)(s+2)$; the determinant does not cancel and squares both factors.</p><p class="zh-line">元素只给出 $(s+1)(s+2)$；二阶子式不能约分，两个因子都变成平方。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det G=\frac1{(s+1)^2}-\frac1{(s+2)^2}=\frac{2s+3}{(s+1)^2(s+2)^2}$$</li>
+      <li>$$\Delta_G=(s+1)^2(s+2)^2,\qquad\Delta_G(0)=1\cdot4=4$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\delta G=4$, $\Delta_G(0)=4$.</p><p class="zh-line">McMillan 阶为 4，常数项为 4。</p></div>
+    <div class="sol-check"><p>$2s+3$ has no root at $-1$ or $-2$, so nothing cancels.</p><p class="zh-line">分子 $2s+3$ 在 $-1$ 和 $-2$ 处都不为零，所以不能约分。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c7-q4">
+  <div class="q-head">Quick check 8 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>What is $\delta G$?</p>
+    $$G(s)=\bm{\frac1{s+1} & \frac2{s+1}\\[2pt] \frac1{s+2} & \frac2{s+2}}$$</div>
+  <ol class="opts">
+    <li>1</li>
+    <li data-ok>2</li>
+    <li>3</li>
+    <li>4</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Column 2 is twice column 1, so the $2\times2$ minor is zero; only the entries count.</p><p class="zh-line">第二列是第一列的 2 倍，二阶子式为零，只需看元素。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det G=\frac{2}{(s+1)(s+2)}-\frac{2}{(s+1)(s+2)}=0$$</li>
+      <li>$$\Delta_G=\operatorname{lcm}\{s+1,\ s+2\}=(s+1)(s+2)$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2, $\delta G=2$.</p><p class="zh-line">McMillan 阶为 2。</p></div>
+    <div class="sol-not"><p>4 would follow from wrongly multiplying all entry denominators.</p><p class="zh-line">选 4 是把所有元素分母直接相乘的错误。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c7-q5">
+  <div class="q-head">Quick check 9 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>What is $\delta G$ for this proper matrix?</p>
+    $$G(s)=\bm{\frac{s+2}{s+1} & \frac1{s+1}\\[2pt] 1 & 1}$$</div>
+  <ol class="opts">
+    <li>0</li>
+    <li data-ok>1</li>
+    <li>2</li>
+    <li>3</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>The determinant cancels completely; the entries give $s+1$ once.</p><p class="zh-line">行列式完全约掉，只剩元素给出的一个 $s+1$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det G=\frac{s+2}{s+1}-\frac1{s+1}=\frac{s+1}{s+1}=1$$</li>
+      <li>$$\Delta_G=s+1$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2, $\delta G=1$.</p><p class="zh-line">McMillan 阶为 1。</p></div>
+    <div class="sol-not"><p>Keeping the uncancelled denominator of $\frac{s+1}{s+1}$ as a second factor $s+1$, or adding the degrees of the two entry denominators, gives 2. Option 1 forgets that the entries themselves are minors.</p><p class="zh-line">不约分而把 $\frac{s+1}{s+1}$ 的分母再算一次，或者把两个元素的分母次数相加，会错得 2；选 0 是忘了元素本身也是一阶子式。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 3 ============================ -->
+<h2 id="gcrd" data-toc="&#x1FA93; Type 3: GCRD by row ops">&#x1FA93; Type 3: polynomial fractions and the GCRD by row operations</h2>
+<p class="lede">A right fraction is never unique: any common right factor $R$ of $N$ and $D$ can be pulled out without changing $G$. The greatest one is found by row operations on the stacked matrix $[D;\,N]$ (Theorems 7.1 and 7.2, slides 9 to 20).</p>
+<p class="zh-line">右分式从来不唯一：$N$ 与 $D$ 的任何公共右因子都可以提出来而不改变 $G$。最大的那个可以通过对堆叠矩阵 $[D;\,N]$ 做行变换求得。</p>
+<ul class="recall">
+  <li>Degree of $ND^{-1}$ is $\deg\det D$; dividing out a common right divisor $R$ lowers it by $\deg\det R$.<div class="zh-line">分式的阶是 $\deg\det D$；除掉公共右因子 $R$ 后阶数减少 $\deg\det R$</div></li>
+  <li>Row reduce $[D;\,N]$ to $[R;\,0]$: the top block $R$ is a GCRD (Theorem 7.1).<div class="zh-line">把 $[D;\,N]$ 行变换成 $[R;\,0]$，上方的 $R$ 就是最大公右因子</div></li>
+  <li>Right divisor: row operations (multiply from the left). Left divisor: column operations.<div class="zh-line">求右因子用行变换（左乘），求左因子用列变换（右乘）</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 9, 10 and Theorem 7.1. $D$ is $m\times m$ nonsingular, $N$ is $p\times m$, $U$ is $(m+p)\times(m+p)$ unimodular</div>
+  $$U(s)\bm{D(s)\\ N(s)}=\bm{R(s)\\ 0}\ \Longrightarrow\ R\ \text{is a GCRD},\qquad R=U_{11}D+U_{12}N$$
+  $$\tilde N=NR^{-1},\quad\tilde D=DR^{-1}:\qquad \tilde N\tilde D^{-1}=ND^{-1},\qquad \deg\det D=\deg\det\tilde D+\deg\det R$$
+  <div class="name">Row Hermite form (slide 13): upper triangular, each diagonal entry $c_{kk}$ monic, and $\deg c_{ik}&lt;\deg c_{kk}$ above the diagonal</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Stack</strong> $M=[D;\,N]$, an $(m+p)\times m$ matrix.<div class="zh-line">把 $D$ 放上、$N$ 放下，堆成 $(m+p)\times m$ 的矩阵</div></li>
+  <li><strong>Pivot:</strong> in column 1, swap the nonzero entry of lowest degree to the top row.<div class="zh-line">选主元：把第一列中次数最低的非零元素换到第一行</div></li>
+  <li><strong>Divide:</strong> for every other row, subtract $q(s)$ times the top row, $q$ the quotient of polynomial division of its column-1 entry by the pivot. The remainders have lower degree than the pivot.<div class="zh-line">做多项式除法：其余各行减去商 $q(s)$ 乘第一行，余数的次数低于主元</div></li>
+  <li><strong>Repeat</strong> 2 and 3 until column 1 is zero below the top; then do column 2 ignoring row 1, and so on.<div class="zh-line">重复第 2、3 步直到第一列除顶行外全为零；再处理第二列（忽略第一行），依此类推</div></li>
+  <li><strong>Read off</strong> $R$ (top $m$ rows). Optional: scale the diagonal to monic and reduce the entries above it (Hermite form).<div class="zh-line">上方 $m$ 行就是 $R$；可以再把对角元化成首一、并降低对角线上方元素的次数，得到 Hermite 形</div></li>
+  <li><strong>Need $U$ too?</strong> Apply the same operations to $[\,M\mid I\,]$; the right block ends as $U$ (slide 19).<div class="zh-line">如果还要求 $U$，对 $[\,M\mid I\,]$ 做同样的行变换，右边的块最后就是 $U$</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Only constants scale a row.</strong> Dividing a row by $s+1$ to "simplify" is not allowed; it changes the GCRD.<div class="zh-line">只能用常数去乘一行；把一行除以 $s+1$ 会改变最大公右因子</div></li>
+    <li><strong>A GCRD is not unique.</strong> Any $W(s)R(s)$ with $W$ unimodular is also one. Example 7.6's $R$ is not fully in Hermite form (its $(1,2)$ entry has degree $2\ge\deg(s+1)$); one more step (add $s$ times row 2 to row 1) turns that entry into the constant 2. Both are correct answers.<div class="zh-line">最大公右因子不唯一，左乘任意幺模矩阵仍是；例 7.6 的结果还可以再化简成 Hermite 形，两者都对</div></li>
+    <li><strong>Slide 14, Step 2</strong> says to make each entry's degree "strictly less than deg $m_{i1}(s)$": it means less than the pivot's degree, $\deg m_{11}(s)$.<div class="zh-line">讲义第 14 页第 2 步的 $\deg m_{i1}$ 应为主元的次数 $\deg m_{11}$</div></li>
+    <li><strong>Slide 19 bookkeeping, two misprints</strong> (Example 7.7): in the fifth matrix the last entry of row 2 is printed $-\frac32s+\frac53$; it is $-\frac23s+\frac53$. In the last matrix the last entry of row 3 is printed $\frac43s^2-\frac19s+\frac{13}9$; it is $\frac13s^2-\frac19s+\frac{13}9$. The final $U$ on slide 20 is right.<div class="zh-line">讲义第 19 页有两处印错：$-\frac32s+\frac53$ 应为 $-\frac23s+\frac53$，$\frac43s^2$ 应为 $\frac13s^2$；第 20 页最终的 $U$ 是对的</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 7.6: a GCRD of degree 1 <span class="tag">slide 16</span></header>
+  <div class="given">$$D(s)=\bm{s & 3s+1\\ -1 & s^2+s-2},\qquad N(s)=\bm{-1 & s^2+2s-1}$$<p>Find a GCRD.</p></div>
+  <div class="step">
+    <h5>Stack and pivot</h5>
+    $$M=\bm{s & 3s+1\\ -1 & s^2+s-2\\ -1 & s^2+2s-1}\ \xrightarrow{r_1\leftrightarrow r_2}\ \bm{-1 & s^2+s-2\\ s & 3s+1\\ -1 & s^2+2s-1}$$
+    <p class="think">Column 1 has the constant $-1$: degree 0, the best possible pivot.</p>
+    <p class="zh-line">第一列有常数 $-1$，次数为 0，是最好的主元。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Clear column 1</h5>
+    <p class="think">Scale row 1 by $-1$; then $r_2-s\,r_1$ and $r_3+r_1$.</p>
+    <p class="zh-line">第一行乘 $-1$，再用它消去第二、三行的第一列。</p>
+    $$\begin{aligned}r_2-s\,r_1&:\ \ 3s+1+s(s^2+s-2)=s^3+s^2+s+1\\ r_3+r_1&:\ \ s^2+2s-1-(s^2+s-2)=s+1\end{aligned}$$
+    $$\bm{1 & -s^2-s+2\\ 0 & s^3+s^2+s+1\\ 0 & s+1}$$
+  </div>
+  <div class="step">
+    <h5>Column 2: pivot $s+1$, then divide</h5>
+    $$s^3+s^2+s+1=(s^2+1)(s+1)\ \Longrightarrow\ r_2-(s^2+1)\,r_3=0$$
+    $$\xrightarrow{\ \text{swap}\ }\bm{1 & -s^2-s+2\\ 0 & s+1\\ 0 & 0}$$
+    <p class="zh-line">第二列中次数最低的是 $s+1$，它整除 $s^3+s^2+s+1$，于是最后一行化为零。</p>
+  </div>
+  <div class="step">
+    <h5>GCRD, and its Hermite form</h5>
+    <div class="result">$$R(s)=\bm{1 & -s^2-s+2\\ 0 & s+1}\quad\xrightarrow{r_1+s\,r_2}\quad\bm{1 & 2\\ 0 & s+1}$$</div>
+    <p>$\det R=s+1$, while $\det D=s^3+s^2+s+1=(s+1)(s^2+1)$: the fraction loses the factor $s+1$. With the Hermite form:</p>
+    $$\tilde D=DR^{-1}=\bm{s & 1\\ -1 & s},\qquad\tilde N=NR^{-1}=\bm{-1 & s+1},\qquad\det\tilde D=s^2+1$$
+    <p class="zh-line">$\det R=s+1$，分式的阶从 3 降到 2；用 Hermite 形算得 $\tilde D$ 和 $\tilde N$，其行列式为 $s^2+1$。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 7.7: coprime, and the matrix $U$ <span class="tag">slides 17 to 20</span></header>
+  <div class="given">$$D(s)=\bm{s^2+s+1 & s+1\\ s^2-3 & 2s-2},\qquad N(s)=\bm{s+2 & 1}$$<p>Compute a GCRD by Theorem 7.2, and the unimodular $U$ with $U[D;\,N]=[R;\,0]$.</p></div>
+  <div class="step">
+    <h5>Pivot $s+2$ and divide</h5>
+    <p class="think">The lowest degree in column 1 is $s+2$ (the row of $N$): swap it to the top, then divide.</p>
+    <p class="zh-line">第一列次数最低的是 $N$ 的 $s+2$，换到顶行，再做除法。</p>
+    $$s^2-3=(s-2)(s+2)+1,\qquad s^2+s+1=(s-1)(s+2)+3$$
+    $$\bm{s+2 & 1\\ s^2-3 & 2s-2\\ s^2+s+1 & s+1}\ \xrightarrow[r_3-(s-1)r_1]{r_2-(s-2)r_1}\ \bm{s+2 & 1\\ 1 & s\\ 3 & 2}$$
+  </div>
+  <div class="step">
+    <h5>New pivot 1</h5>
+    $$\xrightarrow{r_1\leftrightarrow r_2}\bm{1 & s\\ s+2 & 1\\ 3 & 2}\ \xrightarrow[r_3-3r_1]{r_2-(s+2)r_1}\ \bm{1 & s\\ 0 & -s^2-2s+1\\ 0 & -3s+2}$$
+    <p class="zh-line">换上常数主元 1，第一列下方清零。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Column 2: pivot $s-\frac23$</h5>
+    <p class="think">Scale $-3s+2$ by $-\frac13$ and move it up. Divide: $-s^2-2s+1=-(s+\frac83)(s-\frac23)-\frac79$.</p>
+    <p class="zh-line">把 $-3s+2$ 乘以 $-\frac13$ 换到第二行，再用多项式除法，余数为常数 $-\frac79$。</p>
+    $$\bm{1 & s\\ 0 & s-\frac23\\ 0 & -s^2-2s+1}\ \xrightarrow{r_3+(s+\frac83)r_2}\ \bm{1 & s\\ 0 & s-\frac23\\ 0 & -\frac79}$$
+  </div>
+  <div class="step">
+    <h5>Finish: a constant pivot</h5>
+    <p class="think">Scale $-\frac79$ to 1, swap it into row 2, clear the rest of column 2.</p>
+    <p class="zh-line">把 $-\frac79$ 化为 1 换到第二行，再清掉第二列的其余元素。</p>
+    $$\xrightarrow{\ -\frac97r_3,\ r_2\leftrightarrow r_3\ }\bm{1 & s\\ 0 & 1\\ 0 & s-\frac23}\ \xrightarrow[r_1-s\,r_2]{r_3-(s-\frac23)r_2}\ \bm{1 & 0\\ 0 & 1\\ 0 & 0}$$
+    <p>$R=I$: $N$ and $D$ are <strong>right coprime</strong>.</p>
+    <p class="zh-line">最大公右因子是单位阵，所以 $N$ 与 $D$ 右互质。</p>
+  </div>
+  <div class="step">
+    <h5>The same moves on $[\,M\mid I\,]$ give $U$</h5>
+    <p class="think">Carry the identity along. Two entries on slide 19 are misprinted; the correct rows after the pivot step and after the division by $s-\frac23$ are:</p>
+    <p class="zh-line">在 $[\,M\mid I\,]$ 上做同样的行变换。讲义第 19 页有两处印错，改正后的两行如下：</p>
+    $$\begin{aligned}\big[\,0\ \ \ s-\tfrac23\ \big|\ -\tfrac13\ \ \ 1\ \ \ {-\tfrac23}s+\tfrac53\,\big]&\quad(\text{printed }-\tfrac32s+\tfrac53)\\ \big[\,0\ \ \ {-\tfrac79}\ \big|\ -\tfrac13(s+\tfrac83)\ \ \ \tfrac23\ \ \ \tfrac13s^2-\tfrac19s+\tfrac{13}9\,\big]&\quad(\text{printed }\tfrac43s^2)\end{aligned}$$
+    <div class="result">$$U=\bm{-\frac17s(3s+8) & 1+\frac67s & \frac17(3s^3-s^2+6s+14)\\[2pt] \frac17(3s+8) & -\frac67 & -\frac17(3s^2-s+13)\\[2pt] -\frac37(s^2+2s-1) & \frac37(2s+1) & \frac37(s^3-s^2+3s+1)},\qquad\det U=\frac37$$</div>
+    <p>Checked for this guide by multiplying out: $U[D;\,N]=[I;\,0]$, so $U_{11}D+U_{12}N=I$ (a Bezout identity, Type 4) and $U_{21}D+U_{22}N=0$ (a left fraction, Type 5).</p>
+    <p class="zh-line">本指南已逐项相乘验证 $U[D;\,N]=[I;\,0]$：上块给出 Bezout 恒等式，下块给出一个左分式。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f5">
+  <div class="q-head">Quick check 10 <span class="tag">Example 7.6</span></div>
+  <div class="q-text"><p>Bring Example 7.6's GCRD to Hermite form: adding $q(s)=as+b$ times row 2 to row 1 turns its $(1,2)$ entry into a constant $c$:</p>
+    $$\bm{1 & -s^2-s+2\\ 0 & s+1}\ \xrightarrow{r_1+q(s)r_2}\ \bm{1 & c\\ 0 & s+1}$$</div>
+  <div class="row">$a=$ <input data-ans="1" aria-label="a"> $b=$ <input data-ans="0" aria-label="b"> $c=$ <input data-ans="2" aria-label="c"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Divide $-s^2-s+2$ by the diagonal entry $s+1$; $q$ is minus the quotient, $c$ the remainder.</p><p class="zh-line">用对角元 $s+1$ 去除 $-s^2-s+2$：$q$ 取商的相反数，$c$ 就是余数。</p></div>
+    <ol class="sol-steps">
+      <li>$$-s^2-s+2=-s\,(s+1)+2$$</li>
+      <li>$$-s^2-s+2+s\,(s+1)=2$$</li>
+    </ol>
+    <div class="sol-ans"><p>$q(s)=s$, so $a=1$, $b=0$, and $c=2$.</p><p class="zh-line">$q(s)=s$，常数 $c=2$。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f6">
+  <div class="q-head">Quick check 11 <span class="tag">Example 7.6</span></div>
+  <p class="q-text">In Example 7.6, give $\deg\det D$, $\deg\det R$ for the GCRD $R$, and the degree of the reduced fraction $\tilde N\tilde D^{-1}$.</p>
+  <div class="row">$\deg\det D=$ <input data-ans="3" aria-label="deg det D"> $\deg\det R=$ <input data-ans="1" aria-label="deg det R"> $\deg\det\tilde D=$ <input data-ans="2" aria-label="deg det D tilde"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Degrees of determinants add: $\det D=\det\tilde D\cdot\det R$.</p><p class="zh-line">行列式相乘，次数相加。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det D=s(s^2+s-2)+(3s+1)=s^3+s^2+s+1=(s+1)(s^2+1)$$</li>
+      <li>$$\det R=s+1,\qquad \deg\det\tilde D=3-1=2$$</li>
+    </ol>
+    <div class="sol-ans"><p>3, 1 and 2.</p><p class="zh-line">分别是 3、1、2。</p></div>
+    <div class="sol-check"><p>$\det\tilde D=s^2+1$ for the Hermite choice, degree 2. &#10003;</p><p class="zh-line">用 Hermite 形算得 $\det\tilde D=s^2+1$，次数为 2。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c7-q6">
+  <div class="q-head">Quick check 12 <span class="tag src">self-made</span></div>
+  <p class="q-text">$R(s)$ is a GCRD of $N(s)$ and $D(s)$, and $W(s)$ is unimodular. Which of these is always a GCRD as well?</p>
+  <ol class="opts">
+    <li data-ok>$W(s)R(s)$</li>
+    <li>$R(s)W(s)$</li>
+    <li>$(s+1)R(s)$</li>
+    <li>$R^T(s)$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>A right divisor is defined by $D=\tilde DR$; inserting $W^{-1}W$ keeps every factorization polynomial.</p><p class="zh-line">右因子的定义是 $D=\tilde DR$；插入 $W^{-1}W$ 后各因子仍是多项式矩阵。</p></div>
+    <ol class="sol-steps">
+      <li>$$D=\tilde DR=(\tilde DW^{-1})(WR),\qquad N=(\tilde NW^{-1})(WR)$$</li>
+      <li><p>Any other common right divisor $R_a$ divides $R=X R_a$, hence $WR=(WX)R_a$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 1. GCRDs are unique only up to a unimodular <em>left</em> factor.</p><p class="zh-line">最大公右因子只在左乘幺模矩阵的意义下唯一。</p></div>
+    <div class="sol-not"><p>$RW$ need not divide $D$ from the right; $(s+1)R$ has a larger determinant, so it is not even a common divisor in general; the transpose belongs to left divisors.</p><p class="zh-line">$RW$ 一般不再右整除 $D$；$(s+1)R$ 行列式变大，一般不是公共因子；转置对应的是左因子。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 4 ============================ -->
+<h2 id="coprime" data-toc="&#x1F50E; Type 4: coprimeness tests">&#x1F50E; Type 4: coprimeness tests <span class="tag hot">exam hot</span></h2>
+<p class="lede">You rarely need the whole Hermite reduction to answer "are $N$ and $D$ right coprime?". Theorem 7.3 gives two shortcuts: a rank test at finitely many points, and a Bezout identity as a certificate (slides 21 to 23).</p>
+<p class="zh-line">判断右互质通常不必做完整的 Hermite 化简。定理 7.3 给出两条捷径：在有限个点上检查秩，或者给出 Bezout 恒等式作为证明。</p>
+<ul class="recall">
+  <li>Right coprime $\iff$ GCRD unimodular $\iff XN+YD=I$ solvable $\iff\mathrm{rank}[D(s_0);N(s_0)]=m$ for all $s_0\in\mathbb{C}$.<div class="zh-line">右互质的三个等价判据：最大公右因子幺模、Bezout 恒等式有解、处处列满秩</div></li>
+  <li>Only the roots of $\det D(s)$ can fail; elsewhere $D(s_0)$ alone has rank $m$.<div class="zh-line">只需在 $\det D(s)$ 的根处检查，其他点 $D(s_0)$ 本身就满秩</div></li>
+  <li>Scalar case: $n(s)$ and $d(s)$ coprime $\iff$ no common root $\iff xn+yd=1$ for polynomials $x,y$.<div class="zh-line">标量情形：互质等价于没有公共根</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Theorem 7.3, slide 21. $N$ is $p\times m$, $D$ is $m\times m$ nonsingular</div>
+  $$\begin{gathered}\text{(i) }N,D\text{ right coprime}\iff\text{(ii) }\exists\,X(s),Y(s):\ X(s)N(s)+Y(s)D(s)=I_m\\ \iff\text{(iii) }\mathrm{rank}\bm{D(s_0)\\ N(s_0)}=m\quad\text{for every }s_0\in\mathbb{C}\end{gathered}$$
+  <div class="name">Minors form of (iii), used in Example 7.8: the $m\times m$ minors of $[D;\,N]$ have no common root</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Roots of $\det D(s)$</strong>: factor it, including complex roots.<div class="zh-line">求 $\det D(s)$ 的全部根，包括复根</div></li>
+  <li><strong>Plug in each root</strong> $s_i$: the $(m+p)\times m$ constant matrix $[D(s_i);\,N(s_i)]$.<div class="zh-line">把每个根代入，得到常数矩阵 $[D(s_i);\,N(s_i)]$</div></li>
+  <li><strong>Find one nonzero $m\times m$ minor</strong> at each root. Found everywhere: coprime. A root where all vanish: not coprime, and every GCRD has $\det R(s_i)=0$.<div class="zh-line">在每个根处找一个不为零的 $m$ 阶子式；都能找到就互质；某个根处全为零就不互质</div></li>
+  <li><strong>Certificate on request</strong>: the Bezout pair $X=U_{12}$, $Y=U_{11}$ from the row reduction (Example 7.7).<div class="zh-line">如果题目要求给出证明，可用行化简得到的 $U_{12}$、$U_{11}$ 作为 Bezout 恒等式的解</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Forgetting complex roots.</strong> In Example 7.6, $\det D=(s+1)(s^2+1)$; the test passes at $\pm j$ and fails only at $-1$, but all three must be checked.<div class="zh-line">不要漏掉复根：例 7.6 要检查 $-1$ 和 $\pm j$ 三个点</div></li>
+    <li><strong>Entries without a common root are not enough.</strong> $D=(s+1)I_2$ and $N=[\,1\ \ 1\,]$ have no common factor in any entry, yet at $s_0=-1$ the stacked matrix has rank 1.<div class="zh-line">元素之间没有公因式并不代表互质，要看整个矩阵在根处是否降秩</div></li>
+    <li><strong>The rank must be $m$, the number of columns</strong>, not the number of rows.<div class="zh-line">要求的秩是列数 $m$，不是行数</div></li>
+    <li><strong>Slide 22 swaps the blocks.</strong> It writes $[\,X\ \ Y\,][D;\,N]=I_r$, but (12) is $XN+YD=I$, so the product is $[\,Y\ \ X\,][D;\,N]=I$.<div class="zh-line">讲义第 22 页的分块顺序写反了，应为 $[\,Y\ \ X\,][D;\,N]=I$</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 7.8: two ways <span class="tag">slide 23</span></header>
+  <div class="given">$$D(s)=\bm{s+1 & 0\\ s^2+s-2 & s-1},\qquad N(s)=\bm{s+2 & s+1}$$<p>Are $N$ and $D$ right coprime?</p></div>
+  <div class="step">
+    <h5>Slide method: all $2\times2$ minors of $[D;\,N]$</h5>
+    $$\begin{aligned}\text{rows }1,2&:\ (s+1)(s-1)\\ \text{rows }2,3&:\ (s^2+s-2)(s+1)-(s-1)(s+2)=s(s-1)(s+2)\\ \text{rows }1,3&:\ (s+1)^2\end{aligned}$$
+    <p class="think">No root is shared by all three minors, so the rank is 2 everywhere.</p>
+    <p class="zh-line">三个二阶子式没有公共根，所以处处秩为 2，互质。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Faster: only the roots of $\det D$</h5>
+    <p class="think">$\det D=(s+1)(s-1)$; test $s_0=-1$ and $s_0=1$ only.</p>
+    <p class="zh-line">$\det D$ 的根只有 $\pm1$，只需检查这两点。</p>
+    $$s_0=-1:\ \bm{0 & 0\\ -2 & -2\\ 1 & 0},\quad\det\bm{-2 & -2\\ 1 & 0}=2\neq0$$
+    $$s_0=1:\ \bm{2 & 0\\ 0 & 0\\ 3 & 2},\quad\det\bm{2 & 0\\ 3 & 2}=4\neq0$$
+    <div class="result">$$\text{rank }2\text{ at both roots}\ \Longrightarrow\ N,D\ \text{right coprime}$$</div>
+    <p class="zh-line">两个根处都能找到不为零的二阶子式，所以右互质。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Two look-alike fractions <span class="tag src">self-made</span></header>
+  <div class="given"><p>Both fractions have $N=[\,1\ \ 1\,]$. Which one is coprime?</p>
+    $$\text{(a) }D_a=\bm{s+1 & 0\\ 0 & s+1},\qquad \text{(b) }D_b=\bm{s+1 & 0\\ 0 & s+2}$$</div>
+  <div class="step pivot">
+    <h5>(a) the elementary fraction of $\big[\frac1{s+1}\ \ \frac1{s+1}\big]$</h5>
+    $$s_0=-1:\ \bm{D_a(-1)\\ N(-1)}=\bm{0 & 0\\ 0 & 0\\ 1 & 1}\qquad\text{rank }1&lt;2$$
+    <p>Not coprime: the degree is 2, but $\delta G=1$.</p>
+    <p class="zh-line">在 $s_0=-1$ 处秩为 1，不互质；分式的阶为 2，而 McMillan 阶只有 1。</p>
+  </div>
+  <div class="step">
+    <h5>(b) $G=\big[\frac1{s+1}\ \ \frac1{s+2}\big]$</h5>
+    $$s_0=-1:\ \bm{0 & 0\\ 0 & 1\\ 1 & 1}\ \text{rank }2,\qquad s_0=-2:\ \bm{-1 & 0\\ 0 & 0\\ 1 & 1}\ \text{rank }2$$
+    <div class="result">$$\text{(b) is coprime, degree }2=\delta G$$</div>
+    <p class="zh-line">在两个根处都满秩，所以互质，阶数 2 等于 McMillan 阶。</p>
+  </div>
+  <div class="step">
+    <h5>Bezout check in the scalar case</h5>
+    <p class="think">For one input and one output, the test reads: no common root. A certificate is a pair of polynomials $x,y$:</p>
+    <p class="zh-line">单输入单输出时判据就是“没有公共根”，可以给出一对多项式作为证明：</p>
+    $$n=s+2,\ d=s+1:\qquad 1\cdot(s+2)+(-1)\cdot(s+1)=1$$
+  </div>
+</div>
+
+<div class="widget" id="pm-widget">
+  <header>&#x1F9EA; Try it: $2\times2$ polynomial matrix tool</header>
+  <div class="body">
+    <p>Type each entry as a polynomial in $s$ (<code>s^2+3s+2</code>, <code>(s+1)(s+2)</code>, <code>-1</code>, <code>1/2 s</code>) or as a coefficient list, highest power first (<code>1 3 2</code>). Each entry has degree at most 3; leave an entry empty or <code>0</code> for zero. The tool classifies $D$, finds the roots of $\det D$, reads the column and row degrees, and runs the rank test of Theorem 7.3 at every root with complex arithmetic.</p>
+    <p class="zh-line">每个元素可以写成 $s$ 的多项式（如 <code>s^2+3s+2</code>、<code>(s+1)(s+2)</code>），也可以写成从最高次开始的系数列表（如 <code>1 3 2</code>），次数不超过 3，空着或写 0 表示零。工具会判断 $D$ 的类型、求 $\det D$ 的根、给出列次数和行次数，并在每个根处用复数运算做定理 7.3 的秩检验。</p>
+    <div class="inputs">
+      <strong>Rows of $N(s)$</strong>
+      <button class="btn" type="button" data-p="0">none</button>
+      <button class="btn on" type="button" data-p="1">1</button>
+      <button class="btn" type="button" data-p="2">2</button>
+    </div>
+    <div class="mats">
+      <span class="lbl">$D(s)=$ <span class="mat" id="pm-D" style="--cols:2"></span></span>
+      <span class="lbl" id="pm-Nlbl">$N(s)=$ <span class="mat" id="pm-N" style="--cols:2"></span></span>
+    </div>
+    <div class="inputs">
+      <button class="btn" type="button" data-preset="p1">Ex 7.1 $P_1$</button>
+      <button class="btn" type="button" data-preset="p2">Ex 7.1 $P_2$</button>
+      <button class="btn" type="button" data-preset="p3">Ex 7.1 $P_3$</button>
+      <button class="btn" type="button" data-preset="e76">Ex 7.6</button>
+      <button class="btn" type="button" data-preset="e77">Ex 7.7</button>
+      <button class="btn" type="button" data-preset="e78">Ex 7.8</button>
+      <button class="btn" type="button" data-preset="e711">Ex 7.11 $D$</button>
+      <button class="btn" type="button" data-preset="e711a">Ex 7.11 $D_a$</button>
+      <button class="btn" type="button" data-preset="e712">Ex 7.12</button>
+      <button class="btn" type="button" data-preset="sma">Look-alike (a)</button>
+      <button class="btn" type="button" data-preset="prac">Exam question</button>
+    </div>
+    <div class="out" id="pm-det"></div>
+    <div class="verdict" id="pm-kind"></div>
+    <div class="out" id="pm-deg"></div>
+    <div class="verdict" id="pm-red"></div>
+    <div class="tbl-wrap" id="pm-test"></div>
+    <div class="out" id="pm-G"></div>
+    <div class="verdict" id="pm-cop"></div>
+    <p class="readout" id="pm-note"></p>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c7-q7">
+  <div class="q-head">Quick check 13 <span class="tag src">self-made</span></div>
+  <p class="q-text">Are $n(s)=s+1$ and $d(s)=s^2+3s+2$ coprime?</p>
+  <ol class="opts">
+    <li>Yes, their degrees differ</li>
+    <li data-ok>No, they share the root $-1$</li>
+    <li>No, they share the root $-2$</li>
+    <li>Yes, because $n/d$ is strictly proper</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Scalar case of Theorem 7.3: look for a common root.</p><p class="zh-line">标量情形：看有没有公共根。</p></div>
+    <ol class="sol-steps">
+      <li>$$d(s)=(s+1)(s+2),\qquad n(-1)=0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. The reduced fraction is $\frac1{s+2}$, degree 1 instead of 2.</p><p class="zh-line">有公共根 $-1$，约分后为 $\frac1{s+2}$。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f7">
+  <div class="q-head">Quick check 14 <span class="tag src">self-made</span></div>
+  <p class="q-text">For $D=(s+1)I_2$ and $N=[\,1\ \ 1\,]$ (look-alike (a) above), give the rank of $[D(s_0);\,N(s_0)]$ at $s_0=-1$, and the McMillan degree of $G=ND^{-1}$.</p>
+  <div class="row">rank $=$ <input data-ans="1" aria-label="rank at s0"> $\delta G=$ <input data-ans="1" aria-label="McMillan degree"></div>
+  <div class="why">
+    <div class="sol-idea"><p>At $s_0=-1$ the block $D$ vanishes and only the row $[\,1\ \ 1\,]$ is left.</p><p class="zh-line">在 $s_0=-1$ 处 $D$ 整块为零，只剩一行 $[\,1\ \ 1\,]$。</p></div>
+    <ol class="sol-steps">
+      <li>$$\mathrm{rank}\bm{0 & 0\\ 0 & 0\\ 1 & 1}=1$$</li>
+      <li>$$G=\Big[\frac1{s+1}\ \ \frac1{s+1}\Big],\qquad \Delta_G=s+1$$</li>
+    </ol>
+    <div class="sol-ans"><p>Rank 1, $\delta G=1$. The fraction has degree 2, one too many.</p><p class="zh-line">秩为 1，McMillan 阶为 1；这个分式的阶是 2，多了 1。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c7-q8">
+  <div class="q-head">Quick check 15 <span class="tag">Theorem 7.3</span></div>
+  <p class="q-text">To apply the rank test (iii), at which points $s_0$ do you actually have to compute the rank?</p>
+  <ol class="opts">
+    <li>At every real $s_0$</li>
+    <li data-ok>At the roots of $\det D(s)$ only</li>
+    <li>At the roots of the entries of $N(s)$</li>
+    <li>At $s_0=0$ only</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>If $\det D(s_0)\neq0$, the top block alone already has rank $m$.</p><p class="zh-line">若 $\det D(s_0)\neq0$，上方的 $D(s_0)$ 本身就满秩。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det D(s_0)\neq0\ \Rightarrow\ \mathrm{rank}\bm{D(s_0)\\ N(s_0)}\ge\mathrm{rank}\,D(s_0)=m$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2: finitely many points, complex ones included.</p><p class="zh-line">只需检查 $\det D(s)$ 的有限个根，复根也要算。</p></div>
+    <div class="sol-not"><p>Real points alone miss complex roots; the roots of $N$ play no special role.</p><p class="zh-line">只看实数点会漏掉复根；$N$ 的根并没有特殊作用。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f8">
+  <div class="q-head">Quick check 16 <span class="tag src">self-made</span></div>
+  <p class="q-text">Find constants $x$, $y$ with $x\,(s+2)+y\,(s+1)=1$, a Bezout certificate that $s+2$ and $s+1$ are coprime.</p>
+  <div class="row">$x=$ <input data-ans="1" aria-label="x"> $y=$ <input data-ans="-1" aria-label="y"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Match the coefficients of $s$ and of $1$.</p><p class="zh-line">比较 $s$ 的系数和常数项。</p></div>
+    <ol class="sol-steps">
+      <li>$$s:\ x+y=0,\qquad 1:\ 2x+y=1$$</li>
+    </ol>
+    <div class="sol-ans"><p>$x=1$, $y=-1$: $(s+2)-(s+1)=1$.</p><p class="zh-line">$x=1$，$y=-1$。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 5 ============================ -->
+<h2 id="crpfd" data-toc="&#x2702;&#xFE0F; Type 5: coprime fractions">&#x2702;&#xFE0F; Type 5: coprime fractions, left fractions, and Theorem 7.9</h2>
+<p class="lede">Put Types 3 and 4 together and you can produce a coprime right fraction for any $G(s)$. It is essentially unique, its left twin has the same determinant up to a constant, and the roots of that determinant are the poles of $G$ (slides 24 to 38).</p>
+<p class="zh-line">把题型 3 和 4 合起来，就能为任何 $G(s)$ 求出互质右分式。它在幺模意义下唯一，对应的互质左分式的分母行列式只差一个常数，这个行列式的根就是 $G$ 的极点。</p>
+<ul class="recall">
+  <li>CRPFD: $\tilde N=NR^{-1}$, $\tilde D=DR^{-1}$ with $R$ a GCRD; two CRPFDs satisfy $N=N_aU$, $D=D_aU$, $U$ unimodular (Theorem 7.4).<div class="zh-line">除掉最大公右因子得到互质右分式；任意两个互质右分式只差一个右乘的幺模矩阵</div></li>
+  <li>Left versions: column operations on $[\,D_L\ \ N_L\,]$; left coprime $\iff\mathrm{rank}[\,D_L(s_0)\ \ N_L(s_0)\,]=p$ for all $s_0$.<div class="zh-line">左分式用列变换；左互质等价于 $[\,D_L\ \ N_L\,]$ 处处行满秩</div></li>
+  <li>Theorem 7.9: $\det D=\alpha\det D_L$, $\alpha\neq0$ a constant, for coprime right and left fractions of the same $G$.<div class="zh-line">同一个 $G$ 的互质右分式和互质左分式，分母行列式只差非零常数倍</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Theorems 7.4 to 7.9, slides 24 to 36</div>
+  $$\begin{aligned}ND^{-1}&=N_aD_a^{-1}\ \text{(coprime)}&&\Longrightarrow\ N=N_aU,\ \ D=D_aU\quad(U=D_a^{-1}D)\\ \bm{D_L & N_L}U&=\bm{L & 0}&&\Longrightarrow\ L=\text{GCLD}\\ N_LX+D_LY&=I_p\ \text{solvable}&&\iff\ \text{left coprime}\\ ND^{-1}&=D_L^{-1}N_L\ \text{(coprime)}&&\Longrightarrow\ \det D(s)=\alpha\det D_L(s)\end{aligned}$$
+  <div class="name">Standard consequence used in Chapter 8 (not stated on these slides): for a coprime fraction, $\deg\det D=\delta G$ and the roots of $\det D$ are the poles of $G$</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Start with an easy fraction.</strong> Either $d(s)I_m$ with $N_d=dG$, or one lcm per column: $D=\operatorname{diag}(d_1,\dots,d_m)$ with $d_j$ the lcm of the denominators in column $j$, and $N=GD$ (Example 7.9; usually smaller).<div class="zh-line">先写一个容易的分式：$d(s)I_m$，或者每列取分母的最小公倍式组成对角阵（例 7.9 的做法，通常阶数更低）</div></li>
+  <li><strong>Test</strong> at the roots of $\det D$ (Type 4). Coprime: done.<div class="zh-line">在 $\det D$ 的根处做秩检验，互质就结束</div></li>
+  <li><strong>Otherwise find a GCRD</strong> $R$ by row operations (Type 3).<div class="zh-line">否则用行变换求最大公右因子 $R$</div></li>
+  <li><strong>Divide it out:</strong> $\tilde N=NR^{-1}$, $\tilde D=DR^{-1}$, both on the <em>right</em>.<div class="zh-line">右乘 $R^{-1}$ 除掉它</div></li>
+  <li><strong>Check</strong>: $\deg\det\tilde D=\deg\det D-\deg\det R=\delta G$, and $\tilde N\tilde D^{-1}=G$ at one test point.<div class="zh-line">验算：阶数等于 McMillan 阶，并在一个点上验证 $\tilde N\tilde D^{-1}=G$</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>$R^{-1}$ goes on the right.</strong> $DR^{-1}$, not $R^{-1}D$; for left fractions the GCLD is removed on the left, $L^{-1}D_L$.<div class="zh-line">右因子要右乘 $R^{-1}$；左分式的公共左因子要左乘去掉</div></li>
+    <li><strong>Sizes of left fractions.</strong> $D_L$ is $p\times p$ (outputs), $D$ is $m\times m$ (inputs); left coprimeness needs rank $p$.<div class="zh-line">左分母 $D_L$ 是 $p\times p$，右分母 $D$ 是 $m\times m$；左互质要求秩为 $p$</div></li>
+    <li><strong>Slide 26 misprint.</strong> The first matrix writes entry $(1,2)$ as $\frac{s+2}{s^2}$; $G$ has $\frac{s+1}{s^2}$, and the $N(s)$ on the same slide correctly uses $s+1$.<div class="zh-line">讲义第 26 页 $(1,2)$ 元误印为 $\frac{s+2}{s^2}$，应为 $\frac{s+1}{s^2}$</div></li>
+    <li><strong>Slide 38 inverts $\alpha$.</strong> It derives $\det D/\det U_{22}=\alpha$ and then writes $\det U_{22}=\alpha\det D$; from the line before, $\det U_{22}=\alpha^{-1}\det D$. Only "some nonzero constant" matters for Theorem 7.9.<div class="zh-line">讲义第 38 页把 $\alpha$ 写反了，应为 $\det U_{22}=\alpha^{-1}\det D$，但对定理结论没有影响</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 7.9: a $2\times3$ transfer matrix <span class="tag">slides 26 to 28</span></header>
+  <div class="given">$$G(s)=\bm{\frac1s & \frac{s+1}{s^2} & 0\\[2pt] \frac{s+1}{s+2} & 0 & \frac{s}{s+2}}$$<p>Find a coprime right fraction.</p></div>
+  <div class="step">
+    <h5>One lcm per column</h5>
+    <p class="think">Column lcms: $s(s+2)$, $s^2$, $s+2$. Then $N=GD$ column by column.</p>
+    <p class="zh-line">每列分母的最小公倍式分别是 $s(s+2)$、$s^2$、$s+2$，再按列算出 $N=GD$。</p>
+    $$D=\bm{s(s+2) & 0 & 0\\ 0 & s^2 & 0\\ 0 & 0 & s+2},\qquad N=\bm{s+2 & s+1 & 0\\ s(s+1) & 0 & s}$$
+    <p>Degree $\deg\det D=2+2+1=5$. (Slide 26 prints $\frac{s+2}{s^2}$ in the intermediate matrix; the correct entry is $\frac{s+1}{s^2}$.)</p>
+    <p class="zh-line">分式的阶为 5。讲义中间那个矩阵的 $(1,2)$ 元印错了。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Rank test at $s_0=0$ (and $-2$)</h5>
+    $$\bm{D(0)\\ N(0)}=\bm{0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 2\\ 2 & 1 & 0\\ 0 & 0 & 0}\qquad\text{rank }2&lt;3$$
+    <p class="think">Not coprime. The slide checks $s_0=0$; the rank drops at $s_0=-2$ as well (rows $[0\ 4\ 0]$, $[0\ {-1}\ 0]$, $[2\ 0\ {-2}]$ span only two dimensions).</p>
+    <p class="zh-line">在 $s_0=0$ 处秩为 2，不互质；其实在 $s_0=-2$ 处秩也只有 2。</p>
+  </div>
+  <div class="step">
+    <h5>GCRD from the row reduction (slides 26 to 28)</h5>
+    $$R=\bm{2 & 1 & -2\\ 0 & -s & 0\\ 0 & 0 & s+2},\qquad R^{-1}=\bm{\frac12 & \frac1{2s} & \frac1{s+2}\\[2pt] 0 & -\frac1s & 0\\[2pt] 0 & 0 & \frac1{s+2}}$$
+    <p>$\det R=-2s(s+2)$: its roots are exactly the two points where the rank dropped.</p>
+    <p class="zh-line">$\det R=-2s(s+2)$，它的根正是降秩的两个点。</p>
+  </div>
+  <div class="step">
+    <h5>Divide it out</h5>
+    <div class="result">$$\begin{gathered}\bar D=DR^{-1}=\bm{\frac12s(s+2) & \frac12(s+2) & s\\ 0 & -s & 0\\ 0 & 0 & 1}\\[4pt] \bar N=NR^{-1}=\bm{\frac12(s+2) & -\frac12 & 1\\[2pt] \frac12s(s+1) & \frac12(s+1) & s}\end{gathered}$$</div>
+    <p>$\det\bar D=-\frac12s^2(s+2)$, degree $5-2=3$. The minors of $G$ give $\Delta_G=s^2(s+2)$, so $\delta G=3$: the new fraction is as small as it can be. Checked for this guide: $\bar N\bar D^{-1}=G$, and the $3\times3$ minors of $[\bar D;\,\bar N]$ have no common root.</p>
+    <p class="zh-line">新分式的阶为 3，正好等于 McMillan 阶；本指南已验证 $\bar N\bar D^{-1}=G$ 且新分式互质。极点为 $0,0,-2$。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Divide out a GCRD by hand <span class="tag src">self-made</span></header>
+  <div class="given"><p>Start from the elementary fraction of $G=\big[\frac1{s+1}\ \ \frac1{s+1}\big]$, which is not coprime (Type 4):</p>
+    $$D=\bm{s+1 & 0\\ 0 & s+1},\qquad N=\bm{1 & 1}$$</div>
+  <div class="step">
+    <h5>Row reduce $[D;\,N]$</h5>
+    $$\bm{s+1 & 0\\ 0 & s+1\\ 1 & 1}\xrightarrow{r_1\leftrightarrow r_3}\bm{1 & 1\\ 0 & s+1\\ s+1 & 0}\xrightarrow{r_3-(s+1)r_1}\bm{1 & 1\\ 0 & s+1\\ 0 & -(s+1)}\xrightarrow{r_3+r_2}\bm{1 & 1\\ 0 & s+1\\ 0 & 0}$$
+    <p class="zh-line">把常数行换到顶上，消去第一列，再用第二行消去第三行。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Divide by $R$</h5>
+    $$R=\bm{1 & 1\\ 0 & s+1},\qquad R^{-1}=\bm{1 & -\frac1{s+1}\\[2pt] 0 & \frac1{s+1}}$$
+    <div class="result">$$\tilde D=DR^{-1}=\bm{s+1 & -1\\ 0 & 1},\qquad \tilde N=NR^{-1}=\bm{1 & 0}$$</div>
+    <p>Check: $\det\tilde D=s+1$, degree $1=\delta G$, and</p>
+    $$\tilde N\tilde D^{-1}=\bm{1 & 0}\bm{\frac1{s+1} & \frac1{s+1}\\[2pt] 0 & 1}=\Big[\frac1{s+1}\ \ \frac1{s+1}\Big]\ \checkmark$$
+    <p class="zh-line">新分式的阶为 1，等于 McMillan 阶，并且乘回去得到原来的 $G$。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Theorem 7.9 seen on Example 7.7 <span class="tag">slides 20 and 36 to 38</span></header>
+  <div class="given">In Example 7.7, $N$ and $D$ are right coprime and $U_{21}D+U_{22}N=0$. Write the coprime left fraction this gives and find $\alpha$ in $\det D=\alpha\det D_L$.</div>
+  <div class="step pivot">
+    <h5>Left fraction from the bottom block of $U$</h5>
+    $$\begin{aligned}G&=ND^{-1}=-U_{22}^{-1}U_{21}=D_L^{-1}N_L\\ D_L&=U_{22}=\tfrac37(s^3-s^2+3s+1)\\ N_L&=-U_{21}=\tfrac37\bm{s^2+2s-1 & -(2s+1)}\end{aligned}$$
+    <p class="think">Here $p=1$, so $D_L$ is a scalar polynomial and the left fraction is just a common denominator.</p>
+    <p class="zh-line">这里 $p=1$，左分母就是一个标量多项式。</p>
+  </div>
+  <div class="step">
+    <h5>Compare determinants</h5>
+    $$\det D=(s^2+s+1)(2s-2)-(s+1)(s^2-3)=s^3-s^2+3s+1$$
+    <div class="result">$$\det D=\tfrac73\det D_L,\qquad\alpha=\tfrac73$$</div>
+    <p>So $G$ has three poles, at the roots of $s^3-s^2+3s+1$:</p>
+    $$G=\frac{1}{s^3-s^2+3s+1}\bm{s^2+2s-1 & -2s-1}$$
+    <p class="zh-line">左右分母行列式只差常数 $\frac73$；$G$ 的三个极点就是 $s^3-s^2+3s+1$ 的根。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f9">
+  <div class="q-head">Quick check 17 <span class="tag">Example 7.9</span></div>
+  <p class="q-text">Example 7.9: give $\deg\det D$ of the column-wise fraction, $\deg\det R$ of the GCRD, and the degree of the coprime fraction.</p>
+  <div class="row">$\deg\det D=$ <input data-ans="5" aria-label="deg det D"> $\deg\det R=$ <input data-ans="2" aria-label="deg det R"> $\deg\det\bar D=$ <input data-ans="3" aria-label="deg det D bar"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Degrees subtract: $\deg\det\bar D=\deg\det D-\deg\det R$.</p><p class="zh-line">阶数相减。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det D=s(s+2)\cdot s^2\cdot(s+2),\qquad\det R=-2s(s+2)$$</li>
+      <li>$$5-2=3=\delta G$$</li>
+    </ol>
+    <div class="sol-ans"><p>5, 2 and 3.</p><p class="zh-line">分别是 5、2、3。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c7-q9">
+  <div class="q-head">Quick check 18 <span class="tag">Theorem 7.4</span></div>
+  <p class="q-text">$G=ND^{-1}=N_aD_a^{-1}$ are two coprime right fractions. Then there is a unimodular $U(s)$ with:</p>
+  <ol class="opts">
+    <li>$N=UN_a$, $D=UD_a$</li>
+    <li data-ok>$N=N_aU$, $D=D_aU$</li>
+    <li>$N=N_aU$, $D=UD_a$</li>
+    <li>$D=D_a$; only $N$ can differ</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Inserting $UU^{-1}$ between $N$ and $D^{-1}$ keeps $G$ only if both get the same right factor.</p><p class="zh-line">只有 $N$ 和 $D$ 同时右乘同一个 $U$，$G$ 才不变。</p></div>
+    <ol class="sol-steps">
+      <li>$$N_aU\,(D_aU)^{-1}=N_aUU^{-1}D_a^{-1}=N_aD_a^{-1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2, with $U=D_a^{-1}D$.</p><p class="zh-line">选 2，且 $U=D_a^{-1}D$。</p></div>
+    <div class="sol-not"><p>Option 1 is the statement for coprime <em>left</em> fractions (Theorem 7.8).</p><p class="zh-line">选项 1 是互质左分式的结论（定理 7.8）。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f10">
+  <div class="q-head">Quick check 19 <span class="tag">Example 7.7, Theorem 7.9</span></div>
+  <p class="q-text">With $D_L=U_{22}=\frac37(s^3-s^2+3s+1)$ from Example 7.7, give $\alpha$ in $\det D=\alpha\det D_L$ (a fraction is fine).</p>
+  <div class="row">$\alpha=$ <input data-ans="7/3" aria-label="alpha"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Compute $\det D$ and divide.</p><p class="zh-line">算出 $\det D$ 再相除。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det D=(2s^3-2)-(s^3+s^2-3s-3)=s^3-s^2+3s+1$$</li>
+      <li>$$\alpha=\frac{s^3-s^2+3s+1}{\frac37(s^3-s^2+3s+1)}=\frac73$$</li>
+    </ol>
+    <div class="sol-ans"><p>$\alpha=7/3$.</p><p class="zh-line">$\alpha=\frac73$。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c7-q10">
+  <div class="q-head">Quick check 20 <span class="tag src">self-made</span></div>
+  <p class="q-text">$G(s)$ is $2\times3$. For a coprime left fraction $G=D_L^{-1}N_L$, which test is the right one?</p>
+  <ol class="opts">
+    <li>$\mathrm{rank}[D_L(s_0);\,N_L(s_0)]=3$ for all $s_0$</li>
+    <li>$\mathrm{rank}[\,D_L(s_0)\ \ N_L(s_0)\,]=3$ for all $s_0$</li>
+    <li data-ok>$\mathrm{rank}[\,D_L(s_0)\ \ N_L(s_0)\,]=2$ for all $s_0$</li>
+    <li>$\det D_L(s)$ is a constant</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Left fractions are the transpose picture: put $D_L$ and $N_L$ side by side and ask for full <em>row</em> rank $p$.</p><p class="zh-line">左分式是转置的情形：把 $D_L$ 和 $N_L$ 左右并排，要求行满秩 $p$。</p></div>
+    <ol class="sol-steps">
+      <li>$$D_L:\ 2\times2,\qquad N_L:\ 2\times3,\qquad[\,D_L\ \ N_L\,]:\ 2\times5$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3 (Theorem 7.7 (iii)): a $2\times5$ matrix can have rank at most 2.</p><p class="zh-line">$2\times5$ 矩阵的秩最多为 2，所以要求秩为 2。</p></div>
+    <div class="sol-not"><p>$D_L$ and $N_L$ have different widths, so they cannot be stacked (option 1), and rank 3 is impossible (option 2). A constant $\det D_L$ would mean $G$ is a polynomial matrix.</p><p class="zh-line">两者列数不同不能上下堆叠；秩为 3 不可能；$\det D_L$ 为常数意味着 $G$ 是多项式矩阵。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 6 ============================ -->
+<h2 id="colred" data-toc="&#x1F4CF; Type 6: column reduced">&#x1F4CF; Type 6: column degrees, $D_{hc}$, column reduced <span class="tag hot">exam hot</span></h2>
+<p class="lede">Two coprime fractions of the same $G$ can have very different column degrees (Example 7.11). A <strong>column reduced</strong> $D$ is the one without hidden cancellation: its column degrees add up to $\deg\det D$, and only then do they decide strict properness. Chapter 8 builds its realization on such a $D$ (slides 39 to 50).</p>
+<p class="zh-line">同一个 $G$ 的两个互质分式，列次数可能相差很大（例 7.11）。列既约的 $D$ 没有“隐藏的抵消”：列次数之和等于 $\deg\det D$，也只有这时列次数才能判断严格真。第 8 章的实现就建立在这样的 $D$ 上。</p>
+<ul class="recall">
+  <li>$c_j[D]$: highest degree in column $j$; $D_{hc}$: coefficient of $s^{c_j}$ in each entry of column $j$.<div class="zh-line">列次数是第 $j$ 列的最高次数；$D_{hc}$ 取第 $j$ 列各元素中 $s^{c_j}$ 的系数</div></li>
+  <li>$\deg\det D\le\sum_jc_j[D]$, with equality (column reduced) $\iff\det D_{hc}\neq0$ (Theorem 7.10).<div class="zh-line">行列式次数不超过列次数之和，取等号当且仅当 $D_{hc}$ 可逆</div></li>
+  <li>Strictly proper $\Rightarrow c_j[N]&lt;c_j[D]$; the converse needs $D$ column reduced (Theorem 7.11, Example 7.12).<div class="zh-line">严格真推出 $c_j[N]&lt;c_j[D]$；反过来要求 $D$ 列既约</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Definition 7.10, (30) and Theorems 7.10, 7.11, slides 39 to 47</div>
+  $$D(s)=D_{hc}\bm{s^{c_1} & & \\ & \ddots & \\ & & s^{c_m}}+D_l(s),\qquad \deg\big[D_l\big]_{ij}&lt;c_j$$
+  $$\det D(s)=\det D_{hc}\cdot s^{c_1+\cdots+c_m}+\text{lower powers},\qquad\text{column reduced}\iff\det D_{hc}\neq0$$
+  $$D\text{ column reduced}:\quad ND^{-1}\text{ strictly proper}\iff c_j[N]&lt;c_j[D]\ \ (j=1,\dots,m)$$
+  <div class="name">Row duals for left fractions (Definition 7.11, Theorems 7.12, 7.13): row degrees $r_i$, $D_{hr}$, row reduced $\iff\det D_{hr}\neq0$; $D^{-1}N$ strictly proper $\iff r_i[N]&lt;r_i[D]$ when $D$ is row reduced</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Column degrees</strong> $c_j$: scan each column for its highest power.<div class="zh-line">逐列找出最高次数</div></li>
+  <li><strong>$D_{hc}$</strong>: in column $j$, write the coefficient of $s^{c_j}$ of every entry (0 for entries of lower degree).<div class="zh-line">第 $j$ 列每个元素取 $s^{c_j}$ 的系数，次数不够的记 0</div></li>
+  <li><strong>$\det D_{hc}\neq0$</strong>: column reduced, $\deg\det D=\sum c_j$ and the leading coefficient of $\det D$ is $\det D_{hc}$.<div class="zh-line">$D_{hc}$ 可逆就是列既约，而且 $\det D$ 的首项系数就是 $\det D_{hc}$</div></li>
+  <li><strong>Singular $D_{hc}$: reduce.</strong> Take $v\neq0$ with $D_{hc}v=0$; among the columns with $v_k\neq0$ pick one with the largest $c_k$; replace column $k$ by $\frac1{v_k}\sum_jv_js^{c_k-c_j}\,\mathrm{col}_j$. Its top-degree part cancels, so $c_k$ drops. Repeat.<div class="zh-line">$D_{hc}$ 奇异时：取 $D_{hc}v=0$ 的非零向量，在 $v_k\neq0$ 的列中选列次数最大的第 $k$ 列，用其他列乘以 $s$ 的适当次幂与它组合，消掉最高次项，使 $c_k$ 下降；重复直到列既约</div></li>
+  <li><strong>Keep the bookkeeping</strong>: do the column operations on $[D;\,I]$, the lower block is $U$; then $\tilde D=DU$, $\tilde N=NU$ (slide 44).<div class="zh-line">在 $[D;\,I]$ 上做列变换，下块就是 $U$，同时更新 $\tilde N=NU$</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>$D_{hc}$ uses the column's degree, not each entry's own leading term.</strong> In $D_a$ of Example 7.11 the entry $s^2$ sits in a column of degree 3, so it contributes $0$ to $D_{hc}$.<div class="zh-line">$D_{hc}$ 按整列的次数取系数，不是每个元素自己的首项系数</div></li>
+    <li><strong>$c_j[N]&lt;c_j[D]$ alone does not give strict properness</strong> unless $D$ is column reduced (Example 7.12 gives $ND^{-1}=[\,0\ \ 1\,]$).<div class="zh-line">只有 $D$ 列既约时，$c_j[N]&lt;c_j[D]$ 才能推出严格真</div></li>
+    <li><strong>Unimodular matrices are rarely column reduced.</strong> $P_3$ of Example 7.1 has $\sum c_j=2$ but $\deg\det P_3=0$.<div class="zh-line">幺模矩阵通常不是列既约的</div></li>
+    <li><strong>Slide misprints.</strong> Slide 41 calls the column degrees of $D_a$ "$c_1[D]=3$, $c_2[D]=1$": they are $c_j[D_a]$. Slide 48's second limit carries a stray inverse: $N(s)\operatorname{diag}\{s^{-c_j[D]}\}$ itself tends to $0$. Slide 50 sums the row degrees of $D_L$ up to $r_m$; $D_L$ is $p\times p$, so the sum runs to $r_p$.<div class="zh-line">讲义第 41 页应写 $c_j[D_a]$；第 48 页第二个极限多了一个逆；第 50 页行次数之和应到 $r_p$</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 7.11: same $G$, different column degrees <span class="tag">slides 40 to 45</span></header>
+  <div class="given">$$\begin{gathered}G=\Big[\frac{2s-3}{s^2-1}\ \ \ \frac1{s-1}\Big]\\ N=\bm{1 & 2},\quad D=\bm{0 & s+1\\ s-1 & 1}\\ N_a=\bm{2s^2-2s+3 & 2},\quad D_a=\bm{s^3+1 & s+1\\ s^2 & 1}\end{gathered}$$<p>Here $D_a=DU$ and $N_a=NU$ with the unimodular</p>$$U=\bm{1 & 0\\ s^2-s+1 & 1}.$$<p>Which denominator is column reduced? Make $D_a$ column reduced.</p></div>
+  <div class="step">
+    <h5>$D$: column reduced</h5>
+    $$c=(1,1),\qquad D=\bm{0 & 1\\ 1 & 0}\bm{s & 0\\ 0 & s}+\bm{0 & 1\\ -1 & 1},\qquad\det D_{hc}=-1\neq0$$
+    <p>$\deg\det D=\deg(1-s^2)=2=1+1$. &#10003;</p>
+    <p class="zh-line">$D$ 的列次数为 $(1,1)$，$D_{hc}$ 可逆，行列式次数 2 等于列次数之和，列既约。</p>
+  </div>
+  <div class="step pivot">
+    <h5>$D_a$: not column reduced</h5>
+    $$c=(3,1),\qquad D_a=\bm{1 & 1\\ 0 & 0}\bm{s^3 & 0\\ 0 & s}+\bm{1 & 1\\ s^2 & 1},\qquad\det D_{a,hc}=0$$
+    <p class="think">$\sum c_j=4$ but $\det D_a=1-s^2$ has degree 2: the column degrees are "artificially high" (slide 39).</p>
+    <p class="zh-line">列次数之和为 4，但行列式只有 2 次，列次数被人为抬高了。</p>
+  </div>
+  <div class="step">
+    <h5>Reduce $D_a$ with the null vector of $D_{a,hc}$</h5>
+    <p class="think">$D_{a,hc}v=0$ for $v=(1,-1)$; column 1 has the larger degree, so subtract $s^{3-1}=s^2$ times column 2 from it.</p>
+    <p class="zh-line">取 $v=(1,-1)$，第一列次数大，用第一列减去 $s^2$ 乘第二列。</p>
+    $$\bm{s^3+1 & s+1\\ s^2 & 1}\xrightarrow{c_1-s^2c_2}\bm{1-s^2 & s+1\\ 0 & 1}\xrightarrow{c_1+s\,c_2}\bm{s+1 & s+1\\ s & 1}$$
+    <p class="think">After the first step $D_{hc}$ is still singular, with null vector $v=(1,1)$: add $s$ times column 2. Then it is invertible:</p>
+    <p class="zh-line">第一步后 $D_{hc}$ 仍奇异，再加上 $s$ 乘第二列；这时 $D_{hc}$ 的行列式为 $-1$，列既约。</p>
+    $$\text{step 1: }c=(2,1),\ D_{hc}=\bm{-1 & 1\\ 0 & 0};\qquad\text{step 2: }c=(1,1),\ D_{hc}=\bm{1 & 1\\ 1 & 0},\ \det D_{hc}=-1$$
+    <div class="result">$$\tilde D=D_aU'=\bm{s+1 & s+1\\ s & 1},\qquad U'=\bm{1 & 0\\ -s^2+s & 1},\qquad\tilde N=N_aU'=\bm{3 & 2}$$</div>
+    <p>Check: $\det\tilde D=(s+1)(1-s)$, degree $2=1+1$, and $\tilde N\tilde D^{-1}$ gives back $G$ (verified for this guide). The slide uses one combined step, $c_1-(s^2-s+1)c_2$, and lands back on $D$ with $N=[\,1\ \ 2\,]$. Both answers are column reduced; they differ by a unimodular factor.</p>
+    <p class="zh-line">讲义用一步列变换 $c_1-(s^2-s+1)c_2$ 直接回到原来的 $D$；两个结果都列既约，只差一个幺模因子。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 7.12: why column reduced matters <span class="tag">slides 46 and 47</span></header>
+  <div class="given">$$N=\bm{s^2 & 1},\qquad D=\bm{s^3+1 & s+1\\ s^2 & 1}$$<p>Every column degree of $N$ is below that of $D$. Is $ND^{-1}$ strictly proper?</p></div>
+  <div class="step">
+    <h5>Compare the column degrees</h5>
+    $$c[N]=(2,0)\ &lt;\ c[D]=(3,1)$$
+    <p class="zh-line">逐列比较，$N$ 的列次数都小于 $D$ 的列次数。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Compute the fraction anyway</h5>
+    $$\det D=1-s^2,\qquad D^{-1}=\frac1{1-s^2}\bm{1 & -(s+1)\\ -s^2 & s^3+1}$$
+    $$ND^{-1}=\frac1{1-s^2}\bm{s^2-s^2 & -s^2(s+1)+s^3+1}=\bm{0 & 1}$$
+    <p class="think">Not strictly proper: the second entry is the constant 1. The reason: $D_{hc}$ (first row $[\,1\ \ 1\,]$, second row zero) is singular, so the column degrees overstate $\deg\det D$.</p>
+    <p class="zh-line">结果是 $[\,0\ \ 1\,]$，不是严格真。原因是 $D$ 不列既约，列次数夸大了行列式的次数。</p>
+  </div>
+  <div class="step">
+    <h5>After column reduction the test works</h5>
+    <p>With $U'$ from Example 7.11:</p>
+    $$\tilde D=DU'=\bm{s+1 & s+1\\ s & 1},\qquad\tilde N=NU'=\bm{s & 1}$$
+    <p>Now $c_1[\tilde N]=1=c_1[\tilde D]$, so Theorem 7.11 correctly predicts "not strictly proper".</p>
+    <p class="zh-line">列既约化后 $c_1[\tilde N]=c_1[\tilde D]=1$，定理 7.11 正确地判断出不是严格真。</p>
+    <p class="think">Side remark: this pair is not even coprime; at $s_0=\pm1$ the matrix $[D;\,N]$ has rank 1 (try it in the tool). The slide uses it only to show the column-degree trap.</p>
+    <p class="zh-line">附注：这一对甚至不是互质的，在 $s_0=\pm1$ 处秩为 1；讲义只是用它说明列次数的陷阱。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Test and fix in one go <span class="tag src">self-made</span></header>
+  <div class="given">$$D(s)=\bm{s^2 & s+1\\ s & 2}$$<p>Is $D$ column reduced? If not, make it so with one column operation.</p></div>
+  <div class="step">
+    <h5>Column degrees and $D_{hc}$</h5>
+    $$c=(2,1),\qquad D_{hc}=\bm{1 & 1\\ 0 & 0},\qquad\det D_{hc}=0$$
+    <p>$\det D=2s^2-s(s+1)=s^2-s$, degree $2&lt;3$: not column reduced.</p>
+    <p class="zh-line">第二行的 $s$ 和 $2$ 次数不够，对应 $D_{hc}$ 的元素为 0；$D_{hc}$ 奇异，行列式只有 2 次，不列既约。</p>
+  </div>
+  <div class="step pivot">
+    <h5>One column operation</h5>
+    <p class="think">$v=(1,-1)$ and $c_1-c_2=1$: replace column 1 by $\mathrm{col}_1-s\,\mathrm{col}_2$.</p>
+    <p class="zh-line">取 $v=(1,-1)$，用第一列减去 $s$ 乘第二列。</p>
+    $$\bm{s^2-s(s+1) & s+1\\ s-2s & 2}=\bm{-s & s+1\\ -s & 2}$$
+    <div class="result">$$c=(1,1),\qquad D_{hc}=\bm{-1 & 1\\ -1 & 0},\qquad\det D_{hc}=1\neq0$$</div>
+    <p>$\det$ is unchanged, $s^2-s$, and now $\deg\det=2=1+1$ with leading coefficient $1=\det D_{hc}$. &#10003;</p>
+    <p class="zh-line">行列式不变；现在列次数之和为 2，等于行列式次数，首项系数 1 正好等于 $\det D_{hc}$。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f11">
+  <div class="q-head">Quick check 21 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>For</p>
+    $$D(s)=\bm{s^2+2s & 3\\ s & s+1}$$
+    <p>give the column degrees, $\det D_{hc}$ and $\deg\det D$.</p></div>
+  <div class="row">$c_1=$ <input data-ans="2" aria-label="c1"> $c_2=$ <input data-ans="1" aria-label="c2"> $\det D_{hc}=$ <input data-ans="1" aria-label="det Dhc"> $\deg\det D=$ <input data-ans="3" aria-label="deg det D"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Column 1 has degree 2 (only the top entry reaches it), column 2 has degree 1 (only the bottom entry).</p><p class="zh-line">第一列最高 2 次（只有上面的元素达到），第二列最高 1 次（只有下面的元素达到）。</p></div>
+    <ol class="sol-steps">
+      <li>$$D_{hc}=\bm{1 & 0\\ 0 & 1},\qquad\det D_{hc}=1$$</li>
+      <li>$$\det D=(s^2+2s)(s+1)-3s=s^3+3s^2-s$$</li>
+    </ol>
+    <div class="sol-ans"><p>$c_1=2$, $c_2=1$, $\det D_{hc}=1$, $\deg\det D=3$: column reduced.</p><p class="zh-line">列既约，行列式次数 3 等于列次数之和。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f12">
+  <div class="q-head">Quick check 22 <span class="tag">Example 7.11</span></div>
+  <div class="q-text"><p>For Example 7.11's</p>
+    $$D_a=\bm{s^3+1 & s+1\\ s^2 & 1}$$
+    <p>give $\sum_jc_j[D_a]$, $\deg\det D_a$ and $\det D_{a,hc}$.</p></div>
+  <div class="row">$\sum c_j=$ <input data-ans="4" aria-label="sum of column degrees"> $\deg\det D_a=$ <input data-ans="2" aria-label="deg det Da"> $\det D_{a,hc}=$ <input data-ans="0" aria-label="det Dahc"></div>
+  <div class="why">
+    <div class="sol-idea"><p>The gap between $\sum c_j$ and $\deg\det$ is the sign of a singular $D_{hc}$.</p><p class="zh-line">列次数之和大于行列式次数，说明 $D_{hc}$ 奇异。</p></div>
+    <ol class="sol-steps">
+      <li>$$c=(3,1),\qquad\det D_a=(s^3+1)-s^2(s+1)=1-s^2$$</li>
+      <li>$$D_{a,hc}=\bm{1 & 1\\ 0 & 0}$$</li>
+    </ol>
+    <div class="sol-ans"><p>4, 2 and 0.</p><p class="zh-line">分别是 4、2、0。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c7-q11">
+  <div class="q-head">Quick check 23 <span class="tag src">self-made</span></div>
+  <p class="q-text">$D(s)$ is $2\times2$, column reduced, with $c[D]=(2,1)$. Which $N(s)$ makes $ND^{-1}$ strictly proper?</p>
+  <ol class="opts">
+    <li>$\bm{s^2 & 1}$</li>
+    <li data-ok>$\bm{s+1 & 3}$</li>
+    <li>$\bm{1 & s}$</li>
+    <li>$\bm{s^2+1 & s}$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Theorem 7.11 with $D$ column reduced: strictly proper exactly when $c_j[N]&lt;c_j[D]$ in every column.</p><p class="zh-line">$D$ 列既约时，严格真当且仅当每列都有 $c_j[N]&lt;c_j[D]$。</p></div>
+    <ol class="sol-steps">
+      <li>$$c[\,s+1\ \ 3\,]=(1,0)\ &lt;\ (2,1)$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2.</p><p class="zh-line">只有选项 2 每列都满足。</p></div>
+    <div class="sol-not"><p>Option 1 fails in column 1 ($2\not&lt;2$), option 3 in column 2 ($1\not&lt;1$), option 4 in both.</p><p class="zh-line">选项 1 第一列不满足，选项 3 第二列不满足，选项 4 两列都不满足。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c7-f13">
+  <div class="q-head">Quick check 24 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Row version (Definition 7.11). For the left denominator</p>
+    $$D_L(s)=\bm{s^2 & s\\ 1 & s}$$
+    <p>give the row degrees, $\det D_{L,hr}$ and $\deg\det D_L$.</p></div>
+  <div class="row">$r_1=$ <input data-ans="2" aria-label="r1"> $r_2=$ <input data-ans="1" aria-label="r2"> $\det D_{L,hr}=$ <input data-ans="1" aria-label="det DLhr"> $\deg\det D_L=$ <input data-ans="3" aria-label="deg det DL"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Same rules with rows: in row $i$ take the coefficients of $s^{r_i}$.</p><p class="zh-line">规则相同，只是按行：第 $i$ 行取 $s^{r_i}$ 的系数。</p></div>
+    <ol class="sol-steps">
+      <li>$$r=(2,1),\qquad D_{L,hr}=\bm{1 & 0\\ 0 & 1}$$</li>
+      <li>$$\det D_L=s^3-s,\qquad\deg=3=r_1+r_2$$</li>
+    </ol>
+    <div class="sol-ans"><p>$r_1=2$, $r_2=1$, $\det D_{L,hr}=1$, $\deg\det D_L=3$: row reduced.</p><p class="zh-line">行既约，行列式次数等于行次数之和。</p></div>
+  </div>
+</div>
+
+<!-- ============================ PRACTICE ============================ -->
+<h2 id="practice" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one $G(s)$, every step <span class="tag src">self-made</span></h2>
+<p class="lede">The slides have no exercise set for this chapter. This question strings Types 2 to 6 together in the order an exam would. Try it on paper with a timer (about 20 minutes), fill in the boxes, then reveal the solution. The tool in Type 4 has this question as a preset.</p>
+<p class="zh-line">本章讲义没有习题。下面这道综合题按考试的顺序串起题型 2 到 6。建议计时约 20 分钟在纸上完成，先填答案，再看解答；题型 4 的工具里有这道题的预设。</p>
+
+<div class="card">
+  <h4>Question</h4>
+  $$G(s)=\bm{\dfrac1s & \dfrac1{s(s+1)}}$$
+  <ol>
+    <li>Find the characteristic polynomial and the McMillan degree of $G$.<div class="zh-line">求 $G$ 的特征多项式和 McMillan 阶</div></li>
+    <li>Write the elementary fraction $G=N(s)[d(s)I_2]^{-1}$ and its degree.<div class="zh-line">写出基本分式及其阶数</div></li>
+    <li>Use the rank test to decide whether this $N$ and $D$ are right coprime.<div class="zh-line">用秩判据判断这一对 $N$、$D$ 是否右互质</div></li>
+    <li>Find a GCRD $R(s)$ by row operations, in row Hermite form.<div class="zh-line">用行变换求最大公右因子，并化成行 Hermite 形</div></li>
+    <li>Give the coprime fraction $\tilde N\tilde D^{-1}$ and check its degree.<div class="zh-line">写出互质分式并检查阶数</div></li>
+    <li>Find the column degrees of $\tilde D$ and $\tilde D_{hc}$. Is $\tilde D$ column reduced? Confirm strict properness with Theorem 7.11 and list the poles.<div class="zh-line">求 $\tilde D$ 的列次数和 $\tilde D_{hc}$，判断是否列既约，用定理 7.11 验证严格真，并写出极点</div></li>
+  </ol>
+</div>
+
+<div class="fill" data-qid="c7-p1">
+  <div class="q-head">Your answers</div>
+  <div class="q-text"><p>Take $R$ in row Hermite form (monic diagonal, entries above the diagonal of lower degree), so that the coprime fraction is unique and has the shape</p>
+    $$\tilde D=\bm{s & a\\ 0 & s+b},\qquad\tilde N=\bm{c & d}.$$</div>
+  <div class="row">$\delta G=$ <input data-ans="2" aria-label="McMillan degree"> degree of (b) $=$ <input data-ans="4" aria-label="degree of the elementary fraction"> rank at $s_0=0$ $=$ <input data-ans="1" aria-label="rank at 0"></div>
+  <div class="row">$a=$ <input data-ans="-1" aria-label="a"> $b=$ <input data-ans="1" aria-label="b"> $c=$ <input data-ans="1" aria-label="c"> $d=$ <input data-ans="0" aria-label="d"> $\det\tilde D_{hc}=$ <input data-ans="1" aria-label="det Dhc"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Minors for $\delta G$, the elementary fraction, rank test at $0$ and $-1$, row reduction, divide by $R$, then read the column degrees. The full solution is below.</p><p class="zh-line">先用子式求 McMillan 阶，写基本分式，在 $0$ 和 $-1$ 处做秩检验，行变换求 $R$，除掉它，最后读列次数；完整解答见下方。</p></div>
+    <div class="sol-ans">$$\begin{gathered}\delta G=2,\qquad\text{degree }4,\qquad\text{rank }1\\ \tilde D=\bm{s & -1\\ 0 & s+1},\qquad\tilde N=\bm{1 & 0},\qquad\det\tilde D_{hc}=1\end{gathered}$$<p class="zh-line">答案如上。</p></div>
+    <div class="sol-check"><p>$\det\tilde D=s(s+1)$ has degree $2=\delta G$, and $\tilde N\tilde D^{-1}=G$.</p><p class="zh-line">新分式的阶等于 McMillan 阶，乘回去等于 $G$。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution with the marks you would earn</header>
+  <div class="given">State each test result before you use it: that is where method marks sit.<p class="zh-line">每一步先写出判据的结论再往下做，方法分就在这里。</p></div>
+  <div class="step">
+    <h5>(a) Characteristic polynomial</h5>
+    <p class="think">$G$ is $1\times2$: its only minors are the two entries.</p>
+    <p class="zh-line">$G$ 只有一行，子式就是两个元素。</p>
+    $$\Delta_G=\operatorname{lcm}\{s,\ s(s+1)\}=s(s+1),\qquad\delta G=2$$
+  </div>
+  <div class="step">
+    <h5>(b) Elementary fraction</h5>
+    $$\begin{gathered}d=s(s+1),\qquad N=dG=\bm{s+1 & 1}\\ D=\bm{s(s+1) & 0\\ 0 & s(s+1)},\qquad\deg\det D=4\end{gathered}$$
+    <p class="zh-line">$d$ 取元素分母的最小公倍式，分式的阶是 4，比 McMillan 阶大 2。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(c) Rank test at the roots $0$ and $-1$ of $\det D=s^2(s+1)^2$</h5>
+    $$s_0=0:\ \bm{0 & 0\\ 0 & 0\\ 1 & 1},\qquad s_0=-1:\ \bm{0 & 0\\ 0 & 0\\ 0 & 1}$$
+    <p>Rank 1 at both: <strong>not right coprime</strong>, and $\det R$ will vanish at $0$ and at $-1$.</p>
+    <p class="zh-line">两个根处秩都是 1，不互质；最大公右因子的行列式在 $0$ 和 $-1$ 处都为零。</p>
+  </div>
+  <div class="step">
+    <h5>(d) GCRD by row operations</h5>
+    $$\bm{s^2+s & 0\\ 0 & s^2+s\\ s+1 & 1}\xrightarrow{r_1\leftrightarrow r_3}\bm{s+1 & 1\\ 0 & s^2+s\\ s^2+s & 0}\xrightarrow{r_3-s\,r_1}\bm{s+1 & 1\\ 0 & s^2+s\\ 0 & -s}$$
+    $$\xrightarrow{r_2\leftrightarrow r_3}\bm{s+1 & 1\\ 0 & -s\\ 0 & s^2+s}\xrightarrow{r_3+(s+1)r_2}\bm{s+1 & 1\\ 0 & -s\\ 0 & 0}\xrightarrow{-r_2}\bm{s+1 & 1\\ 0 & s\\ 0 & 0}$$
+    <div class="result">$$R=\bm{s+1 & 1\\ 0 & s},\qquad\det R=s(s+1)$$</div>
+    <p class="zh-line">第一列以 $s+1$ 为主元，第二列以 $-s$ 为主元，最后把对角元化成首一；$(1,2)$ 元次数 0 低于对角元次数 1，已是 Hermite 形。</p>
+  </div>
+  <div class="step">
+    <h5>(e) Coprime fraction</h5>
+    $$R^{-1}=\frac1{s(s+1)}\bm{s & -1\\ 0 & s+1}$$
+    $$\begin{aligned}\tilde D&=DR^{-1}=\bm{s & -1\\ 0 & s+1}\\ \tilde N&=NR^{-1}=\frac{\bm{(s+1)s & -(s+1)+(s+1)}}{s(s+1)}=\bm{1 & 0}\end{aligned}$$
+    <p>$\deg\det\tilde D=4-2=2=\delta G$, so the fraction is coprime. A Bezout certificate, if asked:</p>
+    $$X=\bm{1\\ s},\quad Y=\bm{0 & 0\\ -1 & 0}:\qquad X\tilde N+Y\tilde D=\bm{1 & 0\\ s & 0}+\bm{0 & 0\\ -s & 1}=I$$
+    <p class="zh-line">阶数降到 2，等于 McMillan 阶，所以是互质分式；也可以给出 Bezout 恒等式的解作为证明。</p>
+  </div>
+  <div class="step">
+    <h5>(f) Column degrees, strict properness, poles</h5>
+    $$c[\tilde D]=(1,1),\qquad\tilde D_{hc}=\bm{1 & 0\\ 0 & 1},\qquad c[\tilde N]=(0,-\infty)&lt;(1,1)$$
+    <div class="result">$$\text{column reduced, strictly proper, poles }0\text{ and }-1$$</div>
+    <p class="zh-line">$\tilde D_{hc}$ 是单位阵，列既约；$\tilde N$ 的列次数都小于 $\tilde D$ 的列次数，由定理 7.11 知严格真；极点是 $\det\tilde D=s(s+1)$ 的根 $0$ 和 $-1$。</p>
+  </div>
+</div>
+
+<!-- ============================ SKIM ============================ -->
+<h2 id="skim" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only <span class="tag skim">low priority</span></h2>
+<p class="lede">Proof ideas, side examples and the full list of slide corrections. Read once, do not memorize.</p>
+<p class="zh-line">证明思路、旁支例题和讲义勘误的完整列表，看一遍即可，不必记忆。</p>
+
+<details class="note">
+  <summary>Proof ideas: Theorems 7.1, 7.3 and 7.4 (slides 10 to 12, 21, 22, 24, 25)</summary>
+  <p><strong>Theorem 7.1.</strong> Invert $U$: $[D;\,N]=U^{-1}[R;\,0]$ shows $D=U^{-}_{11}R$ and $N=U^{-}_{21}R$, so $R$ is a common right divisor. Conversely $R=U_{11}D+U_{12}N$, so any common right divisor $R_a$ of $D$ and $N$ divides $R$ from the right.</p>
+  <p><strong>Theorem 7.3.</strong> (i) to (ii): the Hermite reduction of a coprime pair ends with $R=I$, and $U_{11}D+U_{12}N=I$ is a Bezout identity. (The slide calls $U_{11}$ and $U_{12}$ "unimodular"; they are only polynomial, and $U_{12}$ is not even square.) (ii) to (iii): $[\,Y\ \ X\,][D(s_0);\,N(s_0)]=I$ at every $s_0$ forces full rank. (iii) to (i): a common right divisor $R$ with a root $s_0$ of $\det R$ would give $\mathrm{rank}[D(s_0);\,N(s_0)]\le\mathrm{rank}\,R(s_0)&lt;m$.</p>
+  <p><strong>Theorem 7.4.</strong> Substituting one fraction into the Bezout identity of the other shows that $D_a^{-1}D$ and $D^{-1}D_a$ are both polynomial; they are inverses of each other, hence unimodular.</p>
+  <p class="zh-line">定理 7.1：$R$ 既是公共右因子，又能写成 $U_{11}D+U_{12}N$，所以任何公共右因子都右整除它。定理 7.3：三个条件循环推出；讲义称 $U_{11}$、$U_{12}$ 为幺模矩阵并不准确，它们只是多项式矩阵。定理 7.4：$D_a^{-1}D$ 与其逆都是多项式矩阵，所以是幺模的。</p>
+</details>
+
+<details class="note">
+  <summary>Lemma 7.1 and the proof of Theorem 7.9 (slides 33 to 38)</summary>
+  <p>Lemma 7.1 is the block (Schur complement) formula: with $V_a=V_{22}-V_{21}V_{11}^{-1}V_{12}$, $\det V=\det V_{11}\cdot\det V_a$ and the $(2,2)$ block of $V^{-1}$ is $V_a^{-1}$. In the proof of Theorem 7.9, $V=U^{-1}$ has $V_{11}=D$ and $V_{21}=N$, so $U_{22}=V_a^{-1}$ is polynomial. The $(2,2)$ block of $UV=I$ is a left Bezout identity, so $U_{21},U_{22}$ are left coprime (Theorem 7.7), and the $(2,1)$ block gives $G=-U_{22}^{-1}U_{21}$, a coprime left fraction. Finally $\det V=\det D/\det U_{22}$ is a nonzero constant because $V$ is unimodular, and Theorem 7.8 carries the result to every coprime left fraction. The slides cite these three results as "Lemma 8.18", "Theorem 8.16" and "Theorem 8.17", and write $\det U_{22}=\alpha\det D$ where the line before gives $\det U_{22}=\alpha^{-1}\det D$.</p>
+  <p class="zh-line">引理 7.1 是分块矩阵的 Schur 补公式。定理 7.9 的证明：$U^{-1}$ 的左块就是 $D$ 和 $N$，于是 $U_{22}$ 是多项式矩阵，$-U_{22}^{-1}U_{21}$ 是互质左分式，再由 $U^{-1}$ 幺模得到两个行列式只差常数。讲义引用的 8.x 编号对应本讲义的引理 7.1、定理 7.7、定理 7.8。</p>
+</details>
+
+<details class="note">
+  <summary>Why Theorems 7.10 and 7.11 hold (slides 43 to 48)</summary>
+  <p>Theorem 7.10: divide $\det D(s)$ by $s^{c_1+\cdots+c_m}$; by (30) the result is $\det\big(D_{hc}+D_l(s)\operatorname{diag}\{s^{-c_j}\}\big)$, whose limit as $s\to\infty$ is $\det D_{hc}$. So the top coefficient survives exactly when $\det D_{hc}\neq0$. Theorem 7.11: $N=GD$, and each $D_{kj}s^{-c_j}$ stays bounded while $G\to0$, so $N_{ij}s^{-c_j}\to0$, i.e. $\deg N_{ij}&lt;c_j$. Conversely, with $D$ column reduced, $ND^{-1}=\big(N\operatorname{diag}\{s^{-c_j}\}\big)\big(D\operatorname{diag}\{s^{-c_j}\}\big)^{-1}\to0\cdot D_{hc}^{-1}=0$.</p>
+  <p class="zh-line">定理 7.10：把 $\det D$ 除以 $s^{\sum c_j}$ 再令 $s\to\infty$，极限就是 $\det D_{hc}$。定理 7.11：由 $N=GD$ 和 $G\to0$ 得到列次数不等式；反过来在列既约时，$D\operatorname{diag}\{s^{-c_j}\}$ 的逆趋于 $D_{hc}^{-1}$，所以 $ND^{-1}\to0$。</p>
+</details>
+
+<details class="note">
+  <summary>Divisor examples 7.5 and 7.10, elementary matrices (slides 8, 12 to 15, 29, 30)</summary>
+  <p>Example 7.5: the column $[\,(s+1)^2(s+2);\ (s+1)(s+2)(s+3)\,]$ has the $1\times1$ right divisors $1$, $s+1$, $s+2$, $(s+1)(s+2)$; the last is the greatest. For the $2\times2$ matrix on slide 8, $\operatorname{diag}(s+1,\ s+5)$ and $\operatorname{diag}((s+1)^2,\ s+5)$ are right divisors. Example 7.10 shows a left divisor of the same column: $\operatorname{diag}\big((s+1)^2(s+2),\ (s+1)(s+2)(s+3)\big)$ times $[\,1;\ 1\,]$. Every unimodular matrix is a product of the three elementary matrices (row reduce it to $I$), which is why Theorem 7.1 can be read as "a sequence of elementary row operations".</p>
+  <p class="zh-line">例 7.5 和例 7.10 说明右因子、左因子都有很多；幺模矩阵都能写成初等矩阵的乘积，所以定理 7.1 中的 $U$ 就是一串初等行变换。</p>
+</details>
+
+<details class="note">
+  <summary>All slide corrections in one list</summary>
+  <ul>
+    <li>Slide 2: "$P_1(s)$ is nonlinear" means nonsingular. Slide 3: "minors of $N(s)$" means $P(s)$.</li>
+    <li>Slide 5: "$\det G_1(s)=\frac1{(s+1)^2}$" means $\det G_2$.</li>
+    <li>Slide 7: the lcm $d(s)$ of the entry denominators is in general not the characteristic polynomial of Definition 7.4 ($G_2$ of Example 7.3).</li>
+    <li>Slide 9: "a right common right divisor" means a common right divisor.</li>
+    <li>Slide 14, Step 2: "deg $m_{i1}(s)$" means $\deg m_{11}(s)$.</li>
+    <li>Slide 19: $-\frac32s+\frac53$ should be $-\frac23s+\frac53$; $\frac43s^2-\frac19s+\frac{13}9$ should be $\frac13s^2-\frac19s+\frac{13}9$.</li>
+    <li>Slide 21: $U_{11}$, $U_{12}$ are polynomial, not unimodular. Slide 22: the block row should read $[\,Y\ \ X\,]$ for (12).</li>
+    <li>Slide 26: entry $\frac{s+2}{s^2}$ should be $\frac{s+1}{s^2}$.</li>
+    <li>Slides 37 and 38: "Lemma 8.18", "Theorem 8.16", "Theorem 8.17" are Lemma 7.1, Theorem 7.7, Theorem 7.8; $\det U_{22}=\alpha\det D$ should be $\det U_{22}=\alpha^{-1}\det D$.</li>
+    <li>Slide 41: $c_1[D]=3$, $c_2[D]=1$ are the column degrees of $D_a$.</li>
+    <li>Slide 48: the second limit has a stray $^{-1}$ on the $N(s)$ term.</li>
+    <li>Slide 50: $r_1[D_L]+\cdots+r_m[D_L]$ should run to $r_p$.</li>
+    <li>Definition 7.3 asks for a strictly proper $G$, but Example 7.9's $G$ is only proper, and Example 7.8's $ND^{-1}$ is not even proper ($G_{11}=-\frac{s(s+2)}{s+1}$). The divisor and coprimeness machinery does not depend on properness.</li>
+    <li>Spelling: "Nonsingaular" (slides 1, 37), "nonsigular" (7), "elmentary" (14), "Hermiteform" (21), "less that" (22), "Subtituting" (25), "is call" (29), "an $p$", "an $q$" (32), "deteminant" (38), "articifically" (39), "matrixs" (44), "stictly" (48). Equation numbers (10) and (33) are skipped.</li>
+  </ul>
+  <p class="zh-line">以上是讲义中全部印刷错误和不严谨之处的汇总，计算类的改正已在各题型中给出。</p>
+</details>
+
+<!-- ============================ CHEAT SHEET ============================ -->
+<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<p class="lede">What has to be in your head for a closed-book paper.</p>
+<p class="zh-line">闭卷考试必须记住的内容。</p>
+
+<div class="sheet">
+  <h3>Definitions and tests<span class="zh">定义与判据</span></h3>
+  <ul>
+    <li>Nonsingular: $\det P\not\equiv0$. Unimodular: $\det P=c\neq0$ $\iff P^{-1}$ polynomial. Rank: largest nonzero minor.<div class="zh-line">非奇异、幺模、秩的定义</div></li>
+    <li>Elementary operations: swap; multiply by a nonzero constant; add a polynomial multiple of another row (column).<div class="zh-line">三种初等变换，乘的只能是非零常数</div></li>
+    <li>$\Delta_G=$ lcd of all minors (cancelled), $\delta G=\deg\Delta_G$; entries alone are not enough.<div class="zh-line">特征多项式是所有子式的最小公分母，McMillan 阶是它的次数</div></li>
+    <li>RPF $G=ND^{-1}$ ($D$: $m\times m$), LPF $G=D_L^{-1}N_L$ ($D_L$: $p\times p$); degree $=\deg\det$ of the denominator.<div class="zh-line">右分式与左分式的尺寸，分式的阶是分母行列式的次数</div></li>
+    <li>GCRD: $U[D;\,N]=[R;\,0]$ by row operations; GCLD: $[\,D_L\ \ N_L\,]U=[\,L\ \ 0\,]$ by column operations.<div class="zh-line">行变换求最大公右因子，列变换求最大公左因子</div></li>
+    <li>Right coprime $\iff XN+YD=I\iff\mathrm{rank}[D(s_0);N(s_0)]=m$ at every root of $\det D$.<div class="zh-line">右互质的三个等价判据，秩只需在 $\det D$ 的根处检查</div></li>
+    <li>CRPFD: $NR^{-1}$, $DR^{-1}$; unique up to $N_aU$, $D_aU$; $\det D=\alpha\det D_L$; degree $=\delta G$, roots $=$ poles.<div class="zh-line">互质右分式在右乘幺模矩阵意义下唯一，左右分母行列式只差常数</div></li>
+    <li>$D=D_{hc}\operatorname{diag}(s^{c_j})+D_l$; column reduced $\iff\deg\det D=\sum c_j\iff\det D_{hc}\neq0$.<div class="zh-line">列既约的三种等价说法</div></li>
+    <li>$D$ column reduced: $ND^{-1}$ strictly proper $\iff c_j[N]&lt;c_j[D]$ for all $j$. Rows: $r_i$, $D_{hr}$, row reduced.<div class="zh-line">列既约时严格真等价于逐列次数不等式；左分式用行次数</div></li>
+  </ul>
+  <h3>Decision flow<span class="zh">拿到题目如何下手</span></h3>
+  <ol>
+    <li>Write an easy fraction: $d(s)I$, or one lcm per column.<div class="zh-line">先写一个容易的分式</div></li>
+    <li>Roots of $\det D$; rank test at each. All pass: coprime.<div class="zh-line">求 $\det D$ 的根，逐个做秩检验</div></li>
+    <li>A root fails: row reduce $[D;\,N]$, divide out $R$.<div class="zh-line">有根不通过：行化简求 $R$ 并除掉</div></li>
+    <li>Check $\deg\det\tilde D=\delta G$.<div class="zh-line">检查阶数等于 McMillan 阶</div></li>
+    <li>$D_{hc}$ singular: column operations with its null vector until it is invertible.<div class="zh-line">$D_{hc}$ 奇异就用它的零空间向量做列变换，直到可逆</div></li>
+  </ol>
+  <h3>Self-checks that cost ten seconds<span class="zh">十秒钟自检</span></h3>
+  <ul>
+    <li>$\deg\det D=\deg\det\tilde D+\deg\det R$.<div class="zh-line">行列式次数相加</div></li>
+    <li>$\det R$ vanishes exactly where the rank test failed.<div class="zh-line">$\det R$ 的根正是秩检验失败的点</div></li>
+    <li>Leading coefficient of $\det D$ equals $\det D_{hc}$ when $D$ is column reduced.<div class="zh-line">列既约时 $\det D$ 的首项系数等于 $\det D_{hc}$</div></li>
+    <li>$\tilde N\tilde D^{-1}=G$ at one number, for example $s=1$.<div class="zh-line">在一个数值点上验证 $\tilde N\tilde D^{-1}=G$</div></li>
+  </ul>
+  <p>Next: <a href="chapter-08-polynomial-fraction-applications.html">Chapter 8</a> turns a column reduced coprime fraction into a minimal realization, reads poles and zeros, and designs state feedback with it.</p>
+  <p class="zh-line">下一章用列既约的互质分式求最小实现、极点和零点，并据此设计状态反馈。</p>
+</div>
+
+</main>
+
+<script>
+/* Page-specific widget for Chapter 7: 2 x 2 polynomial matrix tool. */
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+
+  /* ----- polynomial core: arrays of real coefficients, index = power of s ----- */
+  var MAXDEG = 3;
+  var EPS = 1e-9;
+  /* relative tolerance of the rank test at a root of det D */
+  var RANK_TOL = 1e-8;
+  function ptrim(p) { var q = p.slice(); var big = q.reduce(function (m, c) { return Math.max(m, Math.abs(c)); }, 0); while (q.length && Math.abs(q[q.length - 1]) <= EPS * Math.max(1, big)) { q.pop(); } return q; }
+  function pdeg(p) { return p.length ? p.length - 1 : -Infinity; }
+  function padd(a, b) { var n = Math.max(a.length, b.length), r = [], i; for (i = 0; i < n; i += 1) { r.push((a[i] || 0) + (b[i] || 0)); } return ptrim(r); }
+  function pscale(a, c) { return ptrim(a.map(function (x) { return x * c; })); }
+  function psub(a, b) { return padd(a, pscale(b, -1)); }
+  function pmul(a, b) { if (!a.length || !b.length) { return []; } var r = [], i, j; for (i = 0; i < a.length + b.length - 1; i += 1) { r.push(0); } for (i = 0; i < a.length; i += 1) { for (j = 0; j < b.length; j += 1) { r[i + j] += a[i] * b[j]; } } return ptrim(r); }
+  function ppow(a, k) { var r = [1]; while (k > 0) { r = pmul(r, a); k -= 1; } return r; }
+
+  /* "s^2+3s+2", "(s+1)(s+2)", "2*s^3 - s + 1", "1/2 s", or a coefficient list with the
+     highest power first: "1 3 2" or "1, 3, 2". Returns {p} or {err}. */
+  function parsePoly(text) {
+    var t = String(text).replace(/\s+/g, " ").trim().split(String.fromCharCode(0x2212)).join("-");
+    if (t === "") { return { p: [] }; }
+    if (!/[s(]/.test(t)) {
+      var parts = t.split(/[ ,;]+/).filter(function (x) { return x !== ""; });
+      var nums = parts.map(function (x) { var f = x.match(/^([+-]?(?:\d+\.?\d*|\.\d+))\/(\d+\.?\d*)$/); return f ? Number(f[1]) / Number(f[2]) : Number(x); });
+      if (nums.some(function (v) { return !isFinite(v); })) { return { err: "not a number list" }; }
+      var p0 = ptrim(nums.reverse());
+      return p0.length - 1 > MAXDEG ? { err: "degree above " + MAXDEG } : { p: p0 };
+    }
+    t = t.replace(/ /g, "");
+    var i = 0;
+    function peek() { return t.charAt(i); }
+    function number() {
+      var m = t.slice(i).match(/^(\d+\.?\d*|\.\d+)/);
+      if (!m) { throw new Error("number expected at position " + (i + 1)); }
+      i += m[0].length;
+      var v = Number(m[0]);
+      var f = t.slice(i).match(/^\/(\d+\.?\d*|\.\d+)/);
+      if (f) { i += f[0].length; v /= Number(f[1]); }
+      return v;
+    }
+    function power(base) {
+      if (peek() === "^") { i += 1; var k = number(); if (k !== Math.floor(k) || k > 12) { throw new Error("bad exponent"); } return ppow(base, k); }
+      return base;
+    }
+    function factor() {
+      var c = peek();
+      if (c === "(") { i += 1; var e = expr(); if (peek() !== ")") { throw new Error("missing )"); } i += 1; return power(e); }
+      if (c === "s") { i += 1; return power([0, 1]); }
+      if (/[\d.]/.test(c)) { return power([number()]); }
+      throw new Error("unexpected '" + (c || "end") + "'");
+    }
+    function term() {
+      var r = factor();
+      while (i < t.length && (peek() === "*" || peek() === "(" || peek() === "s" || /[\d.]/.test(peek()))) {
+        if (peek() === "*") { i += 1; }
+        r = pmul(r, factor());
+      }
+      return r;
+    }
+    function expr() {
+      var sign = 1, r = [];
+      if (peek() === "+" || peek() === "-") { sign = peek() === "-" ? -1 : 1; i += 1; }
+      r = pscale(term(), sign);
+      while (peek() === "+" || peek() === "-") {
+        sign = peek() === "-" ? -1 : 1; i += 1;
+        r = padd(r, pscale(term(), sign));
+      }
+      return r;
+    }
+    try {
+      var p = expr();
+      if (i < t.length) { throw new Error("unexpected '" + t.charAt(i) + "'"); }
+      p = ptrim(p);
+      return p.length - 1 > MAXDEG ? { err: "degree above " + MAXDEG } : { p: p };
+    } catch (e) { return { err: e.message }; }
+  }
+
+  /* complex numbers as [re, im] */
+  function cadd(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
+  function csub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+  function cmul(a, b) { return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]; }
+  function cdiv(a, b) { var d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }
+  function cabs(a) { return Math.hypot(a[0], a[1]); }
+  function peval(p, z) { var r = [0, 0], k; for (k = p.length - 1; k >= 0; k -= 1) { r = cadd(cmul(r, z), [p[k], 0]); } return r; }
+  function pder(p) { return p.slice(1).map(function (c, k) { return c * (k + 1); }); }
+
+  /* All roots by the Aberth iteration. Approximations of a multiple root scatter around it,
+     so nearby approximations are grouped; a group of k is accepted as one k-fold root only if
+     Newton on the (k-1)th derivative (where that root is simple) converges to a point at which
+     p, p', ..., p^(k-1) all nearly vanish. A group that fails is split with a smaller radius. */
+  function roots(p0) {
+    var p = ptrim(p0), n = pdeg(p), k, it;
+    if (n < 1) { return []; }
+    var lead = p[n], q = p.map(function (c) { return c / lead; });
+    var dq = pder(q);
+    var R = 1 + Math.max.apply(null, q.slice(0, n).map(Math.abs));
+    var z = [];
+    for (k = 0; k < n; k += 1) { var ang = 2 * Math.PI * k / n + 0.4; z.push([0.5 * R * Math.cos(ang), 0.5 * R * Math.sin(ang)]); }
+    for (it = 0; it < 800; it += 1) {
+      var maxStep = 0;
+      for (k = 0; k < n; k += 1) {
+        var f = peval(q, z[k]), d = peval(dq, z[k]);
+        if (cabs(f) === 0) { continue; }
+        var ratio = cdiv(f, d), sum = [0, 0], j;
+        if (!isFinite(ratio[0]) || !isFinite(ratio[1])) { ratio = [1e-3, 1e-3]; }
+        for (j = 0; j < n; j += 1) { if (j !== k) { sum = cadd(sum, cdiv([1, 0], csub(z[k], z[j]))); } }
+        var w = cdiv(ratio, csub([1, 0], cmul(ratio, sum)));
+        if (!isFinite(w[0]) || !isFinite(w[1])) { w = ratio; }
+        z[k] = csub(z[k], w);
+        maxStep = Math.max(maxStep, cabs(w) / Math.max(1, cabs(z[k])));
+      }
+      if (maxStep < 1e-15) { break; }
+    }
+    var out = [];
+    function scaleAt(pp, x) { var r = 0, a = Math.max(1, cabs(x)), kk; for (kk = 0; kk < pp.length; kk += 1) { r += Math.abs(pp[kk]) * Math.pow(a, kk); } return Math.max(r, 1e-300); }
+    function groupsOf(idx, rad) {
+      var used = {}, groups = [];
+      idx.forEach(function (k0) {
+        if (used[k0]) { return; }
+        var group = [k0], g;
+        used[k0] = true;
+        for (g = 0; g < group.length; g += 1) {
+          idx.forEach(function (j0) {
+            if (!used[j0] && cabs(csub(z[group[g]], z[j0])) < rad * Math.max(1, cabs(z[group[g]]))) { group.push(j0); used[j0] = true; }
+          });
+        }
+        groups.push(group);
+      });
+      return groups;
+    }
+    function settle(idx, rad) {
+      groupsOf(idx, rad).forEach(function (gr) {
+        var kk = gr.length, mean = [0, 0], dk = q, jj, ok = true;
+        gr.forEach(function (i0) { mean = cadd(mean, z[i0]); });
+        mean = [mean[0] / kk, mean[1] / kk];
+        if (kk === 1) { out.push({ z: mean, mult: 1 }); return; }
+        for (jj = 1; jj < kk; jj += 1) { dk = pder(dk); }
+        var dd = pder(dk), x = mean, step;
+        for (jj = 0; jj < 60; jj += 1) {
+          var fd = peval(dd, x);
+          if (cabs(fd) === 0) { break; }
+          step = cdiv(peval(dk, x), fd);
+          x = csub(x, step);
+          if (cabs(step) < 1e-16 * Math.max(1, cabs(x))) { break; }
+        }
+        var der = q;
+        for (jj = 0; jj < kk && ok; jj += 1) {
+          if (cabs(peval(der, x)) > 1e-7 * scaleAt(der, x)) { ok = false; }
+          der = pder(der);
+        }
+        if (ok && cabs(csub(x, mean)) < rad * Math.max(1, cabs(mean))) { out.push({ z: x, mult: kk }); }
+        else if (rad > 1e-7) { settle(gr, rad / 10); }
+        else { gr.forEach(function (i0) { out.push({ z: z[i0], mult: 1 }); }); }
+      });
+    }
+    settle(z.map(function (_, i0) { return i0; }), 0.03);
+    out.forEach(function (o) {
+      if (Math.abs(o.z[1]) < 1e-7 * Math.max(1, Math.abs(o.z[0]))) { o.z[1] = 0; }
+      if (Math.abs(o.z[0]) < 1e-12 * Math.max(1, Math.abs(o.z[1]))) { o.z[0] = 0; }
+    });
+    out.sort(function (a, b) { return a.z[0] - b.z[0] || b.z[1] - a.z[1]; });
+    return out;
+  }
+
+  function colDeg(M, j) { return M.reduce(function (dg, row) { return Math.max(dg, pdeg(row[j])); }, -Infinity); }
+  function rowDeg(M, i) { return M[i].reduce(function (dg, p) { return Math.max(dg, pdeg(p)); }, -Infinity); }
+  function coef(p, k) { return k >= 0 && k < p.length ? p[k] : 0; }
+  /* size of a polynomial near z: sum of |c_k| |z|^k (the rounding scale of its value) */
+  function psize(p, z) { var r = 0, a = Math.max(1, cabs(z)), k; for (k = 0; k < p.length; k += 1) { r += Math.abs(p[k]) * Math.pow(a, k); } return r; }
+
+  /* rank (0, 1 or 2) of the k x 2 polynomial matrix M at the complex point z; values are
+     compared with the size of the polynomials, not with the (possibly tiny) values */
+  function rankAt(M, z, tol) {
+    var rows = M.map(function (row) { return [peval(row[0], z), peval(row[1], z)]; });
+    var scale = 0, big = 0, best = 0, i, j;
+    M.forEach(function (row) { scale = Math.max(scale, psize(row[0], z), psize(row[1], z)); });
+    if (scale === 0) { return { rank: 0, best: 0, rows: rows }; }
+    rows.forEach(function (r) { big = Math.max(big, cabs(r[0]), cabs(r[1])); });
+    if (big <= tol * scale) { return { rank: 0, best: 0, rows: rows }; }
+    for (i = 0; i < rows.length; i += 1) {
+      for (j = i + 1; j < rows.length; j += 1) {
+        var m = csub(cmul(rows[i][0], rows[j][1]), cmul(rows[i][1], rows[j][0]));
+        best = Math.max(best, cabs(m) / (scale * scale));
+      }
+    }
+    return { rank: best > tol ? 2 : 1, best: best, rows: rows };
+  }
+
+  /* Full analysis of a 2 x 2 D(s) with a p x 2 N(s) (p = 0, 1, 2). */
+  function analyze(D, N) {
+    var det = psub(pmul(D[0][0], D[1][1]), pmul(D[0][1], D[1][0]));
+    var res = { det: det, degDet: pdeg(det) };
+    res.c = [colDeg(D, 0), colDeg(D, 1)];
+    res.r = [rowDeg(D, 0), rowDeg(D, 1)];
+    res.cN = N.length ? [colDeg(N, 0), colDeg(N, 1)] : null;
+    res.Dhc = [0, 1].map(function (i) { return [0, 1].map(function (j) { return coef(D[i][j], res.c[j]); }); });
+    res.Dhr = [0, 1].map(function (i) { return [0, 1].map(function (j) { return coef(D[i][j], res.r[i]); }); });
+    res.detHc = res.Dhc[0][0] * res.Dhc[1][1] - res.Dhc[0][1] * res.Dhc[1][0];
+    res.detHr = res.Dhr[0][0] * res.Dhr[1][1] - res.Dhr[0][1] * res.Dhr[1][0];
+    var scaleHc = Math.max(1e-300, Math.abs(res.Dhc[0][0] * res.Dhc[1][1]) + Math.abs(res.Dhc[0][1] * res.Dhc[1][0]));
+    var scaleHr = Math.max(1e-300, Math.abs(res.Dhr[0][0] * res.Dhr[1][1]) + Math.abs(res.Dhr[0][1] * res.Dhr[1][0]));
+    var anyEntry = D.some(function (row) { return row.some(function (p) { return p.length > 0; }); });
+    if (!det.length) {
+      res.kind = "singular";
+      res.rankD = anyEntry ? 1 : 0;
+      return res;
+    }
+    res.rankD = 2;
+    res.kind = res.degDet === 0 ? "unimodular" : "nonsingular";
+    res.colReduced = res.c[0] >= 0 && res.c[1] >= 0 && Math.abs(res.detHc) > 1e-9 * scaleHc;
+    res.rowReduced = res.r[0] >= 0 && res.r[1] >= 0 && Math.abs(res.detHr) > 1e-9 * scaleHr;
+    res.sumC = res.c[0] + res.c[1];
+    res.sumR = res.r[0] + res.r[1];
+    res.roots = roots(det);
+    if (N.length) {
+      res.tests = res.roots.map(function (rt) {
+        var rk = rankAt(D.concat(N), rt.z, RANK_TOL);
+        return { z: rt.z, mult: rt.mult, rank: rk.rank, best: rk.best };
+      });
+      res.coprime = res.tests.every(function (t) { return t.rank === 2; });
+      /* G = N adj(D) / det D */
+      var adj = [[D[1][1], pscale(D[0][1], -1)], [pscale(D[1][0], -1), D[0][0]]];
+      res.Gnum = N.map(function (row) { return [0, 1].map(function (j) { return padd(pmul(row[0], adj[0][j]), pmul(row[1], adj[1][j])); }); });
+      res.strict = res.Gnum.every(function (row) { return row.every(function (p) { return pdeg(p) < res.degDet; }); });
+      res.proper = res.Gnum.every(function (row) { return row.every(function (p) { return pdeg(p) <= res.degDet; }); });
+      res.degLess = res.cN[0] < res.c[0] && res.cN[1] < res.c[1];
+    }
+    return res;
+  }
+
+  /* ----- formatting ----- */
+  function fmt(v) {
+    var r = Number(Math.abs(v) >= 100 ? v.toFixed(2) : v.toFixed(4));
+    return String(Object.is(r, -0) ? 0 : r);
+  }
+  function texPoly(p) { /* p: index = power */
+    if (!p.length) { return "0"; }
+    var out = "", k;
+    for (k = p.length - 1; k >= 0; k -= 1) {
+      var c = p[k], mag = Math.abs(c);
+      if (mag < 1e-12) { continue; }
+      var body = (Math.abs(mag - 1) < 1e-12 && k > 0 ? "" : fmt(mag)) + (k > 1 ? "s^{" + k + "}" : (k === 1 ? "s" : ""));
+      out += (c < 0 ? (out ? " - " : "-") : (out ? " + " : "")) + body;
+    }
+    return out || "0";
+  }
+  function texDeg(d) { return d === -Infinity ? "-\\infty" : String(d); }
+  function texZ(z) {
+    if (z[1] === 0) { return fmt(z[0]); }
+    var im = Math.abs(z[1]), ims = Math.abs(im - 1) < 1e-12 ? "j" : "j" + fmt(im);
+    if (z[0] === 0) { return (z[1] < 0 ? "-" : "") + ims; }
+    return fmt(z[0]) + (z[1] < 0 ? " - " : " + ") + ims;
+  }
+  function texNum(M) { return "\\bm{" + M.map(function (r) { return r.map(fmt).join(" & "); }).join(" \\\\ ") + "}"; }
+  function texPM(M) { return "\\bm{" + M.map(function (r) { return r.map(texPoly).join(" & "); }).join(" \\\\ ") + "}"; }
+  function pill(kind, text) { return "<span class=\"pill " + kind + "\">" + text + "</span>"; }
+  function el(id) { return document.getElementById(id); }
+  function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+
+  /* ----- widget ----- */
+  var PRESETS = {
+    p1: { D: [["s+1", "s+3"], ["s^2+3s+2", "s^2+5s+4"]], N: [] },
+    p2: { D: [["s+1", "s+3"], ["s^2+3s+2", "s^2+5s+6"]], N: [] },
+    p3: { D: [["s+1", "s+2"], ["s+3", "s+4"]], N: [] },
+    e76: { D: [["s", "3s+1"], ["-1", "s^2+s-2"]], N: [["-1", "s^2+2s-1"]] },
+    e77: { D: [["s^2+s+1", "s+1"], ["s^2-3", "2s-2"]], N: [["s+2", "1"]] },
+    e78: { D: [["s+1", "0"], ["s^2+s-2", "s-1"]], N: [["s+2", "s+1"]] },
+    e711: { D: [["0", "s+1"], ["s-1", "1"]], N: [["1", "2"]] },
+    e711a: { D: [["s^3+1", "s+1"], ["s^2", "1"]], N: [["2s^2-2s+3", "2"]] },
+    e712: { D: [["s^3+1", "s+1"], ["s^2", "1"]], N: [["s^2", "1"]] },
+    sma: { D: [["s+1", "0"], ["0", "s+1"]], N: [["1", "1"]] },
+    prac: { D: [["s(s+1)", "0"], ["0", "s(s+1)"]], N: [["s+1", "1"]] }
+  };
+  var hostD = el("pm-D"), hostN = el("pm-N"), nLabel = el("pm-Nlbl");
+  if (!hostD) { return; }
+  var pRows = 1;
+
+  function grid(host, rows, values, label) {
+    clear(host);
+    var r, c, inp;
+    for (r = 0; r < rows; r += 1) {
+      for (c = 0; c < 2; c += 1) {
+        inp = document.createElement("input");
+        inp.type = "text";
+        inp.value = values && values[r] ? values[r][c] : "0";
+        inp.setAttribute("aria-label", label + " row " + (r + 1) + " column " + (c + 1));
+        inp.setAttribute("autocomplete", "off");
+        inp.setAttribute("spellcheck", "false");
+        inp.addEventListener("input", compute);
+        host.appendChild(inp);
+      }
+    }
+  }
+  function readGrid(host, rows) {
+    var inputs = Array.prototype.slice.call(host.querySelectorAll("input")), bad = [], vals;
+    vals = inputs.map(function (inp) {
+      var res = parsePoly(inp.value);
+      inp.classList.toggle("bad", !!res.err);
+      if (res.err) { bad.push(inp.getAttribute("aria-label") + ": " + res.err); return []; }
+      return res.p;
+    });
+    var M = [], r;
+    for (r = 0; r < rows; r += 1) { M.push([vals[2 * r], vals[2 * r + 1]]); }
+    return { M: M, bad: bad };
+  }
+  function setRows(p, values) {
+    pRows = p;
+    document.querySelectorAll("#pm-widget [data-p]").forEach(function (b) { b.classList.toggle("on", Number(b.getAttribute("data-p")) === p); });
+    nLabel.style.display = p ? "" : "none";
+    grid(hostN, p, values, "N");
+  }
+  function load(pr) {
+    grid(hostD, 2, pr.D, "D");
+    setRows(pr.N.length, pr.N);
+    compute();
+  }
+
+  function compute() {
+    var dIn = readGrid(hostD, 2), nIn = readGrid(hostN, pRows);
+    var note = el("pm-note");
+    ["pm-det", "pm-kind", "pm-deg", "pm-red", "pm-test", "pm-G", "pm-cop"].forEach(function (id) { el(id).textContent = ""; });
+    var bad = dIn.bad.concat(nIn.bad);
+    if (bad.length) {
+      note.innerHTML = "<span class=\"err\">Could not read " + esc(bad.join("; ")) + ". Use forms such as <code>s^2+3s+2</code>, <code>(s+1)(s+2)</code> or <code>1 3 2</code>, degree at most " + MAXDEG + ".</span>";
+      return;
+    }
+    function say(list) { note.innerHTML = list.join(" "); window.Study.renderMath(note); }
+    var D = dIn.M, N = nIn.M, a = analyze(D, N), msgs = [];
+    var rootsTex = "";
+    if (a.roots && a.roots.length) {
+      rootsTex = ",\\qquad\\text{roots: }" + a.roots.map(function (rt) { return texZ(rt.z) + (rt.mult > 1 ? "\\ (\\times" + rt.mult + ")" : ""); }).join(",\\ ");
+    } else if (a.kind === "unimodular") {
+      rootsTex = ",\\qquad\\text{no roots}";
+    }
+    window.Study.renderTex("\\det D(s)=" + texPoly(a.det) + rootsTex, el("pm-det"), true);
+
+    if (a.kind === "singular") {
+      el("pm-kind").innerHTML = pill("bad", "singular") + pill("info", "$\\mathrm{rank}\\,D(s)=" + a.rankD + "$");
+      window.Study.renderMath(el("pm-kind"));
+      say(["$\\det D$ is the zero polynomial, so $D(s)$ cannot be the denominator of a fraction (Definition 7.3); column degrees and the coprimeness test need a nonsingular $D$."]);
+      return;
+    }
+    el("pm-kind").innerHTML = a.kind === "unimodular"
+      ? pill("ok", "unimodular") + pill("info", "$D^{-1}(s)$ is polynomial")
+      : pill("info", "nonsingular, not unimodular") + pill("info", "$\\deg\\det D=" + a.degDet + "$");
+    window.Study.renderMath(el("pm-kind"));
+
+    window.Study.renderTex("c[D]=(" + texDeg(a.c[0]) + "," + texDeg(a.c[1]) + "),\\ \\ D_{hc}=" + texNum(a.Dhc) + ",\\ \\ \\det D_{hc}=" + fmt(a.detHc) +
+      "\\qquad r[D]=(" + texDeg(a.r[0]) + "," + texDeg(a.r[1]) + "),\\ \\ D_{hr}=" + texNum(a.Dhr) + ",\\ \\ \\det D_{hr}=" + fmt(a.detHr), el("pm-deg"), true);
+    el("pm-red").innerHTML = pill(a.colReduced ? "ok" : "bad", a.colReduced ? "column reduced" : "not column reduced") +
+      pill("info", "$\\textstyle\\sum_jc_j=" + a.sumC + "$, $\\deg\\det D=" + a.degDet + "$") +
+      pill(a.rowReduced ? "ok" : "bad", a.rowReduced ? "row reduced" : "not row reduced");
+    window.Study.renderMath(el("pm-red"));
+    if (!a.colReduced) { msgs.push("$D$ is not column reduced: its column degrees add up to " + a.sumC + " but $\\det D$ has degree " + a.degDet + ", so the converse part of Theorem 7.11 does not apply."); }
+
+    if (!pRows) {
+      say(msgs.concat(["Add one or two rows of $N(s)$ to run the coprimeness test and to see $G=ND^{-1}$."]));
+      return;
+    }
+    if (!a.tests.length) {
+      el("pm-test").innerHTML = "<p class=\"readout\">$\\det D$ has no roots, so the rank test has nothing to check: a unimodular $D$ is coprime with every $N$.</p>";
+      window.Study.renderMath(el("pm-test"));
+    } else {
+      var rows = a.tests.map(function (t) {
+        return "<tr><td>$" + texZ(t.z) + "$" + (t.mult > 1 ? " (" + t.mult + "-fold)" : "") + "</td><td>" + t.rank + "</td><td>" +
+          (t.rank === 2 ? pill("ok", "full rank") : pill("bad", "rank drops")) + "</td></tr>";
+      });
+      el("pm-test").innerHTML = "<table class=\"rk\"><tr><th>root $s_0$ of $\\det D$</th><th>$\\mathrm{rank}\\,[D(s_0);\\,N(s_0)]$</th><th>Theorem 7.3 (iii)</th></tr>" + rows.join("") + "</table>";
+      window.Study.renderMath(el("pm-test"));
+    }
+
+    window.Study.renderTex("G(s)=N\\,\\operatorname{adj}D\\,/\\det D=\\frac{1}{" + texPoly(a.det) + "}" + texPM(a.Gnum) +
+      "\\qquad c[N]=(" + texDeg(a.cN[0]) + "," + texDeg(a.cN[1]) + ")", el("pm-G"), true);
+    el("pm-cop").innerHTML = pill(a.coprime ? "ok" : "bad", a.coprime ? "right coprime" : "not right coprime") +
+      pill(a.strict ? "ok" : "bad", a.strict ? "strictly proper" : (a.proper ? "proper, not strictly" : "not proper")) +
+      pill(a.degLess ? "info" : "bad", a.degLess ? "$c_j[N]&lt;c_j[D]$ for both $j$" : "some $c_j[N]\\ge c_j[D]$");
+    window.Study.renderMath(el("pm-cop"));
+
+    if (a.coprime) {
+      msgs.unshift(a.proper
+        ? "Coprime: this fraction cannot be reduced, $\\deg\\det D=" + a.degDet + "$ is the McMillan degree of $G$, and the roots above are its poles."
+        : "Coprime: this fraction cannot be reduced and the roots above are the finite poles of $G$. $G$ is not proper, so Definition 7.4 does not apply; the coprimeness test itself does not need properness.");
+    } else {
+      var fails = a.tests.filter(function (t) { return t.rank < 2; }).map(function (t) { return "$" + texZ(t.z) + "$"; });
+      msgs.unshift("Not coprime: the rank drops at $s_0=$ " + fails.join(", ") + ", so a GCRD $R$ with $\\det R(s_0)=0$ there can be divided out (Types 3 and 5).");
+    }
+    if (a.colReduced && a.degLess !== a.strict) { msgs.push("Check failed: Theorem 7.11 predicts the opposite; please report this input."); }
+    if (!a.colReduced && a.degLess && !a.strict) { msgs.push("Here $c_j[N]&lt;c_j[D]$ holds and $G$ is still not strictly proper: the trap of Example 7.12."); }
+    say(msgs);
+  }
+  function esc(text) { return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  document.querySelectorAll("#pm-widget [data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () { load(PRESETS[btn.getAttribute("data-preset")]); });
+  });
+  document.querySelectorAll("#pm-widget [data-p]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var p = Number(btn.getAttribute("data-p")), old = readGridText(hostN);
+      setRows(p, old);
+      compute();
+    });
+  });
+  function readGridText(host) {
+    var vals = Array.prototype.map.call(host.querySelectorAll("input"), function (i) { return i.value; }), out = [], r;
+    for (r = 0; 2 * r < vals.length; r += 1) { out.push([vals[2 * r], vals[2 * r + 1]]); }
+    return out;
+  }
+  try { load(PRESETS.e76); } catch (e) { console.error(e); }
+});
+</script>
+</body>
+</html>

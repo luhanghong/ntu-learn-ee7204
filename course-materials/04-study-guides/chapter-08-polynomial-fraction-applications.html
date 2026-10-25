@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Ch.8 Speed Guide: Polynomial Fraction Applications</title>
+<!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE). -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+<style>
+/* Page-specific additions for Chapter 8 (shared files stay untouched). */
+.widget .pms { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; margin: 10px 0; }
+.widget .pms > span.lbl { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
+.widget .pm { display: inline-grid; grid-template-columns: repeat(2, minmax(0, 118px)); gap: 6px; padding: 6px 8px; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); border-radius: 4px; }
+.widget .pm input[type="text"] { font: inherit; font-size: 14.5px; width: 100%; min-width: 0; padding: 4px 6px; border: 1.5px solid var(--rule); border-radius: 4px; text-align: center; }
+.widget .err { color: var(--bad); font-size: 15px; }
+.verdict { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.pill { font-family: var(--font-head); font-size: 14.5px; padding: 3px 12px; border-radius: 14px; border: 1.5px solid; }
+.pill.ok { color: var(--ok); background: var(--tip-bg); }
+.pill.bad { color: var(--bad); background: var(--trap-bg); }
+.pill.info { color: var(--mX); background: #e9f0fc; }
+.numnote { background: var(--note-bg); border-radius: 6px; padding: 8px 14px; font-size: 15px; color: #3d4a61; margin: 14px 0 0; max-width: 720px; }
+</style>
+</head>
+<body data-page="ch08">
+
+<aside class="side"></aside>
+
+<main>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="kicker">Chapter 8 (Part II, Prof. Su Rong), slides 1 to 24</div>
+  <h1>Read the state model straight off the fraction</h1>
+  <div class="hero-eq">$\cA{A}=A_o-B_oD_{hc}^{-1}D_l,\ \ \cB{B}=B_oD_{hc}^{-1},\ \ \cC{C}=N_l$ $\text{poles: }\det D(s_0)=0$ $\text{zeros: }\operatorname{rank}N(s_0)&lt;\min(m,p)$</div>
+  <p class="sub">Chapter 7 built coprime, column-reduced fractions $G(s)=N(s)D^{-1}(s)$. This chapter cashes them in three times: a <strong>minimal realization</strong><span class="zh">最小实现</span> written down with almost no algebra (Theorem 8.1), the <strong>poles</strong><span class="zh">极点</span> and <strong>transmission zeros</strong><span class="zh">传输零点</span> of a MIMO transfer matrix, and <strong>state feedback</strong><span class="zh">状态反馈</span> seen as a change of the denominator $D(s)$.</p>
+  <p class="zh-line">第 7 章构造了互质且列既约的多项式分式 $G(s)=N(s)D^{-1}(s)$。本章把它用在三处：几乎不用计算就能写出最小实现（定理 8.1），定义多输入多输出传递矩阵的极点和传输零点，以及把状态反馈看成对分母 $D(s)$ 的修改。</p>
+  <p class="numnote">&#x1F516; <strong>Numbering note.</strong> NTULearn files this deck as Chapter 8, but its first slide says "Lecture 9". Definitions, lemmas, theorems and examples are numbered 8.x. The proof of Theorem 8.1 cites "Lemma 7.1"; it means Lemma 8.1 (slide 2). Equation label (13.22) and "Figure 17.14" are textbook numbers. This page says "Ch.8" and cites the slide numbering.<span class="zh">NTULearn 称本讲为第 8 章，但第一页写的是 Lecture 9；定义、引理、定理和例题都编号为 8.x。定理 8.1 证明里引用的 Lemma 7.1 实际指第 2 页的引理 8.1；式 (13.22) 和图 17.14 是教科书编号</span></p>
+
+  <figure>
+    <svg viewBox="0 0 860 300" role="img" aria-label="State feedback in polynomial fraction form. The reference R goes through the gain M into a summing junction whose output U drives D inverse; its output is the pseudo-state xi, which goes through N to the output Y. From xi a feedback path goes through K Psi back into the summing junction with a plus sign.">
+      <defs>
+        <marker id="h-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14213d"/></marker>
+        <marker id="h-ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9711a"/></marker>
+        <marker id="h-ahC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f8a70"/></marker>
+        <marker id="h-ahX" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d5fd0"/></marker>
+      </defs>
+      <g fill="none" stroke-width="3">
+        <path class="flow" d="M40 80H88" stroke="#14213d" marker-end="url(#h-ah)"/>
+        <path class="flow" d="M152 80H200" stroke="#c9711a" marker-end="url(#h-ahB)"/>
+        <path class="flow" d="M238 80H328" stroke="#c9711a" marker-end="url(#h-ahB)"/>
+        <path class="flow" d="M472 80H598" stroke="#14213d" marker-end="url(#h-ah)"/>
+        <path class="flow" d="M702 80H830" stroke="#1f8a70" marker-end="url(#h-ahC)"/>
+        <path class="flow" d="M560 80V190H474" stroke="#1d5fd0" stroke-width="2.5" marker-end="url(#h-ahX)"/>
+        <path class="flow" d="M328 190H220V102" stroke="#1d5fd0" stroke-width="2.5" marker-end="url(#h-ahX)"/>
+      </g>
+      <circle cx="560" cy="80" r="4" fill="#1d5fd0"/>
+      <circle cx="220" cy="80" r="18" fill="#fff" stroke="#14213d" stroke-width="2.5"/>
+      <text x="220" y="88" font-size="22" text-anchor="middle" fill="#14213d" font-family="Bahnschrift, Segoe UI, sans-serif">&#931;</text>
+      <g font-family="Bahnschrift, Segoe UI, sans-serif" text-anchor="middle" stroke-width="2.5">
+        <rect x="90" y="55" width="60" height="50" rx="5" fill="#fff" stroke="#c9711a"/>
+        <text x="120" y="87" fill="#c9711a" font-size="18">M</text>
+        <rect x="330" y="48" width="140" height="64" rx="5" fill="#14213d" stroke="#14213d"/>
+        <text x="400" y="76" fill="#fff" font-size="17">D(s)&#8315;&#185;</text>
+        <text x="400" y="99" fill="#ffe45c" font-size="13">plant denominator</text>
+        <rect x="600" y="48" width="100" height="64" rx="5" fill="#fff" stroke="#1f8a70"/>
+        <text x="650" y="76" fill="#1f8a70" font-size="17">N(s)</text>
+        <text x="650" y="99" fill="#5b6b84" font-size="13">zeros live here</text>
+        <rect x="330" y="165" width="140" height="50" rx="5" fill="#fff" stroke="#1d5fd0"/>
+        <text x="400" y="196" fill="#1d5fd0" font-size="18">K &#936;(s)</text>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="17" fill="#14213d" font-style="italic">
+        <text x="12" y="70">R(s)</text><text x="262" y="70">U(s)</text><text x="508" y="70">&#958;(s)</text><text x="760" y="70">Y(s)</text>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#14213d">
+        <text x="186" y="70">+</text><text x="230" y="124">+</text>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="13" fill="#5b6b84">
+        <text x="572" y="140">pseudo-state &#958;: D(s)&#958; = U, Y = N(s)&#958;</text>
+        <text x="572" y="158">state of realization (8): x = L&#8315;&#185;[&#936;(s)&#958;(s)]</text>
+        <text x="20" y="252">u = Kx + Mr  (plus sign on the slides)</text>
+        <text x="20" y="272">closed loop: Y = N(s) D&#770;(s)&#8315;&#185; R,  D&#770; = M&#8315;&#185;(D &#8722; K&#936;)</text>
+        <text x="520" y="252">feedback changes the denominator only;</text>
+        <text x="520" y="272">N(s), hence the transmission zeros, stays</text>
+      </g>
+    </svg>
+    <figcaption>Figure 17.14 of the slides (slide 22), redrawn. Read without the feedback path it is the plant $Y=N(s)D^{-1}(s)U$ with its pseudo-state $\xi(s)$; the state of the minimal realization is $x=\mathcal{L}^{-1}[\Psi(s)\xi(s)]$, so state feedback is feedback of $\Psi(s)\xi(s)$. <span class="hl-B">Amber</span> = input side, <span class="hl-C">teal</span> = output side, <span class="hl-X">blue</span> = feedback.<span class="zh">去掉反馈通路就是对象 $Y=N(s)D^{-1}(s)U$ 及其伪状态 $\xi(s)$；最小实现的状态是 $x=\mathcal{L}^{-1}[\Psi(s)\xi(s)]$，所以状态反馈就是对 $\Psi(s)\xi(s)$ 的反馈</span></figcaption>
+  </figure>
+</section>
+
+<!-- ============================ EXAM MAP ============================ -->
+<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">The deck has three parts: minimal realization (slides 1 to 10), poles and zeros (slides 11 to 19) and state feedback (slides 20 to 24). Each part gives one or two question types. Stars show how likely each type is to carry marks<span class="zh">星级表示该题型的得分概率</span>.</p>
+<p class="zh-line">讲义分三部分：最小实现（第 1 到 10 页）、极点与零点（第 11 到 19 页）、状态反馈（第 20 到 24 页），每部分对应一到两种题型。</p>
+
+<div class="map">
+  <a href="#real"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 1: minimal realization</span><span class="d">Column degrees, $D_{hc}$, $D_l$, $N_l$, then $A=A_o-B_oD_{hc}^{-1}D_l$, $B=B_oD_{hc}^{-1}$, $C=N_l$ (Theorem 8.1)</span><span class="d zh-line">由右分式求最小实现：列次数、$D_{hc}$、$D_l$、$N_l$，再直接写出 $A$、$B$、$C$</span></a>
+  <a href="#left"><span class="stars">&#9733;</span><span class="t">Type 2: the left fraction dual</span><span class="d">Row degrees and $D_{hr}$; the same recipe transposed (Theorem 8.2)</span><span class="d zh-line">左分式的对偶公式：行次数和 $D_{hr}$，把定理 8.1 转置</span></a>
+  <a href="#poles"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: poles and McMillan degree</span><span class="d">Roots of $\det D(s)$ of a coprime fraction; an initial state that excites one mode only (Theorem 8.3)</span><span class="d zh-line">极点与 McMillan 次数：互质分式中 $\det D(s)$ 的根；只激发一个模态的初始状态</span></a>
+  <a href="#zeros"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 4: transmission zeros</span><span class="d">Where $\operatorname{rank}N(s_0)$ drops; input $u_0e^{s_0t}$ and $x_0$ with zero output (Theorem 8.4)</span><span class="d zh-line">传输零点：$N(s_0)$ 降秩之处；构造使输出恒为零的输入和初始状态</span></a>
+  <a href="#fb"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: state feedback via $\hat D(s)$</span><span class="d">$M=D_{hc}\hat D_{hc}^{-1}$, $K=D_l-M\hat D_l$; zeros stay, observability may be lost</span><span class="d zh-line">多项式分式下的状态反馈：求 $M$ 和 $K$；零点不变，能观性可能丢失</span></a>
+  <a href="#practice"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Exam-style question</span><span class="d">One plant, all steps: realization, poles, zero direction, feedback design</span><span class="d zh-line">综合题：一个对象走完实现、极点、零点方向和反馈设计</span></a>
+</div>
+
+<div class="call tip">
+  <h4>&#x1F3AF; How to use this page</h4>
+  <p>Learn the one-line idea of each type, do the worked examples <em>before</em> revealing each step, then the quick checks. The calculator in Type 1 realizes any $2\times2$ fraction exactly and also lists its poles, zeros and common factors, so you can check homework. Questions marked <span class="tag src">self-made</span> were written for this guide; the others come from the slides.</p>
+  <p class="zh-line">先记住每种题型的一句话思路，再先自己做例题、逐步揭示答案，最后做小测。题型 1 的计算器可以对任意 $2\times2$ 分式做精确实现，并列出极点、零点和公因子，可用于核对作业。标注 self-made 的为本指南自编题，其余来自讲义。</p>
+</div>
+
+<!-- ============================ CONCEPTS ============================ -->
+<h2 id="defs" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
+<p class="lede">Every line of this chapter uses four words from Chapter 7: column degree, $D_{hc}$, column reduced and coprime. Recap them first, then the new terms and the decision table. Prerequisite page: <a href="chapter-07-polynomial-fraction-description.html">Chapter 7 speed guide</a>.</p>
+<p class="zh-line">本章每一步都要用到第 7 章的四个概念：列次数、列次数系数矩阵 $D_{hc}$、列既约、互质。先复习它们，再看新术语和方法选择表。</p>
+<ul class="recall">
+  <li>McMillan degree $=\deg\det D(s)$ for a coprime $N D^{-1}$ $=\sum_j c_j[D]$ when $D$ is column reduced $=$ the dimension of every minimal realization.<div class="zh-line">McMillan 次数等于互质分式中 $\det D(s)$ 的次数；$D$ 列既约时等于列次数之和；也等于最小实现的维数</div></li>
+  <li>Column reduced $\iff D_{hc}$ nonsingular; right coprime $\iff\operatorname{rank}\bm{D(s_0)\\ N(s_0)}=m$ for every $s_0$.<div class="zh-line">列既约等价于 $D_{hc}$ 非奇异；右互质等价于对每个 $s_0$ 堆叠矩阵满列秩</div></li>
+  <li>Poles: roots of $\det D(s)$. Transmission zeros: points where $\operatorname{rank}N(s_0)$ drops below $\min(m,p)$.<div class="zh-line">极点是 $\det D(s)$ 的根；传输零点是 $N(s_0)$ 的秩降到 $\min(m,p)$ 以下的点</div></li>
+</ul>
+
+<h3>Recap from Chapter 7 <span class="tag must">must know</span></h3>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Term</th><th>Meaning</th><th>Condition or test</th></tr>
+  <tr><td><strong>Column degree</strong><span class="zh">列次数</span> $c_j[P]$</td><td>The highest degree among the entries of column $j$ of $P(s)$.<div class="zh-line">第 $j$ 列各元素中的最高次数</div></td><td>Definition 7.10</td></tr>
+  <tr><td><strong>Highest column degree coefficient matrix</strong><span class="zh">列次数系数矩阵</span> $D_{hc}$</td><td>Entry $(i,j)$ is the coefficient of $s^{c_j[D]}$ in $D_{ij}(s)$, so $D(s)=D_{hc}\operatorname{diag}\{s^{c_j}\}+(\text{lower})$.<div class="zh-line">第 $(i,j)$ 元是 $D_{ij}(s)$ 中 $s^{c_j[D]}$ 的系数</div></td><td>a constant $m\times m$ matrix</td></tr>
+  <tr><td><strong>Column reduced</strong><span class="zh">列既约</span></td><td>$\deg\det D(s)=c_1[D]+\cdots+c_m[D]$; the leading coefficient of $\det D(s)$ is $\det D_{hc}$.<div class="zh-line">$\det D(s)$ 的次数等于列次数之和，首项系数就是 $\det D_{hc}$</div></td><td>$\iff\det D_{hc}\neq0$ (Theorem 7.10)</td></tr>
+  <tr><td><strong>Right coprime</strong><span class="zh">右互质</span>, CRPFD</td><td>$N(s)$ and $D(s)$ have only unimodular common right divisors; a coprime right fraction is a CRPFD.<div class="zh-line">$N(s)$、$D(s)$ 的公共右因子只能是单模矩阵；互质右分式记为 CRPFD</div></td><td>$\operatorname{rank}\bm{D(s_0)\\ N(s_0)}=m$ for all $s_0\in\mathbb{C}$ (Theorem 7.3)</td></tr>
+  <tr><td><strong>Strictly proper</strong><span class="zh">严格真</span></td><td>$N(s)D^{-1}(s)\to0$ as $s\to\infty$.<div class="zh-line">当 $s\to\infty$ 时传递矩阵趋于零</div></td><td>implies $c_j[N]&lt;c_j[D]$ for every $j$ (Theorem 7.11)</td></tr>
+</table>
+</div>
+
+<h3>New in this chapter</h3>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Term</th><th>Meaning</th><th>Where</th></tr>
+  <tr><td><strong>McMillan degree</strong><span class="zh">McMillan 次数</span></td><td>The degree $\deg\det D(s)$ of a CRPFD of $G(s)$. Same number as the least common denominator of all minors of $G(s)$ (Definition 7.4).<div class="zh-line">互质右分式中 $\det D(s)$ 的次数，与第 7 章“所有子式的最小公分母的次数”是同一个数</div></td><td>Definition 8.1</td></tr>
+  <tr><td><strong>Integrator matrices</strong><span class="zh">积分器矩阵</span> $A_o,B_o,\Psi,\Delta$</td><td>Chains of $\alpha_j$ integrators. $A_o$, $B_o$: block-diagonal shift matrices and last unit columns; $\Psi(s)$ stacks $1,s,\dots,s^{\alpha_j-1}$; $\Delta(s)=\operatorname{diag}\{s^{\alpha_j}\}$.<div class="zh-line">每块是 $\alpha_j$ 个积分器串联；$\Psi(s)$ 按块堆叠 $1,s,\dots,s^{\alpha_j-1}$，$\Delta(s)$ 是 $s^{\alpha_j}$ 组成的对角阵</div></td><td>(13.22), (4), Lemma 8.2</td></tr>
+  <tr><td><strong>Minimal realization</strong><span class="zh">最小实现</span></td><td>A state model of $G(s)$ with the fewest states; it is controllable and observable, and its dimension is the McMillan degree.<div class="zh-line">状态数最少的实现，必然能控且能观，维数等于 McMillan 次数</div></td><td>Lemma 8.1, Theorem 8.1</td></tr>
+  <tr><td><strong>Pole</strong><span class="zh">极点</span></td><td>$s_0$ with $\det D(s_0)=0$, $N D^{-1}$ coprime. Equals an eigenvalue of any minimal $A$.<div class="zh-line">互质分式中使 $\det D(s_0)=0$ 的点，也就是最小实现中 $A$ 的特征值</div></td><td>Definition 8.2</td></tr>
+  <tr><td><strong>Transmission zero</strong><span class="zh">传输零点</span></td><td>$s_0$ with $\operatorname{rank}N(s_0)&lt;\min(m,p)$, assuming $\operatorname{rank}G(s)=\min(m,p)$ for almost all $s$.<div class="zh-line">在 $G(s)$ 正常秩满秩的前提下，使 $N(s_0)$ 降秩的点</div></td><td>Definition 8.3</td></tr>
+  <tr><td><strong>Pseudo-state</strong><span class="zh">伪状态</span> $\xi(s)$</td><td>$\xi=D^{-1}(s)U$, so $D(s)\xi=U$ and $Y=N(s)\xi$; the realization's state is $x=\mathcal{L}^{-1}[\Psi(s)\xi(s)]$.<div class="zh-line">$\xi=D^{-1}(s)U$；最小实现的状态就是 $\Psi(s)\xi(s)$ 的拉氏反变换</div></td><td>slides 20 and 21</td></tr>
+</table>
+</div>
+
+<div class="call key">
+  <h4>&#x1F511; Three facts that carry the chapter</h4>
+  <ul>
+    <li><mark>The realization is read off the coefficients</mark>: once $D(s)$ is column reduced, $A$, $B$, $C$ are copied from $D_{hc}$, $D_l$, $N_l$ (Theorem 8.1). No inversion of a polynomial matrix is needed.<div class="zh-line">实现是从系数“抄”出来的：$D(s)$ 列既约后，$A$、$B$、$C$ 直接由 $D_{hc}$、$D_l$、$N_l$ 得到，无需求多项式矩阵的逆</div></li>
+    <li><mark>$D(s)$ holds the poles, $N(s)$ holds the zeros</mark>, for a coprime fraction. In MIMO they may sit at the same point without cancelling (Example 8.2).<div class="zh-line">互质分式中 $D(s)$ 决定极点、$N(s)$ 决定零点；多变量系统中两者可以重合而不对消</div></li>
+    <li><mark>State feedback changes $D(s)$ only</mark>: $N(s)\to N(s)$, $D(s)\to\hat D(s)$. Controllability stays; observability can be lost when $\hat D$ and $N$ share a root.<div class="zh-line">状态反馈只改变分母 $D(s)$，不改变 $N(s)$；能控性保持，若 $\hat D$ 与 $N$ 有公共根则能观性丢失</div></li>
+  </ul>
+</div>
+
+<h3>Which method when <span class="tag must">must know</span></h3>
+<div class="tbl-wrap">
+<table>
+  <tr><th>What the question looks like</th><th>Fastest tool</th><th>Go to</th></tr>
+  <tr><td>"Find a minimal realization of $N(s)D^{-1}(s)$"<div class="zh-line">求右分式的最小实现</div></td><td>Check $\det D_{hc}\neq0$ and coprimeness, split $D=D_{hc}\Delta+D_l\Psi$, read $A$, $B$, $C$ by rows</td><td><a href="#real">Type 1</a></td></tr>
+  <tr><td>Given $D_L^{-1}(s)N_L(s)$ with $D_L$ row reduced<div class="zh-line">给出行既约的左分式</div></td><td>Theorem 8.2, or transpose: realize $G^T$ by Type 1 and transpose $A,B,C$</td><td><a href="#left">Type 2</a></td></tr>
+  <tr><td>"Poles", "McMillan degree", "dimension of a minimal realization"<div class="zh-line">求极点、McMillan 次数、最小实现的维数</div></td><td>$\det D(s)$ of a coprime fraction; or the least common denominator of all minors of $G(s)$</td><td><a href="#poles">Type 3</a></td></tr>
+  <tr><td>"Initial state that excites only the mode $e^{s_0t}$"<div class="zh-line">只激发 $e^{s_0t}$ 模态的初始状态</div></td><td>Eigenvector of $A$; with Theorem 8.1's realization $x_0=\Psi(s_0)v$, $D(s_0)v=0$</td><td><a href="#poles">Type 3</a></td></tr>
+  <tr><td>"Transmission zeros"<div class="zh-line">求传输零点</div></td><td>Square: roots of $\det N(s)$. Tall or fat: common roots of all maximal minors of $N(s)$</td><td><a href="#zeros">Type 4</a></td></tr>
+  <tr><td>"Input and initial state with $y(t)\equiv0$"<div class="zh-line">构造使输出恒为零的输入和初始状态</div></td><td>$G(s_0)u_0=0$, $x_0=(s_0I-A)^{-1}Bu_0$; or $N(s_0)v=0$, $u_0=D(s_0)v$, $x_0=\Psi(s_0)v$</td><td><a href="#zeros">Type 4</a></td></tr>
+  <tr><td>"Assign the closed-loop denominator $\hat D(s)$ by $u=Kx+Mr$"<div class="zh-line">用状态反馈配置闭环分母</div></td><td>$M=D_{hc}\hat D_{hc}^{-1}$, $K=D_l-M\hat D_l$</td><td><a href="#fb">Type 5</a></td></tr>
+</table>
+</div>
+
+<div class="quiz" data-qid="c8-q1">
+  <div class="q-head">Quick check 1 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Which statement is true for</p>
+    $$D(s)=\bm{s^2 & s^2+1\\ s & s+1}?$$</div>
+  <ol class="opts">
+    <li>Theorem 8.1 gives a minimal realization of dimension $c_1[D]+c_2[D]=4$</li>
+    <li data-ok>$D$ is not column reduced: $D_{hc}$ is singular and $\deg\det D=2&lt;4$, so Theorem 8.1 cannot be applied yet</li>
+    <li>$D(s)$ is a singular polynomial matrix, so it cannot be a denominator</li>
+    <li>$D(s)$ is unimodular</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Read the column degrees and $D_{hc}$, then compare $\deg\det D$ with their sum.</p><p class="zh-line">先读列次数和 $D_{hc}$，再比较 $\det D$ 的次数与列次数之和。</p></div>
+    <ol class="sol-steps">
+      <li>$$c_1[D]=2,\quad c_2[D]=2,\qquad D_{hc}=\bm{1 & 1\\ 0 & 0},\quad\det D_{hc}=0$$</li>
+      <li>$$\det D(s)=s^2(s+1)-s(s^2+1)=s^2-s$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. The degree of $\det D$ is $2$, not $4$: the sum of the column degrees overstates the McMillan degree. Column-reduce $D$ first with unimodular column operations (Chapter 7), then apply Theorem 8.1.</p><p class="zh-line">$\det D$ 只有 2 次，列次数之和 4 高估了次数。先用单模列变换把 $D$ 化为列既约，再用定理 8.1。</p></div>
+    <div class="sol-not"><p>$\det D=s^2-s$ is a non-zero polynomial, so $D$ is nonsingular (option 3 fails), but not a constant, so it is not unimodular (option 4 fails).</p><p class="zh-line">$\det D$ 是非零多项式，所以 $D$ 非奇异；但它不是常数，所以不是单模矩阵。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c8-f1">
+  <div class="q-head">Quick check 2 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Give the column degrees, $D_{hc}$ and $\deg\det D(s)$ for</p>
+    $$D(s)=\bm{s^2+1 & 2s\\ 3s^2-s & s+4}.$$</div>
+  <div class="row">$c_1[D]=$ <input data-ans="2" aria-label="c1"> $c_2[D]=$ <input data-ans="1" aria-label="c2">
+    $D_{hc}=$ <span class="mat" style="--cols:2"><input data-ans="1" aria-label="Dhc 11"><input data-ans="2" aria-label="Dhc 12"><input data-ans="3" aria-label="Dhc 21"><input data-ans="1" aria-label="Dhc 22"></span>
+    $\deg\det D=$ <input data-ans="3" aria-label="degree of det D"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Column $j$ of $D_{hc}$ holds the coefficients of $s^{c_j}$ in column $j$, even where an entry has a lower degree (then the coefficient is $0$).</p><p class="zh-line">$D_{hc}$ 的第 $j$ 列取第 $j$ 列中 $s^{c_j}$ 的系数，次数较低的元素对应系数为 0。</p></div>
+    <ol class="sol-steps">
+      <li>$$c_1[D]=2\ (s^2+1,\ 3s^2-s),\qquad c_2[D]=1\ (2s,\ s+4)$$</li>
+      <li>$$D_{hc}=\bm{1 & 2\\ 3 & 1},\qquad\det D_{hc}=1-6=-5\neq0$$</li>
+    </ol>
+    <div class="sol-ans"><p>$c_1=2$, $c_2=1$, column reduced, so $\deg\det D=3$.</p><p class="zh-line">列既约，所以 $\det D$ 的次数为 3。</p></div>
+    <div class="sol-check"><p>Direct expansion: the leading coefficient is $\det D_{hc}=-5$.</p>
+      $$\det D(s)=(s^2+1)(s+4)-2s(3s^2-s)=-5s^3+6s^2+s+4$$
+      <p class="zh-line">直接展开，首项系数正是 $\det D_{hc}=-5$。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 1 ============================ -->
+<h2 id="real" data-toc="&#x1F3D7;&#xFE0F; Type 1: minimal realization">&#x1F3D7;&#xFE0F; Type 1: minimal realization from a column-reduced fraction <span class="tag hot">exam hot</span></h2>
+<p class="lede">Given a CRPFD $G(s)=N(s)D^{-1}(s)$ with $D(s)$ column reduced, Theorem 8.1 writes a minimal realization by copying coefficients. The state is a set of integrator chains, one chain of length $c_j[D]$ per input; $D(s)$ supplies the feedback rows and $N(s)$ supplies $C$.</p>
+<p class="zh-line">给定互质右分式且 $D(s)$ 列既约，定理 8.1 只需抄系数就能写出最小实现。状态由若干条积分器链组成，每个输入一条，长度为 $c_j[D]$；$D(s)$ 给出反馈行，$N(s)$ 给出 $C$。</p>
+<ul class="recall">
+  <li>$\alpha_j=c_j[D]$, $n=\sum\alpha_j$; split $N=N_l\Psi$, $D=D_{hc}\Delta+D_l\Psi$, coefficients in each block ordered $s^0,s^1,\dots$.<div class="zh-line">按列次数分块，每块系数按 $s^0,s^1,\dots$ 的升幂排列</div></li>
+  <li>$A=A_o-B_oD_{hc}^{-1}D_l$, $B=B_oD_{hc}^{-1}$, $C=N_l$.<div class="zh-line">最小实现公式</div></li>
+  <li>Row $\alpha_1+\cdots+\alpha_j$ of $A$ is row $j$ of $-D_{hc}^{-1}D_l$; the same row of $B$ is row $j$ of $D_{hc}^{-1}$; all other rows are shifts or zero.<div class="zh-line">按行读：每块最后一行取 $-D_{hc}^{-1}D_l$ 和 $D_{hc}^{-1}$ 的对应行，其余行是移位或零</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 4 and 5. Integrator matrices for block sizes $\alpha_1,\dots,\alpha_m$ (here $\alpha_j=c_j[D]$), $n=\alpha_1+\cdots+\alpha_m$</div>
+  $$A_o=\operatorname{blockdiag}\Big\{\bm{0 & 1 & & \\ & \ddots & \ddots & \\ & & 0 & 1\\ & & & 0}_{\alpha_j\times\alpha_j}\Big\},\qquad B_o=\operatorname{blockdiag}\Big\{\bm{0\\ \vdots\\ 0\\ 1}_{\alpha_j\times1}\Big\}$$
+  $$\Psi(s)=\operatorname{blockdiag}\Big\{\bm{1\\ s\\ \vdots\\ s^{\alpha_j-1}}\Big\},\qquad \Delta(s)=\operatorname{diag}\{s^{\alpha_1},\dots,s^{\alpha_m}\}$$
+  $$(sI-A_o)^{-1}B_o=\Psi(s)\Delta^{-1}(s)\qquad\text{(Lemma 8.2)}$$
+  <div class="name">Theorem 8.1 (slide 6): split along $\Psi$, then read off the realization</div>
+  $$N(s)=N_l\,\Psi(s),\qquad D(s)=D_{hc}\,\Delta(s)+D_l\,\Psi(s)$$
+  $$\cA{A}=A_o-B_oD_{hc}^{-1}D_l,\qquad \cB{B}=B_oD_{hc}^{-1},\qquad \cC{C}=N_l,\qquad \dim x=n=\text{McMillan degree}$$
+  <div class="name">Sizes: $D_l$ is $m\times n$, $N_l$ is $p\times n$. Self-check: $\det(sI-A)=\det D(s)/\det D_{hc}$.</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Column degrees.</strong> $\alpha_j=c_j[D]\ge1$, check $c_j[N]&lt;c_j[D]$ (strictly proper), and $n=\sum_j\alpha_j$.<div class="zh-line">求列次数，检查 $c_j[N]&lt;c_j[D]$（严格真），并得到维数 $n$</div></li>
+  <li><strong>$D_{hc}$ and $\det D_{hc}\neq0$.</strong> If $D_{hc}$ is singular, stop: column-reduce $D$ first (Chapter 7).<div class="zh-line">写出 $D_{hc}$ 并检查非奇异；奇异则先做列既约化</div></li>
+  <li><strong>Coprime?</strong> At each root $s_0$ of $\det D$ check $\operatorname{rank}[D(s_0);N(s_0)]=m$. For square $N$: enough that $\det N(s_0)\neq0$ there. Not coprime means not minimal.<div class="zh-line">检查互质：在 $\det D$ 的每个根处检查堆叠矩阵满秩；$N$ 为方阵时只需 $\det N(s_0)\neq0$。不互质则实现不是最小的</div></li>
+  <li><strong>$D_l$ and $N_l$.</strong> Column block $j$ has $\alpha_j$ columns: the coefficients of $s^0,s^1,\dots,s^{\alpha_j-1}$ of column $j$ of $D$ (of $N$).<div class="zh-line">第 $j$ 个列块有 $\alpha_j$ 列，依次是第 $j$ 列中 $s^0,s^1,\dots,s^{\alpha_j-1}$ 的系数</div></li>
+  <li><strong>$D_{hc}^{-1}$ and $D_{hc}^{-1}D_l$.</strong> Then fill $A$ and $B$ by the row reading, and copy $C=N_l$.<div class="zh-line">算 $D_{hc}^{-1}$ 和 $D_{hc}^{-1}D_l$，按行填 $A$、$B$，$C$ 直接等于 $N_l$</div></li>
+  <li><strong>Check</strong> $\mathrm{tr}\,A=-(\text{coefficient of }s^{n-1}\text{ in }\det D/\det D_{hc})$, or compare $G(0)=-CA^{-1}B$ with $N(0)D^{-1}(0)$.<div class="zh-line">验算：用迹或 $s=0$ 处的传递矩阵核对</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Column reduced first.</strong> With $D_{hc}$ singular the formula needs $D_{hc}^{-1}$ and simply fails; the sum of column degrees is then larger than $\deg\det D$.<div class="zh-line">先检查列既约：$D_{hc}$ 奇异时公式里的 $D_{hc}^{-1}$ 不存在，列次数之和也大于 $\det D$ 的次数</div></li>
+    <li><strong>Coefficient order.</strong> Inside each block of $D_l$ and $N_l$ the powers go <em>up</em>: $s^0$ first, because $\Psi$ stacks $1,s,\dots$. Writing the highest power first is the most common slip.<div class="zh-line">系数顺序：每块内按升幂排列，$s^0$ 在最前，因为 $\Psi$ 是 $1,s,\dots$ 堆叠的</div></li>
+    <li><strong>$B=B_oD_{hc}^{-1}$, not $B_o$.</strong> Slide 9 writes the left side of this line as "$B_0$"; it is the realization's $B$, and the two agree only when $D_{hc}=I$.<div class="zh-line">$B=B_oD_{hc}^{-1}$，不是 $B_o$；讲义第 9 页等式左边印成了 $B_0$，实为 $B$，只有 $D_{hc}=I$ 时两者相同</div></li>
+    <li><strong>Slide 8 sign slip.</strong> The matrix printed as $D_{hc}^{-1}D_l$ in Example 8.1 is really $-D_{hc}^{-1}D_l$; the final $A$ on slide 9 is right (checked numerically for this guide). Do not copy the intermediate sign.<div class="zh-line">讲义第 8 页印出的 $D_{hc}^{-1}D_l$ 实际上是 $-D_{hc}^{-1}D_l$（符号印反）；第 9 页最终的 $A$ 是对的（已数值验证）</div></li>
+    <li><strong>Coprime is what makes it minimal.</strong> If $N$ and $D$ share a right factor, (8) is still a realization of dimension $\deg\det D$, but it is not observable.<div class="zh-line">最小性来自互质：不互质时 (8) 仍是实现，但不能观，因而不是最小的</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Example 8.1 <span class="tag">slides 7 to 9</span></header>
+  <div class="given"><p>Find a minimal realization of $N(s)D^{-1}(s)$ for</p>
+    $$N(s)=\bm{s & 0\\ -s & s^2},\qquad D(s)=\bm{0 & -(s^3+4s^2+5s+2)\\ (s+2)^2 & s+2}.$$</div>
+  <div class="step">
+    <h5>Column degrees</h5>
+    $$c_1[D]=2,\quad c_2[D]=3,\qquad c_1[N]=1&lt;2,\quad c_2[N]=2&lt;3,\qquad n=5$$
+    <p class="zh-line">两列的列次数为 2 和 3，$N$ 的列次数都更低（严格真），维数 $n=5$。</p>
+  </div>
+  <div class="step">
+    <h5>$D_{hc}$ and coprimeness</h5>
+    $$D_{hc}=\bm{0 & -1\\ 1 & 0},\quad\det D_{hc}=1,\qquad\det D(s)=(s+1)^2(s+2)^3$$
+    <p class="think">$N$ is square, so check $\det N(s_0)=s_0^3\neq0$ at the roots $-1$ and $-2$ of $\det D$: then $[D(s_0);N(s_0)]$ has rank 2 and the pair is coprime (slide 7 just says "easy to check").</p>
+    <p class="zh-line">$N$ 是方阵，只需检查在 $\det D$ 的根 $-1$、$-2$ 处 $\det N(s_0)=s_0^3\neq0$，因此互质。</p>
+  </div>
+  <div class="step">
+    <h5>Split into blocks</h5>
+    <p class="think">Block 1 holds $s^0,s^1$ of column 1; block 2 holds $s^0,s^1,s^2$ of column 2. For example $-(s^3+4s^2+5s+2)$ gives $-2,-5,-4$.</p>
+    <p class="zh-line">第 1 块取第 1 列的 $s^0,s^1$ 系数，第 2 块取第 2 列的 $s^0,s^1,s^2$ 系数；例如 $-(s^3+4s^2+5s+2)$ 给出 $-2,-5,-4$。</p>
+    $$D_l=\left[\begin{array}{cc|ccc}0 & 0 & -2 & -5 & -4\\ 4 & 4 & 2 & 1 & 0\end{array}\right],\qquad N_l=\left[\begin{array}{cc|ccc}0 & 1 & 0 & 0 & 0\\ 0 & -1 & 0 & 0 & 1\end{array}\right]$$
+  </div>
+  <div class="step pivot">
+    <h5>$D_{hc}^{-1}$ and $D_{hc}^{-1}D_l$</h5>
+    <p class="think">$D_{hc}^{-1}$ swaps the rows of $D_l$ and changes one sign. The slide prints the negative of this product; the sign below is the correct one.</p>
+    <p class="zh-line">$D_{hc}^{-1}$ 的作用是交换 $D_l$ 的两行并改变一行的符号。讲义印出的是这个乘积的相反数，下面是正确符号。</p>
+    $$D_{hc}^{-1}=\bm{0 & 1\\ -1 & 0},\qquad D_{hc}^{-1}D_l=\bm{4 & 4 & 2 & 1 & 0\\ 0 & 0 & 2 & 5 & 4}$$
+  </div>
+  <div class="step">
+    <h5>Read $A$, $B$, $C$ by rows</h5>
+    <p class="think">Special rows are $\alpha_1=2$ and $\alpha_1+\alpha_2=5$. Row 2 of $A$ is row 1 of $-D_{hc}^{-1}D_l$, row 5 is row 2; rows 1, 3, 4 are shifts.</p>
+    <p class="zh-line">特殊行是第 2 行和第 5 行：分别取 $-D_{hc}^{-1}D_l$ 的第 1、2 行；第 1、3、4 行是移位行。</p>
+    <div class="result">$$\cA{A}=\bm{0 & 1 & 0 & 0 & 0\\ -4 & -4 & -2 & -1 & 0\\ 0 & 0 & 0 & 1 & 0\\ 0 & 0 & 0 & 0 & 1\\ 0 & 0 & -2 & -5 & -4},\quad \cB{B}=\bm{0 & 0\\ 0 & 1\\ 0 & 0\\ 0 & 0\\ -1 & 0},\quad \cC{C}=N_l$$</div>
+    <p>Check: $\mathrm{tr}\,A=-8$ and $\det D(s)=(s+1)^2(s+2)^3=s^5+8s^4+\cdots$ &#10003;. The transfer matrix $C(sI-A)^{-1}B$ was compared with $N(s)D^{-1}(s)$ at five test points for this guide.</p>
+    <p class="zh-line">验算：$A$ 的迹为 $-8$，与 $\det D(s)$ 的 $s^4$ 系数 8 相符；并已在五个测试点数值比较了传递矩阵。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Column degrees 1 and 2, with $D_{hc}\neq I$ <span class="tag src">self-made</span></header>
+  <div class="given"><p>Find a minimal realization of $N(s)D^{-1}(s)$ for</p>
+    $$N(s)=\bm{1 & s+1\\ 0 & 1},\qquad D(s)=\bm{s+2 & s^2\\ 1 & s^2+s+1}.$$</div>
+  <div class="step">
+    <h5>Degrees, $D_{hc}$, coprimeness</h5>
+    $$c_1[D]=1,\ c_2[D]=2,\ n=3;\qquad D_{hc}=\bm{1 & 1\\ 0 & 1},\ \det D_{hc}=1$$
+    $$\det D(s)=s^3+2s^2+3s+2=(s+1)(s^2+s+2),\qquad\det N(s)=1$$
+    <p class="think">$\det N\equiv1$ never vanishes, so $N$ and $D$ are coprime for free.</p>
+    <p class="zh-line">列次数为 1 和 2，$n=3$；$D_{hc}$ 非奇异；$\det N\equiv1$ 处处不为零，所以自动互质。</p>
+  </div>
+  <div class="step">
+    <h5>Blocks</h5>
+    $$D_l=\left[\begin{array}{c|cc}2 & 0 & 0\\ 1 & 1 & 1\end{array}\right],\qquad N_l=\left[\begin{array}{c|cc}1 & 1 & 1\\ 0 & 1 & 0\end{array}\right]$$
+    <p class="zh-line">第 1 块只有 $s^0$ 一列；第 2 块是 $s^0,s^1$ 两列（$s^2$ 的系数已经进入 $D_{hc}$）。</p>
+  </div>
+  <div class="step pivot">
+    <h5>$D_{hc}^{-1}D_l$</h5>
+    $$D_{hc}^{-1}=\bm{1 & -1\\ 0 & 1},\qquad D_{hc}^{-1}D_l=\bm{1 & -1 & -1\\ 1 & 1 & 1}$$
+    <p class="think">Special rows of $A$ and $B$: rows $1$ and $1+2=3$. Row 2 is a shift.</p>
+    <p class="zh-line">特殊行是第 1 行和第 3 行，第 2 行是移位行。</p>
+  </div>
+  <div class="step">
+    <h5>Result and a check at $s=0$</h5>
+    <div class="result">$$\cA{A}=\bm{-1 & 1 & 1\\ 0 & 0 & 1\\ -1 & -1 & -1},\qquad \cB{B}=\bm{1 & -1\\ 0 & 0\\ 0 & 1},\qquad \cC{C}=\bm{1 & 1 & 1\\ 0 & 1 & 0}$$</div>
+    <p class="think">$\mathrm{tr}\,A=-2$ matches $s^3+2s^2+\cdots$. At $s=0$ both sides give the same matrix:</p>
+    $$\begin{aligned}N(0)D^{-1}(0)&=\bm{1 & 1\\ 0 & 1}\bm{\tfrac12 & 0\\ -\tfrac12 & 1}=\bm{0 & 1\\ -\tfrac12 & 1}\\[4pt] -\cC{C}\cA{A}^{-1}\cB{B}&=\cC{C}\bm{\tfrac12 & 0\\ -\tfrac12 & 1\\ 0 & 0}=\bm{0 & 1\\ -\tfrac12 & 1}\ \checkmark\end{aligned}$$
+    <p class="zh-line">迹为 $-2$ 与 $\det D$ 相符；在 $s=0$ 处两边的传递矩阵相同。注意 $(-A)^{-1}B$ 正好等于 $\Psi(0)D^{-1}(0)$。</p>
+  </div>
+</div>
+
+<div class="widget" id="rz-widget">
+  <header>&#x1F9EA; Try it: minimal realization, poles and zeros of a $2\times2$ fraction $N(s)D^{-1}(s)$</header>
+  <div class="body">
+    <p>Type each entry as its coefficients, highest power first: <code>1, 4, 4</code> is $s^2+4s+4$, and <code>0</code> or an empty box is $0$. Fractions such as <code>1/2</code> and decimals work, and the arithmetic is exact. Degree at most 3 per entry. The page finds the column degrees, $D_{hc}$, $D_l$, $N_l$ and the realization of Theorem 8.1, tests coprimeness, lists the poles and transmission zeros, and compares $C(sI-A)^{-1}B$ with $N(s)D^{-1}(s)$ at test points.</p>
+    <p class="zh-line">每个元素按降幂输入系数：<code>1, 4, 4</code> 表示 $s^2+4s+4$，<code>0</code> 或空白表示 0；可以输入分数和小数，计算是精确的，每个元素最高 3 次。页面会求出列次数、$D_{hc}$、$D_l$、$N_l$ 和定理 8.1 的实现，检验互质性，列出极点和传输零点，并在测试点比较 $C(sI-A)^{-1}B$ 与 $N(s)D^{-1}(s)$。</p>
+    <div class="pms">
+      <span class="lbl">$D(s)=$ <span class="pm" id="rz-D"></span></span>
+      <span class="lbl">$N(s)=$ <span class="pm" id="rz-N"></span></span>
+    </div>
+    <div class="inputs">
+      <button class="btn" type="button" data-preset="ex81">Example 8.1</button>
+      <button class="btn" type="button" data-preset="t1">Self-made (degrees 1, 2)</button>
+      <button class="btn" type="button" data-preset="ex82">Example 8.2</button>
+      <button class="btn" type="button" data-preset="dhc">Not column reduced</button>
+      <button class="btn" type="button" data-preset="nc">Not coprime</button>
+    </div>
+    <div class="verdict" id="rz-verdict"></div>
+    <div class="out" id="rz-deg"></div>
+    <div class="out" id="rz-split"></div>
+    <div class="out" id="rz-abc"></div>
+    <div class="out" id="rz-pz"></div>
+    <p class="readout" id="rz-note"></p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c8-f2">
+  <div class="q-head">Quick check 3 <span class="tag">slide 9</span></div>
+  <p class="q-text">Column degrees $(\alpha_1,\alpha_2)=(2,3)$ as in Example 8.1. Which two rows of $A$ are not integrator shifts (they hold $-D_{hc}^{-1}D_l$), and how many states are there?</p>
+  <div class="row">first row $=$ <input data-ans="2" aria-label="first special row"> second row $=$ <input data-ans="5" aria-label="second special row"> $n=$ <input data-ans="5" aria-label="number of states"></div>
+  <div class="why">
+    <div class="sol-idea"><p>The special rows are the last rows of the integrator chains, at the running sums $\alpha_1$ and $\alpha_1+\alpha_2$.</p><p class="zh-line">特殊行是每条积分器链的最后一行，位于累加和 $\alpha_1$、$\alpha_1+\alpha_2$ 处。</p></div>
+    <ol class="sol-steps">
+      <li>$$\alpha_1=2,\qquad\alpha_1+\alpha_2=5=n$$</li>
+    </ol>
+    <div class="sol-ans"><p>Rows 2 and 5, $n=5$. The same rows of $B$ carry the rows of $D_{hc}^{-1}$; the other rows of $B$ are zero.</p><p class="zh-line">第 2 行和第 5 行；$B$ 的同两行是 $D_{hc}^{-1}$ 的行，其余行为零。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c8-f3">
+  <div class="q-head">Quick check 4 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>All column degrees equal 1, so $A_o=0$ and $B_o=I$. Find $A$ and $B$ for</p>
+    $$D(s)=\bm{s+1 & 2\\ s-1 & s+3},\qquad N(s)=\bm{1 & 0\\ 1 & 1}.$$</div>
+  <div class="row">$A=$ <span class="mat" style="--cols:2"><input data-ans="-1" aria-label="A11"><input data-ans="-2" aria-label="A12"><input data-ans="2" aria-label="A21"><input data-ans="-1" aria-label="A22"></span>
+    $B=$ <span class="mat" style="--cols:2"><input data-ans="1" aria-label="B11"><input data-ans="0" aria-label="B12"><input data-ans="-1" aria-label="B21"><input data-ans="1" aria-label="B22"></span></div>
+  <div class="why">
+    <div class="sol-idea"><p>With all $\alpha_j=1$, $D(s)=D_{hc}s+D_l$, and $D(s)\xi=u$ reads $D_{hc}\dot\xi+D_l\xi=u$. So $A=-D_{hc}^{-1}D_l$ and $B=D_{hc}^{-1}$.</p><p class="zh-line">列次数全为 1 时 $D(s)=D_{hc}s+D_l$，所以 $A=-D_{hc}^{-1}D_l$，$B=D_{hc}^{-1}$。</p></div>
+    <ol class="sol-steps">
+      <li>$$D_{hc}=\bm{1 & 0\\ 1 & 1},\qquad D_l=\bm{1 & 2\\ -1 & 3},\qquad D_{hc}^{-1}=\bm{1 & 0\\ -1 & 1}$$</li>
+      <li>$$D_{hc}^{-1}D_l=\bm{1 & 2\\ -2 & 1}$$</li>
+    </ol>
+    <div class="sol-ans">$$A=\bm{-1 & -2\\ 2 & -1},\qquad B=\bm{1 & 0\\ -1 & 1},\qquad C=N_l=\bm{1 & 0\\ 1 & 1}$$<p class="zh-line">$A$ 和 $B$ 如上，$C$ 就是常数矩阵 $N$。</p></div>
+    <div class="sol-check"><p>$\det(sI-A)=s^2+2s+5$ and $\det D(s)=(s+1)(s+3)-2(s-1)=s^2+2s+5$ &#10003;.</p><p class="zh-line">两者都是 $s^2+2s+5$。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c8-q2">
+  <div class="q-head">Quick check 5 <span class="tag src">self-made</span></div>
+  <p class="q-text">$D(s)$ is column reduced but $N(s)$ and $D(s)$ have a non-unimodular common right divisor. The state equation (8) built from them is:</p>
+  <ol class="opts">
+    <li>Not a realization of $N(s)D^{-1}(s)$ at all</li>
+    <li>Uncontrollable, but observable</li>
+    <li data-ok>A realization of dimension $\deg\det D$, controllable but not observable, hence not minimal</li>
+    <li>Still minimal, because $D$ is column reduced</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>The proof of Theorem 8.1 never uses coprimeness, so (8) is always a realization. $(A,B)$ is the integrator chain $(A_o,B_o)$ under feedback and an input change, hence always controllable.</p><p class="zh-line">定理 8.1 的证明没有用到互质性，所以 (8) 总是实现；$(A,B)$ 由积分器链经反馈和输入变换得到，总是能控。</p></div>
+    <ol class="sol-steps">
+      <li><p>Without coprimeness the McMillan degree is smaller than $\deg\det D=\dim x$, so (8) is not minimal.</p></li>
+      <li><p>A non-minimal realization is uncontrollable or unobservable; controllability holds, so observability fails.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 3.</p><p class="zh-line">维数为 $\deg\det D$，能控但不能观，因而不是最小实现。</p></div>
+    <div class="sol-not"><p>Column reducedness only makes $\deg\det D=\sum c_j$; it says nothing about common factors with $N$ (option 4).</p><p class="zh-line">列既约只保证次数等于列次数之和，与 $N$ 是否有公因子无关。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c8-q3">
+  <div class="q-head">Quick check 6 <span class="tag">slides 1 and 6</span></div>
+  <p class="q-text">Why can every column-reduced CRPFD of a strictly proper $G(s)$ be written as $N(s)=N_l\Psi(s)$ with a constant $N_l$?</p>
+  <ol class="opts">
+    <li>Because $N(s)$ is always constant</li>
+    <li data-ok>Because $c_j[N]&lt;c_j[D]=\alpha_j$: column $j$ of $N$ contains only $s^0,\dots,s^{\alpha_j-1}$, exactly the powers stacked in block $j$ of $\Psi$</li>
+    <li>Because $D_{hc}$ is invertible</li>
+    <li>Because $N(s)$ and $D(s)$ are coprime</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>$N_l\Psi(s)$ produces, in column $j$, any polynomial of degree at most $\alpha_j-1$, and strict properness (Theorem 7.11) guarantees nothing higher appears.</p><p class="zh-line">$N_l\Psi(s)$ 的第 $j$ 列能表示任意次数不超过 $\alpha_j-1$ 的多项式；严格真保证 $N$ 中不会出现更高次项。</p></div>
+    <div class="sol-ans"><p>Option 2. The same reasoning gives $D(s)-D_{hc}\Delta(s)=D_l\Psi(s)$: after removing the $s^{\alpha_j}$ terms only lower powers remain.</p><p class="zh-line">同理，去掉 $s^{\alpha_j}$ 项后 $D(s)$ 只剩低次项，所以 $D(s)-D_{hc}\Delta(s)=D_l\Psi(s)$。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 2 ============================ -->
+<h2 id="left" data-toc="&#x1FA9E; Type 2: left fraction dual">&#x1FA9E; Type 2: the left fraction dual (Theorem 8.2)</h2>
+<p class="lede">For a CLPFD $G(s)=D_L^{-1}(s)N_L(s)$ with $D_L$ row reduced, everything transposes: row degrees replace column degrees, $D_{hr}$ replaces $D_{hc}$, and the special <em>columns</em> of $A$ (not rows) carry the data. The result is an observer-type form (slide 10).</p>
+<p class="zh-line">对行既约的互质左分式，一切都转置：用行次数代替列次数，用 $D_{hr}$ 代替 $D_{hc}$，$A$ 的特殊<strong>列</strong>（不是行）承载数据，得到观测器型的实现。</p>
+<ul class="recall">
+  <li>$\alpha_i=r_i[D_L]$, $n=\sum\alpha_i$; $N_L=\Psi^TN_l$, $D_L=\Delta D_{hr}+\Psi^TD_l$ ($D_l$ is $n\times p$, $N_l$ is $n\times m$).<div class="zh-line">按行次数分块，$\Delta$ 乘在左边，$D_l$ 是 $n\times p$ 矩阵</div></li>
+  <li>$A=A_o^T-D_lD_{hr}^{-1}B_o^T$, $B=N_l$, $C=D_{hr}^{-1}B_o^T$; the slide drops the "$+$" before $N_lu$.<div class="zh-line">左分式实现公式；讲义状态方程漏印了 $N_lu$ 前的加号</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slide 10. $\Psi,\Delta,A_o,B_o$ built from the row degrees $r_1[D_L],\dots,r_p[D_L]\ge1$</div>
+  $$N_L(s)=\Psi^T(s)\,N_l,\qquad D_L(s)=\Delta(s)\,D_{hr}+\Psi^T(s)\,D_l$$
+  $$\begin{aligned}\dot x&=(A_o^T-D_lD_{hr}^{-1}B_o^T)\,x+N_l\,u\\ y&=D_{hr}^{-1}B_o^T\,x\end{aligned}$$
+  $$\cA{A}=A_o^T-D_lD_{hr}^{-1}B_o^T,\qquad \cB{B}=N_l,\qquad \cC{C}=D_{hr}^{-1}B_o^T$$
+  <div class="name">Column reading: column $\alpha_1+\cdots+\alpha_i$ of $A$ is column $i$ of $-D_lD_{hr}^{-1}$, the same column of $C$ is column $i$ of $D_{hr}^{-1}$; the other columns of $A$ are shifts. It is Theorem 8.1 for $G^T=N_L^TD_L^{-T}$, transposed.</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Row degrees</strong> $\alpha_i=r_i[D_L]$, $D_{hr}$ (coefficients of $s^{r_i}$ in row $i$), check $\det D_{hr}\neq0$ and $r_i[N_L]&lt;r_i[D_L]$.<div class="zh-line">求行次数和 $D_{hr}$，检查 $D_{hr}$ 非奇异且 $N_L$ 的行次数更低</div></li>
+  <li><strong>Split</strong> $D_L-\Delta D_{hr}$ and $N_L$ by rows: row block $i$ of $D_l$ (of $N_l$) stacks the coefficients of $s^0,\dots,s^{\alpha_i-1}$ of row $i$.<div class="zh-line">按行分块：$D_l$ 的第 $i$ 个行块依次是第 $i$ 行中 $s^0,\dots,s^{\alpha_i-1}$ 的系数</div></li>
+  <li><strong>Compute</strong> $D_lD_{hr}^{-1}$, fill the special columns of $A$ and $C$, set $B=N_l$.<div class="zh-line">算 $D_lD_{hr}^{-1}$，填 $A$ 和 $C$ 的特殊列，$B=N_l$</div></li>
+  <li><strong>Or transpose</strong>: realize $G^T$ with Type 1 and transpose the triple, $(A,B,C)=(A_1^T,C_1^T,B_1^T)$.<div class="zh-line">也可以转置：对 $G^T$ 用题型 1，再把三元组转置</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Missing plus sign.</strong> Slide 10 prints "$(A_o^T-D_lD_{hr}^{-1}B_o^T)x(t)N_lu$"; the state equation is $\dot x=(A_o^T-D_lD_{hr}^{-1}B_o^T)x+N_lu$.<div class="zh-line">讲义漏印加号，正确的是 $\dot x=(A_o^T-D_lD_{hr}^{-1}B_o^T)x+N_lu$</div></li>
+    <li><strong>Order of factors.</strong> $\Delta D_{hr}$ and $\Psi^TD_l$: the polynomial factor is on the <em>left</em>, so $D_l$ is $n\times p$ and is read by rows of $D_L$.<div class="zh-line">左分式中多项式因子乘在左边，所以 $D_l$ 是 $n\times p$，按 $D_L$ 的行读取</div></li>
+    <li><strong>Columns, not rows.</strong> Here the data sits in columns of $A$ and in $C$; $B=N_l$ is a plain copy.<div class="zh-line">这里数据在 $A$ 的列和 $C$ 中，$B$ 直接等于 $N_l$</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Two outputs, row degrees 1 and 2 <span class="tag src">self-made</span></header>
+  <div class="given"><p>Find a minimal realization of $D_L^{-1}(s)N_L(s)$ for</p>
+    $$D_L(s)=\bm{s+1 & 1\\ 2s^2 & s^2+2s+2},\qquad N_L(s)=\bm{1\\ s}.$$</div>
+  <div class="step">
+    <h5>Row degrees and $D_{hr}$</h5>
+    $$r_1=1,\ r_2=2,\ n=3;\qquad D_{hr}=\bm{1 & 0\\ 2 & 1},\quad D_{hr}^{-1}=\bm{1 & 0\\ -2 & 1}$$
+    <p class="think">$\det D_L=s^3+s^2+4s+2$ has degree $3=r_1+r_2$: row reduced. The $2\times2$ minors of $[D_L\;N_L]$ have no common root, so the fraction is left coprime.</p>
+    <p class="zh-line">$\det D_L$ 的次数等于行次数之和，行既约；$[D_L\;N_L]$ 的二阶子式无公共根，左互质。</p>
+  </div>
+  <div class="step">
+    <h5>Split by rows</h5>
+    $$D_L-\Delta D_{hr}=\bm{1 & 1\\ 0 & 2s+2},\qquad D_l=\left[\begin{array}{cc}1 & 1\\ \hline 0 & 2\\ 0 & 2\end{array}\right],\qquad N_l=\left[\begin{array}{c}1\\ \hline 0\\ 1\end{array}\right]$$
+    <p class="zh-line">第 1 行块取第 1 行的 $s^0$ 系数；第 2 行块依次取第 2 行的 $s^0$、$s^1$ 系数。</p>
+  </div>
+  <div class="step pivot">
+    <h5>$D_lD_{hr}^{-1}$ and the special columns</h5>
+    $$D_lD_{hr}^{-1}=\bm{-1 & 1\\ -4 & 2\\ -4 & 2}$$
+    <p class="think">Special columns: $1$ and $1+2=3$. Column 1 of $A$ is column 1 of $-D_lD_{hr}^{-1}$, column 3 is column 2; column 2 is the shift ($1$ in row 3).</p>
+    <p class="zh-line">特殊列是第 1 列和第 3 列，第 2 列是移位列（第 3 行为 1）。</p>
+  </div>
+  <div class="step">
+    <h5>Result</h5>
+    <div class="result">$$\cA{A}=\bm{1 & 0 & -1\\ 4 & 0 & -2\\ 4 & 1 & -2},\qquad \cB{B}=\bm{1\\ 0\\ 1},\qquad \cC{C}=\bm{1 & 0 & 0\\ -2 & 0 & 1}$$</div>
+    <p>Check: $\mathrm{tr}\,A=-1$, matching $\det D_L=s^3+s^2+\cdots$; the transfer matrix was compared with $D_L^{-1}N_L$ numerically for this guide.</p>
+    <p class="zh-line">迹为 $-1$，与 $\det D_L$ 的 $s^2$ 系数相符；传递矩阵已数值验证。</p>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c8-q4">
+  <div class="q-head">Quick check 7 <span class="tag src">self-made</span></div>
+  <p class="q-text">SISO: $D_L(s)=s^2+3s+2$, $N_L(s)=s+5$. Theorem 8.2 gives $(A,B,C)=$</p>
+  <ol class="opts">
+    <li data-ok>$\left(\bm{0 & -2\\ 1 & -3},\ \bm{5\\ 1},\ \bm{0 & 1}\right)$</li>
+    <li>$\left(\bm{0 & -2\\ 1 & -3},\ \bm{1\\ 5},\ \bm{0 & 1}\right)$</li>
+    <li>$\left(\bm{0 & 1\\ -2 & -3},\ \bm{5\\ 1},\ \bm{1 & 0}\right)$</li>
+    <li>$\left(\bm{0 & -2\\ 1 & -3},\ \bm{5\\ 1},\ \bm{1 & 0}\right)$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>One row of degree 2: $\Psi^T=[1\;\;s]$, $D_{hr}=1$, $D_l=[2;\,3]$, $N_l=[5;\,1]$ (ascending powers).</p><p class="zh-line">只有一行，次数为 2；系数按升幂排列。</p></div>
+    <ol class="sol-steps">
+      <li>$$A=A_o^T-D_lB_o^T=\bm{0 & 0\\ 1 & 0}-\bm{2\\ 3}\bm{0 & 1}=\bm{0 & -2\\ 1 & -3}$$</li>
+      <li>$$B=N_l=\bm{5\\ 1},\qquad C=B_o^T=\bm{0 & 1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 1: the observable canonical form of $\dfrac{s+5}{s^2+3s+2}$.</p><p class="zh-line">得到的是能观标准型。</p></div>
+    <div class="sol-not"><p>Option 2 stacks $N_l$ highest power first; options 3 and 4 do not realize $G$ (checked numerically).</p><p class="zh-line">选项 2 把系数按降幂排了；选项 3、4 都不是 $G$ 的实现。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c8-f4">
+  <div class="q-head">Quick check 8 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Both row degrees are 1, so $A_o=0$, $B_o=I$ and $A=-D_lD_{hr}^{-1}$, $C=D_{hr}^{-1}$. Find $A$ for</p>
+    $$D_L(s)=\bm{s+2 & 1\\ 2s & s+3}.$$</div>
+  <div class="row">$A=$ <span class="mat" style="--cols:2"><input data-ans="0" aria-label="A11"><input data-ans="-1" aria-label="A12"><input data-ans="6" aria-label="A21"><input data-ans="-3" aria-label="A22"></span></div>
+  <div class="why">
+    <div class="sol-idea"><p>Write $D_L(s)=sD_{hr}+D_l$ and multiply $D_l$ by $D_{hr}^{-1}$ on the <em>right</em>.</p><p class="zh-line">写成 $D_L(s)=sD_{hr}+D_l$，注意 $D_{hr}^{-1}$ 乘在右边。</p></div>
+    <ol class="sol-steps">
+      <li>$$D_{hr}=\bm{1 & 0\\ 2 & 1},\quad D_l=\bm{2 & 1\\ 0 & 3},\quad D_{hr}^{-1}=\bm{1 & 0\\ -2 & 1}$$</li>
+      <li>$$D_lD_{hr}^{-1}=\bm{0 & 1\\ -6 & 3}$$</li>
+    </ol>
+    <div class="sol-ans">$$A=\bm{0 & -1\\ 6 & -3},\qquad C=\bm{1 & 0\\ -2 & 1},\qquad B=N_l$$<p class="zh-line">$A$ 如上；$C=D_{hr}^{-1}$，$B$ 是常数矩阵 $N_L$。</p></div>
+    <div class="sol-check"><p>$\det(sI-A)=s^2+3s+6=\det D_L(s)=(s+2)(s+3)-2s$ &#10003;.</p><p class="zh-line">特征多项式与 $\det D_L$ 一致。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 3 ============================ -->
+<h2 id="poles" data-toc="&#x1F4CD; Type 3: poles, McMillan degree">&#x1F4CD; Type 3: poles, McMillan degree and the mode of a pole</h2>
+<p class="lede">For a MIMO $G(s)$ the poles are the roots of $\det D(s)$ of a <em>coprime</em> fraction (Definition 8.2); every coprime fraction, left or right, gives the same roots (Theorem 7.9). Theorem 8.3 says a pole is a frequency that the free response of a minimal realization can show on its own.</p>
+<p class="zh-line">多变量 $G(s)$ 的极点是互质分式中 $\det D(s)$ 的根；任何互质分式（左或右）给出的根都相同。定理 8.3 说明：极点就是最小实现的零输入响应能够单独呈现的频率。</p>
+<ul class="recall">
+  <li>Poles $=$ roots of $\det D(s)$ (coprime), with multiplicity; their number is the McMillan degree.<div class="zh-line">极点是互质分式中 $\det D(s)$ 的根，个数（计重数）等于 McMillan 次数</div></li>
+  <li>McMillan degree also $=$ degree of the least common denominator of <em>all</em> minors of $G$, not of the entries only.<div class="zh-line">也等于所有子式（不只是元素）的最小公分母的次数</div></li>
+  <li>Mode vector: $D(s_0)v=0\Rightarrow x_0=\Psi(s_0)v$ gives $y(t)=N(s_0)v\,e^{s_0t}$.<div class="zh-line">模态向量：$D(s_0)v=0$，取 $x_0=\Psi(s_0)v$，输出只含 $e^{s_0t}$</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 11 and 12. Definition 8.2 and Theorem 8.3 ($A,B,C$ controllable and observable)</div>
+  $$s_0\text{ is a pole}\iff\det D(s_0)=0\iff s_0\in\lambda(\cA{A})$$
+  $$s_0\text{ is a pole}\iff\exists\,x_0:\ \ \cC{C}e^{\cA{A}t}x_0=y_0\,e^{s_0t},\ \ t\ge0,\ \ y_0\neq0\ \ (y_0\in\mathbb{C}^{p})$$
+  <div class="name">Take $x_0$ an eigenvector: $\cA{A}x_0=s_0x_0$ gives $e^{\cA{A}t}x_0=x_0e^{s_0t}$ and $y_0=\cC{C}x_0\neq0$ by observability.</div>
+</div>
+
+<div class="call key">
+  <h4>&#x1F511; One identity gives both the pole and the zero vectors <span class="tag src">self-made</span></h4>
+  <p>The second line of (9) on slide 6, with $B=B_oD_{hc}^{-1}$ and $N=N_l\Psi$, reads</p>
+  $$(sI-\cA{A})\,\Psi(s)=\cB{B}\,D(s),\qquad \cC{C}\,\Psi(s)=N(s).$$
+  <p>Put $s=s_0$ and multiply by a vector $v$. If $D(s_0)v=0$, then $x_0=\Psi(s_0)v$ is an eigenvector of $A$ for $s_0$ (non-zero: each block of $\Psi$ starts with a 1) and $y_0=Cx_0=N(s_0)v$. Coprimeness forces $N(s_0)v\neq0$. If instead $N(s_0)v=0$, the same identity gives the zero-output input of Type 4.</p>
+  <p class="zh-line">由第 6 页式 (9) 的第二行可得 $(sI-A)\Psi(s)=BD(s)$ 和 $C\Psi(s)=N(s)$。取 $s=s_0$ 并右乘向量 $v$：若 $D(s_0)v=0$，则 $x_0=\Psi(s_0)v$ 是 $A$ 关于 $s_0$ 的特征向量，输出方向 $y_0=N(s_0)v$，互质保证它不为零；若 $N(s_0)v=0$，同一个恒等式给出题型 4 中使输出为零的输入。</p>
+</div>
+
+<ol class="recipe">
+  <li><strong>Make sure the fraction is coprime</strong> (Type 1, step 3). Otherwise divide out the common factor first.<div class="zh-line">先确认分式互质，否则先约去公因子</div></li>
+  <li><strong>Poles</strong>: factor $\det D(s)$; count multiplicities; McMillan degree $=\deg\det D$.<div class="zh-line">把 $\det D(s)$ 因式分解，计重数，次数即 McMillan 次数</div></li>
+  <li><strong>Given only $G(s)$</strong>: McMillan degree $=$ degree of the least common denominator of all minors (Definition 7.4).<div class="zh-line">只给出 $G(s)$ 时：取所有子式的最小公分母，其次数即 McMillan 次数</div></li>
+  <li><strong>Mode initial state</strong>: an eigenvector of $A$ for $s_0$; with Theorem 8.1's realization, solve $D(s_0)v=0$ and take $x_0=\Psi(s_0)v$, $y_0=N(s_0)v$.<div class="zh-line">只激发 $s_0$ 模态的初始状态：$A$ 的特征向量；用定理 8.1 的实现时，解 $D(s_0)v=0$，取 $x_0=\Psi(s_0)v$</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Non-coprime $D$ gives extra "poles".</strong> $\det D$ of a non-coprime fraction contains the roots of the common factor, which are not poles of $G$.<div class="zh-line">不互质时 $\det D$ 里多出公因子的根，它们不是 $G$ 的极点</div></li>
+    <li><strong>Entries are not enough.</strong> $[\frac1{s+1}\;\;\frac2{s+1}]$ has McMillan degree 1, and $\operatorname{diag}(\frac1{s+1},\frac1{s+1})$ has 2: the minors decide, not the entry denominators.<div class="zh-line">只看元素不够：要看所有子式的最小公分母</div></li>
+    <li><strong>$y_0$ is $p\times1$.</strong> Slide 11 prints $y_0\in\mathbf{C}^{n\times1}$; it is an output vector, so $y_0\in\mathbf{C}^{p\times1}$.<div class="zh-line">讲义第 11 页把 $y_0$ 写成 $n\times1$，它是输出向量，应为 $p\times1$</div></li>
+    <li><strong>Theorem 8.3 needs a minimal realization.</strong> An eigenvalue of a non-minimal $A$ need not be a pole.<div class="zh-line">定理 8.3 要求实现是最小的；非最小实现的特征值不一定是极点</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Poles of Example 8.1 and a state that excites only $e^{-t}$ <span class="tag">slides 7 to 12</span> <span class="tag src">self-made extension</span></header>
+  <div class="given"><p>For Example 8.1 ($N$, $D$ and the realization from Type 1), find the poles and the McMillan degree, and an initial state $x_0$ whose free response contains only the mode $e^{-t}$.</p>
+    $$N(s)=\bm{s & 0\\ -s & s^2},\qquad D(s)=\bm{0 & -(s^3+4s^2+5s+2)\\ (s+2)^2 & s+2}$$</div>
+  <div class="step">
+    <h5>Poles</h5>
+    <p class="think">The $(1,1)$ entry is zero, so $\det D$ is minus the product of the off-diagonal entries, and $s^3+4s^2+5s+2=(s+1)^2(s+2)$.</p>
+    <p class="zh-line">$(1,1)$ 元为零，$\det D$ 等于副对角元乘积取负；三次式分解为 $(s+1)^2(s+2)$。</p>
+    $$\det D(s)=(s^3+4s^2+5s+2)(s+2)^2=(s+1)^2(s+2)^3$$
+    <p>Poles: $-1$ (twice) and $-2$ (three times); McMillan degree $5$, the dimension found in Type 1.</p>
+    <p class="zh-line">极点为 $-1$（二重）和 $-2$（三重），McMillan 次数为 5，与题型 1 的维数一致。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Null vector of $D(-1)$</h5>
+    $$D(-1)=\bm{0 & 0\\ 1 & 1}\quad\Rightarrow\quad v=\bm{1\\ -1}$$
+    <p class="think">With $\Psi(s)=\operatorname{blockdiag}\{[1;\,s],\,[1;\,s;\,s^2]\}$:</p>
+    $$x_0=\Psi(-1)\,v=\big[\,1\;\;-1\;\big|\;-1\;\;1\;\;-1\,\big]^T$$
+    <p class="zh-line">第 1 块是 $v_1[1;\,s]$，第 2 块是 $v_2[1;\,s;\,s^2]$，在 $s=-1$ 处取值。</p>
+  </div>
+  <div class="step">
+    <h5>Check and output direction</h5>
+    <p class="think">Row 2 of $Ax_0$: $-4+4+2-1=1=-x_{0,2}$; row 5: $2-5+4=1=-x_{0,5}$; the shift rows are immediate. So $Ax_0=-x_0$.</p>
+    <p class="zh-line">逐行验证 $Ax_0=-x_0$：特殊行 2 和 5 都成立，移位行显然成立。</p>
+    <div class="result">$$y(t)=\cC{C}x_0\,e^{-t}=N(-1)v\,e^{-t}=\bm{-1\\ 0}e^{-t}$$</div>
+    <p>At $s_0=-2$ the whole matrix $D(-2)$ is zero, so every $v$ works: $\Psi(-2)e_1=[1\;\,{-2}\;|\;0\;\,0\;\,0]^T$ and $\Psi(-2)e_2=[0\;\,0\;|\;1\;\,{-2}\;\,4]^T$ are two independent eigenvectors for $-2$.</p>
+    <p class="zh-line">在 $s_0=-2$ 处 $D(-2)=0$，任意 $v$ 都可以，得到 $-2$ 的两个线性无关特征向量。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c8-f5">
+  <div class="q-head">Quick check 9 <span class="tag src">self-made</span></div>
+  <p class="q-text">The self-made plant of Type 1 has $\det D(s)=s^3+2s^2+3s+2$ and $\det N\equiv1$. Give its real pole, the real part of its complex pole pair, and the McMillan degree.</p>
+  <div class="row">real pole $=$ <input data-ans="-1" aria-label="real pole"> real part of the pair $=$ <input data-ans="-1/2" aria-label="real part of complex pair"> McMillan degree $=$ <input data-ans="3" aria-label="McMillan degree"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Coprime (since $\det N\equiv1$), so the poles are the roots of $\det D$. Try $s=-1$: $-1+2-3+2=0$.</p><p class="zh-line">互质，所以极点就是 $\det D$ 的根；试根 $s=-1$ 成立。</p></div>
+    <ol class="sol-steps">
+      <li>$$s^3+2s^2+3s+2=(s+1)(s^2+s+2)$$</li>
+      <li>$$s^2+s+2=0\ \Rightarrow\ s=-\tfrac12\pm j\tfrac{\sqrt7}{2}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Real pole $-1$, pair with real part $-\tfrac12$, McMillan degree $3$.</p><p class="zh-line">实极点 $-1$，复极点对实部 $-\tfrac12$，McMillan 次数 3。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c8-f6">
+  <div class="q-head">Quick check 10 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Give the McMillan degrees of</p>
+    $$G_1=\bm{\dfrac1{s+1} & \dfrac2{s+1}},\qquad G_2=\bm{\dfrac1{s+1} & 0\\[6pt] 0 & \dfrac1{s+1}},\qquad G_3=\bm{\dfrac1{s+1} & \dfrac1{s+1}\\[6pt] \dfrac1{s+1} & \dfrac1{s+1}}.$$</div>
+  <div class="row">$\delta G_1=$ <input data-ans="1" aria-label="McMillan degree of G1"> $\delta G_2=$ <input data-ans="2" aria-label="McMillan degree of G2"> $\delta G_3=$ <input data-ans="1" aria-label="McMillan degree of G3"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Take the least common denominator of all minors: the entries (order 1) and, for $2\times2$ matrices, the determinant (order 2).</p><p class="zh-line">取所有子式的最小公分母：一阶子式是各元素，二阶子式是行列式。</p></div>
+    <ol class="sol-steps">
+      <li><p>$G_1$ has only order-1 minors:</p>$$\text{lcd}=s+1\ \Rightarrow\ \delta G_1=1\quad(\dot x=-x+[1\;\;2]u,\ y=x)$$</li>
+      <li><p>$G_2$ has the extra minor:</p>$$\det G_2=\frac1{(s+1)^2}\ \Rightarrow\ \text{lcd}=(s+1)^2,\ \delta G_2=2$$</li>
+      <li><p>$G_3$ has rank 1:</p>$$\det G_3=0\ \Rightarrow\ \text{lcd}=s+1,\ \delta G_3=1$$</li>
+    </ol>
+    <div class="sol-ans"><p>$1$, $2$, $1$. The same pole $-1$ appears once, twice and once.</p><p class="zh-line">McMillan 次数分别为 1、2、1：同一个极点 $-1$ 分别出现一次、两次、一次。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c8-q5">
+  <div class="q-head">Quick check 11 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>The self-made plant of Type 1 has the realization</p>
+    $$A=\bm{-1 & 1 & 1\\ 0 & 0 & 1\\ -1 & -1 & -1},\qquad D(-1)=\bm{1 & 1\\ 1 & 1},\qquad \Psi(s)=\bm{1 & 0\\ 0 & 1\\ 0 & s}.$$
+    <p>Which initial state excites only the mode $e^{-t}$?</p></div>
+  <ol class="opts">
+    <li>$x_0=[\,1\;\;1\;\;-1\,]^T$</li>
+    <li data-ok>$x_0=[\,1\;\;-1\;\;1\,]^T$</li>
+    <li>$x_0=[\,1\;\;-1\;\;-1\,]^T$</li>
+    <li>$x_0=[\,0\;\;1\;\;-1\,]^T$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Solve $D(-1)v=0$ and map through $\Psi(-1)$.</p><p class="zh-line">解 $D(-1)v=0$，再乘 $\Psi(-1)$。</p></div>
+    <ol class="sol-steps">
+      <li>$$v=\bm{1\\ -1},\qquad x_0=\Psi(-1)v=\bm{1\\ -1\\ (-1)(-1)}=\bm{1\\ -1\\ 1}$$</li>
+      <li>$$Ax_0=\bm{-1-1+1\\ 1\\ -1+1-1}=\bm{-1\\ 1\\ -1}=-x_0\ \checkmark$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. The output direction is $y_0=N(-1)v=[1\;\;-1]^T$.</p><p class="zh-line">输出方向为 $y_0=N(-1)v=[1\;\;-1]^T$。</p></div>
+    <div class="sol-not"><p>For the other vectors $Ax_0$ is not a multiple of $x_0$, for example option 1 gives $Ax_0=[-1\;\;-1\;\;-1]^T$.</p><p class="zh-line">其余向量都不是特征向量。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 4 ============================ -->
+<h2 id="zeros" data-toc="&#x1F6AB; Type 4: transmission zeros">&#x1F6AB; Type 4: transmission zeros and zero-output inputs <span class="tag hot">exam hot</span></h2>
+<p class="lede">A transmission zero is a point where $G(s)$ loses rank. Since $D^{-1}(s)$ is nonsingular wherever it exists, $\operatorname{rank}G=\operatorname{rank}N=\operatorname{rank}N_L$, so the test is on the numerator of a coprime fraction (Definition 8.3). Theorem 8.4 gives the physical meaning: an input $u_0e^{s_0t}$ and an initial state that together produce $y(t)\equiv0$.</p>
+<p class="zh-line">传输零点是 $G(s)$ 降秩的点。由于 $D^{-1}(s)$ 处处非奇异，$G$、$N$、$N_L$ 的秩相同，所以只需检验互质分式的分子。定理 8.4 给出物理意义：存在输入 $u_0e^{s_0t}$ 和初始状态，使输出恒为零。</p>
+<ul class="recall">
+  <li>$s_0$ is a zero $\iff\operatorname{rank}N(s_0)&lt;\min(m,p)$; square: $\det N(s_0)=0$; tall or fat: all maximal minors vanish.<div class="zh-line">零点判据：$N(s_0)$ 降秩；方阵看行列式，非方阵看所有最高阶子式是否同时为零</div></li>
+  <li>Zero-output input ($m\le p$, $s_0$ not a pole): $G(s_0)u_0=0$, $x_0=(s_0I-A)^{-1}Bu_0$, $u=u_0e^{s_0t}$.<div class="zh-line">零输出构造：$G(s_0)u_0=0$，$x_0=(s_0I-A)^{-1}Bu_0$</div></li>
+  <li>From the fraction: $N(s_0)v=0$, $u_0=D(s_0)v$, $x_0=\Psi(s_0)v$.<div class="zh-line">由分式直接构造：$N(s_0)v=0$，$u_0=D(s_0)v$，$x_0=\Psi(s_0)v$</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slide 13, Definition 8.3 ($\operatorname{rank}G(s)=\min(m,p)$ for almost all $s$)</div>
+  $$s_0\text{ is a transmission zero}\iff\operatorname{rank}N(s_0)&lt;\min(m,p)$$
+  <div class="name">Slides 15 to 17, Theorem 8.4 ($m\le p$, minimal realization, $s_0$ not a pole). With $u(t)=u_0e^{s_0t}$ and $x(0)=x_0$:</div>
+  $$x_0=(s_0I-\cA{A})^{-1}\cB{B}u_0\quad\Longrightarrow\quad y(t)=G(s_0)\,u_0\,e^{s_0t}=N(s_0)D^{-1}(s_0)\,u_0\,e^{s_0t}$$
+  $$\text{so } y\equiv0\ \text{ for some }u_0\neq0\iff\operatorname{rank}N(s_0)&lt;m$$
+  <div class="name">Slides 18 and 19, $m&gt;p$ (fat $G$): $s_0$ is a zero iff some $h\neq0$ ($1\times p$) makes $h\,y(t)\equiv0$ for every $u_0$ with a suitable $x_0$; in short, $hG(s_0)=0$.</div>
+</div>
+
+<ol class="recipe">
+  <li><strong>Get a coprime fraction</strong> and check the normal rank: $\operatorname{rank}N(s)=\min(m,p)$ for almost all $s$.<div class="zh-line">取互质分式，并确认 $N(s)$ 的正常秩为 $\min(m,p)$</div></li>
+  <li><strong>Zeros</strong>: square $N$, roots of $\det N(s)$. Tall or fat: common roots of all $\min(m,p)\times\min(m,p)$ minors.<div class="zh-line">方阵：$\det N(s)$ 的根；非方阵：所有最高阶子式的公共根</div></li>
+  <li><strong>Zero direction</strong> (if $s_0$ is not a pole): $u_0\neq0$ with $G(s_0)u_0=0$, or $v$ with $N(s_0)v=0$ and $u_0=D(s_0)v$.<div class="zh-line">零点方向：解 $G(s_0)u_0=0$，或解 $N(s_0)v=0$ 再令 $u_0=D(s_0)v$</div></li>
+  <li><strong>Initial state</strong>: $x_0=(s_0I-A)^{-1}Bu_0$; with Theorem 8.1's realization simply $x_0=\Psi(s_0)v$.<div class="zh-line">初始状态：$x_0=(s_0I-A)^{-1}Bu_0$；用定理 8.1 的实现时直接取 $x_0=\Psi(s_0)v$</div></li>
+  <li><strong>Check</strong> $Cx_0=0$ and $(s_0I-A)x_0=Bu_0$: then $x(t)=x_0e^{s_0t}$ and $y(t)\equiv0$.<div class="zh-line">验算 $Cx_0=0$ 且 $(s_0I-A)x_0=Bu_0$，于是 $x(t)=x_0e^{s_0t}$，输出恒为零</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Zeros of entries are not zeros of $G$.</strong> Example 8.3 has entries with zeros at $-1$ and $-2$ but no transmission zero; conversely a $G$ whose entries have no zeros can have one (worked example below).<div class="zh-line">元素的零点不是 $G$ 的零点：例 8.3 各元素有零点但 $G$ 没有传输零点；反过来也可能出现</div></li>
+    <li><strong>At a pole use $N$, not $G$.</strong> $G(s_0)$ does not exist at a pole, and $\det G$ cancels a zero that sits on a pole: in Example 8.2, $\det G=\frac1{(s+1)(s+2)}$ shows no zero, yet there are two.<div class="zh-line">在极点处要用 $N$ 而不是 $G$：$\det G$ 会把与极点重合的零点约掉，例 8.2 就是这样</div></li>
+    <li><strong>Theorem 8.4 needs $s_0$ not a pole and $m\le p$.</strong> Slide 18 calls $m&gt;p$ "more output than input"; it means more <em>inputs</em> than outputs (a fat $G$).<div class="zh-line">定理 8.4 要求 $s_0$ 不是极点且 $m\le p$；讲义第 18 页把 $m&gt;p$ 说成“输出多于输入”，实际是输入多于输出</div></li>
+    <li><strong>Example 8.3 misprint.</strong> The $(1,1)$ entry of $G$ shows $(s+3)^3$ while the factor $D_L$ has $(s+3)^2$. The factorization equals $G$ with $(s+3)^2$; with $(s+3)^3$ the entry of $D_L$ must be $(s+3)^3$. Either way $N_L$ and the zero conclusion are unchanged.<div class="zh-line">例 8.3 的 $(1,1)$ 元写成 $(s+3)^3$，而 $D_L$ 中是 $(s+3)^2$；按 $(s+3)^2$ 分解才等于 $G$。无论哪种，$N_L$ 和“没有零点”的结论不变</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Examples 8.2 and 8.3 <span class="tag">slides 14 and 15</span></header>
+  <div class="given"><p>Find the poles and transmission zeros of</p>
+    $$G_a(s)=\bm{\dfrac{s+2}{(s+1)^2} & 0\\[6pt] 0 & \dfrac{s+1}{(s+2)^2}},\qquad G_b(s)=\bm{\dfrac{s+1}{(s+3)^2} & 0\\[6pt] 0 & \dfrac{s+2}{(s+4)^2}\\[6pt] \dfrac{s+2}{(s+5)^2} & \dfrac{s+1}{(s+5)^2}}.$$</div>
+  <div class="step">
+    <h5>Example 8.2: a coprime right fraction</h5>
+    $$G_a=\bm{s+2 & 0\\ 0 & s+1}\bm{(s+1)^2 & 0\\ 0 & (s+2)^2}^{-1}$$
+    <p class="think">Each diagonal entry is a coprime SISO pair, so the fraction is coprime.</p>
+    <p class="zh-line">每个对角元都是互质的单变量分式，所以整个分式互质。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Poles and zeros of $G_a$</h5>
+    $$\det D=(s+1)^2(s+2)^2,\qquad\det N=(s+2)(s+1)$$
+    <p>Poles $-1,-1,-2,-2$ (McMillan degree 4); transmission zeros $-1$ and $-2$. They coincide but sit in different channels (directions): channel 1 has pole $-1$ and zero $-2$, channel 2 the reverse, so nothing cancels.</p>
+    <p class="zh-line">极点 $-1,-1,-2,-2$；零点 $-1$、$-2$。它们位置重合，但处在不同的通道（方向）上，所以不对消，这在单变量系统中不可能发生。</p>
+  </div>
+  <div class="step">
+    <h5>Example 8.3: a tall $G_b$ ($p=3$, $m=2$)</h5>
+    $$N_L(s)=\bm{s+1 & 0\\ 0 & s+2\\ s+2 & s+1},\qquad D_L(s)=\operatorname{diag}\{(s+3)^2,(s+4)^2,(s+5)^2\}$$
+    $$\text{minors: }(s+1)(s+2),\qquad(s+1)^2,\qquad-(s+2)^2$$
+    <div class="result"><p>No common root, so $\operatorname{rank}N_L(s_0)=2$ for every $s_0$: no transmission zeros, although the entries have zeros at $-1$ and $-2$.</p></div>
+    <p class="zh-line">三个二阶子式没有公共根，$N_L$ 处处满秩，所以没有传输零点，尽管各元素有零点 $-1$、$-2$。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; A zero no entry shows, and the input that hides it <span class="tag src">self-made</span></header>
+  <div class="given"><p>A minimal realization (dimension 3, the McMillan degree) of</p>
+    $$G(s)=\bm{\dfrac1{s+1} & \dfrac2{s+3}\\[6pt] \dfrac1{s+1} & \dfrac1{s+1}}\ \text{ is }\ \cA{A}=\bm{-1 & 0 & 0\\ 0 & -1 & 0\\ 0 & 0 & -3},\ \cB{B}=\bm{1 & 0\\ 0 & 1\\ 0 & 2},\ \cC{C}=\bm{1 & 0 & 1\\ 1 & 1 & 0}.$$
+    <p>Find the transmission zero, $u_0$ and $x_0$ with $y(t)\equiv0$.</p></div>
+  <div class="step">
+    <h5>Locate the zero</h5>
+    $$\det G(s)=\frac1{(s+1)^2}-\frac2{(s+1)(s+3)}=\frac{1-s}{(s+1)^2(s+3)}$$
+    <p class="think">$s_0=1$ is not a pole, so here $\det G$ is safe to use and $\operatorname{rank}N(1)=\operatorname{rank}G(1)$.</p>
+    <p class="zh-line">$s_0=1$ 不是极点，所以可以用 $\det G$，且 $N(1)$ 与 $G(1)$ 的秩相同。</p>
+  </div>
+  <div class="step">
+    <h5>Zero direction</h5>
+    $$G(1)=\bm{\tfrac12 & \tfrac12\\ \tfrac12 & \tfrac12}\ \ (\text{rank }1)\qquad\Rightarrow\qquad u_0=\bm{1\\ -1}$$
+    <p class="zh-line">$G(1)$ 秩为 1，取其零空间向量 $u_0=[1\;\;-1]^T$。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Initial state</h5>
+    $$x_0=(I-\cA{A})^{-1}\cB{B}u_0=\operatorname{diag}\{\tfrac12,\tfrac12,\tfrac14\}\bm{1\\ -1\\ -2}=\bm{\tfrac12\\ -\tfrac12\\ -\tfrac12}$$
+    <p class="think">$x(t)=x_0e^{t}$ solves $\dot x=Ax+Bu_0e^{t}$ because $(I-A)x_0=Bu_0$.</p>
+    <p class="zh-line">因为 $(I-A)x_0=Bu_0$，所以 $x(t)=x_0e^{t}$ 正是状态方程的解。</p>
+  </div>
+  <div class="step">
+    <h5>Output</h5>
+    <div class="result">$$y(t)=\cC{C}x_0\,e^{t}=\bm{\tfrac12-\tfrac12\\ \tfrac12-\tfrac12}e^{t}=\bm{0\\ 0}$$</div>
+    <p>The input grows like $e^{t}$, the states grow, yet the output stays exactly zero (also confirmed by simulation for this guide). No entry of $G$ has a zero; the zero at $+1$ is a property of the matrix.</p>
+    <p class="zh-line">输入和状态都按 $e^{t}$ 增长，输出却恒为零（已数值仿真验证）。$G$ 的任何元素都没有零点，$+1$ 处的零点是整个矩阵的性质。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c8-f7">
+  <div class="q-head">Quick check 12 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>A tall coprime fraction ($p=3$, $m=2$) has numerator</p>
+    $$N(s)=\bm{s+1 & 0\\ 0 & s+2\\ s+1 & s+2}.$$
+    <p>Give its transmission zeros, smaller first.</p></div>
+  <div class="row">$s_1=$ <input data-ans="-2" aria-label="smaller zero"> $s_2=$ <input data-ans="-1" aria-label="larger zero"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Rank drops below 2 exactly where all three $2\times2$ minors vanish together.</p><p class="zh-line">三个二阶子式同时为零的点就是零点。</p></div>
+    <ol class="sol-steps">
+      <li>$$\text{rows }(1,2):\ (s+1)(s+2),\quad(1,3):\ (s+1)(s+2),\quad(2,3):\ -(s+1)(s+2)$$</li>
+    </ol>
+    <div class="sol-ans"><p>$s_1=-2$, $s_2=-1$: every minor contains the factor $(s+1)(s+2)$.</p><p class="zh-line">所有子式都含有 $(s+1)(s+2)$，零点为 $-2$ 和 $-1$。</p></div>
+    <div class="sol-check"><p>Compare Example 8.3: there the third row is $[s+2\;\;s+1]$ and the minors share no root.</p><p class="zh-line">对比例 8.3：第三行换成 $[s+2\;\;s+1]$ 后子式就没有公共根了。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c8-q6">
+  <div class="q-head">Quick check 13 <span class="tag">slide 14</span></div>
+  <p class="q-text">In Example 8.2, $s=-1$ is both a pole and a transmission zero. Which statement is right?</p>
+  <ol class="opts">
+    <li>They cancel, so the McMillan degree is 3</li>
+    <li>$G(-1)$ has rank 1, which is why $-1$ is a zero</li>
+    <li data-ok>$\det D(-1)=0$ and $\operatorname{rank}N(-1)=1$; they act in different directions, so the McMillan degree stays 4</li>
+    <li>Theorem 8.4 gives an input $u_0e^{-t}$ with zero output from $x_0=(-I-A)^{-1}Bu_0$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>At a pole $G(s_0)$ is undefined; the definitions use $D$ and $N$ of the coprime fraction.</p><p class="zh-line">在极点处 $G(s_0)$ 没有定义，判断要用互质分式的 $D$ 和 $N$。</p></div>
+    <ol class="sol-steps">
+      <li>$$D(-1)=\bm{0 & 0\\ 0 & 1},\qquad N(-1)=\bm{1 & 0\\ 0 & 0}$$</li>
+      <li><p>The pole direction is $e_1$ (channel 1), the zero direction $e_2$ (channel 2).</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 3.</p><p class="zh-line">极点方向是第 1 通道，零点方向是第 2 通道，互不对消，McMillan 次数仍为 4。</p></div>
+    <div class="sol-not"><p>Option 2 evaluates $G$ at a pole. Option 4 fails because $-1$ is an eigenvalue of $A$, so $(-I-A)^{-1}$ does not exist; Theorem 8.4 excludes poles.</p><p class="zh-line">选项 2 在极点处求 $G$ 的值；选项 4 中 $(-I-A)^{-1}$ 不存在，定理 8.4 排除了极点。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c8-q7">
+  <div class="q-head">Quick check 14 <span class="tag">slides 15 and 18</span></div>
+  <p class="q-text">Why does Theorem 8.4 assume $m\le p$?</p>
+  <ol class="opts">
+    <li>Because a minimal realization needs at least as many outputs as inputs</li>
+    <li data-ok>Because for $m&gt;p$ the $p\times m$ matrix $G(s_0)$ has a non-zero null vector $u_0$ at <em>every</em> $s_0$, so the test would call every point a zero</li>
+    <li>Because transmission zeros exist only for square systems</li>
+    <li>Because $D(s)$ is not invertible when $m&gt;p$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>A wide matrix always has a non-trivial null space, so "some $u_0$ gives zero output" carries no information.</p><p class="zh-line">宽矩阵总有非零的零空间，“存在 $u_0$ 使输出为零”就失去了判别意义。</p></div>
+    <ol class="sol-steps">
+      <li>$$\operatorname{rank}G(s_0)\le p&lt;m\ \Rightarrow\ \exists\,u_0\neq0:\ G(s_0)u_0=0\ \text{ for all }s_0$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 2. For a fat $G$ the slides switch to a left vector $h$: $hG(s_0)=0$, that is, one output combination is blocked for every input (slide 19).</p><p class="zh-line">对宽矩阵，讲义改用左向量 $h$：$hG(s_0)=0$，即某个输出组合对任何输入都被阻断。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c8-f8">
+  <div class="q-head">Quick check 15 <span class="tag src">self-made</span></div>
+  <div class="q-text"><p>Coprime fraction with column degrees $(2,1)$:</p>
+    $$D(s)=\bm{(s+1)(s+2) & 0\\ 0 & s+3},\qquad N(s)=\bm{s-1 & 1\\ 0 & 1},\qquad \Psi(s)=\bm{1 & 0\\ s & 0\\ 0 & 1}.$$
+    <p>The zero is $s_0=1$ and $N(1)v=0$ for $v=[1\;\;0]^T$. Give $u_0=D(1)v$ and $x_0=\Psi(1)v$.</p></div>
+  <div class="row">$u_0=$ <span class="mat" style="--cols:1"><input data-ans="6" aria-label="u0 first"><input data-ans="0" aria-label="u0 second"></span>
+    $x_0=$ <span class="mat" style="--cols:1"><input data-ans="1" aria-label="x0 first"><input data-ans="1" aria-label="x0 second"><input data-ans="0" aria-label="x0 third"></span></div>
+  <div class="why">
+    <div class="sol-idea"><p>From $(s_0I-A)\Psi(s_0)v=BD(s_0)v$ and $C\Psi(s_0)v=N(s_0)v=0$: the state $x_0e^{s_0t}$ with input $D(s_0)v\,e^{s_0t}$ gives zero output.</p><p class="zh-line">由恒等式 $(s_0I-A)\Psi(s_0)v=BD(s_0)v$ 和 $C\Psi(s_0)v=0$ 即得。</p></div>
+    <ol class="sol-steps">
+      <li>$$N(1)=\bm{0 & 1\\ 0 & 1},\qquad D(1)=\bm{6 & 0\\ 0 & 4}$$</li>
+      <li>$$u_0=D(1)\bm{1\\ 0}=\bm{6\\ 0},\qquad x_0=\Psi(1)\bm{1\\ 0}=\bm{1\\ 1\\ 0}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$u_0=[6\;\;0]^T$, $x_0=[1\;\;1\;\;0]^T$.</p><p class="zh-line">答案如上。</p></div>
+    <div class="sol-check"><p>Theorem 8.1 gives $A=\bm{0 & 1 & 0\\ -2 & -3 & 0\\ 0 & 0 & -3}$, $B=\bm{0 & 0\\ 1 & 0\\ 0 & 1}$, $C=\bm{-1 & 1 & 1\\ 0 & 0 & 1}$; then $(I-A)x_0=[0\;\;6\;\;0]^T=Bu_0$ and $Cx_0=0$ &#10003;.</p><p class="zh-line">用定理 8.1 的实现验算两式都成立。</p></div>
+  </div>
+</div>
+
+<!-- ============================ TYPE 5 ============================ -->
+<h2 id="fb" data-toc="&#x1F501; Type 5: feedback via $\hat D(s)$">&#x1F501; Type 5: state feedback in polynomial fraction form</h2>
+<p class="lede">The state of realization (8) is $x=\mathcal{L}^{-1}[\Psi(s)\xi(s)]$, so $u=Kx+Mr$ becomes $U=K\Psi\xi+MR$. Substituting into $D\xi=U$ changes only the denominator: the closed loop is $N(s)\hat D^{-1}(s)$, and any column-reduced $\hat D$ with the same column degrees can be reached (slides 20 to 24).</p>
+<p class="zh-line">实现 (8) 的状态是 $\Psi(s)\xi(s)$，所以状态反馈 $u=Kx+Mr$ 变成 $U=K\Psi\xi+MR$。代入 $D\xi=U$ 后只有分母改变：闭环为 $N(s)\hat D^{-1}(s)$，任何列次数相同且列既约的 $\hat D$ 都可以实现。</p>
+<ul class="recall">
+  <li>$\hat D(s)=M^{-1}D_{hc}\Delta(s)+M^{-1}(D_l-K)\Psi(s)$; closed loop $N(s)\hat D^{-1}(s)$.<div class="zh-line">闭环分母公式，闭环传递矩阵为 $N(s)\hat D^{-1}(s)$</div></li>
+  <li>Target $\hat D=\hat D_{hc}\Delta+\hat D_l\Psi$: $M=D_{hc}\hat D_{hc}^{-1}$, $K=D_l-M\hat D_l$.<div class="zh-line">配置公式：$M=D_{hc}\hat D_{hc}^{-1}$，$K=D_l-M\hat D_l$</div></li>
+  <li>$N(s)$ never changes: zeros stay; controllability stays; observability is lost if $\hat D$ and $N$ share a root.<div class="zh-line">$N(s)$ 不变，零点不变；能控性保持；若 $\hat D$ 与 $N$ 有公共根则失去能观性</div></li>
+</ul>
+
+<div class="formula">
+  <div class="name">Slides 20 to 23. Pseudo-state form and closed loop ($M$ invertible; note the plus sign in $u=Kx+Mr$)</div>
+  $$D(s)\xi(s)=U(s),\quad Y(s)=N(s)\xi(s),\qquad U(s)=K\Psi(s)\xi(s)+MR(s)$$
+  $$\begin{aligned}Y(s)&=N(s)\,\hat D^{-1}(s)\,R(s)\\ \hat D(s)&=M^{-1}\big(D(s)-K\Psi(s)\big)=M^{-1}D_{hc}\Delta(s)+M^{-1}(D_l-K)\Psi(s)\end{aligned}$$
+  <div class="name">Slide 24. To reach $\hat D(s)=\hat D_{hc}\Delta(s)+\hat D_l\Psi(s)$ with $\hat D_{hc}$ nonsingular:</div>
+  $$M=D_{hc}\hat D_{hc}^{-1},\qquad K=D_l-M\hat D_l\qquad\big(\text{state space: }\cA{A}+\cB{B}K=A_o-B_o\hat D_{hc}^{-1}\hat D_l\big)$$
+</div>
+
+<ol class="recipe">
+  <li><strong>Plant data</strong>: $D_{hc}$, $D_l$ from Type 1 (same $\Psi$, $\Delta$).<div class="zh-line">先按题型 1 得到对象的 $D_{hc}$ 和 $D_l$</div></li>
+  <li><strong>Choose $\hat D(s)$</strong> with the same column degrees and $\hat D_{hc}$ nonsingular. Simplest: diagonal, monic, each entry the wanted closed-loop polynomial of that column ($\hat D_{hc}=I$).<div class="zh-line">选择目标 $\hat D(s)$：列次数相同、$\hat D_{hc}$ 非奇异；最简单的是对角首一形式，此时 $\hat D_{hc}=I$</div></li>
+  <li><strong>Read $\hat D_{hc}$, $\hat D_l$</strong> exactly as $D_{hc}$, $D_l$ (ascending powers in each block).<div class="zh-line">按同样规则读出 $\hat D_{hc}$ 和 $\hat D_l$</div></li>
+  <li><strong>$M=D_{hc}\hat D_{hc}^{-1}$, $K=D_l-M\hat D_l$.</strong> $K$ is $m\times n$, laid out like $D_l$.<div class="zh-line">代公式求 $M$ 和 $K$；$K$ 是 $m\times n$ 矩阵，排列方式与 $D_l$ 相同</div></li>
+  <li><strong>Check</strong>: closed-loop poles $=$ roots of $\det\hat D$; look for common roots of $\hat D$ and $N$ (lost observability).<div class="zh-line">验算：闭环极点是 $\det\hat D$ 的根；检查 $\hat D$ 与 $N$ 是否有公共根</div></li>
+</ol>
+
+<div class="call trap">
+  <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
+  <ul>
+    <li><strong>Sign convention.</strong> These slides use $u=Kx+Mr$, so the closed loop is $A+BK$. Chapter 6 used $u=-Kx+v$; the two gains differ by a sign.<div class="zh-line">符号约定：本章 $u=Kx+Mr$，闭环矩阵为 $A+BK$；第 6 章用 $u=-Kx+v$，两者增益差一个负号</div></li>
+    <li><strong>Same column degrees.</strong> $\hat D$ inherits the column degrees of $D$, because $M^{-1}D_{hc}$ is nonsingular and $K\Psi$ only touches lower powers. You cannot raise or lower the order of a column.<div class="zh-line">$\hat D$ 的列次数与 $D$ 相同：反馈只改低次项，不能改变每列的次数</div></li>
+    <li><strong>Feedback cannot move zeros</strong>, but it can place a pole on a zero. Then $N\hat D^{-1}$ is not coprime: a cancellation in the transfer matrix, an unobservable closed loop.<div class="zh-line">反馈不能移动零点，但可以把极点放到零点上，造成对消，使闭环不能观</div></li>
+  </ul>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Decouple the self-made plant <span class="tag src">self-made</span></header>
+  <div class="given"><p>For the Type 1 plant</p>
+    $$N(s)=\bm{1 & s+1\\ 0 & 1},\qquad D(s)=\bm{s+2 & s^2\\ 1 & s^2+s+1},$$
+    <p>find $u=Kx+Mr$ that makes the closed-loop denominator $\hat D(s)=\operatorname{diag}\{s+3,\ s^2+2s+2\}$.</p></div>
+  <div class="step">
+    <h5>Plant data</h5>
+    $$D_{hc}=\bm{1 & 1\\ 0 & 1},\qquad D_l=\left[\begin{array}{c|cc}2 & 0 & 0\\ 1 & 1 & 1\end{array}\right]$$
+    <p class="zh-line">直接沿用题型 1 的结果。</p>
+  </div>
+  <div class="step">
+    <h5>Target data</h5>
+    $$\hat D_{hc}=I,\qquad \hat D_l=\left[\begin{array}{c|cc}3 & 0 & 0\\ 0 & 2 & 2\end{array}\right]$$
+    <p class="think">$s+3$ gives $3$ in block 1; $s^2+2s+2$ gives $2,2$ in block 2. Same column degrees $(1,2)$ as $D$.</p>
+    <p class="zh-line">$s+3$ 在第 1 块给出 3；$s^2+2s+2$ 在第 2 块给出 $2,2$。列次数与 $D$ 相同。</p>
+  </div>
+  <div class="step pivot">
+    <h5>$M$ and $K$</h5>
+    $$M=D_{hc}\hat D_{hc}^{-1}=\bm{1 & 1\\ 0 & 1}$$
+    $$K=D_l-M\hat D_l=\bm{2 & 0 & 0\\ 1 & 1 & 1}-\bm{3 & 2 & 2\\ 0 & 2 & 2}=\bm{-1 & -2 & -2\\ 1 & -1 & -1}$$
+    <p class="zh-line">代入公式：$M$ 等于 $D_{hc}$，$K$ 是 $D_l$ 减去 $M\hat D_l$。</p>
+  </div>
+  <div class="step">
+    <h5>Check in state space</h5>
+    <div class="result">$$\cA{A}+\cB{B}K=\bm{-3 & 0 & 0\\ 0 & 0 & 1\\ 0 & -2 & -2},\qquad \cB{B}M=\bm{1 & 0\\ 0 & 0\\ 0 & 1}$$</div>
+    <p>Eigenvalues $-3$ and $-1\pm j$, as designed. The closed loop is $N\hat D^{-1}=\bm{\frac1{s+3} & \frac{s+1}{s^2+2s+2}\\ 0 & \frac1{s^2+2s+2}}$: same $N$, new denominator. $\det N\equiv1$, so no cancellation can occur and the loop stays minimal.</p>
+    <p class="zh-line">闭环特征值为 $-3$ 和 $-1\pm j$；分子 $N$ 不变。由于 $\det N\equiv1$，不会发生对消，闭环仍是最小实现。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="c8-f9">
+  <div class="q-head">Quick check 16 <span class="tag src">self-made</span></div>
+  <p class="q-text">SISO plant $G(s)=\dfrac1{s^2+3s+2}$ ($N=1$, $D=s^2+3s+2$). Find $M$ and $K=[k_1\;\;k_2]$ in $u=Kx+Mr$ giving $\hat D(s)=s^2+5s+6$.</p>
+  <div class="row">$M=$ <input data-ans="1" aria-label="M"> $K=$ <span class="mat" style="--cols:2"><input data-ans="-4" aria-label="k1"><input data-ans="-2" aria-label="k2"></span></div>
+  <div class="why">
+    <div class="sol-idea"><p>$D_{hc}=\hat D_{hc}=1$, so $M=1$ and $K$ is the difference of the low-order coefficients (ascending order).</p><p class="zh-line">首项系数都为 1，所以 $M=1$；$K$ 就是低次系数之差（升幂排列）。</p></div>
+    <ol class="sol-steps">
+      <li>$$D_l=\bm{2 & 3},\qquad\hat D_l=\bm{6 & 5}$$</li>
+      <li>$$K=D_l-\hat D_l=\bm{-4 & -2}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$M=1$, $K=[-4\;\;-2]$.</p><p class="zh-line">$M=1$，$K=[-4\;\;-2]$。</p></div>
+    <div class="sol-check"><p>Chapter 6 found $K=[4\;\;2]$ for the same plant and poles with $u=-Kx+v$: the same gain with the opposite sign convention.</p><p class="zh-line">第 6 章同一问题用 $u=-Kx+v$ 得到 $K=[4\;\;2]$，只是符号约定相反。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c8-q8">
+  <div class="q-head">Quick check 17 <span class="tag">slide 24</span></div>
+  <p class="q-text">State feedback $u=Kx+Mr$ with $M$ invertible is applied to $G=ND^{-1}$. What is guaranteed to be unchanged?</p>
+  <ol class="opts">
+    <li>The closed-loop poles</li>
+    <li data-ok>The numerator $N(s)$, hence the transmission zeros</li>
+    <li>Observability of the realization</li>
+    <li>The matrix $D_{hc}$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>The closed loop is $N(s)\hat D^{-1}(s)$: only the denominator is replaced.</p><p class="zh-line">闭环为 $N(s)\hat D^{-1}(s)$，只换了分母。</p></div>
+    <div class="sol-ans"><p>Option 2.</p><p class="zh-line">分子 $N(s)$ 以及传输零点不变。</p></div>
+    <div class="sol-not"><p>The poles move (that is the point); observability can be lost by a cancellation; the leading matrix becomes $\hat D_{hc}=M^{-1}D_{hc}$.</p><p class="zh-line">极点会移动；能观性可能因对消而丢失；首项矩阵变为 $M^{-1}D_{hc}$。</p></div>
+  </div>
+</div>
+
+<div class="quiz" data-qid="c8-q9">
+  <div class="q-head">Quick check 18 <span class="tag src">self-made</span></div>
+  <p class="q-text">Plant $G=\dfrac{s+1}{s^2+2}$, realized by Theorem 8.1. Feedback places $\hat D(s)=(s+1)(s+3)$. Which statement is true?</p>
+  <ol class="opts">
+    <li>The zero moves from $-1$ to $-3$</li>
+    <li>The closed loop becomes uncontrollable</li>
+    <li data-ok>The closed loop is $\dfrac{1}{s+3}$ after a cancellation; its two-state realization is controllable but not observable</li>
+    <li>No $K$ can achieve this $\hat D$, because it shares a root with $N$</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>$\hat D$ and $N=s+1$ share the root $-1$, so $N\hat D^{-1}$ is not coprime (slide 24).</p><p class="zh-line">$\hat D$ 与 $N$ 有公共根 $-1$，闭环分式不互质。</p></div>
+    <ol class="sol-steps">
+      <li>$$D_l=\bm{2 & 0},\quad\hat D_l=\bm{3 & 4},\quad K=\bm{-1 & -4},\quad M=1$$</li>
+      <li>$$\frac{N}{\hat D}=\frac{s+1}{(s+1)(s+3)}=\frac1{s+3}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Option 3. The pole at $-1$ is still there in $A+BK$, but it cannot be seen at the output.</p><p class="zh-line">$A+BK$ 仍有特征值 $-1$，但它在输出端看不见：能控但不能观。</p></div>
+    <div class="sol-not"><p>Feedback never changes controllability (option 2) or $N$ (option 1), and any column-reduced $\hat D$ with the right degrees is reachable (option 4).</p><p class="zh-line">反馈不改变能控性和 $N$；任何列次数合适的列既约 $\hat D$ 都可以达到。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="c8-f10">
+  <div class="q-head">Quick check 19 <span class="tag src">self-made</span></div>
+  <p class="q-text">For Example 8.1 ($D_{hc}=\bm{0 & -1\\ 1 & 0}$, $n=5$) you want a closed-loop $\hat D$ with $\hat D_{hc}=I$. Give $M$ and the number of columns of $K$.</p>
+  <div class="row">$M=$ <span class="mat" style="--cols:2"><input data-ans="0" aria-label="M11"><input data-ans="-1" aria-label="M12"><input data-ans="1" aria-label="M21"><input data-ans="0" aria-label="M22"></span> columns of $K=$ <input data-ans="5" aria-label="columns of K"></div>
+  <div class="why">
+    <div class="sol-idea"><p>$M=D_{hc}\hat D_{hc}^{-1}$; $K$ multiplies $x=\Psi\xi\in\mathbb{R}^n$.</p><p class="zh-line">$M=D_{hc}\hat D_{hc}^{-1}$；$K$ 乘的是 $n$ 维状态。</p></div>
+    <ol class="sol-steps">
+      <li>$$M=D_{hc}I^{-1}=\bm{0 & -1\\ 1 & 0}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$M=D_{hc}$, and $K$ is $2\times5$.</p><p class="zh-line">$M$ 就是 $D_{hc}$，$K$ 是 $2\times5$ 矩阵。</p></div>
+  </div>
+</div>
+
+<!-- ============================ PRACTICE ============================ -->
+<h2 id="practice" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one plant, every step <span class="tag src">self-made</span></h2>
+<p class="lede">The slides have no exercise set for this chapter. This question strings all five types together in the order an exam would. Try it on paper with a timer (about 25 minutes), fill in the boxes, then reveal the solution.</p>
+<p class="zh-line">本章讲义没有习题。下面这道综合题按考试的顺序串起五种题型。建议计时约 25 分钟在纸上完成，先填答案，再看解答。</p>
+
+<div class="card">
+  <h4>Question</h4>
+  <p>A two-input, two-output plant is given by the right fraction</p>
+  $$N(s)=\bm{s+2 & 0\\ 1 & 1},\qquad D(s)=\bm{s^2+2s & 1\\ s^2 & s+1}.$$
+  <ol>
+    <li>Find the column degrees and $D_{hc}$. Is $D$ column reduced? Is the fraction coprime? Give the McMillan degree.<div class="zh-line">求列次数和 $D_{hc}$；$D$ 是否列既约？分式是否互质？求 McMillan 次数</div></li>
+    <li>Write a minimal realization $(A,B,C)$ by Theorem 8.1.<div class="zh-line">用定理 8.1 写出最小实现</div></li>
+    <li>Give the poles. Is the plant asymptotically stable?<div class="zh-line">求极点；对象是否渐近稳定？</div></li>
+    <li>Find the transmission zero $s_0$. With $v$ the null vector of $N(s_0)$ whose first entry is 1, give $u_0=D(s_0)v$ and $x_0=\Psi(s_0)v$, and verify that $y\equiv0$.<div class="zh-line">求传输零点 $s_0$；取 $N(s_0)$ 的零空间向量 $v$（第一个元素为 1），求 $u_0$ 和 $x_0$，并验证输出恒为零</div></li>
+    <li>Find $M$ and $K$ in $u=Kx+Mr$ such that $\hat D(s)=\operatorname{diag}\{s^2+4s+5,\ s+3\}$.<div class="zh-line">求 $M$ 和 $K$，使闭环分母为 $\operatorname{diag}\{s^2+4s+5,\ s+3\}$</div></li>
+    <li>A classmate proposes $\hat D(s)=\operatorname{diag}\{(s+1)(s+2),\ s+2\}$ instead. What goes wrong?<div class="zh-line">同学建议改用 $\operatorname{diag}\{(s+1)(s+2),\ s+2\}$，会出现什么问题？</div></li>
+  </ol>
+</div>
+
+<div class="fill" data-qid="c8-f11">
+  <div class="q-head">Your answers</div>
+  <div class="row">$n=$ <input data-ans="3" aria-label="McMillan degree"> $s_0=$ <input data-ans="-2" aria-label="transmission zero">
+    $u_0=$ <span class="mat" style="--cols:1"><input data-ans="-1" aria-label="u0 first"><input data-ans="5" aria-label="u0 second"></span>
+    $K=$ <span class="mat" style="--cols:3"><input data-ans="-5" aria-label="K11"><input data-ans="-2" aria-label="K12"><input data-ans="1" aria-label="K13"><input data-ans="-5" aria-label="K21"><input data-ans="-4" aria-label="K22"><input data-ans="-2" aria-label="K23"></span></div>
+  <div class="why">
+    <div class="sol-idea"><p>Column degrees $(2,1)$ give three states; $\det N=s+2$ gives the zero; the identity $(sI-A)\Psi=BD$ gives $u_0$ and $x_0$; slide 24 gives $M$ and $K$. The full solution is below.</p><p class="zh-line">列次数 $(2,1)$ 给出 3 个状态；$\det N=s+2$ 给出零点；恒等式给出 $u_0$、$x_0$；第 24 页公式给出 $M$、$K$。完整解答见下方。</p></div>
+    <div class="sol-ans">$$n=3,\qquad s_0=-2,\qquad u_0=\bm{-1\\ 5},\qquad K=\bm{-5 & -2 & 1\\ -5 & -4 & -2}$$<p class="zh-line">答案如上。</p></div>
+    <div class="sol-check"><p>$A+BK$ has trace $-7$, the sum of $-2\pm j$ and $-3$.</p><p class="zh-line">$A+BK$ 的迹为 $-7$，等于闭环极点之和。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution with the marks you would earn</header>
+  <div class="given">State each test before using its result: column reducedness before Theorem 8.1, coprimeness before "minimal", "not a pole" before Theorem 8.4.<p class="zh-line">每个结论之前先写出判据：用定理 8.1 前写列既约，说“最小”前写互质，用定理 8.4 前写“不是极点”。</p></div>
+  <div class="step">
+    <h5>(a) Degrees, $D_{hc}$, coprimeness</h5>
+    $$c_1[D]=2,\ c_2[D]=1;\quad c_1[N]=1,\ c_2[N]=0;\qquad D_{hc}=\bm{1 & 0\\ 1 & 1},\ \det D_{hc}=1$$
+    $$\det D(s)=(s^2+2s)(s+1)-s^2=s(s^2+2s+2),\qquad\det N(s)=s+2$$
+    <p>Column reduced; $\det N\neq0$ at the roots $0,\,-1\pm j$ of $\det D$, so coprime. McMillan degree $3$.</p>
+    <p class="zh-line">列既约；在 $\det D$ 的根处 $\det N\neq0$，所以互质；McMillan 次数为 3。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(b) Realization</h5>
+    $$D_l=\left[\begin{array}{cc|c}0 & 2 & 1\\ 0 & 0 & 1\end{array}\right],\quad N_l=\left[\begin{array}{cc|c}2 & 1 & 0\\ 1 & 0 & 1\end{array}\right],\quad D_{hc}^{-1}D_l=\bm{1 & 0\\ -1 & 1}D_l=\bm{0 & 2 & 1\\ 0 & -2 & 0}$$
+    <p class="think">Special rows $2$ and $3$; row 1 is the shift.</p>
+    <p class="zh-line">特殊行是第 2、3 行，第 1 行是移位行。</p>
+    $$\cA{A}=\bm{0 & 1 & 0\\ 0 & -2 & -1\\ 0 & 2 & 0},\qquad \cB{B}=\bm{0 & 0\\ 1 & 0\\ -1 & 1},\qquad \cC{C}=\bm{2 & 1 & 0\\ 1 & 0 & 1}$$
+  </div>
+  <div class="step">
+    <h5>(c) Poles</h5>
+    <p>$0$ and $-1\pm j$. Not asymptotically stable because of the pole at $0$. Check: $\det(sI-A)=s(s^2+2s+2)$, $\mathrm{tr}\,A=-2$.</p>
+    <p class="zh-line">极点为 $0$ 和 $-1\pm j$；原点处的极点使对象不是渐近稳定的。</p>
+  </div>
+  <div class="step">
+    <h5>(d) Zero, input and initial state</h5>
+    $$s_0=-2\ (\text{not a pole}),\qquad N(-2)=\bm{0 & 0\\ 1 & 1}\ \Rightarrow\ v=\bm{1\\ -1}$$
+    $$u_0=D(-2)v=\bm{0 & 1\\ 4 & -1}\bm{1\\ -1}=\bm{-1\\ 5},\qquad x_0=\Psi(-2)v=\bm{1\\ -2\\ -1}$$
+    <p>Verify: $(-2I-A)x_0=[0\;\;{-1}\;\;6]^T=Bu_0$ and $Cx_0=[0\;\;0]^T$, so $x(t)=x_0e^{-2t}$ and $y\equiv0$ under $u=u_0e^{-2t}$.</p>
+    <p class="zh-line">验算 $(-2I-A)x_0=Bu_0$ 且 $Cx_0=0$，所以状态为 $x_0e^{-2t}$，输出恒为零。</p>
+  </div>
+  <div class="step">
+    <h5>(e) Feedback</h5>
+    $$\hat D_{hc}=I,\quad\hat D_l=\left[\begin{array}{cc|c}5 & 4 & 0\\ 0 & 0 & 3\end{array}\right],\quad M=D_{hc}=\bm{1 & 0\\ 1 & 1}$$
+    $$K=D_l-M\hat D_l=\bm{0 & 2 & 1\\ 0 & 0 & 1}-\bm{5 & 4 & 0\\ 5 & 4 & 3}=\bm{-5 & -2 & 1\\ -5 & -4 & -2}$$
+    <div class="result">$$\cA{A}+\cB{B}K=\bm{0 & 1 & 0\\ -5 & -4 & 0\\ 0 & 0 & -3}\quad\Rightarrow\quad\lambda=-2\pm j,\ -3$$</div>
+    <p class="zh-line">按第 24 页公式求出 $M$ 和 $K$；$A+BK$ 的特征值正是 $-2\pm j$ 和 $-3$。</p>
+  </div>
+  <div class="step">
+    <h5>(f) The classmate's choice</h5>
+    <p class="think">$\hat D(-2)=0$, so $\hat D(-2)v=0$ and $N(-2)v=0$ for the same $v$: $N\hat D^{-1}$ is not coprime.</p>
+    <p class="zh-line">$\hat D(-2)=0$，与 $N(-2)$ 有共同的零向量 $v$，闭环分式不互质。</p>
+    <p>The closed-loop pole at $-2$ cancels the transmission zero at $-2$: the closed loop $N\hat D^{-1}=\bm{\frac1{s+1} & 0\\ \frac1{(s+1)(s+2)} & \frac1{s+2}}$ has McMillan degree 2, and the three-state loop is controllable but not observable (rank of the observability matrix is 2, checked for this guide). Avoid placing closed-loop poles on transmission zeros.</p>
+    <p class="zh-line">闭环极点 $-2$ 与零点 $-2$ 对消，闭环传递矩阵的 McMillan 次数降为 2，三维闭环能控但不能观。不要把闭环极点放在传输零点上。</p>
+  </div>
+</div>
+
+<!-- ============================ SKIM ============================ -->
+<h2 id="skim" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only <span class="tag skim">low priority</span></h2>
+<p class="lede">Proofs and source corrections. Read once, do not memorize.</p>
+<p class="zh-line">证明和讲义勘误，看一遍即可，不必记忆。</p>
+
+<details class="note">
+  <summary>Why Theorem 8.1 works, and why it is minimal (slides 2 to 7)</summary>
+  <p><strong>Realization.</strong> Lemma 8.2 is the identity $B_o\Delta(s)=s\Psi(s)-A_o\Psi(s)$, checked column by column (each block is a chain $1,s,\dots$). Substitute $\Delta=D_{hc}^{-1}\big(D-D_l\Psi\big)$ from (7):</p>
+  $$\begin{aligned}B_oD_{hc}^{-1}D(s)&=(sI-A_o+B_oD_{hc}^{-1}D_l)\Psi(s)\\ \Longrightarrow\ (sI-A)^{-1}B&=\Psi(s)D^{-1}(s)\\ \Longrightarrow\ C(sI-A)^{-1}B&=N_l\Psi(s)D^{-1}(s)=N(s)D^{-1}(s)\end{aligned}$$
+  <p><strong>Minimality.</strong> Lemma 8.1: for a minimal realization of dimension $n$, $(sI-A)^{-1}B$ is a left coprime fraction of degree $n$ (PBH test, Theorem 5.2 (iv), with Theorem 7.7). Rewriting it as a right coprime fraction $N_aD_a^{-1}$ of the same degree gives $G=(CN_a)D_a^{-1}$, a right fraction of degree $n$; so the McMillan degree is at most $n$. Since (8) has dimension equal to the McMillan degree, it is minimal. The slide cites "Lemma 7.1" for this step; it means Lemma 8.1.</p>
+  <p class="zh-line">实现：引理 8.2 的恒等式代入 (7) 即得 $(sI-A)^{-1}B=\Psi D^{-1}$，左乘 $C=N_l$ 得到 $ND^{-1}$。最小性：引理 8.1 说明任何实现的维数不小于 McMillan 次数，而 (8) 的维数正好等于它；讲义此处引用的 Lemma 7.1 应为引理 8.1。</p>
+</details>
+
+<details class="note">
+  <summary>Proofs of Theorems 8.3 and 8.4 (slides 12 to 17)</summary>
+  <p><strong>Theorem 8.3.</strong> Necessity: an eigenvector gives $e^{At}x_0=x_0e^{s_0t}$ and $y_0=Cx_0\neq0$ by observability. Sufficiency: the Laplace transform of (14) gives $(s-s_0)C\operatorname{adj}(sI-A)x_0=y_0\det(sI-A)$; at $s=s_0$ the left side vanishes, so $\det(s_0I-A)=0$, and by minimality the eigenvalue is a pole.</p>
+  <p><strong>Theorem 8.4.</strong> The resolvent identity (21), $(s_0I-A)^{-1}(s-s_0)^{-1}=(sI-A)^{-1}(s_0I-A)^{-1}+(sI-A)^{-1}(s-s_0)^{-1}$, turns the transform of the response with $x_0=(s_0I-A)^{-1}Bu_0$ into $G(s_0)u_0(s-s_0)^{-1}$, which is (22). Conversely a zero response gives $N(s_0)D^{-1}(s_0)u_0=0$ with $u_0\neq0$, so $\operatorname{rank}N(s_0)&lt;m$. Slide 17 starts "One the other hand"; read "On the other hand".</p>
+  <p class="zh-line">定理 8.3：必要性取特征向量；充分性对 (14) 取拉氏变换，得 $\det(s_0I-A)=0$。定理 8.4：利用预解式恒等式 (21)，取 $x_0=(s_0I-A)^{-1}Bu_0$ 时响应的拉氏变换为 $G(s_0)u_0(s-s_0)^{-1}$；反之输出为零可推出 $N(s_0)$ 降秩。</p>
+</details>
+
+<details class="note">
+  <summary>Fat systems, $m&gt;p$ (slides 18 and 19)</summary>
+  <p>With more inputs than outputs, $G(s_0)u_0=0$ has a non-zero solution at every $s_0$, so Theorem 8.4's test is useless. The slides instead ask for a non-zero row vector $h$ ($1\times p$) such that for <em>any</em> $u_0$ some $x_0$ makes $h\,y(t)\equiv0$ under $u=u_0e^{s_0t}$. With $x_0=(s_0I-A)^{-1}Bu_0$ the output is $G(s_0)u_0e^{s_0t}$, so the condition amounts to $hG(s_0)=0$: one output combination is blocked whatever the input. The slide's wording "more output than input" should read "more inputs than outputs".</p>
+  <p class="zh-line">输入多于输出时，$G(s_0)u_0=0$ 在每个点都有非零解，定理 8.4 失效。讲义改用左向量 $h$：对任意 $u_0$ 都能找到 $x_0$ 使 $h\,y(t)\equiv0$，等价于 $hG(s_0)=0$。讲义中“输出多于输入”应为“输入多于输出”。</p>
+</details>
+
+<details class="note">
+  <summary>Slide corrections collected on this page</summary>
+  <ul>
+    <li>Slide 1: titled "Lecture 9"; NTULearn calls the deck Chapter 8.<div class="zh-line">第 1 页标题为 Lecture 9，NTULearn 称第 8 章</div></li>
+    <li>Slide 4: the $B_o$ block is printed as $\alpha_i\times\alpha_i$ (it is a column, $\alpha_i\times1$), and the blocks run $i=1,\dots,k$ (read $i=1,\dots,m$).<div class="zh-line">第 4 页：$B_o$ 的块应为 $\alpha_i\times1$ 列向量，块下标应到 $m$</div></li>
+    <li>Slide 6: $A_o$, $B_o$ are called "integrator polynomial matrics"; slide 4 names them integrator coefficient matrices.<div class="zh-line">第 6 页把 $A_o$、$B_o$ 叫成积分器多项式矩阵，应为积分器系数矩阵</div></li>
+    <li>Slide 7: the proof cites "Lemma 7.1"; it means Lemma 8.1.<div class="zh-line">第 7 页引用的 Lemma 7.1 应为引理 8.1</div></li>
+    <li>Slide 8: the matrix printed as $D_{hc}^{-1}D_l$ is $-D_{hc}^{-1}D_l$; the final $A$ on slide 9 is correct.<div class="zh-line">第 8 页印出的 $D_{hc}^{-1}D_l$ 符号相反，第 9 页最终的 $A$ 正确</div></li>
+    <li>Slide 9: the left side "$B_0=B_0D_{hc}^{-1}$" means $B=B_0D_{hc}^{-1}$.<div class="zh-line">第 9 页等式左边的 $B_0$ 应为 $B$</div></li>
+    <li>Slide 10: "$+$" missing before $N_lu$ in the state equation of Theorem 8.2.<div class="zh-line">第 10 页定理 8.2 的状态方程漏了 $N_lu$ 前的加号</div></li>
+    <li>Slide 11: $y_0\in\mathbf{C}^{n\times1}$ should be $\mathbf{C}^{p\times1}$.<div class="zh-line">第 11 页 $y_0$ 应为 $p\times1$</div></li>
+    <li>Slide 14: Example 8.3 prints $(s+3)^3$ in $G$ but $(s+3)^2$ in $D_L$.<div class="zh-line">第 14 页例 8.3 的 $(s+3)^3$ 与 $(s+3)^2$ 不一致</div></li>
+    <li>Slide 18: "$m&gt;p$ (more output than input)" means more inputs than outputs.<div class="zh-line">第 18 页“输出多于输入”应为“输入多于输出”</div></li>
+    <li>Slide 22: "Figure 17.14" is a textbook figure number.<div class="zh-line">第 22 页的图 17.14 是教科书编号</div></li>
+  </ul>
+</details>
+
+<!-- ============================ CHEAT SHEET ============================ -->
+<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<p class="lede">What has to be in your head for a closed-book paper.</p>
+<p class="zh-line">闭卷考试必须记住的内容。</p>
+
+<div class="sheet">
+  <h3>Formulas<span class="zh">公式</span></h3>
+  <ul>
+    <li>Split: $\alpha_j=c_j[D]$, $N=N_l\Psi$, $D=D_{hc}\Delta+D_l\Psi$, blocks in ascending powers $s^0,s^1,\dots$.<div class="zh-line">按列次数分块，系数按升幂排列</div></li>
+    <li>Theorem 8.1: $\cA{A}=A_o-B_oD_{hc}^{-1}D_l$, $\cB{B}=B_oD_{hc}^{-1}$, $\cC{C}=N_l$; rows $\alpha_1+\cdots+\alpha_j$ carry $-D_{hc}^{-1}D_l$ and $D_{hc}^{-1}$.<div class="zh-line">最小实现公式；每块最后一行承载数据</div></li>
+    <li>Theorem 8.2: $\cA{A}=A_o^T-D_lD_{hr}^{-1}B_o^T$, $\cB{B}=N_l$, $\cC{C}=D_{hr}^{-1}B_o^T$ (columns carry the data).<div class="zh-line">左分式实现公式；数据在列中</div></li>
+    <li>McMillan degree $=\deg\det D$ (coprime) $=\sum c_j[D]$ (column reduced) $=$ lcd of all minors $=\dim$ minimal realization.<div class="zh-line">McMillan 次数的四种等价说法</div></li>
+    <li>Pole: $\det D(s_0)=0$; zero: $\operatorname{rank}N(s_0)&lt;\min(m,p)$ (coprime fraction).<div class="zh-line">极点看 $\det D$，零点看 $N$ 是否降秩</div></li>
+    <li>Identity: $(sI-A)\Psi(s)=BD(s)$, $C\Psi(s)=N(s)$. Pole mode: $D(s_0)v=0$, $x_0=\Psi(s_0)v$. Zero output: $N(s_0)v=0$, $u_0=D(s_0)v$, $x_0=\Psi(s_0)v$.<div class="zh-line">一个恒等式同时给出极点模态和零点方向</div></li>
+    <li>Theorem 8.4: $x_0=(s_0I-A)^{-1}Bu_0$ gives $y=G(s_0)u_0e^{s_0t}$; needs $m\le p$ and $s_0$ not a pole.<div class="zh-line">零输出构造的条件：$m\le p$ 且 $s_0$ 不是极点</div></li>
+    <li>Feedback $u=Kx+Mr$: $\hat D=M^{-1}(D-K\Psi)$; $M=D_{hc}\hat D_{hc}^{-1}$, $K=D_l-M\hat D_l$.<div class="zh-line">反馈配置公式，注意本章是加号约定</div></li>
+  </ul>
+  <h3>Decision flow<span class="zh">拿到题目如何选方法</span></h3>
+  <ol>
+    <li>Column reduced? ($\det D_{hc}\neq0$.) If not, column-reduce first.<div class="zh-line">先查列既约，不是则先化简</div></li>
+    <li>Coprime? (rank of $[D;N]$ at the roots of $\det D$.) If not, the realization is not minimal and $\det D$ overstates the poles.<div class="zh-line">再查互质，不互质则实现不是最小的，$\det D$ 会多出假极点</div></li>
+    <li>Realization: row reading. Poles: factor $\det D$. Zeros: $\det N$ or common roots of minors.<div class="zh-line">实现按行读；极点分解 $\det D$；零点看 $\det N$ 或子式公共根</div></li>
+    <li>Zero-output or mode questions: null vectors of $N(s_0)$ or $D(s_0)$, then $\Psi(s_0)v$.<div class="zh-line">零输出或模态问题：求 $N(s_0)$ 或 $D(s_0)$ 的零向量，再乘 $\Psi(s_0)$</div></li>
+    <li>Feedback: choose diagonal monic $\hat D$, avoid roots of $N$, read $M$ and $K$.<div class="zh-line">反馈设计：选对角首一的 $\hat D$，避开 $N$ 的根，再求 $M$、$K$</div></li>
+  </ol>
+  <h3>Self-checks that cost ten seconds<span class="zh">十秒钟自检</span></h3>
+  <ul>
+    <li>$\mathrm{tr}\,A$ equals minus the $s^{n-1}$ coefficient of $\det D/\det D_{hc}$.<div class="zh-line">$A$ 的迹等于 $\det D/\det D_{hc}$ 的次高项系数取负</div></li>
+    <li>$G(0)=-CA^{-1}B$ must equal $N(0)D^{-1}(0)$ when $0$ is not a pole.<div class="zh-line">$s=0$ 不是极点时，两边在 $s=0$ 处的值必须相等</div></li>
+    <li>Sizes: $D_l$, $K$ are $m\times n$; $N_l$, $C$ are $p\times n$; $y_0$ is $p\times1$.<div class="zh-line">维数检查：$D_l$、$K$ 是 $m\times n$，$N_l$、$C$ 是 $p\times n$</div></li>
+    <li>A zero-output pair must satisfy $Cx_0=0$ and $(s_0I-A)x_0=Bu_0$.<div class="zh-line">零输出构造必须满足这两个等式</div></li>
+  </ul>
+</div>
+
+</main>
+
+<script>
+/* Page-specific widget for Chapter 8: Theorem 8.1 realization, poles, zeros and coprimeness
+   of a 2x2 polynomial fraction N(s) D(s)^{-1}, in exact rational arithmetic. */
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+
+  /* ----- core: exact rational arithmetic, polynomials, Theorem 8.1 ----- */
+  var ZERO = BigInt(0), ONE = BigInt(1);
+  function bgcd(a, b) { a = a < ZERO ? -a : a; b = b < ZERO ? -b : b; while (b !== ZERO) { var t = a % b; a = b; b = t; } return a; }
+  function Q(n, d) {
+    n = BigInt(n); d = d === undefined ? ONE : BigInt(d);
+    if (d === ZERO) { throw new Error("division by zero"); }
+    if (d < ZERO) { n = -n; d = -d; }
+    var g = bgcd(n, d);
+    if (g > ONE) { n /= g; d /= g; }
+    return { n: n, d: d };
+  }
+  var Q0 = Q(0), Q1 = Q(1);
+  function qadd(a, b) { return Q(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function qsub(a, b) { return Q(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function qmul(a, b) { return Q(a.n * b.n, a.d * b.d); }
+  function qdiv(a, b) { return Q(a.n * b.d, a.d * b.n); }
+  function qneg(a) { return Q(-a.n, a.d); }
+  function qz(a) { return a.n === ZERO; }
+  function qnum(a) { return Number(a.n) / Number(a.d); }
+  /* "3", "-1.25", "2/3"; minus signs from phone keyboards are accepted */
+  function parseQ(tok) {
+    var t = tok.replace(new RegExp("[" + String.fromCharCode(0x2212, 0x2013, 0xFF0D) + "]", "g"), "-");
+    var f = t.match(/^([+-]?\d+)\/(\d+)$/);
+    if (f) { return Q(f[1], f[2]); }
+    var m = t.match(/^([+-]?)(\d*)(?:\.(\d*))?$/);
+    if (!m || (m[2] === "" && (m[3] === undefined || m[3] === ""))) { return null; }
+    var frac = m[3] || "", digits = (m[2] || "0") + frac, q = Q(digits, BigInt(10) ** BigInt(frac.length));
+    return m[1] === "-" ? qneg(q) : q;
+  }
+  /* Polynomials are arrays of rationals, lowest power first, without trailing zeros. */
+  function pnorm(p) { var q = p.slice(); while (q.length && qz(q[q.length - 1])) { q.pop(); } return q; }
+  function pdeg(p) { return p.length - 1; }
+  function padd(a, b) { var r = [], i; for (i = 0; i < Math.max(a.length, b.length); i += 1) { r.push(qadd(a[i] || Q0, b[i] || Q0)); } return pnorm(r); }
+  function psub(a, b) { return padd(a, b.map(qneg)); }
+  function pmul(a, b) {
+    if (!a.length || !b.length) { return []; }
+    var r = [], i, j;
+    for (i = 0; i < a.length + b.length - 1; i += 1) { r.push(Q0); }
+    for (i = 0; i < a.length; i += 1) { for (j = 0; j < b.length; j += 1) { r[i + j] = qadd(r[i + j], qmul(a[i], b[j])); } }
+    return pnorm(r);
+  }
+  function pdivmod(a, b) {
+    var r = a.slice(), q = [], i, k, f, db = pdeg(b);
+    for (i = 0; i <= pdeg(a) - db; i += 1) { q.push(Q0); }
+    for (k = pdeg(a) - db; k >= 0; k -= 1) {
+      f = qdiv(r[k + db] || Q0, b[db]);
+      q[k] = f;
+      for (i = 0; i <= db; i += 1) { r[k + i] = qsub(r[k + i], qmul(f, b[i])); }
+    }
+    return { q: pnorm(q), r: pnorm(r) };
+  }
+  function pmonic(p) { if (!p.length) { return p; } var lc = p[p.length - 1]; return p.map(function (c) { return qdiv(c, lc); }); }
+  function pgcd(a, b) { a = pnorm(a); b = pnorm(b); while (b.length) { var r = pdivmod(a, b).r; a = b; b = r; } return pmonic(a); }
+  function pderiv(p) { return pnorm(p.slice(1).map(function (c, i) { return qmul(c, Q(i + 1)); })); }
+  function pevalf(p, s) { var v = 0, i; for (i = p.length - 1; i >= 0; i -= 1) { v = v * s + qnum(p[i]); } return v; }
+  /* Yun's square-free factorization: [{f, mult}] with every f monic and square-free. */
+  function squarefree(f) {
+    var out = [], a, b, c, d, i = 1, guard = 0;
+    f = pmonic(f);
+    if (pdeg(f) < 1) { return out; }
+    a = pgcd(f, pderiv(f));
+    b = pdivmod(f, a).q; c = pdivmod(pderiv(f), a).q; d = psub(c, pderiv(b));
+    while (pdeg(b) > 0 && guard < 20) {
+      a = pgcd(b, d);
+      if (pdeg(a) > 0) { out.push({ f: a, mult: i }); }
+      b = pdivmod(b, a).q; c = pdivmod(d, a).q; d = psub(c, pderiv(b));
+      i += 1; guard += 1;
+    }
+    return out;
+  }
+  /* Complex roots of a square-free polynomial (Durand-Kerner on the float coefficients). */
+  function rootsSimple(p) {
+    var c = pmonic(p).map(qnum), n = c.length - 1, z = [], it, i, j;
+    if (n === 1) { return [{ re: -c[0], im: 0 }]; }
+    if (n === 2) {
+      var disc = c[1] * c[1] - 4 * c[0];
+      return disc >= 0 ? [{ re: (-c[1] + Math.sqrt(disc)) / 2, im: 0 }, { re: (-c[1] - Math.sqrt(disc)) / 2, im: 0 }]
+        : [{ re: -c[1] / 2, im: Math.sqrt(-disc) / 2 }, { re: -c[1] / 2, im: -Math.sqrt(-disc) / 2 }];
+    }
+    var R = 1 + Math.max.apply(null, c.slice(0, n).map(Math.abs));
+    for (i = 0; i < n; i += 1) { z.push({ re: R * Math.cos(0.4 + 2 * Math.PI * i / n), im: R * Math.sin(0.4 + 2 * Math.PI * i / n) }); }
+    function cmul(a, b) { return { re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re }; }
+    function cdiv(a, b) { var m = b.re * b.re + b.im * b.im; return { re: (a.re * b.re + a.im * b.im) / m, im: (a.im * b.re - a.re * b.im) / m }; }
+    for (it = 0; it < 800; it += 1) {
+      var moved = 0;
+      for (i = 0; i < n; i += 1) {
+        var v = { re: 1, im: 0 }, k;
+        for (k = n - 1; k >= 0; k -= 1) { v = cmul(v, z[i]); v.re += c[k]; }
+        var den = { re: 1, im: 0 };
+        for (j = 0; j < n; j += 1) { if (j !== i) { den = cmul(den, { re: z[i].re - z[j].re, im: z[i].im - z[j].im }); } }
+        var step = cdiv(v, den);
+        z[i] = { re: z[i].re - step.re, im: z[i].im - step.im };
+        moved = Math.max(moved, Math.abs(step.re) + Math.abs(step.im));
+      }
+      if (moved < 1e-15) { break; }
+    }
+    return z.map(function (r) { return Math.abs(r.im) < 1e-9 * (1 + Math.abs(r.re)) ? { re: r.re, im: 0 } : r; });
+  }
+  /* Roots with multiplicity; a conjugate pair is listed once with im > 0. */
+  function rootList(p) {
+    var out = [];
+    squarefree(p).forEach(function (part) {
+      rootsSimple(part.f).forEach(function (r) { if (r.im >= 0) { out.push({ re: r.re, im: r.im, mult: part.mult }); } });
+    });
+    return out.sort(function (x, y) { return y.re - x.re || y.im - x.im; });
+  }
+
+  /* Parse a coefficient list, highest power first: "1, 4, 4" is s^2+4s+4. */
+  function parsePoly(text) {
+    var toks = String(text).trim().split(/[\s,;]+/).filter(function (t) { return t !== ""; });
+    if (!toks.length) { return []; }
+    var coef = toks.map(parseQ);
+    if (coef.some(function (c) { return c === null; })) { return null; }
+    return pnorm(coef.reverse());
+  }
+  function coefAt(p, k) { return p[k] || Q0; }
+  function det2(P) { return psub(pmul(P[0][0], P[1][1]), pmul(P[0][1], P[1][0])); }
+  function matQmul(X, Y) { return X.map(function (r) { return Y[0].map(function (_, j) { return r.reduce(function (s, v, k) { return qadd(s, qmul(v, Y[k][j])); }, Q0); }); }); }
+
+  /* Theorem 8.1 for a 2x2 D(s) and a 2x2 N(s), both given as polynomial matrices. */
+  function realize(D, N) {
+    var res = { m: 2 }, i, j, k;
+    var colDeg = function (P, j) { return Math.max(pdeg(P[0][j]), pdeg(P[1][j])); };
+    res.cD = [colDeg(D, 0), colDeg(D, 1)];
+    res.cN = [colDeg(N, 0), colDeg(N, 1)];
+    res.detD = det2(D);
+    res.detN = det2(N);
+    if (res.cD[0] < 0 || res.cD[1] < 0) { res.error = "zerocol"; return res; }
+    res.Dhc = [0, 1].map(function (i) { return [0, 1].map(function (j) { return coefAt(D[i][j], res.cD[j]); }); });
+    res.detDhc = qsub(qmul(res.Dhc[0][0], res.Dhc[1][1]), qmul(res.Dhc[0][1], res.Dhc[1][0]));
+    if (qz(res.detDhc)) { res.error = "dhc"; return res; }
+    if (res.cD[0] < 1 || res.cD[1] < 1) { res.error = "deg0"; return res; }
+    if (res.cN[0] >= res.cD[0] || res.cN[1] >= res.cD[1]) { res.error = "proper"; return res; }
+    var n = res.cD[0] + res.cD[1], off = [0, res.cD[0]];
+    res.n = n;
+    res.Dl = [0, 1].map(function (i) { var row = []; [0, 1].forEach(function (j) { for (k = 0; k < res.cD[j]; k += 1) { row.push(coefAt(D[i][j], k)); } }); return row; });
+    res.Nl = [0, 1].map(function (i) { var row = []; [0, 1].forEach(function (j) { for (k = 0; k < res.cD[j]; k += 1) { row.push(coefAt(N[i][j], k)); } }); return row; });
+    var h = res.Dhc, dd = res.detDhc;
+    res.DhcInv = [[qdiv(h[1][1], dd), qdiv(qneg(h[0][1]), dd)], [qdiv(qneg(h[1][0]), dd), qdiv(h[0][0], dd)]];
+    var F = matQmul(res.DhcInv, res.Dl);
+    res.A = []; res.B = [];
+    for (i = 0; i < n; i += 1) { res.A.push([]); res.B.push([Q0, Q0]); for (j = 0; j < n; j += 1) { res.A[i].push(Q0); } }
+    res.lastRows = [];
+    [0, 1].forEach(function (b) {
+      var last = off[b] + res.cD[b] - 1;
+      res.lastRows.push(last + 1);
+      for (k = off[b]; k < last; k += 1) { res.A[k][k + 1] = Q1; }
+      for (j = 0; j < n; j += 1) { res.A[last][j] = qneg(F[b][j]); }
+      res.B[last] = res.DhcInv[b].slice();
+    });
+    res.C = res.Nl;
+    /* coprimeness: gcd of the six 2x2 minors of [D; N] (it is det R for a greatest common right divisor R) */
+    var rows = [D[0], D[1], N[0], N[1]], g = [];
+    for (i = 0; i < 4; i += 1) { for (j = i + 1; j < 4; j += 1) { g = pgcd(g, det2([rows[i], rows[j]])); } }
+    res.common = g;
+    res.mcmillan = n - pdeg(g);
+    res.poles = rootList(res.detD);
+    res.zeroRankDef = res.detN.length === 0;
+    res.zeros = res.zeroRankDef ? [] : rootList(res.detN);
+    res.shared = res.zeroRankDef ? [] : pgcd(res.detD, res.detN);
+    /* numeric spot check: C (sI - A)^{-1} B against N(s) D(s)^{-1} */
+    var Af = res.A.map(function (r) { return r.map(qnum); }), Bf = res.B.map(function (r) { return r.map(qnum); }), Cf = res.C.map(function (r) { return r.map(qnum); });
+    var pts = [0.37, 1.91, -0.73, 3.3, 7.1, -2.9], err = 0, used = [];
+    pts.forEach(function (s) {
+      var Ds = D.map(function (r) { return r.map(function (p) { return pevalf(p, s); }); });
+      var Ns = N.map(function (r) { return r.map(function (p) { return pevalf(p, s); }); });
+      var dD = Ds[0][0] * Ds[1][1] - Ds[0][1] * Ds[1][0];
+      if (Math.abs(dD) < 1e-6 || used.length >= 3) { return; }
+      var Di = [[Ds[1][1] / dD, -Ds[0][1] / dD], [-Ds[1][0] / dD, Ds[0][0] / dD]];
+      var Gp = Ns.map(function (r) { return [0, 1].map(function (j) { return r[0] * Di[0][j] + r[1] * Di[1][j]; }); });
+      var M = Af.map(function (r, i) { return r.map(function (v, j) { return (i === j ? s : 0) - v; }); });
+      var X = solve(M, Bf);
+      if (!X) { return; }
+      var Gs = Cf.map(function (r) { return [0, 1].map(function (j) { return r.reduce(function (acc, v, k) { return acc + v * X[k][j]; }, 0); }); });
+      var scale = 1;
+      Gp.forEach(function (r) { r.forEach(function (v) { scale = Math.max(scale, Math.abs(v)); }); });
+      Gp.forEach(function (r, i) { r.forEach(function (v, j) { err = Math.max(err, Math.abs(v - Gs[i][j]) / scale); }); });
+      used.push({ s: s, G: Gp });
+    });
+    res.checkPts = used;
+    res.checkErr = err;
+    return res;
+  }
+  /* Solve M X = B by Gaussian elimination with partial pivoting (float). */
+  function solve(M, B) {
+    var n = M.length, A = M.map(function (r, i) { return r.concat(B[i]); }), c, r, p, t, f, w = A[0].length;
+    for (c = 0; c < n; c += 1) {
+      p = c;
+      for (r = c + 1; r < n; r += 1) { if (Math.abs(A[r][c]) > Math.abs(A[p][c])) { p = r; } }
+      if (Math.abs(A[p][c]) < 1e-12) { return null; }
+      t = A[c]; A[c] = A[p]; A[p] = t;
+      for (r = 0; r < n; r += 1) {
+        if (r !== c) { f = A[r][c] / A[c][c]; for (t = c; t < w; t += 1) { A[r][t] -= f * A[c][t]; } }
+      }
+    }
+    return A.map(function (row, i) { return row.slice(n).map(function (v) { return v / A[i][i]; }); });
+  }
+  /* ----- end of core ----- */
+
+  /* ----- formatting ----- */
+  function el(id) { return document.getElementById(id); }
+  function fmt(x) {
+    if (Math.abs(x) < 1e-9) { return "0"; }
+    if (Math.abs(x - Math.round(x)) < 1e-7) { return String(Math.round(x)); }
+    return String(Number(x.toFixed(4)));
+  }
+  function texQ(q) {
+    if (q.d === ONE) { return String(q.n); }
+    var neg = q.n < ZERO, a = neg ? -q.n : q.n;
+    return (neg ? "-" : "") + "\\tfrac{" + a + "}{" + q.d + "}";
+  }
+  function texMat(M) { return "\\bm{" + M.map(function (r) { return r.map(texQ).join(" & "); }).join(" \\\\ ") + "}"; }
+  function texBlocks(M, sizes) {
+    var spec = sizes.map(function (k) { return new Array(k + 1).join("c"); }).join("|");
+    return "\\left[\\begin{array}{" + spec + "}" + M.map(function (r) { return r.map(texQ).join(" & "); }).join(" \\\\ ") + "\\end{array}\\right]";
+  }
+  function texPoly(p) {
+    if (!p.length) { return "0"; }
+    var out = "", k, c, mag, body;
+    for (k = p.length - 1; k >= 0; k -= 1) {
+      c = p[k];
+      if (qz(c)) { continue; }
+      mag = c.n < ZERO ? qneg(c) : c;
+      body = (mag.n === mag.d && k > 0 ? "" : texQ(mag)) + (k > 1 ? "s^{" + k + "}" : (k === 1 ? "s" : ""));
+      out += (c.n < ZERO ? (out ? " - " : "-") : (out ? " + " : "")) + body;
+    }
+    return out;
+  }
+  function texRoots(list) {
+    if (!list.length) { return "\\text{none}"; }
+    return list.map(function (r) {
+      var t = Math.abs(r.im) < 1e-9 ? fmt(r.re) : fmt(r.re) + "\\pm j" + fmt(r.im);
+      return t + (r.mult > 1 ? "\\ (\\times" + r.mult + ")" : "");
+    }).join(",\\ \\ ");
+  }
+  function pill(kind, text) { return "<span class=\"pill " + kind + "\">" + text + "</span>"; }
+
+  /* ----- widget: 2x2 realization calculator ----- */
+  function initRealize() {
+    var PRESETS = {
+      ex81: { D: [["0", "-1, -4, -5, -2"], ["1, 4, 4", "1, 2"]], N: [["1, 0", "0"], ["-1, 0", "1, 0, 0"]] },
+      t1: { D: [["1, 2", "1, 0, 0"], ["1", "1, 1, 1"]], N: [["1", "1, 1"], ["0", "1"]] },
+      ex82: { D: [["1, 2, 1", "0"], ["0", "1, 4, 4"]], N: [["1, 2", "0"], ["0", "1, 1"]] },
+      dhc: { D: [["1, 0, 0", "1, 0, 1"], ["1, 0", "1, 1"]], N: [["1", "0"], ["0", "1"]] },
+      nc: { D: [["1, 3, 2", "0"], ["0", "1, 3"]], N: [["1, 1", "0"], ["0", "1"]] }
+    };
+    var hosts = { D: el("rz-D"), N: el("rz-N") }, boxes = { D: [], N: [] };
+
+    ["D", "N"].forEach(function (key) {
+      var i, j, inp;
+      for (i = 0; i < 2; i += 1) {
+        boxes[key].push([]);
+        for (j = 0; j < 2; j += 1) {
+          inp = document.createElement("input");
+          inp.type = "text";
+          inp.setAttribute("aria-label", key + " row " + (i + 1) + " column " + (j + 1) + ", coefficients from the highest power");
+          inp.addEventListener("input", compute);
+          hosts[key].appendChild(inp);
+          boxes[key][i].push(inp);
+        }
+      }
+    });
+    function load(p) {
+      ["D", "N"].forEach(function (key) { boxes[key].forEach(function (row, i) { row.forEach(function (inp, j) { inp.value = p[key][i][j]; }); }); });
+      compute();
+    }
+    function clearOut() { ["rz-deg", "rz-split", "rz-abc", "rz-pz"].forEach(function (id) { el(id).textContent = ""; }); }
+
+    function compute() {
+      var verdict = el("rz-verdict"), note = el("rz-note"), bad = [], P = {};
+      ["D", "N"].forEach(function (key) {
+        P[key] = boxes[key].map(function (row, i) {
+          return row.map(function (inp, j) {
+            var p = parsePoly(inp.value);
+            if (p === null) { bad.push(key + "(" + (i + 1) + "," + (j + 1) + ") cannot be read"); return []; }
+            if (pdeg(p) > 3) { bad.push(key + "(" + (i + 1) + "," + (j + 1) + ") has degree above 3"); }
+            return p;
+          });
+        });
+      });
+      clearOut();
+      if (bad.length) {
+        verdict.innerHTML = "";
+        note.innerHTML = "<span class=\"err\">" + bad.join("; ") + ". Use numbers separated by commas, highest power first, for example 1, 4, 4.</span>";
+        return;
+      }
+      var r = realize(P.D, P.N), sum = (r.cD[0] > 0 ? r.cD[0] : 0) + (r.cD[1] > 0 ? r.cD[1] : 0);
+      var degTex = "c_1[D]=" + r.cD[0] + ",\\ c_2[D]=" + r.cD[1] + ",\\qquad c_1[N]=" + (r.cN[0] < 0 ? "-\\infty" : r.cN[0]) + ",\\ c_2[N]=" + (r.cN[1] < 0 ? "-\\infty" : r.cN[1]);
+      if (r.error === "zerocol") {
+        verdict.innerHTML = pill("bad", "D(s) has a zero column");
+        note.textContent = "A zero column makes D(s) singular, so N(s)D(s)^-1 does not exist.";
+        return;
+      }
+      window.Study.renderTex("\\begin{gathered}" + degTex + (r.Dhc ? "\\\\ D_{hc}=" + texMat(r.Dhc) + ",\\qquad \\det D_{hc}=" + texQ(r.detDhc) : "") + "\\end{gathered}", el("rz-deg"), true);
+      if (r.error === "dhc") {
+        verdict.innerHTML = pill("bad", "not column reduced");
+        window.Study.renderTex("\\det D(s)=" + texPoly(r.detD), el("rz-split"), true);
+        note.innerHTML = r.detD.length
+          ? "$D_{hc}$ is singular: $\\deg\\det D=" + pdeg(r.detD) + "&lt;c_1[D]+c_2[D]=" + sum + "$. Theorem 8.1 needs a column-reduced $D(s)$; column-reduce it first with unimodular column operations (Chapter 7)."
+          : "$\\det D(s)\\equiv0$: $D(s)$ is a singular polynomial matrix and cannot be a denominator.";
+        window.Study.renderMath(note);
+        return;
+      }
+      if (r.error === "deg0") {
+        verdict.innerHTML = pill("bad", "a column degree of D is 0");
+        note.innerHTML = "The slides assume $c_j[D]\\ge1$ (slide 1). A column of degree 0 forces the matching column of $N$ to be zero.";
+        window.Study.renderMath(note);
+        return;
+      }
+      if (r.error === "proper") {
+        verdict.innerHTML = pill("ok", "column reduced") + pill("bad", "not strictly proper");
+        note.innerHTML = "Some $c_j[N]\\ge c_j[D]$, so $N(s)D^{-1}(s)$ is not strictly proper (Theorem 7.11 with $D$ column reduced). Theorem 8.1 needs a strictly proper $G(s)$.";
+        window.Study.renderMath(note);
+        return;
+      }
+      window.Study.renderTex("\\begin{gathered}D_l=" + texBlocks(r.Dl, r.cD) + ",\\qquad N_l=" + texBlocks(r.Nl, r.cD) + "\\\\ D_{hc}^{-1}=" + texMat(r.DhcInv) + "\\end{gathered}", el("rz-split"), true);
+      window.Study.renderTex("\\begin{gathered}\\cA{A}=" + texMat(r.A) + "\\\\ \\cB{B}=" + texMat(r.B) + ",\\qquad \\cC{C}=" + texMat(r.C) + "\\end{gathered}", el("rz-abc"), true);
+
+      var coprime = pdeg(r.common) === 0;
+      var den = coprime ? r.detD : pdivmod(r.detD, r.common).q;
+      var poles = coprime ? r.poles : rootList(den);
+      var pzTex = "\\det D(s)=" + texPoly(r.detD) + "\\\\ \\text{poles of }G:\\ " + texRoots(poles);
+      var zeroTex, shared = [];
+      if (r.zeroRankDef) {
+        zeroTex = "\\det N(s)\\equiv0";
+      } else {
+        var num = coprime ? r.detN : pdivmod(r.detN, r.common).q;
+        zeroTex = "\\det N(s)=" + texPoly(r.detN) + "\\\\ \\text{zeros of }G:\\ " + texRoots(coprime ? r.zeros : rootList(num));
+        shared = pgcd(den, num);
+      }
+      window.Study.renderTex("\\begin{gathered}" + pzTex + "\\\\ " + zeroTex + "\\end{gathered}", el("rz-pz"), true);
+
+      var ok = r.checkErr < 1e-9 && r.checkPts.length > 0;
+      verdict.innerHTML = pill("ok", "column reduced") + pill("ok", "strictly proper") +
+        (coprime ? pill("ok", "coprime: minimal, n = " + r.n) : pill("bad", "not coprime: n = " + r.n + " but McMillan degree " + r.mcmillan)) +
+        pill(ok ? "ok" : "bad", ok ? "spot check passed" : "spot check failed") +
+        (r.zeroRankDef ? pill("bad", "rank N < 2 everywhere") : "") +
+        (!r.zeroRankDef && pdeg(shared) > 0 ? pill("info", "a pole and a zero coincide") : "");
+      var msg = "Rows " + r.lastRows.join(" and ") + " of $A$ hold $-D_{hc}^{-1}D_l$ and the same rows of $B$ hold $D_{hc}^{-1}$; the other rows are integrator shifts. ";
+      msg += "Check: $C(sI-A)^{-1}B$ and $N(s)D^{-1}(s)$ agree at $s=" + r.checkPts.map(function (p) { return fmt(p.s); }).join(",\\ ") + "$ (largest relative difference " + r.checkErr.toExponential(1) + "). ";
+      if (!coprime) {
+        msg += "The minors of $[D;\\,N]$ share the factor $" + texPoly(r.common) + "$: this realization is controllable but not observable, and the poles listed are those left after removing that factor. ";
+      }
+      if (r.zeroRankDef) {
+        msg += "Definition 8.3 needs $\\operatorname{rank}N(s)=2$ for almost all $s$, which fails here. ";
+      } else if (pdeg(shared) > 0) {
+        msg += "Poles and zeros share the factor $" + texPoly(shared) + "$ without cancelling, as in Example 8.2.";
+      }
+      note.innerHTML = msg;
+      window.Study.renderMath(note);
+    }
+
+    document.querySelectorAll("#rz-widget [data-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () { load(PRESETS[btn.getAttribute("data-preset")]); });
+    });
+    load(PRESETS.ex81);
+  }
+
+  try { initRealize(); } catch (e) { console.error(e); }
+});
+</script>
+</body>
+</html>

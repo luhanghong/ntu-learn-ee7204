@@ -12,6 +12,10 @@ window.STUDY_SITE = {
     { id: "ch04", file: "chapter-04-stability.html", num: "4", title: "Stability" },
     { id: "ch05", file: "chapter-05-controllability-and-observability.html", num: "5", title: "Controllability and Observability" },
     { id: "ch06", file: "chapter-06-time-domain-synthesis.html", num: "6", title: "Time-domain Synthesis" },
-    { id: "mock1", file: "mock-quiz-1.html", num: "M", title: "Mock Quiz 1" }
+    { id: "mock1", file: "mock-quiz-1.html", num: "M", title: "Mock Quiz 1" },
+    { id: "ch07", file: "chapter-07-polynomial-fraction-description.html", num: "7", title: "Polynomial Fraction Description" },
+    { id: "ch08", file: "chapter-08-polynomial-fraction-applications.html", num: "8", title: "Polynomial Fraction Applications" },
+    { id: "ch09", file: "chapter-09-state-feedback-and-state-estimation.html", num: "9", title: "State Feedback and Estimation" },
+    { id: "ch10", file: "chapter-10-pole-placement-and-robust-tracking.html", num: "10", title: "Pole Placement, Robust Tracking" }
   ]
 };

@@ -359,6 +359,12 @@
     guides.appendChild(list);
     head.appendChild(guides);
     side.appendChild(head);
+    // The guide list scrolls once it is taller than its cap (study.css); start with the current page centered in it.
+    var onLink = list.querySelector("a.on");
+    if (onLink && list.scrollHeight > list.clientHeight) {
+      var lr = list.getBoundingClientRect(), ar = onLink.getBoundingClientRect();
+      list.scrollTop += (ar.top - lr.top) - (lr.height - ar.height) / 2;
+    }
 
     if (sections.length) {
       var tocBox = make("div", "side-toc");
