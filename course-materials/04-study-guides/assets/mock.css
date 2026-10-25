@@ -1,0 +1,32 @@
+/* Shared look of the EE7204 mock quiz pages (mock-quiz-N.html): the sticky countdown timer
+   (assets/mock-timer.js), paper headers, question boxes and the print layout. Load after study.css. */
+.timer {
+  position: sticky; top: var(--top-h); z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  background: var(--ink); color: #fff;
+  border-radius: 0 0 6px 6px;
+  padding: 8px 16px; margin: 0 0 8px;
+}
+.timer .clock { font-family: var(--font-head); font-size: 30px; font-variant-numeric: tabular-nums; min-width: 92px; }
+.timer .which { font-family: var(--font-head); font-size: 15px; color: #b9c6dc; }
+.timer .btn { border-color: #fff; background: transparent; color: #fff; }
+.timer .btn.pri { background: #fff; color: var(--ink); }
+.timer.low { background: var(--mB); }
+.timer.over { background: var(--mA); }
+.timer .track { flex: 1 1 140px; height: 6px; background: rgba(255,255,255,.2); border-radius: 3px; overflow: hidden; }
+.timer .track i { display: block; height: 100%; width: 100%; background: var(--key-line); transition: width 1s linear; }
+.paper-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 8px; }
+.qbox { background: var(--card); border: 2px solid var(--ink); border-radius: 6px; padding: 14px 20px 8px; margin: 22px 0 10px; box-shadow: 5px 5px 0 var(--ink); overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+@media (max-width: 599.98px) { .qbox { padding-left: 12px; padding-right: 12px; } }
+.qbox h3 { margin: 0 0 6px; }
+.qbox .marks { float: right; font-family: var(--font-head); color: var(--muted); font-size: 14.5px; }
+.qbox ol.parts { list-style: lower-alpha; }
+.qbox ol.parts li { margin: 8px 0; }
+.qbox ol.parts .m { font-family: var(--font-head); color: var(--muted); font-size: 13.5px; margin-left: 6px; }
+.enter { font-family: var(--font-head); color: var(--mX); margin: 18px 0 4px; font-size: 17px; }
+@media (prefers-reduced-motion: reduce) { .timer .track i { transition: none; } }
+/* A printed paper is for sitting the quiz: drop the timer, the answer boxes and every solution. */
+@media print {
+  .timer, .paper-head .btn, .enter, .fill, .quiz, .worked { display: none; }
+  .qbox { overflow: visible; }
+}
