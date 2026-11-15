@@ -4,7 +4,7 @@ Course: **EE7204 Linear Systems**: Part I (Chapters 1 to 6, lecturer Prof. Xie L
 
 The reading materials and Assignment 1 belong to Part I. The four Part II items collected so far are lecture decks (Chapters 7 to 10).
 
-Collection date: 2026-09-21 (Asia/Singapore); Assignment 1 added 2026-10-16; Part II lecture notes added 2026-10-25
+Collection date: 2026-09-21 (Asia/Singapore); Assignment 1 added 2026-10-16; Part II lecture notes added 2026-10-25; past exam papers added 2026-11-16
 
 Part I chapter numbers follow the course overview slide dated August 2026; several Part I decks still carry older chapter numbers in their title slides. Part II chapter numbers follow the NTULearn file names ("Chapter 7" to "Chapter 10"); the Part II decks title themselves "Lecture N", and the Chapter 8 deck reads "Lecture 9". The "Slide label" column records the label printed on each deck's first slide, "Chapter N" or "Lecture N" as printed. File names follow AGENTS.md: printed lecture numbers for Part I decks, NTULearn chapter numbers for Part II decks.
 
@@ -38,6 +38,16 @@ Part I chapter numbers follow the course overview slide dated August 2026; sever
 | ---: | --- | --- | --- |
 | 1 | EE7204 Linear Systems-Assignment #1 (take-home, 2026) | PDF + MD transcription + HTML notes | `../04-assignments/01-assignment-1/` |
 
+## Past exam papers
+
+Collected 2026-11-16 from scans supplied by the NTU Library; each final covers both parts of the course. Question map: `../05-past-exam-papers/README.md`.
+
+| Order | Paper | Local status | Location |
+| ---: | --- | --- | --- |
+| 1 | Semester 1 Examination 2023-2024 (5 questions, 3 hours) | PDF + MD transcription | `../05-past-exam-papers/ay2023-2024-sem1/` |
+| 2 | Semester 1 Examination 2024-2025 (5 questions, 3 hours) | PDF + MD transcription | `../05-past-exam-papers/ay2024-2025-sem1/` |
+| 3 | Semester 1 Examination 2025-2026 (5 questions, 3 hours) | PDF + MD transcription | `../05-past-exam-papers/ay2025-2026-sem1/` |
+
 ## Study guides
 
 Interactive HTML speed guides live in `../06-study-guides/` (scope: all of Part I, lecture numbers 1 to 7, and all of Part II, Chapters 7 to 10; Mock Quiz 1 covers the Quiz 1 syllabus, lectures 1 to 6; Mock Quiz 2 covers Chapters 7 to 9 and includes the recalled past Quiz 2 paper). Page status is tracked in `../06-study-guides/README.md`.
@@ -45,7 +55,7 @@ Interactive HTML speed guides live in `../06-study-guides/` (scope: all of Part 
 ## Not collected yet
 
 - Any Part II material beyond the four lecture decks (the overview lists 39 lecture hours, 21 of them in Part I).
-- Quiz materials, the second take-home assignment, tutorial sheets, and all official solutions.
+- Quiz materials, the second take-home assignment, tutorial sheets, and all official solutions (including solutions to the past exam papers).
 
 ## Conversion notes
 

@@ -27,6 +27,8 @@ Source: course overview slides in [lecture-01-02-introduction-to-dynamical-syste
 | Continuous assessments: 2 quizzes and 2 take-home assignments | 40% |
 | Final exam | 60% |
 
+Final exam format in the three archived past papers (Semester 1 of 2023-2024, 2024-2025 and 2025-2026; see [05-past-exam-papers/README.md](../05-past-exam-papers/README.md)): 3 hours, closed book, 5 compulsory questions of 20 marks each covering both parts, with a Laplace-transform table appended. The 2026 format has not been announced.
+
 ## Quiz 1
 
 - Scope: state-space representation, solution of state-space equations, stability (BIBO and internal), controllability and observability.
