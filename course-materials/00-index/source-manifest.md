@@ -36,3 +36,27 @@ Downloaded from the Attachments tab of each Media Gallery entry and stored uncha
 | --- | --- | ---: | --- |
 | `02-lecture-recordings/week-01/week-01-captions.txt` | `55858 - 0_mb8ezm3y - PID 117.txt` | 95,920 | `c565df4af91d78ef5329b3776312ea7ece9f87e1b3bd2ee69c79b3c0fa170d89` |
 | `02-lecture-recordings/week-01/week-01-captions.json` | `55858 - 0_mb8ezm3y - PID 117.json` | 1,023,464 | `218a711c8bcbfe0894b20213410eef032c81b560fba1508e3138f6d7611aa129` |
+| `02-lecture-recordings/week-02/week-02-captions.txt` | `57018 - 0_vax2y5hs - PID 117.txt` | 97,986 | `2f4f51da49370392edc215c2b90579f6b0e63a8a077099ddcb5900264835f8ef` |
+| `02-lecture-recordings/week-02/week-02-captions.json` | `57018 - 0_vax2y5hs - PID 117.json` | 1,072,624 | `826a951d57515cf63d657fe95882529b7c51a8642024c89ba6e26260fe55e11a` |
+| `02-lecture-recordings/week-03/week-03-captions.txt` | `58304 - 0_8w0u8zmd - PID 117.txt` | 84,928 | `27f3f1921c1f9dda8cbf71f0bb42247d9b88830b3119fb267803d240506d6e86` |
+| `02-lecture-recordings/week-03/week-03-captions.json` | `58304 - 0_8w0u8zmd - PID 117.json` | 936,751 | `495302b0a0e66b7e246f685de1d57015237bd8947e899e7bb8c66381256719ef` |
+| `02-lecture-recordings/week-04/week-04-captions.txt` | `59432 - 0_j7kbqh4k - PID 117.txt` | 97,765 | `6e1a416d25d3a4fd422a22c79ca99b4ee6a5b317baf93a52c5ee6ad532516efa` |
+| `02-lecture-recordings/week-04/week-04-captions.json` | `59432 - 0_j7kbqh4k - PID 117.json` | 1,062,968 | `550c66b59ae7fdc5226c7fa319e328475044196a6428dc8fa981bd250c078afd` |
+| `02-lecture-recordings/week-05/week-05-captions.txt` | `60637 - 0_p1rcr46i - PID 117.txt` | 90,047 | `f685da43e286d257d01ff88491c394764ee2252f566a1996f640e9bf40a1f4df` |
+| `02-lecture-recordings/week-05/week-05-captions.json` | `60637 - 0_p1rcr46i - PID 117.json` | 974,245 | `86ba6927bec1cd630c56eef584ebeb235cd04b33b85ae63d9b6e190ada2ea1f6` |
+| `02-lecture-recordings/week-06/week-06-captions.txt` | `64300 - 0_twt3vjdq - PID 117.txt` | 85,182 | `7a1e30c3faefab585c400ff8f4c3238dd85994bdda07eb3900ac13d454409ed4` |
+| `02-lecture-recordings/week-06/week-06-captions.json` | `64300 - 0_twt3vjdq - PID 117.json` | 906,246 | `75aa8305285b818deedf244efd698e573992f42c40192b95e9d04fdfca816d6b` |
+| `02-lecture-recordings/week-07/week-07-captions.txt` | `70371 - 0_8pvlirgm - PID 117.txt` | 48,979 | `0c89dade28250cd41fb71dcf8e4cf22867e83997d652e27534511c87131360bd` |
+| `02-lecture-recordings/week-07/week-07-captions.json` | `70371 - 0_8pvlirgm - PID 117.json` | 513,757 | `e70248afed80342ac7d40d8392126af4bc13736d8a99e9963d212abb4c7a6dc0` |
+| `02-lecture-recordings/week-08/week-08-captions.txt` | `74767 - 0_aez3ep1a - PID 117.txt` | 104,401 | `bace20b61eb7c4b9bbbaef51c3247b4ecc6b778af9a2254bc5170007c3761ed6` |
+| `02-lecture-recordings/week-08/week-08-captions.json` | `74767 - 0_aez3ep1a - PID 117.json` | 1,111,934 | `56024ab367ab240064f3ed9eced03b6e94c5c6806bdbc1b35310b9d180db3bca` |
+| `02-lecture-recordings/week-09/week-09-captions.txt` | `79940 - 0_rd4rwp3b - PID 117.txt` | 94,883 | `c12e0a79b7550d3c249374788701d31decec4fc19bbb139c92d757c796118cf5` |
+| `02-lecture-recordings/week-09/week-09-captions.json` | `79940 - 0_rd4rwp3b - PID 117.json` | 1,013,616 | `669d362d6197978c50efb602adf4b8c5b27695cb122f593c682e053d76c70582` |
+| `02-lecture-recordings/week-10/week-10-captions.txt` | `81000 - 0_no9hb2zx - PID 117.txt` | 116,884 | `579ec5aebb31514b6e98bc0853bd97c88e2bf62a72cf457a19a75607782711d2` |
+| `02-lecture-recordings/week-10/week-10-captions.json` | `81000 - 0_no9hb2zx - PID 117.json` | 1,247,408 | `ff8ea12ded1e07e73b6a5610de13f1f4760a7cd2886bc3c87cc16ac2ed1b7d69` |
+| `02-lecture-recordings/week-11/week-11-captions.txt` | `81868 - 0_1sfagdts - PID 117.txt` | 91,509 | `a74854ec16a4b531c12241e11b121e105b320659d89d60a1e7a504c9ccfae320` |
+| `02-lecture-recordings/week-11/week-11-captions.json` | `81868 - 0_1sfagdts - PID 117.json` | 991,594 | `a5c6131ff355715d8379680702ab9ff2e19cc611822998a1aafb7466272522d8` |
+| `02-lecture-recordings/week-12/week-12-captions.txt` | `82739 - 0_dyi6ur6v - PID 117.txt` | 37,389 | `4e1a1982420fbc8a3be1755a87d34ee1194db27246cea7e56ee795d70a8e4ded` |
+| `02-lecture-recordings/week-12/week-12-captions.json` | `82739 - 0_dyi6ur6v - PID 117.json` | 393,193 | `03d89536c458cccb1e9220561d486d94e11f0ec3f200a4edb948bd60ec7f7954` |
+| `02-lecture-recordings/week-13/week-13-captions.txt` | `83571 - 0_yvxmluie - PID 117.txt` | 39,916 | `bd830a879a95f0b7d0a9b6cc6663d27ec3a38e66dae0da8f3aac6d1d3174d8a9` |
+| `02-lecture-recordings/week-13/week-13-captions.json` | `83571 - 0_yvxmluie - PID 117.json` | 425,792 | `5c001dbfdadf3448b7517dfd0b8c524a449ef9111a8fe96f16e4b8b4d045d1ad` |

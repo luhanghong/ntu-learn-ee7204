@@ -11,7 +11,7 @@ The course has two parts: Part I (Chapters 1 to 6), taught by Prof. Xie Lihua (S
 
 ## Commands
 
-No build or test suite. The tooling is poppler (for rendering pages), the text-layer extractor, the caption segmenter, and their conda env.
+No build or test suite. The tooling is poppler (for rendering pages), the text-layer extractor, the caption segmenter and scanner, and their conda env.
 
 - Create the env from the root spec: `conda env create -f environment.yml`, then activate it by the `name:` in that file (currently `conda activate ntu-learn-ee7204_env_py312`).
 - Render pages for transcription: `pdftoppm -r 150 -png -f N -l N <source.pdf> <scratch-prefix>` (poppler ships in the env).
@@ -30,12 +30,17 @@ No build or test suite. The tooling is poppler (for rendering pages), the text-l
   ```
   python scripts/caption_segments.py <week-NN-captions.json> <scratch-dir> --label "Week NN" --segment-seconds S --frame-interval S --pause-seconds S --skip-gap-seconds S --min-frame-spacing S --low-confidence N --anchor-window S --anchor-min-confidence N --anchor-min-length N --anchor-max-count N
   ```
+- Scan caption JSON files for keywords (exam remarks, with time and context) and count topic terms per file:
+
+  ```
+  python scripts/caption_scan.py <out.md> <week-NN-captions.json>... --keywords K1,K2 --topics T1,T2 --window N --merge-seconds S --low-confidence N
+  ```
 
 ## Content layout
 
 - `course-materials/`: the materials of this repository's single course (26S1 EE7204), split by material type, with a course `README.md` at its top:
   - `01-lecture-notes/NN-<chapter-title>/`: lecture decks renamed `lecture-NN-<topic>.pdf`. The folder `NN` is the chapter number: the order in the course overview slide for Part I, the NTULearn chapter name (Chapters 7 to 10) for Part II. The file `NN` is the printed lecture number for Part I decks (so Chapter 6 holds `lecture-07-...`) and the NTULearn chapter number for Part II decks, whose printed lecture labels are unreliable (the Chapter 8 deck prints "Lecture 9"). Decks often print a different chapter or lecture number on their first slide; record it in the "Slide label" column of `00-index/course-content.md`.
-  - `02-lecture-recordings/week-NN/`: one folder per weekly Media Gallery recording (the videos are not downloadable and never archived), holding the two caption attachments unchanged as `week-NN-captions.txt` and `week-NN-captions.json`, the cleaned transcript `week-NN-transcript.md`, the screen record `week-NN-screen.md`, and a `README.md` study summary; a `README.md` index sits at the top of `02-lecture-recordings/`. Follow `docs/lecture-recordings.md`; exam hints go to `06-study-guides/exam-focus.html` with week and timestamp.
+  - `02-lecture-recordings/week-NN/`: one folder per weekly Media Gallery recording (the videos are not downloadable and never archived), holding the two caption attachments unchanged as `week-NN-captions.txt` and `week-NN-captions.json` and, once the week is processed in full, the cleaned transcript `week-NN-transcript.md`, the screen record `week-NN-screen.md`, and a `README.md` study summary; a `README.md` index sits at the top of `02-lecture-recordings/`. Follow `docs/lecture-recordings.md`; exam hints go to `06-study-guides/exam-focus.html` with week and timestamp.
   - `03-reading-materials/NN-<topic>/`: one folder per NTULearn reading-material folder, numbered in NTULearn order.
   - `04-assignments/NN-assignment-N/`: one folder per take-home assignment, numbered in issue order, holding the sheet renamed `assignment-NN.pdf` and a notes page `assignment-NN-notes.html` with checks and remarks; a `README.md` index sits at the top of `04-assignments/`.
   - `05-past-exam-papers/ayYYYY-YYYY-semN/`: one folder per past final examination paper, named by academic year and semester, holding the scan renamed `exam-ayYYYY-YYYY-semN.pdf` and its transcription only; a `README.md` index with the question map sits at the top of `05-past-exam-papers/`. Worked solutions and topic analysis go to `06-study-guides/`, never into this folder.
