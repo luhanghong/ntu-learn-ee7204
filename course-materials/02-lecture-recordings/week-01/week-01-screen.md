@@ -4,7 +4,7 @@ course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: "Week 1 lecture recording (11 August 2026): screen record"
 source: NTULearn Media Gallery entry "26S1-EE7204-Week 1" (video, not archived)
 frames: 182
-conversion: screen captures of the lecture-screen half of the video at the planned times, transcribed per frame by an extraction pass and checked by an independent audit pass
+conversion: screen captures of the lecture-screen half of the video at the planned times, transcribed per frame by an extraction pass; an independent audit re-captured 69 of the 182 frames (every frame with handwritten math, text or a sketch, every partial one, and 15% of the rest) and its corrections were applied
 ---
 
 # Week 1 lecture recording: screen record

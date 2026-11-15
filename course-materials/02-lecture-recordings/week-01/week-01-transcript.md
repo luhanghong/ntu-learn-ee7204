@@ -3,7 +3,7 @@ course: 26S1 EE7204 Linear Systems
 course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: "Week 1 lecture recording (11 August 2026): cleaned transcript"
 source: week-01-captions.json (Media Gallery caption attachment of "26S1-EE7204-Week 1")
-conversion: automatic captions cleaned block by block by an extraction pass and checked by an independent audit pass; no content added or summarized
+conversion: automatic captions cleaned block by block by an extraction pass; an independent audit compared 16 of the 77 blocks (all exam-related ones plus 10 random) with the raw captions and its corrections were applied; the other blocks are unaudited
 ---
 
 # Week 1 lecture recording: cleaned transcript

@@ -33,7 +33,7 @@ Not covered in Week 1: Example 1.9 (rocket, p. 40 to 42), 1.6 Discrete-time syst
 - Concepts (p. 5 to 16) took about 55 minutes, conversions (p. 17 to 30) about 50 minutes, linearization (p. 31 to 39) about 28 minutes.
 - The red ink marks what the lecturer stressed: the state definition and "once $x(t_0)$ is known" (p. 9), superposition with its equation circled (p. 11), zero-input and zero-state responses (p. 13), the impulse sketch $\delta(t-\tau)\to g(t,\tau)$ and the step $g(t+T,\tau+T)=g(t-\tau,0)$ (p. 14), and the state and output equations (p. 15).
 - Worked in ink, beyond the printed slides (see the screen record for the exact ink):
-  - Example 1.2: the matrix form $\dot x=\bm{0 & 1\\ -3 & -2}x+\bm{0\\ 2}u$, $y=\bm{1 & 0}x$ (F092 to F095).
+  - Example 1.2: the matrix form $\dot x=\begin{bmatrix}0 & 1\\ -3 & -2\end{bmatrix}x+\begin{bmatrix}0\\ 2\end{bmatrix}u$, $y=\begin{bmatrix}1 & 0\end{bmatrix}x$ (F092 to F095).
   - Partial fractions on $\frac{1}{s^2+3s+2}$: $k_1=\lim_{s\to-2}(s+2)\frac{1}{(s+2)(s+1)}=-1$ (F110 to F113).
   - Example 1.5: the block equations $x_1=\frac{5}{s+4}(u-x_3)$, $x_2=\frac{2}{s+1}(u-x_3)$, $x_3=\frac{1}{s+2}(x_1+x_2)$ (F123).
   - Example 1.6: $sI-A$ and the first-row cofactor expansion of $\det(sI-A)$ (F133, F134); the adjoint entries were spoken (2:04 to 2:06) rather than written in the sampled frames.
@@ -44,10 +44,10 @@ Not covered in Week 1: Example 1.9 (rocket, p. 40 to 42), 1.6 Discrete-time syst
 
 What the lecturer said (verbatim lines and context are in the transcript at the given times; collected across weeks on the [exam focus](../../06-study-guides/exam-focus.html#hints) page):
 
-- 0:00:38: for master's students the in-depth analysis will not be required "in exam or in assignment"; the analytical parts are for interest and for PhD students.
+- 0:00:38: on the analysis in his lectures: "But I may not require you to [re?] in exam or in assignment here" (caption words; one word is unclear). The analytical parts are presented as being for interest and for PhD students. Worth checking against the recording.
 - 0:09:18: the undergraduate state-space material in the reading list is "the basis" and "the basic requirements" for his part and the exam.
 - 0:11:54 to 0:12:49: continuous assessment 40%: Part I has one quiz in the Week 7 lecture hour, about half an hour, on "very basic notions and techniques"; two take-home assignments (one per part); each quiz and assignment 10%; final exam 60%.
-- 2:07:24: in the exam you must be able to compute the inverse (adjoint over determinant) up to $3\times3$, usually with many zeros.
+- 2:07:24: "In the exam here, we do require you to be able to calculate the inversion for [no?] four by four, up to three by three, but three here, and maybe many zero so it's pretty easy to compute" (caption words; "[no?]" is unclear, and "not four by four, up to three by three" fits the rest). In short: the inverse by adjoint over determinant, up to $3\times3$. Worth checking against the recording.
 - 2:40:31: the important thing is to read the reading material "state variable techniques" and the notes; some basic linear algebra is required.
 
 How this week meets the past finals ([05-past-exam-papers](../../05-past-exam-papers/README.md)):
