@@ -88,9 +88,15 @@ def main() -> None:
     p.add_argument("--anchor-min-confidence", type=int, required=True)
     p.add_argument("--anchor-min-length", type=int, required=True)
     p.add_argument("--anchor-max-count", type=int, required=True, help="prefer anchor words occurring at most this often")
+    p.add_argument("--start-seconds", type=float, help="only use words from this recording time on (default: start)")
+    p.add_argument("--end-seconds", type=float, help="only use words before this recording time (default: end)")
     args = p.parse_args()
 
     words = load_words(args.captions_json)
+    if args.start_seconds is not None:
+        words = [w for w in words if w["s"] >= args.start_seconds * 1000]
+    if args.end_seconds is not None:
+        words = [w for w in words if w["s"] < args.end_seconds * 1000]
     if not words:
         raise SystemExit("no words in " + str(args.captions_json))
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -103,7 +109,7 @@ def main() -> None:
     lines = [f"# {args.label}: raw caption segments", "",
              f"Source: `{args.captions_json.name}`. Blocks of {args.segment_seconds:g} s; "
              f"words with confidence below {args.low_confidence} are marked [word?].", ""]
-    start = 0.0
+    start = float(words[0]["s"]) // seg_ms * seg_ms
     while start <= end_ms:
         block = [w for w in words if start <= w["s"] < start + seg_ms]
         if block:
