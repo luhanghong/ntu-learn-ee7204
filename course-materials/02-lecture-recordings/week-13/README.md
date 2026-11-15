@@ -10,7 +10,7 @@ The screen shows a Word document "EE7204_in class exercises". The problems visib
 
 | Sheet | Past paper | Shown at |
 | --- | --- | --- |
-| Problem 2(e), "Determine the dimension of the minimum realization of $G(s)$" (only this last line is visible) | same wording as 2025-2026 Q4(b) | 0:00 |
+| Problem 2(e), "Determine the dimension of the minimum realization of $G(s)$" (only this last line is visible) | 2025-2026 Q4 (worked in [Week 11](../week-11/README.md)) | 0:00 |
 | Problem 3, $G(s)=\frac{1}{s-1}$, design $C(s)=B(s)/A(s)$ with poles $-1,-1,-2$; can $\deg A(s)$ be lowered? | 2024-2025 Q5 | 0:00 to 0:21 |
 | Problem 4, MIMO plant with gains $K_1$ and $K_2/s$, poles $-2,-2,-3,-3$ | 2025-2026 Q5 | 0:21 to 0:42 |
 | Problem 5, unimodular $U(s)$ with $U(s)P(s)$ diagonal | 2024-2025 Q3(b) (worked in Week 11) | 0:32 |
