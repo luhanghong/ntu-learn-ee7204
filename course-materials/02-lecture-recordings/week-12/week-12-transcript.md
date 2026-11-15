@@ -8,7 +8,7 @@ conversion: automatic captions cleaned block by block by an extraction pass; an 
 
 # Week 12 lecture recording (0:00 to 1:40): cleaned transcript
 
-> The lecture part of Week 12 as spoken, from the automatic captions in [week-12-captions.json](week-12-captions.json), in 2-minute blocks with the recording time. The recording has no audio from about 0:14:37 to 1:01:03 although the lecture continued on the slides (see [week-12-screen.md](week-12-screen.md)), so the blocks jump there. Clear misrecognitions are corrected using the course vocabulary; numbers are kept as recognized; doubtful words are marked `[word?]`. Quiz 2 follows from about 1:40.
+> The lecture part of Week 12 as spoken, from the automatic captions in [week-12-captions.json](week-12-captions.json), in 2-minute blocks with the recording time. The captions have no words from about 0:14:37 to 1:01:03 although the lecture continued on the slides (whether the audio is missing was not checked) (see [week-12-screen.md](week-12-screen.md)), so the blocks jump there. Clear misrecognitions are corrected using the course vocabulary; numbers are kept as recognized; doubtful words are marked `[word?]`. Quiz 2 follows from about 1:40.
 
 ## [0:00:34 - 0:00:34]
 

@@ -4,7 +4,7 @@ course_part: "Part II (Prof. Su Rong, School of EEE)"
 content_item: "Week 13 lecture recording (10 November 2026), 0:00 to 0:42: screen record"
 source: NTULearn Media Gallery entry "26S1-EE7204-Week 13" (video, not archived)
 frames: 51
-conversion: screen captures at the planned times, transcribed per frame by an extraction pass; the typed problem statements were checked word by word against the archived past-paper transcriptions; the visualizer handwriting is too small in the recording to be read
+conversion: screen captures at the planned times, transcribed per frame by an extraction pass; the typed problem statements were compared word by word with the archived past-paper transcriptions (Problems 3 and 5 identical, Problem 4 one wording difference); the visualizer handwriting is too small in the recording to be read
 ---
 
 # Week 13 lecture recording (0:00 to 0:42): screen record

@@ -6,7 +6,7 @@ Recording: Media Gallery entry "26S1-EE7204-Week 11" (3:00:00; breaks at about 0
 
 ## The exercise sheet is the Part II half of the last two finals
 
-The right half of the video shows a Word document "EE7204_in class exercises"; the left half is the visualizer with his handwritten working. The problems are past final questions, word for word (checked against [05-past-exam-papers](../../05-past-exam-papers/README.md)); Week 13 works the rest of the same sheet.
+The right half of the video shows a Word document "EE7204_in class exercises"; the left half is the visualizer with his handwritten working. The problems are past final questions (checked against [05-past-exam-papers](../../05-past-exam-papers/README.md)): the data and tasks are the same and the wording almost identical (Problem 2 adds three parts on the fraction, coprimeness and column reduction before the paper's two, Problem 4 says "a scalar feedback gain matrix" for "feedback gain matrices", and Problem 1 writes the abbreviation once as CRPFD). Week 13 works the rest of the same sheet.
 
 | Sheet | Past paper | Worked here | Handwritten result, compared with the guide |
 | --- | --- | --- | --- |

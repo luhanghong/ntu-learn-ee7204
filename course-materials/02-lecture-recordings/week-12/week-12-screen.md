@@ -9,7 +9,7 @@ conversion: screen captures at the planned times, transcribed per frame by an ex
 
 # Week 12 lecture recording (0:00 to 1:40): screen record
 
-> What the screen showed in the lecture part of Week 12 (Quiz 2 follows from about 1:40 and is not covered), sampled about every 50 s of speech and every 150 s from 0:14:37 to 1:01:03, where the recording has no audio although the lecture continued. The right half of the video shows either the Chapter 10 slides in Acrobat (matched to pages of [lecture-10-pole-placement-and-robust-tracking.md](../../01-lecture-notes/10-pole-placement-and-robust-tracking/lecture-10-pole-placement-and-robust-tracking.md)) or the lecturer's visualizer with handwritten working, which is not in the notes. Unreadable parts are marked `<!-- uncertain: ... -->`.
+> What the screen showed in the lecture part of Week 12 (Quiz 2 follows from about 1:40 and is not covered), sampled about every 50 s of speech and every 150 s from 0:14:37 to 1:01:03, where the captions have no words although the lecture continued (audio not checked: the player was muted). The right half of the video shows either the Chapter 10 slides in Acrobat (matched to pages of [lecture-10-pole-placement-and-robust-tracking.md](../../01-lecture-notes/10-pole-placement-and-robust-tracking/lecture-10-pole-placement-and-robust-tracking.md)) or the lecturer's visualizer with handwritten working, which is not in the notes. Unreadable parts are marked `<!-- uncertain: ... -->`.
 
 # Week 12 screen extraction, chunk 1 (F001 to F031)
 

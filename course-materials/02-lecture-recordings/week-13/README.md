@@ -6,7 +6,7 @@ Recording: Media Gallery entry "26S1-EE7204-Week 13" (3:00:00). Processed in ful
 
 ## The exercise sheet is made of past final-exam questions
 
-The screen shows a Word document "EE7204_in class exercises". The problems visible in the recording are past final questions, word for word (checked against the transcriptions in [05-past-exam-papers](../../05-past-exam-papers/README.md)):
+The screen shows a Word document "EE7204_in class exercises". The problems visible in the recording are past final questions (checked against the transcriptions in [05-past-exam-papers](../../05-past-exam-papers/README.md)); Problems 3 and 5 match the papers word for word, and Problem 4 differs only in "a scalar feedback gain matrix" for "feedback gain matrices":
 
 | Sheet | Past paper | Shown at |
 | --- | --- | --- |

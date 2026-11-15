@@ -27,18 +27,18 @@ Source: course overview slides in [lecture-01-02-introduction-to-dynamical-syste
 | Continuous assessments: 2 quizzes and 2 take-home assignments | 40% |
 | Final exam | 60% |
 
-Final exam format in the three archived past papers (Semester 1 of 2023-2024, 2024-2025 and 2025-2026; see [05-past-exam-papers/README.md](../05-past-exam-papers/README.md)): 3 hours, closed book, 5 compulsory questions of 20 marks each covering both parts, with a Laplace-transform table appended. The 2026 format has not been announced.
+Final exam format in the three archived past papers (Semester 1 of 2023-2024, 2024-2025 and 2025-2026; see [05-past-exam-papers/README.md](../05-past-exam-papers/README.md)): 3 hours, closed book, 5 compulsory questions of 20 marks each covering both parts, with a Laplace-transform table appended. For 2026, Prof. Su said in the last lecture (Week 13 recording, 0:50:24, caption words partly garbled; see [exam focus](../06-study-guides/exam-focus.html#hints)) that each part has two big questions and one small one, five questions in 3 hours, with partial marks for clear steps. The exam date in the captions is garbled.
 
 ## Quiz 1
 
 - Scope: state-space representation, solution of state-space equations, stability (BIBO and internal), controllability and observability.
 - Format: two short questions, 30 minutes, closed book and closed lecture notes, held during lecture hours.
 - Date on the slide: "Tuesday, 23 Sept 2025". This appears to be carried over from the previous run of the course (23 Sep 2026 is a Wednesday); confirm the actual 2026 date on NTULearn or in class.
-- In the Week 1 lecture (recording 0:11:54, see [week-01](../02-lecture-recordings/week-01/README.md)) Prof. Xie said the quiz is held during the lecture hour in Week 7, lasts about half an hour and covers "very basic notions and techniques". The Week 7 lecture was on Tuesday 22 September 2026 (Media Gallery date), which fits a Week 7 Tuesday quiz rather than the Wednesday 23 September date.
+- In the Week 1 lecture (recording 0:11:54, see [week-01](../02-lecture-recordings/week-01/README.md)) Prof. Xie said the quiz is held during the lecture hour in Week 7, lasts about half an hour and covers "very basic notions and techniques". The Week 7 lecture was on Tuesday 22 September 2026 (Media Gallery date), which fits a Week 7 Tuesday quiz rather than the Wednesday 23 September date. The Week 7 captions confirm it: after the Part I summary he announces a closed-book quiz and the paper is distributed after the break (recording 1:03:20 to 1:04:11), and time is called at 1:45:33.
 
 ## Quiz 2
 
-- Part II (Prof. Su Rong). No official announcement is archived yet; date, duration and format are unknown.
+- Part II (Prof. Su Rong). No official announcement is archived; from the lecture captions: held after the lecture part of Week 12 (recording 1:40:19, "Now we start to do the quiz"), about 30 minutes (Week 11, 0:51:49), covering the polynomial fraction description and pole assignment by feedback gain but not the compensator (Week 11, 2:38:26); a single make-up quiz followed the Week 13 lecture. See [02-lecture-recordings](../02-lecture-recordings/README.md).
 - Scope as taught by 2026-10-25 (as stated by the student): Chapters 7 to 9 (polynomial fraction description and applications, state feedback and state estimation). Chapter 10 had not been taught yet.
 - A recalled past Quiz 2 paper, provided by the student and not archived, was titled "Quiz2: Polynomial Fraction Description": one multi-part question on a 2x2 right fraction asking whether `N(s)`, `D(s)` are coprime, for a GCRD `R(s)` with `N R^{-1}`, `D R^{-1}`, and for the poles and zeros of `N D^{-1}`. Its text and a full solution are in [mock-quiz-2.html](../06-study-guides/mock-quiz-2.html) (Paper P).
 
