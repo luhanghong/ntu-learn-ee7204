@@ -30,8 +30,9 @@ Weekly Media Gallery recordings (3 hours each, 13 weeks; Weeks 1 to 7 Prof. Xie 
 | Week | Date | Local status | Location |
 | ---: | --- | --- | --- |
 | 1 | 11 August 2026 | captions + transcript + screen record + study summary | `../02-lecture-recordings/week-01/` |
-| 2 to 10, 12 | 18 August to 3 November 2026 | captions only (exam remarks scanned into the exam focus page) | `../02-lecture-recordings/week-02/` to `week-12/` |
+| 2 to 10 | 18 August to 20 October 2026 | captions only (exam remarks scanned into the exam focus page) | `../02-lecture-recordings/week-02/` to `week-10/` |
 | 11 | 27 October 2026 | captions + transcript + screen record (handwritten solutions) + study summary | `../02-lecture-recordings/week-11/` |
+| 12 | 3 November 2026 | captions; transcript, screen record and study summary for 0:00 to 1:40 (the lecture part) | `../02-lecture-recordings/week-12/` |
 | 13 | 10 November 2026 | captions; transcript, screen record and study summary for 0:00 to 0:42 (review exercises) | `../02-lecture-recordings/week-13/` |
 
 ## Reading materials

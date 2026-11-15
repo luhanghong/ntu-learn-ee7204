@@ -17,5 +17,5 @@ Weeks 1 to 7 are Part I (Prof. Xie Lihua, School of EEE); Weeks 8 to 13 are Part
 | 09 | 13 October 2026 | Prof. Su Rong | Ch.7 to 8 (realization, poles and transmission zeros) | captions only; exam remarks scanned |
 | 10 | 20 October 2026 | Prof. Su Rong | Ch.9 (state feedback, tracking, estimators) | captions only; exam remarks scanned |
 | [11](week-11/README.md) | 27 October 2026 | Prof. Su Rong | problem session on past final questions (2024-2025 Q3(b) and Q4, 2025-2026 Q3(b), Q4 and Q5), then Ch.10 p. 1 to 5 | done: 70 transcript blocks, 163 frames (30 handwriting frames re-checked by audit) |
-| 12 | 3 November 2026 | Prof. Su Rong | Ch.10 (compensator design, servomechanism), Quiz 2 | captions only; exam remarks scanned |
+| [12](week-12/README.md) | 3 November 2026 | Prof. Su Rong | Ch.10 p. 1 to 28 (compensator design, internal model, MIMO compensator by hand, servomechanism), then Quiz 2 | 0:00 to 1:40 done: 28 transcript blocks, 82 frames (no audio 0:14:37 to 1:01:03); rest captions only |
 | [13](week-13/README.md) | 10 November 2026 | Prof. Su Rong | Ch.10 review exercises (past final questions 2024-2025 Q5 and 2025-2026 Q5), Part II exam scope | 0:00 to 0:42 done: 22 transcript blocks, 51 frames; rest captions only |
