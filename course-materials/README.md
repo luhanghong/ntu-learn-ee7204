@@ -6,9 +6,9 @@ The course has two parts. **Part I** (Chapters 1 to 6) is taught by **Prof. Xie 
 
 - `00-index/`: course map and collection status ([course-content.md](00-index/course-content.md)), key course information ([key-information.md](00-index/key-information.md)), and the source PDF hashes ([source-manifest.md](00-index/source-manifest.md)).
 - `01-lecture-notes/`: the main lecture notes, one folder per chapter (`NN-<chapter-title>/`). Each folder holds the renamed lecture PDF(s), a same-name `.md` page-by-page transcription of each, and a `README.md` study summary.
-- `02-reading-materials/`: supplementary reading, one folder per NTULearn reading-material folder. Each PDF sits next to its same-name `.md` transcription; see [02-reading-materials/README.md](02-reading-materials/README.md).
-- `03-assignments/`: take-home assignment sheets, one folder per assignment (`NN-assignment-N/`), each PDF next to its same-name `.md` transcription; see [03-assignments/README.md](03-assignments/README.md).
-- `04-study-guides/`: interactive, exam-oriented HTML speed guides (one page per chapter, offline-capable); open [04-study-guides/index.html](04-study-guides/index.html) in a browser and see [04-study-guides/README.md](04-study-guides/README.md) for status and conventions.
+- `03-reading-materials/`: supplementary reading, one folder per NTULearn reading-material folder. Each PDF sits next to its same-name `.md` transcription; see [03-reading-materials/README.md](03-reading-materials/README.md).
+- `04-assignments/`: take-home assignment sheets, one folder per assignment (`NN-assignment-N/`), each PDF next to its same-name `.md` transcription; see [04-assignments/README.md](04-assignments/README.md).
+- `06-study-guides/`: interactive, exam-oriented HTML speed guides (one page per chapter, offline-capable); open [06-study-guides/index.html](06-study-guides/index.html) in a browser and see [06-study-guides/README.md](06-study-guides/README.md) for status and conventions.
 - File names are lowercase kebab-case: `lecture-NN-<topic>.pdf` for lecture decks, a descriptive `<series>-<topic>.pdf` for reading materials, and `assignment-NN.pdf` for assignments.
 - Materials are kept for the enrolled student's own study only and must not be redistributed.
 

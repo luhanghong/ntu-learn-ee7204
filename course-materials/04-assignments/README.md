@@ -1,6 +1,6 @@
 # Assignments
 
-Take-home assignment sheets, one folder per assignment (`NN-assignment-N/`), numbered in issue order. Assignment 1 is the Part I assignment of Prof. Xie Lihua (School of EEE); record the part and lecturer of each later assignment when it arrives. Each PDF sits next to a same-name `.md` page-by-page transcription (LaTeX math, figures described in text), verified against the rendered pages; the PDF remains authoritative for figures and layout. A folder may also hold a notes page `assignment-NN-notes.html` with checks, remarks and alternative methods (math rendered with the KaTeX vendored in `../04-study-guides/assets/third-party/`). Official solutions are not part of the archive.
+Take-home assignment sheets, one folder per assignment (`NN-assignment-N/`), numbered in issue order. Assignment 1 is the Part I assignment of Prof. Xie Lihua (School of EEE); record the part and lecturer of each later assignment when it arrives. Each PDF sits next to a same-name `.md` page-by-page transcription (LaTeX math, figures described in text), verified against the rendered pages; the PDF remains authoritative for figures and layout. A folder may also hold a notes page `assignment-NN-notes.html` with checks, remarks and alternative methods (math rendered with the KaTeX vendored in `../06-study-guides/assets/third-party/`). Official solutions are not part of the archive.
 
 | # | Assignment | File | Notes | Deadline (as printed) | Covers |
 | --- | --- | --- | --- | --- | --- |

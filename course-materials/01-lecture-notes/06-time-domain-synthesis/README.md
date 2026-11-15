@@ -2,7 +2,7 @@
 
 Course part: Part I, lecturer Prof. Xie Lihua (School of EEE).
 
-Source: [lecture-07-time-domain-synthesis-of-linear-feedback-systems.pdf](lecture-07-time-domain-synthesis-of-linear-feedback-systems.pdf) (full transcription: [lecture-07-time-domain-synthesis-of-linear-feedback-systems.md](lecture-07-time-domain-synthesis-of-linear-feedback-systems.md)) (25 slides). The slide title reads "Chapter 7"; the 2026 course overview lists it as Chapter 6. The deck ends with an overview of Part I. Companion reading: section 3.4 in [../../02-reading-materials/02-state-space-approach/](../../02-reading-materials/02-state-space-approach/).
+Source: [lecture-07-time-domain-synthesis-of-linear-feedback-systems.pdf](lecture-07-time-domain-synthesis-of-linear-feedback-systems.pdf) (full transcription: [lecture-07-time-domain-synthesis-of-linear-feedback-systems.md](lecture-07-time-domain-synthesis-of-linear-feedback-systems.md)) (25 slides). The slide title reads "Chapter 7"; the 2026 course overview lists it as Chapter 6. The deck ends with an overview of Part I. Companion reading: section 3.4 in [../../03-reading-materials/02-state-space-approach/](../../03-reading-materials/02-state-space-approach/).
 
 ## Study summary
 

@@ -2,7 +2,7 @@
 
 Course part: Part I, lecturer Prof. Xie Lihua (School of EEE).
 
-Source: [lecture-01-02-introduction-to-dynamical-systems.pdf](lecture-01-02-introduction-to-dynamical-systems.pdf) (full transcription: [lecture-01-02-introduction-to-dynamical-systems.md](lecture-01-02-introduction-to-dynamical-systems.md)) (47 slides). The deck opens with the course overview, textbook, and assessment slides (see [../../00-index/key-information.md](../../00-index/key-information.md)). Companion reading: [../../02-reading-materials/03-system-modelling/](../../02-reading-materials/03-system-modelling/) and the block-diagram notes in [../../02-reading-materials/02-state-space-approach/](../../02-reading-materials/02-state-space-approach/).
+Source: [lecture-01-02-introduction-to-dynamical-systems.pdf](lecture-01-02-introduction-to-dynamical-systems.pdf) (full transcription: [lecture-01-02-introduction-to-dynamical-systems.md](lecture-01-02-introduction-to-dynamical-systems.md)) (47 slides). The deck opens with the course overview, textbook, and assessment slides (see [../../00-index/key-information.md](../../00-index/key-information.md)). Companion reading: [../../03-reading-materials/03-system-modelling/](../../03-reading-materials/03-system-modelling/) and the block-diagram notes in [../../03-reading-materials/02-state-space-approach/](../../03-reading-materials/02-state-space-approach/).
 
 ## Study summary
 

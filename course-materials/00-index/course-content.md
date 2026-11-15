@@ -27,20 +27,20 @@ Part I chapter numbers follow the course overview slide dated August 2026; sever
 
 | Order | NTULearn folder | Local status | Location |
 | ---: | --- | --- | --- |
-| 1 | Reading materials: Laplace Transform | PDF + MD transcription | `../02-reading-materials/01-laplace-transform/` |
-| 2 | Reading materials: State-space approach | 5 PDFs + MD transcriptions | `../02-reading-materials/02-state-space-approach/` |
-| 3 | Reading materials: modeling | PDF + MD transcription | `../02-reading-materials/03-system-modelling/` |
-| 4 | Reading materials: simple notes on linear algebra | PDF + MD transcription | `../02-reading-materials/04-linear-algebra/` |
+| 1 | Reading materials: Laplace Transform | PDF + MD transcription | `../03-reading-materials/01-laplace-transform/` |
+| 2 | Reading materials: State-space approach | 5 PDFs + MD transcriptions | `../03-reading-materials/02-state-space-approach/` |
+| 3 | Reading materials: modeling | PDF + MD transcription | `../03-reading-materials/03-system-modelling/` |
+| 4 | Reading materials: simple notes on linear algebra | PDF + MD transcription | `../03-reading-materials/04-linear-algebra/` |
 
 ## Assignments
 
 | Order | Item | Local status | Location |
 | ---: | --- | --- | --- |
-| 1 | EE7204 Linear Systems-Assignment #1 (take-home, 2026) | PDF + MD transcription + HTML notes | `../03-assignments/01-assignment-1/` |
+| 1 | EE7204 Linear Systems-Assignment #1 (take-home, 2026) | PDF + MD transcription + HTML notes | `../04-assignments/01-assignment-1/` |
 
 ## Study guides
 
-Interactive HTML speed guides live in `../04-study-guides/` (scope: all of Part I, lecture numbers 1 to 7, and all of Part II, Chapters 7 to 10; Mock Quiz 1 covers the Quiz 1 syllabus, lectures 1 to 6; Mock Quiz 2 covers Chapters 7 to 9 and includes the recalled past Quiz 2 paper). Page status is tracked in `../04-study-guides/README.md`.
+Interactive HTML speed guides live in `../06-study-guides/` (scope: all of Part I, lecture numbers 1 to 7, and all of Part II, Chapters 7 to 10; Mock Quiz 1 covers the Quiz 1 syllabus, lectures 1 to 6; Mock Quiz 2 covers Chapters 7 to 9 and includes the recalled past Quiz 2 paper). Page status is tracked in `../06-study-guides/README.md`.
 
 ## Not collected yet
 
