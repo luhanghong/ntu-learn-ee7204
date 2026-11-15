@@ -45,7 +45,13 @@ hashes are recorded in `course-materials/00-index/source-manifest.md`.
    whose added content is handwritten math, text or a sketch (underline-only ink is sampled, not
    checked in full), and a random 15% of the remaining frames; compare every transcript block that
    mentions the exam, quizzes, assignments or "important", plus 10 random blocks, with the raw
-   captions. Discrepancies are fixed before the files are committed.
+   captions. Discrepancies are fixed before the files are committed. In document-camera weeks
+   (Part II), where nearly every frame is handwriting, the audit re-captures every partial or
+   illegible frame and a random 30% of the others instead. Typed text that has an archived source (for example a problem sheet made of past exam questions, as in Week 13) is checked word by word against that source instead of being re-captured.
+
+A week may be processed for part of the recording only (for example the review exercises): pass
+`--start-seconds` and `--end-seconds` to `caption_segments.py` and say which range was covered in
+the week's files. Silent stretches that still show handwriting can be given extra frames by hand.
 5. Analysis: the week's `README.md`, and exam hints added to `course-materials/06-study-guides/exam-focus.html`
    with week and timestamp.
 

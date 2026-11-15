@@ -18,4 +18,4 @@ Weeks 1 to 7 are Part I (Prof. Xie Lihua, School of EEE); Weeks 8 to 13 are Part
 | 10 | 20 October 2026 | Prof. Su Rong | Ch.9 (state feedback, tracking, estimators) | captions only; exam remarks scanned |
 | 11 | 27 October 2026 | Prof. Su Rong | problem session on Ch.7 to 9 (coprimeness, Bezout, column reduced, pole assignment, robust tracking) | captions only; exam remarks scanned |
 | 12 | 3 November 2026 | Prof. Su Rong | Ch.10 (compensator design, servomechanism), Quiz 2 | captions only; exam remarks scanned |
-| 13 | 10 November 2026 | Prof. Su Rong | Ch.10 review exercises, Part II exam scope | captions only; exam remarks scanned |
+| [13](week-13/README.md) | 10 November 2026 | Prof. Su Rong | Ch.10 review exercises (past final questions 2024-2025 Q5 and 2025-2026 Q5), Part II exam scope | 0:00 to 0:42 done: 22 transcript blocks, 51 frames; rest captions only |
