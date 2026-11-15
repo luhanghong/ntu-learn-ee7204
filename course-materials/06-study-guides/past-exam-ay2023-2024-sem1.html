@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Past Exam 2023-2024</title>
+<!-- Course part: Part I and Part II (final examination covering both parts); source: ../05-past-exam-papers/ay2023-2024-sem1/. -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<link rel="stylesheet" href="assets/mock.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+<script defer src="assets/mock-timer.js"></script>
+<style>
+  .qbox ol.parts.num { list-style: decimal; }
+</style>
+</head>
+<body data-page="pe2324">
+
+<aside class="side"></aside>
+
+<main>
+
+<section class="hero">
+  <div class="kicker">Final exam, Semester 1 2023-2024 (November / December 2023): both parts, 5 questions of 20 marks, 3 hours, closed book</div>
+  <h1>Past paper 2023-2024: Jordan form, a parametric controllability test, fractions and a five-pole compensator</h1>
+  <p class="sub">The real paper, question by question, with full worked solutions. Every number on this page was checked with exact symbolic arithmetic. The marks per part are the paper's own. Source: <a href="../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md">transcription</a> of the <a href="../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.pdf">scan</a>.</p>
+  <p class="zh-line">真实期末试卷，逐题给出完整解答；所有数值都用精确符号运算验证过，分值为原卷分值。原卷见转录文件和扫描件。</p>
+</section>
+
+<div class="timer" id="timer" role="timer" aria-live="off" data-minutes="180">
+  <span class="clock" id="t-clock">180:00</span>
+  <span class="which" id="t-which">No paper started</span>
+  <span class="track"><i id="t-bar"></i></span>
+  <button class="btn pri" type="button" id="t-toggle" disabled>Pause</button>
+  <button class="btn" type="button" id="t-reset" disabled>Reset</button>
+</div>
+
+<!-- ============================ PLAN ============================ -->
+<h2 id="plan" data-toc="&#x1F9ED; Game plan">&#x1F9ED; Game plan: 36 minutes per question</h2>
+<p class="lede">Five compulsory questions of 20 marks in 180 minutes: about 36 minutes each, with 15 minutes left to check. Questions 1 to 3(a) are Part I (state space, stability, controllability); 3(b) to 5 are Part II (polynomial matrices, fractions, compensator design). Sit the paper with the timer first, then open the solutions.</p>
+<p class="zh-line">五道必答题，每题 20 分，共 180 分钟：每题约 36 分钟，留 15 分钟检查。第 1 题到第 3(a) 题属于第一部分（状态空间、稳定性、能控性），第 3(b) 到第 5 题属于第二部分（多项式矩阵、分式、补偿器设计）。先计时做题，再看解答。</p>
+<ul class="recall">
+  <li>Jordan chain: $(A-\lambda I)v_2=v_1$; then $e^{At}=Qe^{Jt}Q^{-1}$ with $Q=[\,v\ \ v_1\ \ v_2\,]$.<div class="zh-line">Jordan 链：$(A-\lambda I)v_2=v_1$，然后 $e^{At}=Qe^{Jt}Q^{-1}$</div></li>
+  <li>Unity feedback with step tracking and no pre-gain: the loop needs $A(0)=0$, an integrator in $C(s)$.<div class="zh-line">单位反馈、无前置增益时要跟踪阶跃，补偿器必须含积分器：$A(0)=0$</div></li>
+  <li>Coprime fraction: McMillan degree $=\deg\det D$; column reduced when $\deg\det D=\sum_j k_j$.<div class="zh-line">互质分式下 McMillan 阶等于 $\deg\det D$；列次数之和等于 $\deg\det D$ 时为列既约</div></li>
+</ul>
+<div class="paper-head">
+  <button class="btn pri" type="button" data-start="Paper 2023-2024">Start 180:00</button>
+  <span class="lede">The whole paper, in the original order.</span>
+</div>
+<p class="zh-line">点击开始计时，按原卷顺序作答。</p>
+
+<!-- ============================ Q1 ============================ -->
+<h2 id="q1" data-toc="&#x31;&#xFE0F;&#x20E3; Q1 Jordan form, response">Question 1: Jordan form, $e^{At}$ and the output (Part I)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>Consider the linear time-invariant system $\dot x(t)=Ax(t)+Bu(t)$, $y(t)=Cx(t)$, where $x$ is the state, $u$ is the input, $y$ is the output,</p>
+  $$A=\bm{-2 & 1 & 0\\ 0 & 0 & -1\\ 0 & 1 & -2},\quad B=\bm{1\\ 0\\ 0},\quad C=\bm{1 & 0 & 0}.$$
+  <ol class="parts">
+    <li>(a) Find a linear transformation that transforms the matrix $A$ into the diagonal or Jordan form and thus compute $e^{At}$. <span class="m">15 marks</span></li>
+    <li>(b) Given the initial state $x(0)=\bm{1 & 0 & 0}^T$ and the input $u(t)=1$, $t\ge0$, find the output of the system $y(t)$. <span class="m">5 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 求把 $A$ 化为对角形或 Jordan 形的线性变换，并计算 $e^{At}$；(b) 给定初始状态和单位阶跃输入，求输出 $y(t)$。</p>
+</div>
+
+<div class="fill" data-qid="pe2324-q1a">
+  <div class="q-head">Q1(a), the eigenstructure</div>
+  <div class="row">$\det(sI-A)=(s+a)^2(s+b)$: $a=$ <input data-ans="1" aria-label="a"> $b=$ <input data-ans="2" aria-label="b"> &nbsp; $\mathrm{rank}(A+I)=$ <input data-ans="2" aria-label="rank of A+I"> &nbsp; size of the Jordan block of $-1$: <input data-ans="2" aria-label="Jordan block size"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Expand along the first column; then the rank of $A-\lambda I$ tells how many eigenvectors a repeated eigenvalue has.</p><p class="zh-line">沿第一列展开求特征多项式；再用 $A-\lambda I$ 的秩判断重特征值有几个特征向量。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det(sI-A)=(s+2)\big[s(s+2)+1\big]=(s+2)(s+1)^2$$</li>
+      <li><p>$\mathrm{rank}(A+I)=2$, so $-1$ has only $3-2=1$ eigenvector: one Jordan block of size 2.</p></li>
+    </ol>
+    <div class="sol-ans"><p>$a=1$, $b=2$; rank 2; one block of size 2.</p><p class="zh-line">$-1$ 只有一个特征向量，所以是一个 2 阶 Jordan 块。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="pe2324-q1b">
+  <div class="q-head">Q1(b), the output</div>
+  <div class="row">$y(t)=c_0+c_1e^{-2t}$: $c_0=$ <input data-ans="1/2" aria-label="c0"> $c_1=$ <input data-ans="1/2" aria-label="c1"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Do it in the $s$-domain: $Y(s)=C(sI-A)^{-1}\big[x(0)+B\,\frac1s\big]$, and here $x(0)=B$.</p><p class="zh-line">在 $s$ 域计算；这里初始状态恰好等于 $B$。</p></div>
+    <ol class="sol-steps">
+      <li>$$C(sI-A)^{-1}B=\frac{1}{s+2},\qquad Y(s)=\frac{1}{s+2}\Big(1+\frac1s\Big)=\frac{s+1}{s(s+2)}$$</li>
+      <li>$$Y(s)=\frac{1/2}{s}+\frac{1/2}{s+2}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$y(t)=\frac12+\frac12e^{-2t}$, $t\ge0$.</p><p class="zh-line">$y(t)=\tfrac12+\tfrac12e^{-2t}$。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 1 <span class="tag">past paper</span></header>
+  <div class="given">Full answer with the paper's marks. $e^{At}$ was checked against the series definition and against $\mathcal L^{-1}[(sI-A)^{-1}]$.<p class="zh-line">完整解答，分值按原卷；$e^{At}$ 已用两种方法核对。</p></div>
+  <div class="step">
+    <h5>(a) Eigenvalues and eigenvectors</h5>
+    $$\det(sI-A)=(s+2)(s+1)^2,\qquad \lambda_1=-2,\ \lambda_{2,3}=-1$$
+    $$(A+2I)v=0:\ v=\bm{1\\ 0\\ 0};\qquad (A+I)v_1=0:\ v_1=\bm{1\\ 1\\ 1}$$
+    <p class="zh-line">$-2$ 的特征向量为 $e_1$；$-1$ 只有一个特征向量 $[1\ 1\ 1]^T$，需要补一个广义特征向量。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(a) Generalized eigenvector and $Q$</h5>
+    <p class="think">$\mathrm{rank}(A+I)=2$: one eigenvector for a double eigenvalue, so solve $(A+I)v_2=v_1$.</p>
+    <p class="zh-line">二重特征值只有一个特征向量，解 $(A+I)v_2=v_1$ 得到广义特征向量。</p>
+    $$(A+I)v_2=\bm{-1 & 1 & 0\\ 0 & 1 & -1\\ 0 & 1 & -1}v_2=\bm{1\\ 1\\ 1}\ \Rightarrow\ v_2=\bm{0\\ 1\\ 0}$$
+    <div class="result">$$Q=\bm{1 & 1 & 0\\ 0 & 1 & 1\\ 0 & 1 & 0},\quad Q^{-1}=\bm{1 & 0 & -1\\ 0 & 0 & 1\\ 0 & 1 & -1},\quad J=Q^{-1}AQ=\bm{-2 & 0 & 0\\ 0 & -1 & 1\\ 0 & 0 & -1}$$</div>
+    <p class="zh-line">线性变换 $x=Q\bar x$ 把 $A$ 化为 Jordan 形 $J$。</p>
+  </div>
+  <div class="step">
+    <h5>(a) $e^{At}=Qe^{Jt}Q^{-1}$</h5>
+    $$e^{Jt}=\bm{e^{-2t} & 0 & 0\\ 0 & e^{-t} & te^{-t}\\ 0 & 0 & e^{-t}}$$
+    <div class="result">$$e^{At}=\bm{e^{-2t} & te^{-t} & (1-t)e^{-t}-e^{-2t}\\ 0 & (1+t)e^{-t} & -te^{-t}\\ 0 & te^{-t} & (1-t)e^{-t}}$$</div>
+    <p>Check: at $t=0$ this is $I$, and its Laplace transform is $(sI-A)^{-1}$ entry by entry (for example the $(1,3)$ entry $-\frac{1}{(s+1)^2(s+2)}$).</p>
+    <p class="zh-line">自检：$t=0$ 时为单位阵；逐项取拉氏变换等于 $(sI-A)^{-1}$。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Output for $x(0)=e_1$ and a unit step, 5 marks</h5>
+    $$y(t)=Ce^{At}x(0)+\int_0^t Ce^{A(t-\tau)}B\,d\tau=e^{-2t}+\int_0^t e^{-2(t-\tau)}d\tau$$
+    <div class="result">$$y(t)=\frac12+\frac12e^{-2t},\quad t\ge0$$</div>
+    <p>Only the mode $e^{-2t}$ appears: from this $B$ and $C$ the Jordan block at $-1$ is not seen, $C(sI-A)^{-1}B=\frac{1}{s+2}$.</p>
+    <p class="zh-line">输出中只出现 $e^{-2t}$：对这组 $B$、$C$ 而言，$-1$ 的 Jordan 块看不到，传递函数只剩 $\frac{1}{s+2}$。</p>
+  </div>
+</div>
+
+<!-- ============================ Q2 ============================ -->
+<h2 id="q2" data-toc="&#x32;&#xFE0F;&#x20E3; Q2 Controllability in $\alpha$">Question 2: controllability as a function of $\alpha$ (Part I)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>Consider $\dot x(t)=Ax(t)+Bu(t)$ with</p>
+  $$A=\bm{1 & 2 & 0\\ 0 & 1 & 1\\ 0 & -1 & 1},\quad B=\bm{1\\ 0\\ \alpha},$$
+  <p>with $\alpha$ being a constant.</p>
+  <ol class="parts">
+    <li>(a) Determine the controllability of the system with respect to the parameter $\alpha$. <span class="m">8 marks</span></li>
+    <li>(b) For the values of $\alpha$ found in Q2(a), if any, such that the system is uncontrollable, find their corresponding controllable canonical decomposition of the system and determine if the system is stabilizable. <span class="m">12 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 讨论参数 $\alpha$ 取何值时系统能控；(b) 对不能控的 $\alpha$，求能控性规范分解并判断是否可镇定。</p>
+</div>
+
+<div class="fill" data-qid="pe2324-q2a">
+  <div class="q-head">Q2(a), the determinant</div>
+  <div class="row">$\det\bm{B & AB & A^2B}=-\alpha^2(k\alpha+1)$: $k=$ <input data-ans="2" aria-label="k"> &nbsp; uncontrollable for $\alpha=0$ and $\alpha=$ <input data-ans="-1/2" aria-label="second alpha"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Square controllability matrix: controllable exactly when its determinant is nonzero.</p><p class="zh-line">能控性矩阵是方阵，行列式不为零当且仅当能控。</p></div>
+    <ol class="sol-steps">
+      <li>$$AB=\bm{1\\ \alpha\\ \alpha},\quad A^2B=\bm{1+2\alpha\\ 2\alpha\\ 0},\quad \mathcal C=\bm{1 & 1 & 1+2\alpha\\ 0 & \alpha & 2\alpha\\ \alpha & \alpha & 0}$$</li>
+      <li>$$\det\mathcal C=-\alpha^2(2\alpha+1)$$</li>
+    </ol>
+    <div class="sol-ans"><p>Controllable if and only if $\alpha\ne0$ and $\alpha\ne-\frac12$.</p><p class="zh-line">当且仅当 $\alpha\ne0$ 且 $\alpha\ne-\tfrac12$ 时能控。</p></div>
+  </div>
+</div>
+<div class="quiz" data-qid="pe2324-q2b">
+  <div class="q-head">Q2(b), stabilizability</div>
+  <p class="q-text">The eigenvalues of $A$ are $1$ and $1\pm j$. Which statement is right?</p>
+  <ol class="opts">
+    <li>Stabilizable for $\alpha=0$ but not for $\alpha=-\frac12$</li>
+    <li>Stabilizable for $\alpha=-\frac12$ but not for $\alpha=0$</li>
+    <li data-ok>Not stabilizable for either value: every uncontrollable eigenvalue has a positive real part</li>
+    <li>Stabilizable for both values, because the controllable part can be moved freely</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Stabilizable means every uncontrollable eigenvalue is already stable. All three eigenvalues of $A$ are unstable, so any uncontrollable mode breaks it.</p><p class="zh-line">可镇定要求所有不能控的特征值本身稳定；这里 $A$ 的三个特征值都不稳定。</p></div>
+    <ol class="sol-steps">
+      <li><p>$\alpha=0$: the uncontrollable eigenvalues are $1\pm j$.</p></li>
+      <li><p>$\alpha=-\frac12$: the uncontrollable eigenvalue is $1$ (PBH: $\mathrm{rank}[\,I-A\ \ B\,]=2$).</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 3.</p><p class="zh-line">两种情况都不可镇定。</p></div>
+    <div class="sol-not"><p>Option 4 forgets that feedback cannot move an uncontrollable eigenvalue.</p><p class="zh-line">选项 4 忽略了状态反馈无法移动不能控的特征值。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 2 <span class="tag">past paper</span></header>
+  <div class="given">Both decompositions were checked: $\bar A=Q^{-1}AQ$, $\bar B=Q^{-1}B$ and the PBH rank at each eigenvalue.<p class="zh-line">两个分解都已验证：$\bar A=Q^{-1}AQ$、$\bar B=Q^{-1}B$，并用 PBH 判据核对。</p></div>
+  <div class="step">
+    <h5>(a) Rank test, 8 marks</h5>
+    $$\mathcal C=\bm{1 & 1 & 1+2\alpha\\ 0 & \alpha & 2\alpha\\ \alpha & \alpha & 0},\qquad \det\mathcal C=-\alpha^2(2\alpha+1)$$
+    <div class="result">$$\text{controllable}\iff \alpha\ne0\ \text{and}\ \alpha\ne-\tfrac12$$</div>
+    <p class="zh-line">$\alpha=0$ 时秩为 1，$\alpha=-\tfrac12$ 时秩为 2。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(b) $\alpha=0$: rank 1</h5>
+    <p class="think">$B=e_1$ and $Ae_1=e_1$: the controllable subspace is $\mathrm{span}\{e_1\}$ and $A$ is already in decomposed form, so $Q=I$.</p>
+    <p class="zh-line">$B=e_1$ 且 $Ae_1=e_1$，能控子空间就是 $e_1$ 方向，$A$ 本身已是分解形式。</p>
+    $$\bar A=\left[\begin{array}{c|cc}1 & 2 & 0\\ \hline 0 & 1 & 1\\ 0 & -1 & 1\end{array}\right],\qquad \bar B=\bm{1\\ 0\\ 0}$$
+    <div class="result">$$\bar A_c=1,\qquad \bar A_{\bar c}=\bm{1 & 1\\ -1 & 1},\ \ \lambda(\bar A_{\bar c})=1\pm j\ \Rightarrow\ \text{not stabilizable}$$</div>
+  </div>
+  <div class="step pivot">
+    <h5>(b) $\alpha=-\frac12$: rank 2</h5>
+    <p class="think">Take $q_1=B$, $q_2=AB$ (they span the controllable subspace) and complete with $q_3=e_3$.</p>
+    <p class="zh-line">取 $q_1=B$、$q_2=AB$ 张成能控子空间，再补 $q_3=e_3$ 构成变换矩阵。</p>
+    $$Q=\bm{1 & 1 & 0\\ 0 & -\tfrac12 & 0\\ -\tfrac12 & -\tfrac12 & 1},\qquad \bar x=Q^{-1}x$$
+    $$\bar A=Q^{-1}AQ=\left[\begin{array}{cc|c}0 & -2 & 2\\ 1 & 2 & -2\\ \hline 0 & 0 & 1\end{array}\right],\qquad \bar B=\bm{1\\ 0\\ 0}$$
+    <div class="result">$$\lambda(\bar A_c):\ s^2-2s+2=0\Rightarrow 1\pm j,\qquad \bar A_{\bar c}=1\ \Rightarrow\ \text{not stabilizable}$$</div>
+    <p class="zh-line">不能控部分的特征值为 $1$，不稳定，所以不可镇定。</p>
+  </div>
+  <div class="call trap"><h4>&#x26A0;&#xFE0F; Trap</h4><p>Do not stop at "uncontrollable": part (b) wants the decomposition written out ($\bar A$, $\bar B$ with the zero block) and the eigenvalues of the uncontrollable block named.</p><p class="zh-line">不要只写"不能控"：(b) 要求写出分解后的 $\bar A$、$\bar B$（含零块），并指出不能控块的特征值。</p></div>
+</div>
+
+<!-- ============================ Q3 ============================ -->
+<h2 id="q3" data-toc="&#x33;&#xFE0F;&#x20E3; Q3 Stability, rank of $P(s)$">Question 3: internal vs BIBO stability (Part I), rank of a polynomial matrix (Part II)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>(a) Consider $\dot x=Ax+Bu$, $y=Cx$ with</p>
+  $$A=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ 1 & 0 & 0},\quad B=\bm{0\\ 0\\ 1},\quad C=\bm{-1 & 1 & 0}.$$
+  <p>Determine if the system is internally stable and bounded-input and bounded-output stable. <span class="m">10 marks</span></p>
+  <p>(b) Given the following polynomial matrix</p>
+  $$P(s)=\bm{s+1 & s+2\\ s^2+6s+9 & s^2+4s+3\\ s+3 & s^2+5s+6},$$
+  <p>determine its rank and all possible value(s) of $s$ that could reduce its rank. <span class="m">10 marks</span></p>
+  <p class="zh-line">(a) 判断系统是否内部稳定、是否 BIBO 稳定；(b) 求多项式矩阵 $P(s)$ 的秩，以及使其降秩的所有 $s$ 值。</p>
+</div>
+
+<div class="fill" data-qid="pe2324-q3a">
+  <div class="q-head">Q3(a), poles before and after cancellation</div>
+  <div class="row">unstable eigenvalue of $A$: <input data-ans="1" aria-label="unstable eigenvalue"> &nbsp; $G(s)=\dfrac{1}{s^2+ps+q}$: $p=$ <input data-ans="1" aria-label="p"> $q=$ <input data-ans="1" aria-label="q"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Internal stability reads the eigenvalues of $A$; BIBO stability reads the poles left in $G(s)$ after cancellation.</p><p class="zh-line">内部稳定看 $A$ 的特征值；BIBO 稳定看约去公因式后传递函数的极点。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det(sI-A)=s^3-1=(s-1)(s^2+s+1)$$</li>
+      <li><p>$A$ is a companion matrix and $B=e_3$, so $C(sI-A)^{-1}B=\frac{c_1+c_2s+c_3s^2}{s^3-1}=\frac{s-1}{s^3-1}$.</p>
+        $$G(s)=\frac{s-1}{(s-1)(s^2+s+1)}=\frac{1}{s^2+s+1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Eigenvalue $1$; $G(s)=\frac{1}{s^2+s+1}$, poles $-\frac12\pm j\frac{\sqrt3}{2}$.</p><p class="zh-line">$A$ 有特征值 1；约去 $s-1$ 后传递函数的极点都在左半平面。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="pe2324-q3b">
+  <div class="q-head">Q3(b), rank and the bad point</div>
+  <div class="row">normal rank: <input data-ans="2" aria-label="rank"> &nbsp; the rank drops only at $s=$ <input data-ans="-3" aria-label="s value"> &nbsp; to rank <input data-ans="1" aria-label="reduced rank"></div>
+  <div class="why">
+    <div class="sol-idea"><p>The rank drops at $s_0$ exactly when every $2\times2$ minor vanishes there: find the common roots of the three minors.</p><p class="zh-line">在 $s_0$ 处降秩当且仅当所有 $2\times2$ 子式同时为零：求三个子式的公共根。</p></div>
+    <ol class="sol-steps">
+      <li>$$\begin{aligned}m_{12}&=-(s+3)(3s+5)\\ m_{13}&=s(s+2)(s+3)\\ m_{23}&=(s+3)^2(s^2+4s+5)\end{aligned}$$</li>
+      <li><p>The only common root is $s=-3$; there $P(-3)=\bm{-2 & -1\\ 0 & 0\\ 0 & 0}$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Rank 2 (full column rank); only $s=-3$ reduces it, to rank 1.</p><p class="zh-line">秩为 2；只有 $s=-3$ 使其降为 1。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 3 <span class="tag">past paper</span></header>
+  <div class="given">The transfer function was recomputed from $C(sI-A)^{-1}B$ and the minors were factored exactly.<p class="zh-line">传递函数和各子式都已用精确运算重新计算。</p></div>
+  <div class="step">
+    <h5>(a) Internal stability</h5>
+    $$\det(sI-A)=s^3-1=(s-1)(s^2+s+1),\qquad \lambda=1,\ -\tfrac12\pm j\tfrac{\sqrt3}{2}$$
+    <div class="result">$$\lambda=1>0\ \Rightarrow\ \text{not internally (asymptotically) stable}$$</div>
+    <p class="zh-line">$A$ 有一个正特征值 $1$，系统不内部稳定。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(a) BIBO stability</h5>
+    <p class="think">Companion form with $B=e_3$: numerator $=c_1+c_2s+c_3s^2=-1+s$. The unstable pole cancels.</p>
+    <p class="zh-line">伴随形加 $B=e_3$，分子可直接读出为 $s-1$，正好约掉不稳定极点。</p>
+    <div class="result">$$G(s)=\frac{s-1}{(s-1)(s^2+s+1)}=\frac{1}{s^2+s+1}\ \Rightarrow\ \text{BIBO stable}$$</div>
+    <p>The mode $e^{t}$ is unobservable from $C$, so the input-output map never sees it.</p>
+    <p class="zh-line">$e^{t}$ 模态从输出不可观，所以输入输出关系中看不到它：BIBO 稳定但内部不稳定。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Rank of $P(s)$</h5>
+    $$m_{12}=-(s+3)(3s+5),\quad m_{13}=s(s+2)(s+3),\quad m_{23}=(s+3)^2(s^2+4s+5)$$
+    <div class="result">$$\mathrm{rank}\,P(s)=2;\qquad \text{rank drops only at } s=-3\ (\text{to }1)$$</div>
+    <p>Factor every entry first: row 2 is $\big[(s+3)^2,\ (s+1)(s+3)\big]$ and row 3 is $\big[s+3,\ (s+2)(s+3)\big]$, so $s+3$ can only hurt at $s=-3$, where rows 2 and 3 vanish.</p>
+    <p class="zh-line">先分解每个元素：第 2、3 行都含因式 $s+3$，在 $s=-3$ 处整行为零，秩降为 1；其他点至少有一个子式非零。</p>
+  </div>
+</div>
+
+<!-- ============================ Q4 ============================ -->
+<h2 id="q4" data-toc="&#x34;&#xFE0F;&#x20E3; Q4 Fractions">Question 4: a right fraction with a given $N(s)$ (Part II)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>Given a strictly proper transition $G(s)$ below (the paper's wording: a transfer matrix), answer the following questions.</p>
+  $$G(s)=\bm{\dfrac{s(s+1)}{(s+2)^2(s^3+4s^2+5s+2)} & \dfrac{s}{(s+2)^2}\\ \dfrac{-s(s+1)-s^2(s+2)^2}{(s+2)^2(s^3+4s^2+5s+2)} & \dfrac{-s}{(s+2)^2}}$$
+  <ol class="parts">
+    <li>(a) Determine a Right Polynomial Fraction Description (RPFD) of $G(s)$, where $N(s)=\bm{s & 0\\ -s & s^2}$. <span class="m">5 marks</span></li>
+    <li>(b) Determine whether the calculated RPFD in (a) is a coprime RPFD. If not, find a coprime RPFD of $G(s)$. <span class="m">6 marks</span></li>
+    <li>(c) Determine whether the coprime RPFD obtained in (b) is column reduced. If not, find a column reduced coprime RPFD of $G(s)$. <span class="m">6 marks</span></li>
+    <li>(d) Determine the McMillan degree of $G(s)$ and decide the minimum dimension of any realization of $G(s)$. <span class="m">3 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 给定 $N(s)$ 求右多项式分式 $G=ND^{-1}$；(b) 判断是否互质，否则求互质分式；(c) 判断是否列既约，否则求列既约的互质分式；(d) 求 McMillan 阶和最小实现的维数。</p>
+</div>
+
+<div class="fill" data-qid="pe2324-q4">
+  <div class="q-head">Q4, the numbers to hand in</div>
+  <div class="row">$\deg\det D(s)=$ <input data-ans="5" aria-label="deg det D"> &nbsp; column degrees $k_1=$ <input data-ans="2" aria-label="k1"> $k_2=$ <input data-ans="3" aria-label="k2"> &nbsp; McMillan degree: <input data-ans="5" aria-label="McMillan degree"></div>
+  <div class="why">
+    <div class="sol-idea"><p>With $N$ given, $D=G^{-1}N$. Coprime by the rank test at the roots of $\det D$; column reduced when $\deg\det D=k_1+k_2$.</p><p class="zh-line">已知 $N$ 时 $D=G^{-1}N$；在 $\det D$ 的根处做秩检验判断互质；$\deg\det D=k_1+k_2$ 时列既约。</p></div>
+    <div class="sol-ans"><p>$\deg\det D=5$, $k_1=2$, $k_2=3$, McMillan degree 5.</p><p class="zh-line">$\det D$ 为 5 次，列次数 2 与 3，McMillan 阶为 5。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 4 <span class="tag">past paper</span></header>
+  <div class="given">$ND^{-1}=G$ was verified exactly, and the McMillan degree was recomputed independently from the lcm of all minors of $G$.<p class="zh-line">已精确验证 $ND^{-1}=G$；McMillan 阶也用所有子式的最小公分母独立核对。</p></div>
+  <div class="step">
+    <h5>(a) Factor, then $D=G^{-1}N$, 5 marks</h5>
+    <p class="think">$s^3+4s^2+5s+2=(s+1)^2(s+2)$, so $G_{11}=\frac{s}{(s+1)(s+2)^3}$. Column 2 of $N$ is $[0\ \ s^2]^T$; solve $GD=N$ column by column.</p>
+    <p class="zh-line">先分解 $s^3+4s^2+5s+2=(s+1)^2(s+2)$，再逐列解 $GD=N$。</p>
+    <div class="result">$$D(s)=\bm{0 & -(s+1)^2(s+2)\\ (s+2)^2 & s+1},\qquad N(s)=\bm{s & 0\\ -s & s^2}$$</div>
+    <p>Check column 1: $G\bm{0\\ (s+2)^2}=\bm{s\\ -s}$; column 2: $G\bm{-(s+1)^2(s+2)\\ s+1}=\bm{0\\ s^2}$.</p>
+    <p class="zh-line">逐列代回验证：$GD$ 的两列分别等于 $N$ 的两列。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(b) Coprimeness, 6 marks</h5>
+    $$\det D(s)=(s+1)^2(s+2)^3$$
+    $$\bm{D(-1)\\ N(-1)}=\bm{0 & 0\\ 1 & 0\\ -1 & 0\\ 1 & 1},\qquad \bm{D(-2)\\ N(-2)}=\bm{0 & 0\\ 0 & -1\\ -2 & 0\\ 2 & 4}$$
+    <div class="result">$$\mathrm{rank}=2\ \text{at both roots}\ \Rightarrow\ \text{the RPFD in (a) is already coprime}$$</div>
+    <p class="zh-line">在 $\det D$ 的两个根处堆叠矩阵都满秩，所以 (a) 的分式已经互质，不必再约简。</p>
+  </div>
+  <div class="step">
+    <h5>(c) Column reduced? 6 marks</h5>
+    $$k_1=\deg(s+2)^2=2,\quad k_2=\deg(s+1)^2(s+2)=3,\qquad D_{hc}=\bm{0 & -1\\ 1 & 0}$$
+    <div class="result">$$\det D_{hc}=1\ne0\ \ (\text{equivalently } \deg\det D=5=k_1+k_2)\ \Rightarrow\ \text{column reduced}$$</div>
+    <p>Also $\deg N_{:,1}=1&lt;2$ and $\deg N_{:,2}=2&lt;3$, consistent with $G$ strictly proper.</p>
+    <p class="zh-line">列最高次系数矩阵可逆，所以已经列既约；$N$ 各列次数都低于 $D$，与严格真一致。</p>
+  </div>
+  <div class="step">
+    <h5>(d) McMillan degree, 3 marks</h5>
+    <div class="result">$$\delta\,G=\deg\det D=5\qquad\Rightarrow\qquad \text{minimal realization dimension }=5$$</div>
+    <p>Independent check: the lcm of the denominators of all entries and of $\det G$ is $(s+1)^2(s+2)^3$, degree 5.</p>
+    <p class="zh-line">独立核对：所有子式分母的最小公倍式为 $(s+1)^2(s+2)^3$，次数为 5。</p>
+  </div>
+</div>
+
+<!-- ============================ Q5 ============================ -->
+<h2 id="q5" data-toc="&#x35;&#xFE0F;&#x20E3; Q5 Five-pole compensator">Question 5: unity-feedback compensator with five poles at $-1$ (Part II)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>In the unity-feedback loop of Figure 1 ($r\to e\to C(s)\to$ sum with the disturbance $w\to G(s)\to y$, with $y$ fed back negatively), $G(s)=\dfrac{s-1}{s^2-2}$ is the plant; $w$ and $r$ are the external disturbance and reference.</p>
+  <ol class="parts">
+    <li>(a) Assume $w(t)=0$. Design a compensator $C(s)$ such that the closed-loop transfer function has five stable poles at $-1,-1,-1,-1,-1$, and the system can track any step reference signal asymptotically. <span class="m">14 marks</span></li>
+    <li>(b) Assume $w(t)$ is an arbitrary step function. Design $C(s)$ such that the closed loop has five stable poles at $-1$ (five times), and the system can robustly track any step reference asymptotically and reject the impact of $w(t)$ asymptotically. <span class="m">6 marks</span></li>
+  </ol>
+  <p class="zh-line">单位反馈系统，被控对象 $G(s)=\frac{s-1}{s^2-2}$，扰动 $w$ 加在对象输入端。(a) 无扰动时设计 $C(s)$，使闭环五个极点都在 $-1$ 且能渐近跟踪阶跃；(b) 有阶跃扰动时设计 $C(s)$，使闭环五个极点在 $-1$，鲁棒跟踪阶跃并抑制扰动。</p>
+</div>
+
+<div class="fill" data-qid="pe2324-q5">
+  <div class="q-head">Q5, the compensator coefficients</div>
+  <div class="q-text"><p>With $C(s)=\dfrac{B(s)}{s\,\bar A(s)}$, $\bar A(s)=s^2+a_1s+a_0$, $B(s)=b_2s^2+b_1s+b_0$ and $F(s)=(s+1)^5$:</p></div>
+  <div class="row">$a_1=$ <input data-ans="5" aria-label="a1"> $a_0=$ <input data-ans="-38" aria-label="a0"> &nbsp; $b_2=$ <input data-ans="50" aria-label="b2"> $b_1=$ <input data-ans="70" aria-label="b1"> $b_0=$ <input data-ans="-1" aria-label="b0"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Internal model $\phi(s)=s$ for steps; solve $\bar A(s)\,s\,D(s)+B(s)N(s)=(s+1)^5$ with $D=s^2-2$, $N=s-1$.</p><p class="zh-line">阶跃信号的内模为 $\phi(s)=s$；解丢番图方程 $\bar A\cdot s\cdot D+BN=(s+1)^5$。</p></div>
+    <ol class="sol-steps">
+      <li>$$s(s^2-2)(s^2+a_1s+a_0)+(b_2s^2+b_1s+b_0)(s-1)=s^5+5s^4+10s^3+10s^2+5s+1$$</li>
+      <li><p>Match the coefficients from the top:</p>
+        $$\begin{aligned}s^4&:\ a_1=5\\ s^3&:\ a_0-2+b_2=10\\ s^2&:\ -2a_1+b_1-b_2=10\\ s^1&:\ -2a_0+b_0-b_1=5\\ s^0&:\ -b_0=1\end{aligned}$$</li>
+      <li><p>So $b_0=-1$, $b_2=12-a_0$, $b_1=32-a_0$, and the $s^1$ row gives $-a_0-33=5$, $a_0=-38$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>$\bar A=s^2+5s-38$, $B=50s^2+70s-1$.</p><p class="zh-line">$\bar A=s^2+5s-38$，$B=50s^2+70s-1$。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 5 <span class="tag">past paper</span></header>
+  <div class="given">The closed-loop polynomial $A(s)D(s)+B(s)N(s)$ was expanded and factored exactly to $(s+1)^5$.<p class="zh-line">闭环多项式已精确展开并分解为 $(s+1)^5$。</p></div>
+  <div class="step">
+    <h5>(a) Degrees and the tracking condition</h5>
+    <p class="think">$n=\deg D=2$. Five closed-loop poles means $\deg F=n+m=5$, so the compensator has degree $m=3$ ($\ge n-1$, Theorem 10.2). Figure 1 has no pre-gain $p$, so tracking needs $g_c(0)=\frac{B(0)N(0)}{F(0)}=1$.</p>
+    <p class="zh-line">$n=2$，五个闭环极点说明补偿器阶数 $m=3$；图中没有前置增益 $p$，跟踪阶跃要求闭环直流增益为 1。</p>
+    $$g_c(0)=1\iff F(0)=B(0)N(0)\iff A(0)D(0)=0\iff A(0)=0\quad(D(0)=-2\ne0)$$
+    <p class="zh-line">因为 $D(0)=-2\neq0$，跟踪条件等价于 $A(0)=0$：补偿器必须含积分器。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(a) Solve $A(s)(s^2-2)+B(s)(s-1)=(s+1)^5$ with $A_0=0$</h5>
+    <p>With $A=A_3s^3+A_2s^2+A_1s$ and $B=B_3s^3+B_2s^2+B_1s+B_0$, matching $s^0,\dots,s^5$ gives six equations in seven unknowns; one degree of freedom remains ($m=3>n-1$, so the solution is not unique):</p>
+    $$A_3=1,\ A_2=5-B_3,\ A_1=B_3-38,\ B_2=50,\ B_1=70-2B_3,\ B_0=-1$$
+    <p>Choose $B_3=0$:</p>
+    <div class="result">$$C(s)=\frac{50s^2+70s-1}{s^3+5s^2-38s}=\frac{50s^2+70s-1}{s(s^2+5s-38)}$$</div>
+    <p>Check: $s(s^2+5s-38)(s^2-2)+(50s^2+70s-1)(s-1)=(s+1)^5$, and $C(s)$ is proper.</p>
+    <p class="zh-line">取 $B_3=0$ 得到上面的 $C(s)$；代回验证闭环多项式等于 $(s+1)^5$，且 $C(s)$ 为真有理。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Internal model, 6 marks</h5>
+    <p class="think">Steps in $r$ and $w$ both have the unstable pole $0$: $\phi(s)=s$. It is not a zero of $G$ (the zero is $1$), so Theorem 10.3 applies with $C=\frac{B}{\bar A\phi}$, $\deg\bar A=\deg(D\phi)-1=2$.</p>
+    <p class="zh-line">参考与扰动都是阶跃，内模 $\phi(s)=s$；$0$ 不是 $G$ 的零点（零点为 1），可用定理 10.3。</p>
+    $$\bar A(s)\,s\,(s^2-2)+B(s)(s-1)=(s+1)^5,\qquad \deg\bar A=\deg B=2\ (\text{unique})$$
+    <div class="result">$$C(s)=\frac{50s^2+70s-1}{s\,(s^2+5s-38)}$$</div>
+    <p>Disturbance: $\hat g_{yw}=\frac{N\bar A\phi}{F}$ vanishes at $s=0$, so a step $w$ is rejected; error: $1-\hat g_{yr}=\frac{\bar A D\phi}{F}$ vanishes at $s=0$, so tracking holds for any plant parameters that keep $F$ stable (robust).</p>
+    <p class="zh-line">$\hat g_{yw}$ 和误差传递函数在 $s=0$ 处都含因子 $\phi=s$，所以阶跃扰动被抑制、阶跃参考被跟踪；只要闭环稳定，参数变化不影响这一结论，因此是鲁棒的。</p>
+  </div>
+  <div class="call key"><h4>&#x1F511; Why (a) and (b) give the same controller</h4><p>Without a pre-gain, step tracking in (a) already forces an integrator ($A(0)=0$); choosing $B_3=0$ in the one-parameter family of (a) is exactly the unique internal-model design of (b). Any member of the family has $A(0)=0$, so it also rejects step disturbances.</p><p class="zh-line">没有前置增益时，(a) 的跟踪条件已经要求积分器；在 (a) 的一族解中取 $B_3=0$ 恰好就是 (b) 的唯一内模设计。</p></div>
+</div>
+
+<!-- ============================ AFTER ============================ -->
+<h2 id="review" data-toc="&#x1F4CC; After the paper">&#x1F4CC; After the paper: where each question comes from</h2>
+<p class="lede">Route each lost mark to its chapter page. The cross-year patterns (which question types repeat, and what the lecturers said in class) are collected on the <a href="exam-focus.html">exam focus</a> page.</p>
+<p class="zh-line">把每个丢分点对应到章节页面复习；跨年份的题型规律和老师课上的提示汇总在考点总览页。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Question</th><th>Topic</th><th>Go back to</th></tr>
+  <tr><td>Q1</td><td>Jordan form, $e^{At}$, full response<div class="zh-line">Jordan 形、$e^{At}$、全响应</div></td><td><a href="chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Tool 4</a>, <a href="chapter-03-solution-of-state-space-equations.html#m-jor">Ch.3 Jordan method</a>, <a href="chapter-03-solution-of-state-space-equations.html#sol">Ch.3 Type 2</a></td></tr>
+  <tr><td>Q2</td><td>Controllability with a parameter, decomposition, stabilizability<div class="zh-line">含参数的能控性、能控性分解、可镇定性</div></td><td><a href="chapter-05-controllability-and-observability.html#param">Ch.5 Type 7</a>, <a href="chapter-05-controllability-and-observability.html#kalman">Type 6</a>, <a href="chapter-05-controllability-and-observability.html#stab">Type 5</a></td></tr>
+  <tr><td>Q3(a)</td><td>Internal vs BIBO stability<div class="zh-line">内部稳定与 BIBO 稳定</div></td><td><a href="chapter-04-stability.html#versus">Ch.4 Type 4</a></td></tr>
+  <tr><td>Q3(b)</td><td>Rank of a polynomial matrix<div class="zh-line">多项式矩阵的秩</div></td><td><a href="chapter-07-polynomial-fraction-description.html#basics">Ch.7 Type 1</a></td></tr>
+  <tr><td>Q4</td><td>Fraction from $N$, coprimeness, column reduced, McMillan degree<div class="zh-line">由 $N$ 求分式、互质、列既约、McMillan 阶</div></td><td><a href="chapter-07-polynomial-fraction-description.html#coprime">Ch.7 Type 4</a>, <a href="chapter-07-polynomial-fraction-description.html#colred">Type 6</a>, <a href="chapter-08-polynomial-fraction-applications.html#poles">Ch.8 Type 3</a></td></tr>
+  <tr><td>Q5</td><td>Diophantine design, tracking, internal model<div class="zh-line">丢番图方程设计、跟踪、内模原理</div></td><td><a href="chapter-10-pole-placement-and-robust-tracking.html#dioph">Ch.10 Type 2</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#ptrack">Type 3</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#imp">Type 4</a></td></tr>
+</table>
+</div>
+
+</main>
+
+</body>
+</html>

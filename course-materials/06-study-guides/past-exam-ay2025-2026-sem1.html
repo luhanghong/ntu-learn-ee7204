@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Past Exam 2025-2026</title>
+<!-- Course part: Part I and Part II (final examination covering both parts); source: ../05-past-exam-papers/ay2025-2026-sem1/. -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<link rel="stylesheet" href="assets/mock.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+<script defer src="assets/mock-timer.js"></script>
+</head>
+<body data-page="pe2526">
+
+<aside class="side"></aside>
+
+<main>
+
+<section class="hero">
+  <div class="kicker">Final exam, Semester 1 2025-2026 (November / December 2025): both parts, 5 questions of 20 marks, 3 hours, closed book</div>
+  <h1>Past paper 2025-2026: Jordan form, CCF and Kalman decomposition, Lyapunov, Bezout, MIMO poles and zeros, a MIMO servo</h1>
+  <p class="sub">The most recent paper, question by question, with full worked solutions. Every number on this page was checked with exact symbolic arithmetic. The marks per part are the paper's own. Source: <a href="../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md">transcription</a> of the <a href="../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.pdf">scan</a>.</p>
+  <p class="zh-line">最近一年的期末试卷，逐题给出完整解答；所有数值都用精确符号运算验证过，分值为原卷分值。</p>
+</section>
+
+<div class="timer" id="timer" role="timer" aria-live="off" data-minutes="180">
+  <span class="clock" id="t-clock">180:00</span>
+  <span class="which" id="t-which">No paper started</span>
+  <span class="track"><i id="t-bar"></i></span>
+  <button class="btn pri" type="button" id="t-toggle" disabled>Pause</button>
+  <button class="btn" type="button" id="t-reset" disabled>Reset</button>
+</div>
+
+<!-- ============================ PLAN ============================ -->
+<h2 id="plan" data-toc="&#x1F9ED; Game plan">&#x1F9ED; Game plan: 36 minutes per question</h2>
+<p class="lede">Five compulsory questions of 20 marks in 180 minutes. Compared with the two earlier papers, this one moves Part II away from "fraction plus column reduction" towards poles and zeros of a transfer matrix, a Bezout identity and a MIMO servo with two gain matrices. Part I keeps its three staples: Jordan form with $e^{At}$, a decomposition, and a Lyapunov function.</p>
+<p class="zh-line">五道必答题，每题 20 分，共 180 分钟。与前两年相比，第二部分从"分式加列既约"转向传递矩阵的极点与零点、Bezout 恒等式以及含两个增益矩阵的多变量伺服设计；第一部分仍是三件套：Jordan 形与 $e^{At}$、结构分解、Lyapunov 函数。</p>
+<ul class="recall">
+  <li>Pole polynomial: lcm of the denominators of all minors; zeros: gcd of the numerators of the largest minors written over that polynomial.<div class="zh-line">极点多项式是所有子式分母的最小公倍式；零点是把最高阶子式写成以它为分母后分子的最大公因式</div></li>
+  <li>$X(s)P(s)+Y(s)Q(s)=I$ is solvable exactly when $\bm{P\\ Q}$ has full column rank for every $s$.<div class="zh-line">Bezout 恒等式有解当且仅当 $\bm{P\\ Q}$ 对所有 $s$ 列满秩</div></li>
+  <li>A plant with constant $N$: $G=ND^{-1}$, the inner loop gives $D+K_1N$, the integrator loop gives $s(D+K_1N)+K_2N$.<div class="zh-line">$N$ 为常数阵时，内环得 $D+K_1N$，积分外环得 $s(D+K_1N)+K_2N$</div></li>
+</ul>
+<div class="paper-head">
+  <button class="btn pri" type="button" data-start="Paper 2025-2026">Start 180:00</button>
+  <span class="lede">The whole paper, in the original order.</span>
+</div>
+<p class="zh-line">点击开始计时，按原卷顺序作答。</p>
+
+<!-- ============================ Q1 ============================ -->
+<h2 id="q1" data-toc="&#x31;&#xFE0F;&#x20E3; Q1 Jordan form, step response">Question 1: Jordan form, $e^{At}$ and a zero-state step response (Part I)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>Consider $\dot x=Ax+Bu$, $y=Cx$, where</p>
+  $$A=\bm{0 & -1 & 0\\ 1 & -2 & 1\\ 0 & 0 & 1},\quad B=\bm{1\\ 0\\ 0},\quad C=\bm{0 & 1 & 0},$$
+  <p>$x$ is the state, $y$ is the output, and $u$ is the control input.</p>
+  <ol class="parts">
+    <li>(a) Find a linear transformation that transforms the matrix $A$ into the diagonal or Jordan form and thus compute $e^{At}$. <span class="m">14 marks</span></li>
+    <li>(b) Assume $x(0)=0$. Find the output response $y(t)$ when the input is given by $u(t)=1$, $t\ge0$. <span class="m">6 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 求 Jordan 变换和 $e^{At}$；(b) 零初始状态下求单位阶跃输入的输出响应。</p>
+</div>
+
+<div class="fill" data-qid="pe2526-q1">
+  <div class="q-head">Q1, eigenvalues and the step response</div>
+  <div class="row">$\det(sI-A)=(s-a)(s+b)^2$: $a=$ <input data-ans="1" aria-label="a"> $b=$ <input data-ans="1" aria-label="b"> &nbsp; $y(t)=1-(1+ct)e^{-t}$: $c=$ <input data-ans="1" aria-label="c"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Expand along row 3; then use $C(sI-A)^{-1}B$ for the step response.</p><p class="zh-line">沿第三行展开求特征多项式；阶跃响应用 $C(sI-A)^{-1}B$ 计算。</p></div>
+    <ol class="sol-steps">
+      <li>$$\det(sI-A)=(s-1)\big[s(s+2)+1\big]=(s-1)(s+1)^2$$</li>
+      <li>$$C(sI-A)^{-1}B=\frac{1}{(s+1)^2},\qquad Y(s)=\frac{1}{s(s+1)^2}=\frac1s-\frac{1}{s+1}-\frac{1}{(s+1)^2}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$a=1$, $b=1$; $y(t)=1-(1+t)e^{-t}$.</p><p class="zh-line">不稳定模态 $e^{t}$ 不出现在输出中。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 1 <span class="tag">past paper</span></header>
+  <div class="given">$Qe^{Jt}Q^{-1}$ was checked against the series definition of $e^{At}$.<p class="zh-line">$e^{At}$ 已与级数定义核对。</p></div>
+  <div class="step pivot">
+    <h5>(a) Eigenvectors and the Jordan chain</h5>
+    $$\lambda=-1\ (\text{double}),\ \lambda=1;\qquad \mathrm{rank}(A+I)=2\ \Rightarrow\ \text{one } 2\times2 \text{ block}$$
+    $$(A+I)v_1=0:\ v_1=\bm{1\\ 1\\ 0};\quad (A+I)v_2=v_1:\ v_2=\bm{1\\ 0\\ 0};\quad (A-I)v_3=0:\ v_3=\bm{-1\\ 1\\ 4}$$
+    <div class="result">$$Q=\bm{1 & 1 & -1\\ 1 & 0 & 1\\ 0 & 0 & 4},\quad Q^{-1}=\bm{0 & 1 & -\tfrac14\\ 1 & -1 & \tfrac12\\ 0 & 0 & \tfrac14},\quad J=\bm{-1 & 1 & 0\\ 0 & -1 & 0\\ 0 & 0 & 1}$$</div>
+    <p class="zh-line">$-1$ 只有一个特征向量，用 $(A+I)v_2=v_1$ 补广义特征向量；$1$ 的特征向量取 $[-1\ 1\ 4]^T$。</p>
+  </div>
+  <div class="step">
+    <h5>(a) $e^{At}$</h5>
+    $$e^{Jt}=\bm{e^{-t} & te^{-t} & 0\\ 0 & e^{-t} & 0\\ 0 & 0 & e^{t}}$$
+    <div class="result">$$e^{At}=\bm{(1+t)e^{-t} & -te^{-t} & \frac{(1+2t)e^{-t}-e^{t}}{4}\\ te^{-t} & (1-t)e^{-t} & \frac{e^{t}+(2t-1)e^{-t}}{4}\\ 0 & 0 & e^{t}}$$</div>
+    <p>Check: $t=0$ gives $I$; the third column is the only place the unstable mode $e^{t}$ appears.</p>
+    <p class="zh-line">自检：$t=0$ 时为 $I$；不稳定模态 $e^{t}$ 只出现在第三列。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Zero-state step response, 6 marks</h5>
+    $$y(t)=\int_0^t Ce^{A(t-\tau)}B\,d\tau=\int_0^t (t-\tau)e^{-(t-\tau)}d\tau$$
+    <div class="result">$$y(t)=1-(1+t)e^{-t},\quad t\ge0$$</div>
+    <p>$Ce^{At}B=te^{-t}$: with $B=e_1$ and $x(0)=0$ the state $x_3$ (driven by $\dot x_3=x_3$ only) stays at 0, so $e^{t}$ never enters $y$.</p>
+    <p class="zh-line">$x_3$ 满足 $\dot x_3=x_3$ 且不受输入驱动，零初始状态下恒为 0，所以输出有界。</p>
+  </div>
+</div>
+
+<!-- ============================ Q2 ============================ -->
+<h2 id="q2" data-toc="&#x32;&#xFE0F;&#x20E3; Q2 CCF, Kalman decomposition">Question 2: controllable canonical form and Kalman decomposition (Part I)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>Consider $Y(s)=G(s)U(s)$ with</p>
+  $$G(s)=\frac{s^2-s-2}{s^3+2s^2+4s+3}.$$
+  <ol class="parts">
+    <li>(a) Derive the state-space representation in the Controllable Canonical Form (CCF) for the system. Further, determine its controllability and observability and explain the results in detail. <span class="m">10 marks</span></li>
+    <li>(b) Find the Kalman canonical decomposition of the state-space representation derived in Q2(a). Is the system stabilizable and detectable? Explain your answer in detail. <span class="m">10 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 写出能控标准型实现，判断能控性和能观性并解释；(b) 求 Kalman 规范分解，判断可镇定性与可检测性。</p>
+</div>
+
+<div class="fill" data-qid="pe2526-q2">
+  <div class="q-head">Q2, the hidden factor</div>
+  <div class="row">common factor $s+c$ of numerator and denominator: $c=$ <input data-ans="1" aria-label="c"> &nbsp; $\mathrm{rank}\,\mathcal O=$ <input data-ans="2" aria-label="rank O"> &nbsp; unobservable eigenvalue: <input data-ans="-1" aria-label="unobservable eigenvalue"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Factor both polynomials first: a common factor means a CCF realization (always controllable) cannot be observable.</p><p class="zh-line">先分解分子分母：有公因式时，能控标准型实现必然不能观。</p></div>
+    <ol class="sol-steps">
+      <li>$$s^2-s-2=(s-2)(s+1),\qquad s^3+2s^2+4s+3=(s+1)(s^2+s+3)$$</li>
+    </ol>
+    <div class="sol-ans"><p>$c=1$; rank 2; the mode $-1$ is unobservable.</p><p class="zh-line">$s+1$ 被约掉，对应的模态 $-1$ 不可观。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 2 <span class="tag">past paper</span></header>
+  <div class="given">$C(sI-A)^{-1}B=G(s)$ and the decomposition $\bar A=PAP^{-1}$, $\bar B=PB$, $\bar C=CP^{-1}$ were verified exactly.<p class="zh-line">已精确验证实现与分解。</p></div>
+  <div class="step">
+    <h5>(a) CCF (the course's companion form, Lecture 7 eq. (7))</h5>
+    <div class="result">$$\dot x=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ -3 & -4 & -2}x+\bm{0\\ 0\\ 1}u,\qquad y=\bm{-2 & -1 & 1}x$$</div>
+    <p class="zh-line">分母系数取负号放在最后一行，分子系数按升幂放在 $C$ 中。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(a) Controllability and observability, 10 marks in total</h5>
+    <p>CCF is always controllable: $\mathcal C=\bm{B & AB & A^2B}$ is lower anti-triangular with ones, $\det\mathcal C=-1\ne0$.</p>
+    $$\mathcal O=\bm{C\\ CA\\ CA^2}=\bm{-2 & -1 & 1\\ -3 & -6 & -3\\ 9 & 9 & 0},\qquad \mathrm{rank}\,\mathcal O=2,\qquad \mathcal O\bm{1\\ -1\\ 1}=0$$
+    <div class="result">$$\text{controllable; not observable}$$</div>
+    <p>Explanation: numerator and denominator share $s+1$. A 3rd-order realization of a transfer function whose reduced degree is 2 cannot be both controllable and observable; the CCF keeps controllability, so observability is lost, and the lost mode is $-1$ (indeed $A\bm{1 & -1 & 1}^T=-\bm{1 & -1 & 1}^T$).</p>
+    <p class="zh-line">分子分母有公因式 $s+1$：约简后只有 2 阶，3 阶实现不可能既能控又能观；能控标准型保证能控，所以失去能观性，不可观模态是 $-1$。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(b) Kalman decomposition</h5>
+    <p class="think">Controllable, so only the $co$ and $c\bar o$ parts exist. Use the observable rows $C$, $CA$ and complete with $e_1^T$.</p>
+    <p class="zh-line">系统能控，只有能控能观与能控不能观两部分；取 $C$、$CA$ 两行，再补 $e_1^T$。</p>
+    $$P=\bm{-2 & -1 & 1\\ -3 & -6 & -3\\ 1 & 0 & 0},\qquad \bar x=Px$$
+    <div class="result">$$\bar A=\left[\begin{array}{cc|c}0 & 1 & 0\\ -3 & -1 & 0\\ \hline -\tfrac13 & -\tfrac19 & -1\end{array}\right],\quad \bar B=\bm{1\\ -3\\ 0},\quad \bar C=\left[\begin{array}{cc|c}1 & 0 & 0\end{array}\right]$$</div>
+    <p>$\bar A_{co}$ has characteristic polynomial $s^2+s+3$ and $\bar C_{co}(sI-\bar A_{co})^{-1}\bar B_{co}=\frac{s-2}{s^2+s+3}$, the reduced $G(s)$; $\bar A_{c\bar o}=-1$.</p>
+    <p class="zh-line">能控能观部分正好给出约简后的传递函数 $\frac{s-2}{s^2+s+3}$；不可观部分为 $-1$。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Stabilizable and detectable</h5>
+    <div class="result">$$\text{stabilizable (controllable)};\qquad \text{detectable (the only unobservable eigenvalue } -1 \text{ is stable)}$$</div>
+    <p>In fact all eigenvalues, $-1$ and $-\frac12\pm j\frac{\sqrt{11}}{2}$, are stable, so the realization is asymptotically stable as well.</p>
+    <p class="zh-line">能控即可镇定；不可观特征值 $-1$ 稳定，所以可检测。实际上全部特征值都稳定。</p>
+  </div>
+</div>
+
+<!-- ============================ Q3 ============================ -->
+<h2 id="q3" data-toc="&#x33;&#xFE0F;&#x20E3; Q3 Lyapunov, Bezout">Question 3: linearization and Lyapunov (Part I), a polynomial Bezout identity (Part II)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>(a) Consider $\dot x_1=x_2$, $\dot x_2=-x_1-x_2-x_1^2x_2$.</p>
+  <ol class="parts">
+    <li>(i) Find the equilibrium of the system and the linearized system associated with the equilibrium. Determine if the equilibrium is exponentially stable.</li>
+    <li>(ii) Determine if the equilibrium is globally asymptotically stable by choosing Lyapunov function candidate $V(x)=\frac12x_1^2+\frac12x_2^2$. <span class="m">10 marks</span></li>
+  </ol>
+  <p>(b) Given $P(s)=\bm{s+1 & s+4\\ 2 & s+3}$ and $Q(s)=\bm{s & 2}$, determine whether there exist a $2\times2$ polynomial matrix $X(s)$ and a $2\times1$ polynomial matrix $Y(s)$ such that $X(s)P(s)+Y(s)Q(s)=I$. <span class="m">10 marks</span></p>
+  <p class="zh-line">(a)(i) 求平衡点和线性化系统，判断是否指数稳定；(ii) 用给定的 $V$ 判断全局渐近稳定性。(b) 判断是否存在多项式矩阵 $X$、$Y$ 使 $XP+YQ=I$。</p>
+</div>
+
+<div class="fill" data-qid="pe2526-q3">
+  <div class="q-head">Q3, the key quantities</div>
+  <div class="row">linearization $\bm{0 & 1\\ -1 & k}$: $k=$ <input data-ans="-1" aria-label="k"> &nbsp; $\dot V=-x_2^2(1+x_1^m)$: $m=$ <input data-ans="2" aria-label="m"> &nbsp; number of common roots of the three $2\times2$ minors of $\bm{P\\ Q}$: <input data-ans="0" aria-label="common roots"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Jacobian at the origin; $\dot V$ along trajectories; the rank of the stacked $3\times2$ matrix.</p><p class="zh-line">原点处的 Jacobian；沿轨线求 $\dot V$；堆叠矩阵的秩。</p></div>
+    <div class="sol-ans"><p>$k=-1$; $m=2$; no common root, so $\bm{P\\ Q}$ never loses rank.</p><p class="zh-line">三个子式没有公共根，所以 $\bm{P\\ Q}$ 处处列满秩。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 3 <span class="tag">past paper</span></header>
+  <div class="given">$\dot V$, the Jacobian, the three minors and the explicit $X$, $Y$ (substituted back into $XP+YQ$) were all checked symbolically.<p class="zh-line">所有结果都已符号验证，$X$、$Y$ 已代回 $XP+YQ$ 检验。</p></div>
+  <div class="step">
+    <h5>(a)(i) Equilibrium and linearization</h5>
+    <p>$x_2=0$ and then $-x_1=0$: the origin is the unique equilibrium.</p>
+    $$\dot{\delta x}=\bm{0 & 1\\ -1 & -1}\delta x,\qquad \lambda^2+\lambda+1=0,\ \lambda=-\tfrac12\pm j\tfrac{\sqrt3}{2}$$
+    <div class="result">$$\text{both eigenvalues in the open left half-plane}\ \Rightarrow\ \text{the equilibrium is (locally) exponentially stable}$$</div>
+    <p class="zh-line">线性化矩阵的特征值实部为负，所以平衡点（局部）指数稳定；这只是局部结论。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(a)(ii) Global asymptotic stability</h5>
+    $$\dot V=x_1x_2+x_2(-x_1-x_2-x_1^2x_2)=-x_2^2(1+x_1^2)\le0$$
+    <p class="think">Only semidefinite: zero on the $x_1$ axis. Along a solution with $\dot V\equiv0$: $x_2\equiv0\Rightarrow\dot x_2=-x_1\equiv0$.</p>
+    <p class="zh-line">$\dot V$ 只是半负定；若沿某解恒为零，则 $x_2\equiv0$，进而 $x_1\equiv0$。</p>
+    <div class="result">$$V>0,\ V\to\infty \text{ as } \|x\|\to\infty,\ \dot V\le0 \text{ and } \dot V\not\equiv0 \text{ on nonzero solutions}\ \Rightarrow\ \text{GAS}$$</div>
+    <p class="zh-line">由推论 5.1 及条件 (ii)'，原点全局渐近稳定。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(b) Existence of $X$, $Y$, 10 marks</h5>
+    <p class="think">$XP+YQ=I$ says $P$ and $Q$ are right coprime (Theorem 7.3): test $\mathrm{rank}\bm{P\\ Q}=2$ for every $s$.</p>
+    <p class="zh-line">$XP+YQ=I$ 等价于 $P$、$Q$ 右互质（定理 7.3），检验 $\bm{P\\ Q}$ 对所有 $s$ 列满秩。</p>
+    $$\bm{P\\ Q}=\bm{s+1 & s+4\\ 2 & s+3\\ s & 2}:\quad \begin{aligned}m_{12}&=s^2+2s-5\\ m_{13}&=-s^2-2s+2\\ m_{23}&=-(s-1)(s+4)\end{aligned}$$
+    <p>$m_{23}$ vanishes only at $s=1$ and $s=-4$, where $m_{12}=-2$ and $m_{12}=3$. No common root, so the rank is 2 everywhere.</p>
+    <div class="result">$$\text{Yes. For example } X(s)=\frac13\bm{-(s+5) & s+4\\ s+2 & -(s+1)},\quad Y(s)=\frac13\bm{s+4\\ -(s+1)}$$</div>
+    <p>Substituting back gives $X(s)P(s)+Y(s)Q(s)=I$ exactly (these are the unique solutions of degree at most one).</p>
+    <p class="zh-line">存在。给出一组次数不超过 1 的解，代回验证等于 $I$。考试中写出秩检验和结论即可得大部分分数，给出具体解是加分项。</p>
+  </div>
+</div>
+
+<!-- ============================ Q4 ============================ -->
+<h2 id="q4" data-toc="&#x34;&#xFE0F;&#x20E3; Q4 Poles and zeros">Question 4: poles, transmission zeros and minimal dimension of a $2\times3$ $G(s)$ (Part II)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>Given a strictly proper rational transfer function</p>
+  $$G(s)=\bm{\dfrac{1}{s+1} & \dfrac{s}{(s+2)(s+3)} & \dfrac{1}{s+1}\\ \dfrac{s}{(s+1)(s+2)} & \dfrac{s}{(s+4)(s+3)} & \dfrac{1}{s+3}},$$
+  <ol class="parts">
+    <li>(a) Determine poles and transmission zeros of $G(s)$. <span class="m">14 marks</span></li>
+    <li>(b) Determine the dimension of the minimum realization of $G(s)$. <span class="m">6 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 求 $G(s)$ 的极点和传输零点；(b) 求最小实现的维数。</p>
+</div>
+
+<div class="fill" data-qid="pe2526-q4">
+  <div class="q-head">Q4, the counts</div>
+  <div class="row">McMillan degree: <input data-ans="7" aria-label="McMillan degree"> &nbsp; multiplicity of the pole $-3$: <input data-ans="2" aria-label="multiplicity of -3"> &nbsp; number of finite transmission zeros: <input data-ans="0" aria-label="number of zeros"></div>
+  <div class="why">
+    <div class="sol-idea"><p>The entries alone give the poles once each; the $2\times2$ minors raise $-1$, $-2$, $-3$ to multiplicity two.</p><p class="zh-line">只看元素时每个极点各出现一次；$2\times2$ 子式把 $-1$、$-2$、$-3$ 的重数提高到 2。</p></div>
+    <div class="sol-ans"><p>Degree 7; $-3$ twice; no finite transmission zeros.</p><p class="zh-line">McMillan 阶 7；$-3$ 为二重极点；没有有限传输零点。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 4 <span class="tag">past paper</span></header>
+  <div class="given">All minors were computed and factored exactly; the pole polynomial is their lcm and the zero polynomial the gcd of the adjusted $2\times2$ numerators.<p class="zh-line">所有子式都已精确计算并分解。</p></div>
+  <div class="step">
+    <h5>(a) Minors of order 1</h5>
+    <p>Denominators of the entries: $s+1$, $(s+2)(s+3)$, $(s+1)(s+2)$, $(s+3)(s+4)$, $s+3$. Their lcm is $(s+1)(s+2)(s+3)(s+4)$, degree 4: not enough.</p>
+    <p class="zh-line">只看元素的分母，最小公倍式只有 4 次，会低估 McMillan 阶。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(a) Minors of order 2</h5>
+    $$\begin{aligned}m_{12}&=\frac{4s}{(s+1)(s+2)^2(s+3)(s+4)}\\ m_{13}&=\frac{2}{(s+1)^2(s+2)(s+3)}\\ m_{23}&=\frac{-2s}{(s+1)(s+2)(s+3)^2(s+4)}\end{aligned}$$
+    <div class="result">$$\Delta(s)=\mathrm{lcm}=(s+1)^2(s+2)^2(s+3)^2(s+4):\quad \text{poles } -1,-1,-2,-2,-3,-3,-4$$</div>
+    <p class="zh-line">所有子式分母的最小公倍式为特征多项式，7 次。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(a) Transmission zeros</h5>
+    <p>Write each $2\times2$ minor over $\Delta(s)$:</p>
+    $$m_{12}=\frac{4s(s+1)(s+3)}{\Delta},\quad m_{13}=\frac{2(s+2)(s+3)(s+4)}{\Delta},\quad m_{23}=\frac{-2s(s+1)(s+2)}{\Delta}$$
+    <div class="result">$$\gcd\big(4s(s+1)(s+3),\ 2(s+2)(s+3)(s+4),\ -2s(s+1)(s+2)\big)=2\ \Rightarrow\ \text{no finite transmission zeros}$$</div>
+    <p>Trap: $s=0$ makes $m_{12}$ and $m_{23}$ vanish, but not $m_{13}$, so $G(0)$ keeps rank 2 and $0$ is not a zero.</p>
+    <p class="zh-line">陷阱：$s=0$ 使两个子式为零，但第三个不为零，$G(0)$ 仍满秩，所以 0 不是传输零点。</p>
+  </div>
+  <div class="step">
+    <h5>(b) Minimal realization, 6 marks</h5>
+    <div class="result">$$\dim_{\min}=\deg\Delta(s)=7$$</div>
+    <p class="zh-line">最小实现的维数等于 McMillan 阶 7。</p>
+  </div>
+</div>
+
+<!-- ============================ Q5 ============================ -->
+<h2 id="q5" data-toc="&#x35;&#xFE0F;&#x20E3; Q5 MIMO servo">Question 5: MIMO servo with gain matrices $K_1$ and $K_2$ (Part II)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>Given a MIMO system whose block diagram is shown in Figure 1, where</p>
+  $$G(s)=\bm{\dfrac{1}{s-3} & \dfrac{2}{s-2}\\ \dfrac{1}{s-3} & \dfrac{1}{s-2}}$$
+  <p>is the plant and $W(s)$, $R(s)$ are Laplace transforms of vectors of step functions (noise and reference). Figure 1: $R-Y\to\frac{K_2}{s}\to$ plus $W$ $=V$; $u=V-K_1Y\to G(s)\to Y$.</p>
+  <p>Design feedback gain matrices $K_1$ and $K_2$ such that the transfer function of the closed-loop system has four stable poles at $-2,-2,-3,-3$ and the system can track any step reference signal and reject the impact of $w(t)$ asymptotically. <span class="m">20 marks</span></p>
+  <p class="zh-line">设计常数增益矩阵 $K_1$（内环）和 $K_2$（积分外环），使闭环四个极点为 $-2,-2,-3,-3$，并渐近跟踪阶跃参考、抑制阶跃扰动。</p>
+</div>
+
+<div class="fill" data-qid="pe2526-q5">
+  <div class="q-head">Q5, one valid pair of gains</div>
+  <div class="q-text"><p>With $N=\bm{1 & 2\\ 1 & 1}$, choose $K_1N=\mathrm{diag}(k_1,k_2)$ and $K_2N=\mathrm{diag}(q_1,q_2)$:</p></div>
+  <div class="row">$k_1=$ <input data-ans="7" aria-label="k1"> $k_2=$ <input data-ans="8" aria-label="k2"> &nbsp; $q_1=$ <input data-ans="4" aria-label="q1"> $q_2=$ <input data-ans="9" aria-label="q2"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Match $s\big(s-3+k_1\big)+q_1=(s+2)^2$ and $s\big(s-2+k_2\big)+q_2=(s+3)^2$.</p><p class="zh-line">令两个对角元分别等于 $(s+2)^2$ 和 $(s+3)^2$。</p></div>
+    <div class="sol-ans"><p>$k_1=7$, $k_2=8$, $q_1=4$, $q_2=9$.</p><p class="zh-line">设计不唯一，这是让闭环矩阵对角化的一种取法。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 5 <span class="tag">past paper</span></header>
+  <div class="given">The closed loop was rebuilt from the block diagram, $(I+GK_1+GK_2/s)Y=GK_2R/s+GW$; its determinant is $(s+2)^2(s+3)^2$, $T_{yr}(0)=I$ and $T_{yw}(0)=0$.<p class="zh-line">已按方框图重建闭环并验证极点、$T_{yr}(0)=I$、$T_{yw}(0)=0$。</p></div>
+  <div class="step pivot">
+    <h5>A fraction with constant numerator</h5>
+    <p class="think">Each column of $G$ has one denominator: $G=ND^{-1}$ with $N=\bm{1 & 2\\ 1 & 1}$ (invertible) and $D=\mathrm{diag}(s-3,\ s-2)$, a coprime fraction of degree 2.</p>
+    <p class="zh-line">$G$ 的每一列只有一个分母，可写成 $N$ 为常数阵的右互质分式。</p>
+    $$G=\bm{1 & 2\\ 1 & 1}\bm{s-3 & 0\\ 0 & s-2}^{-1},\qquad N^{-1}=\bm{-1 & 2\\ 1 & -1}$$
+  </div>
+  <div class="step">
+    <h5>Inner loop $u=V-K_1Y$</h5>
+    $$Y=N\xi,\ D\xi=V-K_1N\xi\ \Rightarrow\ (D+K_1N)\xi=V$$
+    <p>Choose $K_1N=\mathrm{diag}(7,8)$, so $D+K_1N=\mathrm{diag}(s+4,\ s+6)$.</p>
+    <p class="zh-line">内环把分母变为 $D+K_1N$；选 $K_1N$ 为对角阵便于后续配置。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Outer integral loop $V=\frac{K_2}{s}(R-Y)+W$</h5>
+    $$\big[s(D+K_1N)+K_2N\big]\xi=K_2R+sW$$
+    <p>Choose $K_2N=\mathrm{diag}(4,9)$:</p>
+    $$s(D+K_1N)+K_2N=\bm{s^2+4s+4 & 0\\ 0 & s^2+6s+9}=\bm{(s+2)^2 & 0\\ 0 & (s+3)^2}$$
+    <div class="result">$$K_1=\mathrm{diag}(7,8)N^{-1}=\bm{-7 & 14\\ 8 & -8},\qquad K_2=\mathrm{diag}(4,9)N^{-1}=\bm{-4 & 8\\ 9 & -9}$$</div>
+    <p class="zh-line">闭环特征多项式为 $(s+2)^2(s+3)^2$，正好是要求的四个极点。</p>
+  </div>
+  <div class="step">
+    <h5>Tracking and rejection</h5>
+    $$Y=N\big[s(D+K_1N)+K_2N\big]^{-1}\big(K_2R+sW\big)$$
+    <p>For steps $R=\frac{r_0}{s}$, $W=\frac{w_0}{s}$, the final value theorem gives</p>
+    <div class="result">$$y(\infty)=N(K_2N)^{-1}K_2r_0+0=r_0$$</div>
+    <p>The $W$ term carries the factor $s$ from the integrator, so a constant disturbance is rejected; tracking holds whatever the exact $K_2$, as long as the loop is stable (the integrator is the internal model).</p>
+    <p class="zh-line">扰动项带有积分器带来的因子 $s$，终值为零；只要闭环稳定，跟踪就成立，这就是内模（积分器）的作用。</p>
+  </div>
+</div>
+
+<!-- ============================ AFTER ============================ -->
+<h2 id="review" data-toc="&#x1F4CC; After the paper">&#x1F4CC; After the paper: where each question comes from</h2>
+<p class="lede">Route each lost mark to its chapter page. Cross-year patterns and the lecturers' in-class hints are on the <a href="exam-focus.html">exam focus</a> page.</p>
+<p class="zh-line">把每个丢分点对应到章节页面复习；跨年份规律和老师提示见考点总览页。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Question</th><th>Topic</th><th>Go back to</th></tr>
+  <tr><td>Q1</td><td>Jordan form, $e^{At}$, zero-state step response<div class="zh-line">Jordan 形、$e^{At}$、零状态阶跃响应</div></td><td><a href="chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Tool 4</a>, <a href="chapter-03-solution-of-state-space-equations.html#m-jor">Ch.3 Jordan method</a></td></tr>
+  <tr><td>Q2</td><td>CCF realization, rank tests, Kalman decomposition<div class="zh-line">能控标准型实现、秩判据、Kalman 分解</div></td><td><a href="chapter-01-introduction-to-dynamical-systems.html#ccf">Ch.1 Type 1</a>, <a href="chapter-05-controllability-and-observability.html#kalman">Ch.5 Type 6</a>, <a href="chapter-05-controllability-and-observability.html#stab">Type 5</a></td></tr>
+  <tr><td>Q3(a)</td><td>Linearization, exponential stability, Lyapunov with semidefinite $\dot V$<div class="zh-line">线性化、指数稳定、半负定 $\dot V$ 的 Lyapunov 论证</div></td><td><a href="chapter-01-introduction-to-dynamical-systems.html#lin">Ch.1 Type 5</a>, <a href="chapter-04-stability.html#nl">Ch.4 Type 7</a></td></tr>
+  <tr><td>Q3(b)</td><td>Coprimeness and the Bezout identity<div class="zh-line">互质与 Bezout 恒等式</div></td><td><a href="chapter-07-polynomial-fraction-description.html#coprime">Ch.7 Type 4</a></td></tr>
+  <tr><td>Q4</td><td>Poles, transmission zeros, McMillan degree<div class="zh-line">极点、传输零点、McMillan 阶</div></td><td><a href="chapter-08-polynomial-fraction-applications.html#poles">Ch.8 Type 3</a>, <a href="chapter-08-polynomial-fraction-applications.html#zeros">Type 4</a></td></tr>
+  <tr><td>Q5</td><td>MIMO servo with integral action<div class="zh-line">带积分作用的多变量伺服设计</div></td><td><a href="chapter-10-pole-placement-and-robust-tracking.html#servo">Ch.10 Type 6</a>, <a href="chapter-09-state-feedback-and-state-estimation.html#track">Ch.9 Type 5</a></td></tr>
+</table>
+</div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Past Exam 2024-2025</title>
+<!-- Course part: Part I and Part II (final examination covering both parts); source: ../05-past-exam-papers/ay2024-2025-sem1/. -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<link rel="stylesheet" href="assets/mock.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+<script defer src="assets/mock-timer.js"></script>
+</head>
+<body data-page="pe2425">
+
+<aside class="side"></aside>
+
+<main>
+
+<section class="hero">
+  <div class="kicker">Final exam, Semester 1 2024-2025 (November / December 2024): both parts, 5 questions of 20 marks, 3 hours, closed book</div>
+  <h1>Past paper 2024-2025: responses, Lyapunov, Kalman decomposition, column reduction and a minimal-order controller</h1>
+  <p class="sub">The real paper, question by question, with full worked solutions. Every number on this page was checked with exact symbolic arithmetic. The marks per part are the paper's own. Source: <a href="../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md">transcription</a> of the <a href="../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.pdf">scan</a>.</p>
+  <p class="zh-line">真实期末试卷，逐题给出完整解答；所有数值都用精确符号运算验证过，分值为原卷分值。</p>
+</section>
+
+<div class="timer" id="timer" role="timer" aria-live="off" data-minutes="180">
+  <span class="clock" id="t-clock">180:00</span>
+  <span class="which" id="t-which">No paper started</span>
+  <span class="track"><i id="t-bar"></i></span>
+  <button class="btn pri" type="button" id="t-toggle" disabled>Pause</button>
+  <button class="btn" type="button" id="t-reset" disabled>Reset</button>
+</div>
+
+<!-- ============================ PLAN ============================ -->
+<h2 id="plan" data-toc="&#x1F9ED; Game plan">&#x1F9ED; Game plan: 36 minutes per question</h2>
+<p class="lede">Same format as every year: five compulsory questions of 20 marks in 180 minutes. Questions 1, 2 and 3(a) are Part I; 3(b), 4 and 5 are Part II. This paper rewards factoring early: the Q3(b) matrix, the Q4 fraction and the Q5 design all simplify once a common factor is pulled out.</p>
+<p class="zh-line">与每年一样：五道必答题，每题 20 分，共 180 分钟。第 1、2、3(a) 题属于第一部分，第 3(b)、4、5 题属于第二部分。这份卷子的关键是尽早因式分解：3(b)、4、5 题提出公因式后都会变简单。</p>
+<ul class="recall">
+  <li>Lyapunov stable but not asymptotically stable: a simple eigenvalue at $0$ (a $1\times1$ Jordan block), all others in the open left half-plane.<div class="zh-line">Lyapunov 稳定但非渐近稳定：$0$ 是单重（1 阶 Jordan 块）特征值，其余在左半开平面</div></li>
+  <li>Detectable: every unobservable eigenvalue is stable.<div class="zh-line">可检测：所有不可观的特征值都稳定</div></li>
+  <li>Column reduced: $\deg\det D=\sum_j k_j$; otherwise subtract $s^k\times$ one column from another to kill the top coefficient.<div class="zh-line">列既约：$\deg\det D$ 等于列次数之和；否则用一列乘 $s^k$ 去消另一列的最高次项</div></li>
+</ul>
+<div class="paper-head">
+  <button class="btn pri" type="button" data-start="Paper 2024-2025">Start 180:00</button>
+  <span class="lede">The whole paper, in the original order.</span>
+</div>
+<p class="zh-line">点击开始计时，按原卷顺序作答。</p>
+
+<!-- ============================ Q1 ============================ -->
+<h2 id="q1" data-toc="&#x31;&#xFE0F;&#x20E3; Q1 Response, Jordan, Lyapunov">Question 1: output response, Jordan form and Lyapunov stability (Part I)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>(a) Consider the linear time-invariant system</p>
+  $$\dot x=\bm{-1 & 1\\ 0 & -2}x+\bm{0\\ 1}u,\quad x(0)=\bm{1\\ 0},\qquad y=\bm{1 & 1}x.$$
+  <p>Find the output response $y(t)$ when the input is given by $u(t)=e^{-t}$, $t\ge0$. <span class="m">8 marks</span></p>
+  <p>(b) Consider $\dot x=Ax$, $x(0)=x_0$, where</p>
+  $$A=\bm{-1 & 0 & 1\\ 1 & 0 & -1\\ 1 & 1 & -1}.$$
+  <ol class="parts">
+    <li>(i) Find a linear transformation that transforms the matrix into the diagonal or Jordan form and thus compute $e^{At}$.</li>
+    <li>(ii) Is the system stable in the sense of Lyapunov? Furthermore, is the system asymptotically stable? <span class="m">12 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 求输入为 $e^{-t}$ 时的输出响应；(b) 求 Jordan 变换和 $e^{At}$，并判断 Lyapunov 稳定性与渐近稳定性。</p>
+</div>
+
+<div class="fill" data-qid="pe2425-q1a">
+  <div class="q-head">Q1(a), the output</div>
+  <div class="row">$y(t)=(c_0+c_1t)e^{-t}$: $c_0=$ <input data-ans="1" aria-label="c0"> $c_1=$ <input data-ans="1" aria-label="c1"></div>
+  <div class="why">
+    <div class="sol-idea"><p>$Y(s)=C(sI-A)^{-1}\big[x(0)+BU(s)\big]$ with $U(s)=\frac{1}{s+1}$.</p><p class="zh-line">在 $s$ 域把零输入和零状态响应一起算。</p></div>
+    <ol class="sol-steps">
+      <li>$$(sI-A)^{-1}=\bm{\frac{1}{s+1} & \frac{1}{(s+1)(s+2)}\\ 0 & \frac{1}{s+2}}$$</li>
+      <li>$$C(sI-A)^{-1}x(0)=\frac{1}{s+1},\qquad C(sI-A)^{-1}B=\frac{1}{(s+1)(s+2)}+\frac{1}{s+2}=\frac{1}{s+1}$$</li>
+      <li>$$Y(s)=\frac{1}{s+1}+\frac{1}{s+1}\cdot\frac{1}{s+1}=\frac{s+2}{(s+1)^2}$$</li>
+    </ol>
+    <div class="sol-ans"><p>$y(t)=(1+t)e^{-t}$, $t\ge0$.</p><p class="zh-line">零输入部分 $e^{-t}$，零状态部分 $te^{-t}$。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="pe2425-q1b">
+  <div class="q-head">Q1(b), eigenstructure and limit</div>
+  <div class="row">eigenvalues: $0$ and $-1$ with multiplicity <input data-ans="2" aria-label="multiplicity"> &nbsp; Jordan blocks of $-1$: <input data-ans="1" aria-label="number of blocks"> &nbsp; $\lim_{t\to\infty}[e^{At}]_{11}=$ <input data-ans="1" aria-label="limit"></div>
+  <div class="why">
+    <div class="sol-idea"><p>$\det(sI-A)=s(s+1)^2$; $\mathrm{rank}(A+I)=2$ gives one eigenvector, so one $2\times2$ block.</p><p class="zh-line">特征多项式 $s(s+1)^2$；$A+I$ 的秩为 2，$-1$ 只有一个特征向量。</p></div>
+    <div class="sol-ans"><p>Multiplicity 2, one block; the $(1,1)$ entry $1-te^{-t}\to1$.</p><p class="zh-line">$e^{At}$ 收敛到非零常数矩阵，所以不渐近稳定。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 1 <span class="tag">past paper</span></header>
+  <div class="given">$e^{At}=Qe^{Jt}Q^{-1}$ was checked against the series definition of the matrix exponential.<p class="zh-line">$e^{At}$ 已与矩阵指数的级数定义核对。</p></div>
+  <div class="step">
+    <h5>(a) Output response, 8 marks</h5>
+    $$e^{At}=\bm{e^{-t} & e^{-t}-e^{-2t}\\ 0 & e^{-2t}},\qquad Ce^{At}x(0)=e^{-t}$$
+    $$\int_0^t Ce^{A(t-\tau)}Be^{-\tau}d\tau=\int_0^t e^{-(t-\tau)}e^{-\tau}d\tau=te^{-t}$$
+    <div class="result">$$y(t)=(1+t)e^{-t},\quad t\ge0$$</div>
+    <p>$Ce^{At}B=e^{-t}$: the mode $e^{-2t}$ cancels in the output, which is why the step response looks first order.</p>
+    <p class="zh-line">$Ce^{At}B=e^{-t}$：$e^{-2t}$ 在输出中被抵消；输入 $e^{-t}$ 与系统极点 $-1$ 重合，产生 $te^{-t}$ 项。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(b)(i) Jordan form</h5>
+    $$\det(sI-A)=s(s+1)^2;\quad Av_3=0:\ v_3=\bm{1\\ 0\\ 1};\quad (A+I)v_1=0:\ v_1=\bm{1\\ -1\\ 0};\quad (A+I)v_2=v_1:\ v_2=\bm{0\\ 0\\ 1}$$
+    <div class="result">$$Q=\bm{1 & 0 & 1\\ -1 & 0 & 0\\ 0 & 1 & 1},\quad Q^{-1}=\bm{0 & -1 & 0\\ -1 & -1 & 1\\ 1 & 1 & 0},\quad J=\bm{-1 & 1 & 0\\ 0 & -1 & 0\\ 0 & 0 & 0}$$</div>
+    <p class="zh-line">$x=Q\bar x$ 把 $A$ 化为 Jordan 形：$-1$ 的 2 阶块加上 $0$ 的 1 阶块。</p>
+  </div>
+  <div class="step">
+    <h5>(b)(i) $e^{At}$</h5>
+    $$e^{Jt}=\bm{e^{-t} & te^{-t} & 0\\ 0 & e^{-t} & 0\\ 0 & 0 & 1}$$
+    <div class="result">$$e^{At}=Qe^{Jt}Q^{-1}=\bm{1-te^{-t} & 1-(1+t)e^{-t} & te^{-t}\\ te^{-t} & (1+t)e^{-t} & -te^{-t}\\ 1-e^{-t} & 1-e^{-t} & e^{-t}}$$</div>
+  </div>
+  <div class="step">
+    <h5>(b)(ii) Stability</h5>
+    <p class="think">Every entry is bounded for $t\ge0$ ($te^{-t}\le e^{-1}$), and $0$ sits in a $1\times1$ block, so no term grows.</p>
+    <p class="zh-line">所有元素在 $t\ge0$ 上有界；特征值 $0$ 只对应 1 阶块，不会产生 $t$ 的增长项。</p>
+    <div class="result">$$\text{stable in the sense of Lyapunov; not asymptotically stable: } e^{At}\to\bm{1 & 1 & 0\\ 0 & 0 & 0\\ 1 & 1 & 0}\ne0$$</div>
+    <p class="zh-line">Lyapunov 意义下稳定，但 $e^{At}$ 不趋于零，所以不渐近稳定（$0$ 特征值不在左半开平面）。</p>
+  </div>
+</div>
+
+<!-- ============================ Q2 ============================ -->
+<h2 id="q2" data-toc="&#x32;&#xFE0F;&#x20E3; Q2 Kalman decomposition">Question 2: controllability, observability, Kalman decomposition (Part I)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>Consider $\dot x=Ax+Bu$, $y=Cx$ with</p>
+  $$A=\bm{0 & 0 & 1\\ 0 & -1 & 1\\ -1 & 0 & 1},\quad B=\bm{0\\ 1\\ 1},\quad C=\bm{1 & 0 & 0}.$$
+  <ol class="parts">
+    <li>(a) Determine if the system is controllable and observable. <span class="m">8 marks</span></li>
+    <li>(b) Find the canonical decomposition of the system and determine if the system is detectable. <span class="m">8 marks</span></li>
+    <li>(c) Find the transfer function of the system. <span class="m">4 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 判断能控性与能观性；(b) 求规范分解并判断可检测性；(c) 求传递函数。</p>
+</div>
+
+<div class="fill" data-qid="pe2425-q2">
+  <div class="q-head">Q2, ranks and the hidden mode</div>
+  <div class="row">$\mathrm{rank}\,\mathcal C=$ <input data-ans="3" aria-label="rank controllability"> &nbsp; $\mathrm{rank}\,\mathcal O=$ <input data-ans="2" aria-label="rank observability"> &nbsp; unobservable eigenvalue: <input data-ans="-1" aria-label="unobservable eigenvalue"> &nbsp; $G(s)=\dfrac{1}{s^2+ps+q}$: $p=$ <input data-ans="-1" aria-label="p"> $q=$ <input data-ans="1" aria-label="q"></div>
+  <div class="why">
+    <div class="sol-idea"><p>The second state $x_2$ never reaches $y$: $\dot x_1=x_3$ and $\dot x_3=-x_1+x_3$ do not involve $x_2$.</p><p class="zh-line">$x_1$、$x_3$ 的方程不含 $x_2$，而输出只看 $x_1$，所以 $x_2$ 不可观。</p></div>
+    <ol class="sol-steps">
+      <li>$$\mathcal C=\bm{0 & 1 & 1\\ 1 & 0 & 1\\ 1 & 1 & 0}\ (\det=2),\qquad \mathcal O=\bm{1 & 0 & 0\\ 0 & 0 & 1\\ -1 & 0 & 1}\ (\text{column 2 is zero})$$</li>
+      <li>$$\det(sI-A)=(s+1)(s^2-s+1),\qquad G(s)=\frac{1}{s^2-s+1}$$</li>
+    </ol>
+    <div class="sol-ans"><p>Ranks 3 and 2; unobservable eigenvalue $-1$; $p=-1$, $q=1$.</p><p class="zh-line">能控、不完全能观；不可观特征值为 $-1$。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 2 <span class="tag">past paper</span></header>
+  <div class="given">$\bar A=PAP^{-1}$, $\bar B=PB$, $\bar C=CP^{-1}$ and $G(s)$ were recomputed exactly.<p class="zh-line">分解后的矩阵和传递函数都已精确重算。</p></div>
+  <div class="step">
+    <h5>(a) Controllability and observability, 8 marks</h5>
+    $$\mathcal C=\bm{B & AB & A^2B}=\bm{0 & 1 & 1\\ 1 & 0 & 1\\ 1 & 1 & 0},\ \det\mathcal C=2\ne0$$
+    $$\mathcal O=\bm{C\\ CA\\ CA^2}=\bm{1 & 0 & 0\\ 0 & 0 & 1\\ -1 & 0 & 1},\ \mathrm{rank}\,\mathcal O=2$$
+    <div class="result">$$\text{controllable, not observable}$$</div>
+  </div>
+  <div class="step pivot">
+    <h5>(b) Canonical (observability) decomposition, 8 marks</h5>
+    <p class="think">Since the system is controllable, the Kalman decomposition has only the $co$ and $c\bar o$ parts. Take the independent rows $C$, $CA$ of $\mathcal O$ and complete with $e_2^T$.</p>
+    <p class="zh-line">系统能控，Kalman 分解只剩能控能观和能控不能观两部分；取 $\mathcal O$ 的两行 $C$、$CA$，再补 $e_2^T$。</p>
+    $$P=\bm{1 & 0 & 0\\ 0 & 0 & 1\\ 0 & 1 & 0},\qquad \bar x=Px=\bm{x_1\\ x_3\\ x_2}$$
+    <div class="result">$$\bar A=\left[\begin{array}{cc|c}0 & 1 & 0\\ -1 & 1 & 0\\ \hline 0 & 1 & -1\end{array}\right],\quad \bar B=\bm{0\\ 1\\ 1},\quad \bar C=\left[\begin{array}{cc|c}1 & 0 & 0\end{array}\right]$$</div>
+    <p>Controllable and observable part $\bar A_{co}=\bm{0 & 1\\ -1 & 1}$ (eigenvalues $\frac12\pm j\frac{\sqrt3}{2}$); controllable but unobservable part $\bar A_{c\bar o}=-1$.</p>
+    <p class="zh-line">能控能观部分的特征值为 $\tfrac12\pm j\tfrac{\sqrt3}{2}$（不稳定）；不可观部分为 $-1$（稳定）。</p>
+    <div class="result">$$\text{unobservable eigenvalue } -1\ \text{is stable}\ \Rightarrow\ \text{detectable}$$</div>
+    <p class="zh-line">不可观的特征值 $-1$ 稳定，所以系统可检测（尽管系统本身不稳定）。</p>
+  </div>
+  <div class="step">
+    <h5>(c) Transfer function, 4 marks</h5>
+    <div class="result">$$G(s)=\bar C_{co}(sI-\bar A_{co})^{-1}\bar B_{co}=\bm{1 & 0}\bm{s & -1\\ 1 & s-1}^{-1}\bm{0\\ 1}=\frac{1}{s^2-s+1}$$</div>
+    <p>The full $C(sI-A)^{-1}B$ gives the same: the factor $s+1$ cancels.</p>
+    <p class="zh-line">直接算 $C(sI-A)^{-1}B$ 也一样，$s+1$ 被约掉。</p>
+  </div>
+</div>
+
+<!-- ============================ Q3 ============================ -->
+<h2 id="q3" data-toc="&#x33;&#xFE0F;&#x20E3; Q3 Lyapunov, unimodular $U$">Question 3: Lyapunov function (Part I), unimodular diagonalization (Part II)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>(a) Consider the nonlinear system $\dot x_1=x_2-x_1x_2^2$, $\dot x_2=-2x_1-x_2^3$. Find the equilibrium state of the system. Furthermore, determine if the equilibrium state is globally asymptotically stable by choosing Lyapunov function candidate $V(x)=x_1^2+\frac12x_2^2$. <span class="m">10 marks</span></p>
+  <p>(b) Given a polynomial matrix</p>
+  $$P(s)=\bm{s+2 & s+2\\ s^2+5s+6 & s^2-4},$$
+  <p>determine whether there exists a unimodular matrix $U(s)$ such that $U(s)P(s)$ is a diagonal polynomial matrix. <span class="m">10 marks</span></p>
+  <p class="zh-line">(a) 求平衡点，并用给定的 Lyapunov 函数判断全局渐近稳定性；(b) 判断是否存在幺模矩阵 $U(s)$ 使 $U(s)P(s)$ 为对角多项式矩阵。</p>
+</div>
+
+<div class="quiz" data-qid="pe2425-q3a">
+  <div class="q-head">Q3(a), what $\dot V$ allows</div>
+  <p class="q-text">With $V=x_1^2+\frac12x_2^2$ you get $\dot V=-x_2^2(2x_1^2+x_2^2)$. What can you conclude?</p>
+  <ol class="opts">
+    <li>Nothing: $\dot V$ is only negative semidefinite</li>
+    <li data-ok>Globally asymptotically stable: $\dot V\le0$, it vanishes only on $x_2=0$, and no trajectory other than $0$ stays there</li>
+    <li>Only locally asymptotically stable</li>
+    <li>Unstable, because $\dot V=0$ on the whole $x_1$ axis</li>
+  </ol>
+  <div class="why">
+    <div class="sol-idea"><p>Use condition (ii)' after Corollary 5.1: $\dot V\le0$ and $\dot V\ne0$ along any nonzero solution.</p><p class="zh-line">用推论 5.1 后面的条件 (ii)'：$\dot V\le0$，且沿任何非零解 $\dot V$ 不恒为零。</p></div>
+    <ol class="sol-steps">
+      <li><p>On $x_2\equiv0$: $\dot x_2=-2x_1=0$ forces $x_1=0$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>Option 2 (with $V$ radially unbounded).</p><p class="zh-line">$V$ 径向无界，所以全局渐近稳定。</p></div>
+    <div class="sol-not"><p>Option 1 is the classic lost mark: the course's Example 5.2 and 5.4 use exactly this argument with a semidefinite $\dot V$.</p><p class="zh-line">选项 1 是典型丢分点：讲义例 5.2、5.4 正是用这种论证处理半负定的 $\dot V$。</p></div>
+  </div>
+</div>
+<div class="fill" data-qid="pe2425-q3b">
+  <div class="q-head">Q3(b), the diagonal form</div>
+  <div class="row">$\det P(s)=k(s+2)^2$: $k=$ <input data-ans="-5" aria-label="k"> &nbsp; $U(s)P(s)=\mathrm{diag}\big(s+2,\ c(s+2)\big)$: $c=$ <input data-ans="-5" aria-label="c"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Factor: row 2 is $(s+2)\big[s+3,\ s-2\big]$. Eliminate below the pivot, then above it, with polynomial row operations (which are unimodular).</p><p class="zh-line">先分解，第二行含公因式 $s+2$；再用多项式行变换（幺模）消去主元下方和上方的元素。</p></div>
+    <div class="sol-ans"><p>$k=-5$, $c=-5$.</p><p class="zh-line">$U(s)P(s)=\mathrm{diag}(s+2,\,-5(s+2))$。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 3 <span class="tag">past paper</span></header>
+  <div class="given">$\dot V$, the equilibrium set, $\det U=1$ and $U(s)P(s)$ were checked symbolically.<p class="zh-line">$\dot V$、平衡点、$\det U=1$ 与 $U(s)P(s)$ 都已符号验证。</p></div>
+  <div class="step">
+    <h5>(a) Equilibrium</h5>
+    $$x_2(1-x_1x_2)=0,\qquad -2x_1-x_2^3=0$$
+    <p>If $x_2=0$ then $x_1=0$. If $x_1x_2=1$ then $-\frac{2}{x_2}-x_2^3=0$, i.e. $x_2^4=-2$: no real solution.</p>
+    <div class="result">$$x_e=(0,0)\ \text{is the unique equilibrium}$$</div>
+    <p class="zh-line">第二种情况无实数解，所以原点是唯一平衡点。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(a) Lyapunov argument, 10 marks in total</h5>
+    $$\dot V=2x_1(x_2-x_1x_2^2)+x_2(-2x_1-x_2^3)=-2x_1^2x_2^2-x_2^4=-x_2^2(2x_1^2+x_2^2)\le0$$
+    <p class="think">$\dot V$ is only negative semidefinite: it is zero on the $x_1$ axis. Show no nonzero solution can stay there.</p>
+    <p class="zh-line">$\dot V$ 只是半负定（在 $x_1$ 轴上为零），需要说明非零解不能停留在那里。</p>
+    <p>If $\dot V\equiv0$ along a solution then $x_2\equiv0$, so $\dot x_2=-2x_1\equiv0$ and $x_1\equiv0$. $V$ is positive definite and $V\to\infty$ as $\|x\|\to\infty$.</p>
+    <div class="result">$$\text{by Corollary 5.1 with (ii)': the origin is globally asymptotically stable}$$</div>
+  </div>
+  <div class="step pivot">
+    <h5>(b) Row operations, 10 marks</h5>
+    <p class="think">$s^2+5s+6=(s+2)(s+3)$ and $s^2-4=(s+2)(s-2)$.</p>
+    <p class="zh-line">先分解第二行的两个元素。</p>
+    $$\bm{1 & 0\\ -(s+3) & 1}P=\bm{s+2 & s+2\\ 0 & -5(s+2)},\qquad \bm{1 & \tfrac15\\ 0 & 1}\bm{s+2 & s+2\\ 0 & -5(s+2)}=\bm{s+2 & 0\\ 0 & -5(s+2)}$$
+    <div class="result">$$U(s)=\bm{\frac{2-s}{5} & \frac15\\ -(s+3) & 1},\quad \det U=1,\quad U(s)P(s)=\bm{s+2 & 0\\ 0 & -5(s+2)}$$</div>
+    <p>Yes, such a $U(s)$ exists. Consistency check: $\det(UP)=-5(s+2)^2=\det P$.</p>
+    <p class="zh-line">存在。$U$ 是两个初等多项式行变换的乘积，行列式为 1，所以是幺模的；$\det(UP)=\det P$ 也吻合。</p>
+  </div>
+</div>
+
+<!-- ============================ Q4 ============================ -->
+<h2 id="q4" data-toc="&#x34;&#xFE0F;&#x20E3; Q4 Column reduction">Question 4: right fraction with a given $D(s)$, coprimeness, column reduction (Part II)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>Given a strictly proper rational transfer function</p>
+  $$G(s)=\bm{\dfrac{s}{(s+2)(s+5)} & \dfrac{1}{(s+1)(s+2)} & \dfrac1s\\ \dfrac{1}{s+2} & \dfrac{2}{(s+1)(s+2)} & \dfrac{1}{s+5}},$$
+  <ol class="parts">
+    <li>(a) Determine a Right Polynomial Fraction Description (RPFD) of $G(s)$, where $D(s)=\bm{(s+2)(s+5) & 0 & 0\\ 0 & (s+1)(s+2) & 0\\ s^2(s+5) & 0 & s(s+5)}$. <span class="m">5 marks</span></li>
+    <li>(b) Determine whether the calculated RPFD in (a) is a coprime RPFD. If not, find a coprime RPFD of $G(s)$. <span class="m">10 marks</span></li>
+    <li>(c) Determine whether the coprime RPFD obtained in (b) is column reduced. If not, find a column reduced coprime RPFD of $G(s)$. <span class="m">5 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 给定 $D(s)$ 求 $N(s)=G(s)D(s)$；(b) 判断是否互质；(c) 判断是否列既约，否则求列既约的互质分式。</p>
+</div>
+
+<div class="fill" data-qid="pe2425-q4">
+  <div class="q-head">Q4, the degree bookkeeping</div>
+  <div class="row">$\deg\det D=$ <input data-ans="6" aria-label="deg det D"> &nbsp; $k_1+k_2+k_3=$ <input data-ans="7" aria-label="sum of column degrees"> &nbsp; after reduction, $k_1=$ <input data-ans="2" aria-label="new k1"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Column 1 of $D$ has degree 3 only because of $s^2(s+5)$ in row 3, and column 3 has $s(s+5)$ in the same row: subtract $s\times$ column 3.</p><p class="zh-line">$D$ 第一列的 3 次项来自第 3 行的 $s^2(s+5)$，正好是第三列同一行元素的 $s$ 倍，用第一列减去 $s$ 乘第三列即可。</p></div>
+    <div class="sol-ans"><p>$6$ versus $7$: not column reduced; after the column operation all column degrees are 2.</p><p class="zh-line">6 小于 7，不是列既约；列变换后三列次数都是 2。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 4 <span class="tag">past paper</span></header>
+  <div class="given">$N=GD$, the rank test at every root of $\det D$, and $N'D'^{-1}=G$ were verified exactly.<p class="zh-line">$N=GD$、各根处的秩检验以及 $N'D'^{-1}=G$ 都已精确验证。</p></div>
+  <div class="step">
+    <h5>(a) $N(s)=G(s)D(s)$, 5 marks</h5>
+    <div class="result">$$N(s)=\bm{s(s+6) & 1 & s+5\\ s^2+s+5 & 2 & s}$$</div>
+    <p>For example $N_{11}=\frac{s}{(s+2)(s+5)}(s+2)(s+5)+\frac1s\,s^2(s+5)=s+s(s+5)=s(s+6)$.</p>
+    <p class="zh-line">逐项相乘，例如 $N_{11}=s+s(s+5)=s(s+6)$。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(b) Coprimeness, 10 marks</h5>
+    $$\det D=(s+2)(s+5)\cdot(s+1)(s+2)\cdot s(s+5)=s(s+1)(s+2)^2(s+5)^2$$
+    <p>Check $\mathrm{rank}\bm{D(s_0)\\ N(s_0)}=3$ at $s_0=0,-1,-2,-5$ by a nonzero $3\times3$ minor:</p>
+    $$s_0=-2:\ \det\bm{12 & 0 & -6\\ -8 & 1 & 3\\ 7 & 2 & -2}=42,\qquad s_0=-5:\ \det\bm{0 & 12 & 0\\ -5 & 1 & 0\\ 25 & 2 & -5}=-300$$
+    $$s_0=0:\ \det\bm{10 & 0 & 0\\ 0 & 2 & 0\\ 0 & 1 & 5}=100,\qquad s_0=-1:\ \det\bm{4 & 0 & 0\\ 4 & 0 & -4\\ -5 & 1 & 4}=16$$
+    <div class="result">$$\text{full rank at every root}\ \Rightarrow\ \text{the RPFD of (a) is coprime}$$</div>
+    <p class="zh-line">在 $\det D$ 的每个根处都找到非零的 3 阶子式，所以已经互质。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(c) Column reduced? 5 marks</h5>
+    $$k_1=3,\ k_2=2,\ k_3=2,\qquad D_{hc}=\bm{0 & 0 & 0\\ 0 & 1 & 0\\ 1 & 0 & 1},\ \det D_{hc}=0$$
+    <p>$\deg\det D=6&lt;7=\sum k_j$: not column reduced. Post-multiply by the unimodular $U=\bm{1 & 0 & 0\\ 0 & 1 & 0\\ -s & 0 & 1}$ (column 1 minus $s\times$ column 3):</p>
+    <div class="result">$$D'=DU=\bm{(s+2)(s+5) & 0 & 0\\ 0 & (s+1)(s+2) & 0\\ 0 & 0 & s(s+5)},\qquad N'=NU=\bm{s & 1 & s+5\\ s+5 & 2 & s}$$</div>
+    <p>$D'_{hc}=I$ and $\deg\det D'=6=2+2+2$: column reduced, still coprime (a unimodular factor does not change coprimeness), and $N'D'^{-1}=G$.</p>
+    <p class="zh-line">右乘幺模矩阵后 $D'$ 为对角阵，最高次系数矩阵为 $I$，列既约；幺模变换不改变互质性。</p>
+  </div>
+</div>
+
+<!-- ============================ Q5 ============================ -->
+<h2 id="q5" data-toc="&#x35;&#xFE0F;&#x20E3; Q5 Minimal-order controller">Question 5: internal-model design for $G(s)=\frac{1}{s-1}$, and can $\deg A$ be lower? (Part II)</h2>
+<div class="qbox">
+  <span class="marks">20 marks</span>
+  <p>In the unity-feedback loop of Figure 1 (the disturbance $w$ enters at the plant input), $G(s)=\dfrac{1}{s-1}$; $w$ and $r$ are step functions.</p>
+  <ol class="parts">
+    <li>(a) Design a compensator $C(s)=\frac{B(s)}{A(s)}$ such that the closed-loop transfer function has three stable poles at $-1,-1,-2$, and the system can track any step reference signal asymptotically and reject the impact of $w(t)$ asymptotically. <span class="m">12 marks</span></li>
+    <li>(b) Is it possible to lower the degree of $A(s)$ even further, when designing $C(s)=\frac{B(s)}{A(s)}$, such that the closed-loop system is stable and can robustly track any step reference asymptotically and reject the impact of $w(t)$ asymptotically? If yes, provide one design. If not, give a reason. <span class="m">8 marks</span></li>
+  </ol>
+  <p class="zh-line">(a) 设计 $C(s)$ 使闭环极点为 $-1,-1,-2$，并跟踪阶跃、抑制阶跃扰动；(b) 能否进一步降低 $A(s)$ 的次数？若能给出设计，若不能说明理由。</p>
+</div>
+
+<div class="fill" data-qid="pe2425-q5">
+  <div class="q-head">Q5(a), the controller</div>
+  <div class="q-text"><p>$C(s)=\dfrac{b_1s+b_0}{s(s+a_0)}$ with closed-loop polynomial $(s+1)^2(s+2)$:</p></div>
+  <div class="row">$a_0=$ <input data-ans="5" aria-label="a0"> &nbsp; $b_1=$ <input data-ans="10" aria-label="b1"> $b_0=$ <input data-ans="2" aria-label="b0"></div>
+  <div class="why">
+    <div class="sol-idea"><p>$\phi=s$; $\bar A(s)\,s\,(s-1)+B(s)=s^3+4s^2+5s+2$ with $\deg\bar A=\deg B=1$.</p><p class="zh-line">内模 $\phi=s$，解 $\bar A\cdot s(s-1)+B=s^3+4s^2+5s+2$。</p></div>
+    <ol class="sol-steps">
+      <li>$$(s+a_0)(s^2-s)+b_1s+b_0=s^3+(a_0-1)s^2+(b_1-a_0)s+b_0$$</li>
+      <li><p>$a_0-1=4$, $b_1-a_0=5$, $b_0=2$.</p></li>
+    </ol>
+    <div class="sol-ans"><p>$a_0=5$, $b_1=10$, $b_0=2$.</p><p class="zh-line">$C(s)=\frac{10s+2}{s(s+5)}$。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 5 <span class="tag">past paper</span></header>
+  <div class="given">Both closed-loop polynomials were expanded and factored exactly.<p class="zh-line">两个闭环多项式都已精确展开并分解验证。</p></div>
+  <div class="step pivot">
+    <h5>(a) Internal model plus pole placement, 12 marks</h5>
+    <p class="think">Steps in $r$ and $w$: $\phi(s)=s$, which is not a zero of $G$ ($N=1$ has no zeros). $D\phi=s(s-1)$ has degree 2, so $\deg\bar A=1$ and the loop has $2+1=3$ poles, as required.</p>
+    <p class="zh-line">参考和扰动都是阶跃，取 $\phi=s$；$D\phi$ 为 2 次，所以 $\bar A$ 取 1 次，闭环恰好 3 个极点。</p>
+    $$\bar A(s)\,s\,(s-1)+B(s)\cdot1=(s+1)^2(s+2)=s^3+4s^2+5s+2$$
+    <div class="result">$$\bar A=s+5,\quad B=10s+2,\qquad C(s)=\frac{B(s)}{A(s)}=\frac{10s+2}{s(s+5)}$$</div>
+    <p>Tracking and rejection follow from Theorem 10.3: $\hat g_{yw}=\frac{N\bar A\phi}{F}$ and $1-\hat g_{yr}=\frac{\bar AD\phi}{F}$ both contain $\phi=s$.</p>
+    <p class="zh-line">由定理 10.3，扰动到输出和参考到误差的传递函数都含因子 $s$，阶跃被抑制、被跟踪。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(b) Lower $\deg A$, 8 marks</h5>
+    <p class="think">The internal model $s$ must stay in $A(s)$, so $\deg A\ge1$; (a) used $\deg A=2$. Try $A(s)=s$ (that is $\bar A=1$), a PI controller.</p>
+    <p class="zh-line">内模 $s$ 必须保留在 $A(s)$ 中，所以 $\deg A\ge1$；(a) 用的是 $\deg A=2$，尝试 $A(s)=s$，即 PI 控制器。</p>
+    $$s(s-1)+b_1s+b_0=s^2+(b_1-1)s+b_0,\quad \text{e.g. } (s+1)^2:\ b_1=3,\ b_0=1$$
+    <div class="result">$$\text{Yes: } C(s)=\frac{3s+1}{s},\qquad F(s)=(s+1)^2\ \text{(stable)}$$</div>
+    <p>Any $b_1>1$, $b_0>0$ works (Routh for a quadratic). The loop now has two poles, so the three poles of (a) cannot be kept, but the question only asks for stability with robust tracking and rejection, which the integrator delivers. $\deg A$ cannot go to 0: without $\phi=s$ in the loop a step $w$ is not rejected.</p>
+    <p class="zh-line">可以：$C(s)=\frac{3s+1}{s}$，闭环为 $(s+1)^2$。只要 $b_1>1$、$b_0>0$ 都稳定。此时闭环只有两个极点，无法保持 (a) 的三个极点，但题目只要求稳定并鲁棒跟踪、抑制扰动。$\deg A$ 不能再降到 0，否则环路中没有内模 $s$。</p>
+  </div>
+</div>
+
+<!-- ============================ AFTER ============================ -->
+<h2 id="review" data-toc="&#x1F4CC; After the paper">&#x1F4CC; After the paper: where each question comes from</h2>
+<p class="lede">Route each lost mark to its chapter page. Cross-year patterns and the lecturers' in-class hints are on the <a href="exam-focus.html">exam focus</a> page.</p>
+<p class="zh-line">把每个丢分点对应到章节页面复习；跨年份规律和老师提示见考点总览页。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Question</th><th>Topic</th><th>Go back to</th></tr>
+  <tr><td>Q1(a)</td><td>Full response with an exponential input<div class="zh-line">指数输入下的全响应</div></td><td><a href="chapter-03-solution-of-state-space-equations.html#sol">Ch.3 Type 2</a></td></tr>
+  <tr><td>Q1(b)</td><td>Jordan form, $e^{At}$, Lyapunov vs asymptotic stability<div class="zh-line">Jordan 形、$e^{At}$、Lyapunov 稳定与渐近稳定</div></td><td><a href="chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Tool 4</a>, <a href="chapter-04-stability.html#internal">Ch.4 Type 3</a></td></tr>
+  <tr><td>Q2</td><td>Rank tests, Kalman decomposition, detectability, transfer function<div class="zh-line">秩判据、Kalman 分解、可检测性、传递函数</div></td><td><a href="chapter-05-controllability-and-observability.html#rank">Ch.5 Type 1</a>, <a href="chapter-05-controllability-and-observability.html#kalman">Type 6</a>, <a href="chapter-05-controllability-and-observability.html#stab">Type 5</a></td></tr>
+  <tr><td>Q3(a)</td><td>Nonlinear equilibrium, Lyapunov function with semidefinite $\dot V$<div class="zh-line">非线性平衡点、$\dot V$ 半负定时的 Lyapunov 论证</div></td><td><a href="chapter-04-stability.html#nl">Ch.4 Type 7</a></td></tr>
+  <tr><td>Q3(b)</td><td>Unimodular row operations<div class="zh-line">幺模行变换</div></td><td><a href="chapter-07-polynomial-fraction-description.html#basics">Ch.7 Type 1</a>, <a href="chapter-07-polynomial-fraction-description.html#gcrd">Type 3</a></td></tr>
+  <tr><td>Q4</td><td>Fraction from $D$, coprimeness, column reduction<div class="zh-line">由 $D$ 求分式、互质、列既约化</div></td><td><a href="chapter-07-polynomial-fraction-description.html#coprime">Ch.7 Type 4</a>, <a href="chapter-07-polynomial-fraction-description.html#colred">Type 6</a></td></tr>
+  <tr><td>Q5</td><td>Internal model principle, minimal compensator degree<div class="zh-line">内模原理、最低阶补偿器</div></td><td><a href="chapter-10-pole-placement-and-robust-tracking.html#imp">Ch.10 Type 4</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#dioph">Type 2</a></td></tr>
+</table>
+</div>
+
+</main>
+
+</body>
+</html>

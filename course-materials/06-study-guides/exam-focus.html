@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Exam Focus</title>
+<!-- Course part: Part I (Prof. Xie Lihua, School of EEE) and Part II (Prof. Su Rong, School of EEE); sources: ../05-past-exam-papers/ and ../02-lecture-recordings/. -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+</head>
+<body data-page="focus">
+
+<aside class="side"></aside>
+
+<main>
+
+<section class="hero">
+  <div class="kicker">Final exam preparation: evidence from three past papers and the lecture recordings</div>
+  <h1>What the EE7204 final asks, slot by slot, and what to expect in 2026</h1>
+  <p class="sub">Built from the three archived finals (Semester 1 of 2023-2024, 2024-2025 and 2025-2026) and, week by week, from what the lecturers said in the recorded lectures. Every claim names its evidence; a prediction is a reading of that evidence, not an announcement.</p>
+  <p class="zh-line">依据三份往年期末试卷，并逐周加入课堂录像中老师的提示。每条结论都注明证据；预测是对证据的解读，不是官方公布的考试范围。</p>
+</section>
+
+<!-- ============================ FORMAT ============================ -->
+<h2 id="format" data-toc="&#x1F4CB; Format">&#x1F4CB; The format has not changed in three years</h2>
+<p class="lede">3 hours, closed book, five compulsory questions of 20 marks, a Laplace-transform table appended. Each paper splits exactly 50 / 50 between the parts: Q1, Q2 and Q3(a) are Part I; Q3(b), Q4 and Q5 are Part II.</p>
+<p class="zh-line">3 小时闭卷，五道必答题各 20 分，附拉氏变换表。每份试卷两部分各占 50 分：Q1、Q2、Q3(a) 属于第一部分，Q3(b)、Q4、Q5 属于第二部分。</p>
+<ul class="recall">
+  <li>About 36 minutes per question; part marks are printed, so budget by marks.<div class="zh-line">每题约 36 分钟；各小问分值印在卷面上，按分值分配时间</div></li>
+  <li>The Laplace table is given: do not memorize transform pairs, memorize methods.<div class="zh-line">拉氏变换表随卷提供，不必背变换对，要背方法</div></li>
+</ul>
+
+<!-- ============================ SLOTS ============================ -->
+<h2 id="slots" data-toc="&#x1F5C2;&#xFE0F; Slot map">&#x1F5C2;&#xFE0F; Slot map: the same five slots every year</h2>
+<p class="lede">Read each row across: the same slot asks the same kind of question each year, with new numbers.</p>
+<p class="zh-line">横着读每一行：同一题号每年考同一类题，只是换了数字。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Slot</th><th>2023-2024</th><th>2024-2025</th><th>2025-2026</th></tr>
+  <tr><td><strong>Q1</strong> (20)<div class="zh-line">Jordan 形与响应</div></td><td><a href="past-exam-ay2023-2024-sem1.html#q1">Jordan form, $e^{At}$ (15); output for $x(0)$ and a step (5)</a></td><td><a href="past-exam-ay2024-2025-sem1.html#q1">Response to $e^{-t}$ (8); Jordan form, $e^{At}$, Lyapunov vs asymptotic stability (12)</a></td><td><a href="past-exam-ay2025-2026-sem1.html#q1">Jordan form, $e^{At}$ (14); zero-state step response (6)</a></td></tr>
+  <tr><td><strong>Q2</strong> (20)<div class="zh-line">能控能观与分解</div></td><td><a href="past-exam-ay2023-2024-sem1.html#q2">Controllability in $\alpha$ (8); controllable decomposition, stabilizable (12)</a></td><td><a href="past-exam-ay2024-2025-sem1.html#q2">C and O (8); canonical decomposition, detectable (8); transfer function (4)</a></td><td><a href="past-exam-ay2025-2026-sem1.html#q2">CCF, C and O (10); Kalman decomposition, stabilizable and detectable (10)</a></td></tr>
+  <tr><td><strong>Q3(a)</strong> (10)<div class="zh-line">稳定性</div></td><td><a href="past-exam-ay2023-2024-sem1.html#q3">Internal vs BIBO stability</a></td><td><a href="past-exam-ay2024-2025-sem1.html#q3">Nonlinear equilibrium, Lyapunov function given</a></td><td><a href="past-exam-ay2025-2026-sem1.html#q3">Linearization, exponential stability, Lyapunov function given</a></td></tr>
+  <tr><td><strong>Q3(b)</strong> (10)<div class="zh-line">多项式矩阵</div></td><td>Rank of $P(s)$ and the points where it drops</td><td>Unimodular $U$ with $UP$ diagonal</td><td>Bezout identity $XP+YQ=I$</td></tr>
+  <tr><td><strong>Q4</strong> (20)<div class="zh-line">多项式分式</div></td><td><a href="past-exam-ay2023-2024-sem1.html#q4">RPFD with given $N$; coprime; column reduced; McMillan degree</a></td><td><a href="past-exam-ay2024-2025-sem1.html#q4">RPFD with given $D$; coprime; column reduction</a></td><td><a href="past-exam-ay2025-2026-sem1.html#q4">Poles, transmission zeros; minimal dimension</a></td></tr>
+  <tr><td><strong>Q5</strong> (20)<div class="zh-line">补偿器设计</div></td><td><a href="past-exam-ay2023-2024-sem1.html#q5">Unity feedback, five poles at $-1$, tracking; internal model</a></td><td><a href="past-exam-ay2024-2025-sem1.html#q5">Internal model with three poles; can $\deg A$ be lower?</a></td><td><a href="past-exam-ay2025-2026-sem1.html#q5">MIMO servo, gains $K_1$ and $K_2/s$, four poles</a></td></tr>
+</table>
+</div>
+
+<!-- ============================ WEIGHT ============================ -->
+<h2 id="weight" data-toc="&#x2696;&#xFE0F; Marks by chapter">&#x2696;&#xFE0F; Marks by chapter over the three papers</h2>
+<p class="lede">Marks summed over 300 (three papers). Where a part spans two chapters, its marks go to the chapter that carries the method.</p>
+<p class="zh-line">三份试卷共 300 分；跨两章的小问按主要方法所在章节计分。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Chapter</th><th>Marks / 300</th><th>Appears in</th><th>Reading</th></tr>
+  <tr><td>Ch.2 and 3: Jordan form, $e^{At}$, responses<div class="zh-line">Jordan 形、$e^{At}$、响应</div></td><td>60</td><td>every Q1</td><td><span class="tag hot">exam hot</span> certain</td></tr>
+  <tr><td>Ch.5: controllability, observability, decompositions<div class="zh-line">能控能观、结构分解</div></td><td>60</td><td>every Q2</td><td><span class="tag hot">exam hot</span> certain</td></tr>
+  <tr><td>Ch.7 and 8: fractions, coprimeness, column reduction, poles and zeros<div class="zh-line">分式、互质、列既约、极点零点</div></td><td>60</td><td>every Q4</td><td><span class="tag hot">exam hot</span> certain</td></tr>
+  <tr><td>Ch.10 (with Ch.9): compensator design, internal model, servo<div class="zh-line">补偿器设计、内模、伺服</div></td><td>60</td><td>every Q5</td><td><span class="tag hot">exam hot</span> certain</td></tr>
+  <tr><td>Ch.4 (with Ch.1 linearization): stability<div class="zh-line">稳定性（含线性化）</div></td><td>30</td><td>every Q3(a)</td><td><span class="tag must">must know</span></td></tr>
+  <tr><td>Ch.7: polynomial matrix basics<div class="zh-line">多项式矩阵基础</div></td><td>30</td><td>every Q3(b)</td><td><span class="tag must">must know</span></td></tr>
+  <tr><td>Ch.6: state feedback, observers (Part I)<div class="zh-line">状态反馈、观测器（第一部分）</div></td><td>0</td><td>none of the three</td><td><span class="tag skim">lower risk</span>, not zero</td></tr>
+  <tr><td>Discretization, LTV systems, norms and SVD<div class="zh-line">离散化、时变系统、范数与奇异值分解</div></td><td>0</td><td>none of the three</td><td><span class="tag skim">skim</span></td></tr>
+</table>
+</div>
+<div class="call trap"><h4>&#x26A0;&#xFE0F; Read "0 marks" carefully</h4><p>Three papers are a small sample, and the 2026 lecturers may not be the ones who set them; the papers do not name their setters. Chapter 6 was taught in 2026 and tested in Quiz 1, so keep its recipes warm even though no final used it.</p><p class="zh-line">三份试卷样本很小，且试卷没有写出题人，2026 年的出题老师未必相同。第 6 章今年讲过、Quiz 1 也考过，虽然期末没出现过，也要保持熟练。</p></div>
+
+<!-- ============================ PREDICT ============================ -->
+<h2 id="predict" data-toc="&#x1F3AF; 2026 prediction">&#x1F3AF; Prediction for the 2026 final</h2>
+<p class="lede">If the setters keep the slot map, this is what each slot most likely asks. Confidence reflects how stable the slot has been, not insider knowledge.</p>
+<p class="zh-line">如果出题人沿用这套题号结构，各题最可能这样考；把握程度只反映该题号历年的稳定性，不代表内部消息。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Slot</th><th>Most likely task</th><th>Confidence</th><th>Practise on</th></tr>
+  <tr><td>Q1</td><td>$3\times3$ $A$ with one repeated eigenvalue and a $2\times2$ Jordan block: $Q$, $J$, $e^{At}$; then a response (step or exponential input, possibly with $x(0)\ne0$), or a stability verdict<div class="zh-line">含 2 阶 Jordan 块的 $3\times3$ 矩阵：求 $Q$、$J$、$e^{At}$，再求响应或判断稳定性</div></td><td>very high</td><td><a href="chapter-02-basics-of-linear-algebra.html#jordan">Ch.2</a>, <a href="chapter-03-solution-of-state-space-equations.html#m-jor">Ch.3</a></td></tr>
+  <tr><td>Q2</td><td>Rank tests (possibly with a parameter), a Kalman or controllable / observable decomposition written out, stabilizable or detectable with reasons; possibly starting from a transfer function with a hidden common factor<div class="zh-line">秩判据（可能含参数）、写出结构分解、判断可镇定或可检测；可能从含隐藏公因式的传递函数出发</div></td><td>very high</td><td><a href="chapter-05-controllability-and-observability.html#kalman">Ch.5</a></td></tr>
+  <tr><td>Q3(a)</td><td>Nonlinear system: equilibria, linearization, and a given Lyapunov function whose $\dot V$ is only semidefinite (two years running)<div class="zh-line">非线性系统：平衡点、线性化、给定 Lyapunov 函数且 $\dot V$ 半负定（已连续两年）</div></td><td>high</td><td><a href="chapter-04-stability.html#nl">Ch.4 Type 7</a></td></tr>
+  <tr><td>Q3(b)</td><td>One polynomial-matrix property: rank and rank drops, unimodular reduction, or coprimeness via Bezout<div class="zh-line">多项式矩阵的一个性质：秩与降秩点、幺模化简，或用 Bezout 判互质</div></td><td>high</td><td><a href="chapter-07-polynomial-fraction-description.html#basics">Ch.7 Type 1</a>, <a href="chapter-07-polynomial-fraction-description.html#coprime">Type 4</a></td></tr>
+  <tr><td>Q4</td><td>A $2\times2$ or $2\times3$ $G(s)$: a fraction with one factor given, coprimeness, column reduction, McMillan degree; or poles and transmission zeros from minors<div class="zh-line">给定一个因子求分式、互质、列既约、McMillan 阶；或由子式求极点与传输零点</div></td><td>high</td><td><a href="chapter-07-polynomial-fraction-description.html#colred">Ch.7</a>, <a href="chapter-08-polynomial-fraction-applications.html#zeros">Ch.8</a></td></tr>
+  <tr><td>Q5</td><td>Unity feedback with step reference and step disturbance: internal model $\phi=s$ plus a Diophantine equation for given poles, with a follow-up on degree or robustness; a MIMO servo is the alternative<div class="zh-line">单位反馈、阶跃参考与阶跃扰动：内模 $\phi=s$ 加丢番图方程配置给定极点，附带阶数或鲁棒性的追问；也可能是多变量伺服</div></td><td>high</td><td><a href="chapter-10-pole-placement-and-robust-tracking.html#imp">Ch.10 Type 4</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#servo">Type 6</a></td></tr>
+</table>
+</div>
+
+<!-- ============================ TRAPS ============================ -->
+<h2 id="traps" data-toc="&#x26A0;&#xFE0F; Recurring traps">&#x26A0;&#xFE0F; Traps that recur across the papers</h2>
+<div class="cols">
+  <div class="card">
+    <h4>Part I</h4>
+    <ul>
+      <li>A repeated eigenvalue with only one eigenvector (all three Q1s): solve $(A-\lambda I)v_2=v_1$.<div class="zh-line">重特征值只有一个特征向量：三年的 Q1 都是这样</div></li>
+      <li>Modes that cancel in the output (2023-2024 Q1, 2024-2025 Q1(a), 2025-2026 Q1(b)): the response is simpler than $e^{At}$; say why.<div class="zh-line">输出中被抵消的模态：响应比 $e^{At}$ 简单，要说明原因</div></li>
+      <li>"Stabilizable" and "detectable" need the eigenvalues of the uncontrollable or unobservable block named, not just "yes".<div class="zh-line">可镇定、可检测要写出不能控或不可观块的特征值</div></li>
+      <li>A semidefinite $\dot V$ is not the end: show $\dot V\equiv0$ forces $x\equiv0$ (condition (ii)').<div class="zh-line">$\dot V$ 半负定不是终点，要证明 $\dot V\equiv0$ 只在零解上成立</div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Part II</h4>
+    <ul>
+      <li>Factor every polynomial first (all three Q4s and Q3(b)s hide common factors).<div class="zh-line">先分解所有多项式，公因式往往藏在展开式里</div></li>
+      <li>The lcm of the entries understates the McMillan degree: use all minors.<div class="zh-line">只看元素的最小公倍式会低估 McMillan 阶，要看所有子式</div></li>
+      <li>A zero must make <em>all</em> maximal minors vanish over the pole polynomial (2025-2026 Q4: $s=0$ is not a zero).<div class="zh-line">零点必须使所有最高阶子式的调整分子同时为零</div></li>
+      <li>No pre-gain in the loop means tracking needs $A(0)=0$; the internal model $\phi=s$ must not be a plant zero.<div class="zh-line">环路无前置增益时跟踪需要 $A(0)=0$；内模的根不能是对象零点</div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================ HINTS ============================ -->
+<h2 id="hints" data-toc="&#x1F3A4; Hints from lectures">&#x1F3A4; What the lecturers said about the exam</h2>
+<p class="lede">Collected from the 2026 lecture recordings (<code>../02-lecture-recordings/</code>), with week and timestamp so each line can be checked against the recording. This section grows as each week is processed.</p>
+<p class="zh-line">摘自 2026 年课堂录像，注明周次和时间点以便核对；每处理完一周就补充一次。</p>
+<div class="call tip" id="hints-pending"><h4>&#x23F3; In progress</h4><p>No week has been processed yet.</p><p class="zh-line">尚未处理任何一周的录像。</p></div>
+
+</main>
+
+</body>
+</html>

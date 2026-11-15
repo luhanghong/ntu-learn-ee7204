@@ -2,7 +2,7 @@
 
 Exam-oriented speed guides for Part I (Chapters 1 to 6, Prof. Xie Lihua, School of EEE) and Part II (Chapters 7 to 10, Prof. Su Rong, School of EEE), one self-contained page per chapter. Open `index.html` in a browser; everything works offline.
 
-Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part II (Chapters 7 to 10). Chapters 1 to 5 match the Quiz 1 syllabus; Chapter 6 (Lecture 7) follows it and ends with a review map of Part I. Mock Quiz 1 covers the Quiz 1 syllabus only; Mock Quiz 2 covers Chapters 7 to 9, the Part II chapters taught before Quiz 2, and opens with the recalled past Quiz 2 paper. Where a Part II slide example has an arithmetic slip (flagged `sic` in the transcription), the page teaches the corrected result and says what the slide prints.
+Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part II (Chapters 7 to 10). Chapters 1 to 5 match the Quiz 1 syllabus; Chapter 6 (Lecture 7) follows it and ends with a review map of Part I. Mock Quiz 1 covers the Quiz 1 syllabus only; Mock Quiz 2 covers Chapters 7 to 9, the Part II chapters taught before Quiz 2, and opens with the recalled past Quiz 2 paper. For the final exam there is one timed page per archived past paper (2023-2024, 2024-2025 and 2025-2026) and an exam focus page that compares them slot by slot. Where a Part II slide example has an arithmetic slip (flagged `sic` in the transcription), the page teaches the corrected result and says what the slide prints.
 
 | Page | Status |
 | --- | --- |
@@ -19,6 +19,12 @@ Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part 
 | `chapter-09-state-feedback-and-state-estimation.html` | ready (Part II) |
 | `chapter-10-pole-placement-and-robust-tracking.html` | ready (Part II; corrects Example 10.1) |
 | `mock-quiz-2.html` | ready (recalled past Quiz 2 paper with a marked solution, then three self-made papers on Chapters 7 to 9, 30 minute timer) |
+| `exam-focus.html` | ready (slot map of the three archived finals, marks by chapter, 2026 prediction, recurring traps; the lecture-hint section grows as recording weeks are processed) |
+| `past-exam-ay2023-2024-sem1.html` | ready (the 2023-2024 final with full worked solutions and quick checks, 180 minute timer) |
+| `past-exam-ay2024-2025-sem1.html` | ready (the 2024-2025 final with full worked solutions and quick checks, 180 minute timer) |
+| `past-exam-ay2025-2026-sem1.html` | ready (the 2025-2026 final with full worked solutions and quick checks, 180 minute timer) |
+
+The past exam pages follow the mock quiz layout (`assets/mock.css`, `assets/mock-timer.js`, one paper per page with `data-minutes="180"`). Their question text is taken from the transcriptions in `../05-past-exam-papers/`; the solutions are self-written (no official solutions are archived) and every number was checked with exact symbolic arithmetic. `exam-focus.html` is the only page that cites the lecture recordings (`../02-lecture-recordings/`), always with week and timestamp.
 
 Every page uses the page shell described below. The chapter pages and the mock quizzes also use the structured answer layout, the `ul.recall` lists and the KaTeX Chinese notes (Chapter 3 was the approved sample; each mock quiz has a recall list only in its game plan, and its paper labels name topics only, so the timed papers give nothing away).
 
