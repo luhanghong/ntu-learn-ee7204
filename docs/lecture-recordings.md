@@ -1,0 +1,72 @@
+# Lecture recording conventions
+
+The weekly lecture recordings live in the NTULearn Media Gallery (Kaltura) of the course. The videos
+cannot be downloaded (the course owner has not enabled downloads) and are never copied into this
+repository. What is archived is each week's caption attachments plus text extracted from the
+recording, under `course-materials/02-lecture-recordings/week-NN/`.
+
+## Files per week
+
+| File | Made by | Content |
+| --- | --- | --- |
+| `week-NN-captions.txt` | Media Gallery attachment, unchanged bytes | Plain caption text, one line, no timestamps |
+| `week-NN-captions.json` | Media Gallery attachment, unchanged bytes | Word-level captions: `w` word, `s`/`e` start and end in ms, `a` recognition confidence 0 to 100 |
+| `week-NN-transcript.md` | extraction pass, then audit | The captions cleaned into readable text, one `## [h:mm:ss - h:mm:ss]` section per 2-minute block |
+| `week-NN-screen.md` | extraction pass, then audit | What the screen showed about every 50 s: slide, matching notes page, and everything added in class (ink, board work) |
+| `README.md` | analysis pass | Study summary of the week: coverage against the notes, logic, pacing, emphasis, exam hints |
+
+The original attachment names (`NNNNN - 0_xxxxxxxx - PID 117.txt` and `.json`) and their SHA-256
+hashes are recorded in `course-materials/00-index/source-manifest.md`.
+
+## Procedure
+
+1. Download both attachments from the entry's Attachments tab (the page's own download buttons),
+   copy them unchanged into the week folder, and record names and hashes.
+2. Build the segments and the screenshot plan:
+
+   ```
+   python scripts/caption_segments.py <week-NN-captions.json> <scratch-dir> --label "Week NN" \
+     --segment-seconds 120 --frame-interval 50 --pause-seconds 8 --skip-gap-seconds 300 \
+     --min-frame-spacing 20 --low-confidence 50 --anchor-window 20 \
+     --anchor-min-confidence 70 --anchor-min-length 5 --anchor-max-count 3
+   ```
+
+   The plan places a frame every 50 s of speech plus one at the end of each pause longer than 8 s,
+   and none inside gaps of 5 minutes or more (the break, silence after class). Scratch output goes
+   to `tmp/`, never into `course-materials/`.
+3. Extraction (delegated, extraction only, no analysis):
+   - Transcript cleaning from the segments, with the chapter transcriptions as vocabulary. Errors are
+     fixed only when the intended term is clear; doubtful words stay as `[word?]`.
+   - Screen extraction in the browser, one browser agent at a time, with the player muted: seek with
+     the player's 10 s buttons (the attachment timeline matches the video within about 2 s), zoom on
+     the screen-capture half of the video, and record each frame in the fixed schema below.
+     Screenshots stay in scratch space and are never committed.
+4. Audit by an independent pass: re-capture every frame marked partial or illegible, every frame
+   whose added content is handwritten math, text or a sketch (underline-only ink is sampled, not
+   checked in full), and a random 15% of the remaining frames; compare every transcript block that
+   mentions the exam, quizzes, assignments or "important", plus 10 random blocks, with the raw
+   captions. Discrepancies are fixed before the files are committed.
+5. Analysis: the week's `README.md`, and exam hints added to `course-materials/06-study-guides/exam-focus.html`
+   with week and timestamp.
+
+## Screen record schema
+
+```
+### Fxxx target h:mm:ss, player h:mm:ss
+- view: slides | slides with ink | whiteboard | document camera | software | camera only | other
+- slide title: "<as shown>" ; PowerPoint slide number if visible
+- notes page: <transcription file> Page N | not in notes | unknown
+- added content: <ink, board work, typed additions not in the PDF, math in LaTeX> | none
+- legibility: clear | partial | illegible
+```
+
+A frame identical to the previous one is written as `- same as Fyyy`.
+
+## Reliability
+
+- The captions are automatic speech recognition: about 61 mean confidence in Week 1, with
+  technical terms often misheard. The cleaned transcript is a reading aid; the timestamps let any
+  line be checked against the recording.
+- The screen record samples the video; ink written and erased between two frames can be missed.
+- All files are ASCII; math in LaTeX. Like every file here, they are for the enrolled student's
+  own study only.

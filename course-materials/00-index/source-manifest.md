@@ -27,3 +27,12 @@ SHA-256 hashes verify that the source PDFs remain unchanged after organisation. 
 | `05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.pdf` | `EE7204 2023-2024 Semester 1.pdf` | 8 | 3,864,250 | `6de4a387f4d87ef5861034f0d16ea773292cb12e28944e5f075e3f9067ba8ca3` |
 | `05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.pdf` | `EE7204 2024-2025 Semester 1.pdf` | 8 | 4,145,195 | `ac37c3b05af3a149d1bd0086ef8e7d9561f11345aaf40fd7a920f5a8c1d18d3a` |
 | `05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.pdf` | `EE7204 2025-2026 Semester 1.pdf` | 8 | 3,989,008 | `702651cd63d0f3ac4bc155fdf2dd85517f10849deaf2f196f959abc7fe9763a0` |
+
+## Lecture recording caption attachments
+
+Downloaded from the Attachments tab of each Media Gallery entry and stored unchanged; "Original name" is the attachment name as listed there.
+
+| Location | Original name | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `02-lecture-recordings/week-01/week-01-captions.txt` | `55858 - 0_mb8ezm3y - PID 117.txt` | 95,920 | `c565df4af91d78ef5329b3776312ea7ece9f87e1b3bd2ee69c79b3c0fa170d89` |
+| `02-lecture-recordings/week-01/week-01-captions.json` | `55858 - 0_mb8ezm3y - PID 117.json` | 1,023,464 | `218a711c8bcbfe0894b20213410eef032c81b560fba1508e3138f6d7611aa129` |

@@ -23,6 +23,14 @@ Part I chapter numbers follow the course overview slide dated August 2026; sever
 | 9 | Chapter 9: State Feedback and State Estimation (Part II) | Lecture 9 | PDF + MD transcription + study summary | `../01-lecture-notes/09-state-feedback-and-state-estimation/` |
 | 10 | Chapter 10: Pole Placement and Robust Tracking (Part II) | Lecture 10 | PDF + MD transcription + study summary | `../01-lecture-notes/10-pole-placement-and-robust-tracking/` |
 
+## Lecture recordings
+
+Weekly Media Gallery recordings (3 hours each, 13 weeks; Weeks 1 to 7 Prof. Xie Lihua, Weeks 8 to 13 Prof. Su Rong). The videos are not downloadable; each processed week keeps its caption attachments, a cleaned transcript, a screen record and a study summary. Status per week: `../02-lecture-recordings/README.md`.
+
+| Week | Date | Local status | Location |
+| ---: | --- | --- | --- |
+| 1 | 11 August 2026 | captions + transcript + screen record + study summary | `../02-lecture-recordings/week-01/` |
+
 ## Reading materials
 
 | Order | NTULearn folder | Local status | Location |

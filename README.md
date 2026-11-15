@@ -80,12 +80,13 @@ The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
 |---|---|
 | `course-materials/00-index/` | Course map, key course facts, and source PDF hashes |
 | `course-materials/01-lecture-notes/` | Lecture PDFs by chapter, their transcriptions, and a study summary per chapter |
+| `course-materials/02-lecture-recordings/` | Weekly lecture recordings as text: caption files, cleaned transcript, screen record, study summary |
 | `course-materials/03-reading-materials/` | Reading-material PDFs and their transcriptions |
 | `course-materials/04-assignments/` | Assignment PDFs and their transcriptions |
 | `course-materials/05-past-exam-papers/` | Past final exam papers and their transcriptions |
 | `course-materials/06-study-guides/` | Interactive HTML speed guides |
-| `docs/` | Transcription procedure (course PDFs never go here) |
-| `scripts/` | PDF text-layer extractor |
+| `docs/` | Transcription and lecture-recording procedures (course PDFs never go here) |
+| `scripts/` | PDF text-layer extractor and caption segmenter |
 
 ## 📖 Documentation
 

@@ -34,6 +34,7 @@ Final exam format in the three archived past papers (Semester 1 of 2023-2024, 20
 - Scope: state-space representation, solution of state-space equations, stability (BIBO and internal), controllability and observability.
 - Format: two short questions, 30 minutes, closed book and closed lecture notes, held during lecture hours.
 - Date on the slide: "Tuesday, 23 Sept 2025". This appears to be carried over from the previous run of the course (23 Sep 2026 is a Wednesday); confirm the actual 2026 date on NTULearn or in class.
+- In the Week 1 lecture (recording 0:11:54, see [week-01](../02-lecture-recordings/week-01/README.md)) Prof. Xie said the quiz is held during the lecture hour in Week 7, lasts about half an hour and covers "very basic notions and techniques". The Week 7 lecture was on Tuesday 22 September 2026 (Media Gallery date), which fits a Week 7 Tuesday quiz rather than the Wednesday 23 September date.
 
 ## Quiz 2
 

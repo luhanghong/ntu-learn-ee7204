@@ -80,12 +80,13 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 |---|---|
 | `course-materials/00-index/` | 课程地图、关键课程信息和源 PDF 哈希 |
 | `course-materials/01-lecture-notes/` | 按章节整理的讲义 PDF、其转录，以及每章的学习摘要 |
+| `course-materials/02-lecture-recordings/` | 每周课堂录像的文字版：字幕文件、校正讲稿、屏幕记录、学习摘要 |
 | `course-materials/03-reading-materials/` | 阅读材料 PDF 及其转录 |
 | `course-materials/04-assignments/` | 作业 PDF 及其转录 |
 | `course-materials/05-past-exam-papers/` | 往年期末试卷及其转录 |
 | `course-materials/06-study-guides/` | 交互式 HTML 速览指南 |
-| `docs/` | 转录流程文档（课程 PDF 从不放在这里） |
-| `scripts/` | PDF 文本层提取脚本 |
+| `docs/` | 转录与课堂录像处理流程文档（课程 PDF 从不放在这里） |
+| `scripts/` | PDF 文本层提取脚本和字幕切分脚本 |
 
 ## 📖 文档
 
