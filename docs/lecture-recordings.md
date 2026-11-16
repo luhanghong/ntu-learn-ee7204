@@ -56,8 +56,10 @@ the week's files. Silent stretches that still show handwriting can be given extr
 For a week read off an unmarked PDF with only short stretches of handwriting (Week 8: about 25 of
 165 frames), the screen may be captured in two passes instead (used from Week 9): a sparse pass
 with `--frame-interval 150` that records the notes page and whether handwriting is on screen, then
-a dense pass every 50 s inside each stretch where handwriting was seen, from 150 s before its first
-sighting to 150 s after its last. A handwriting stretch shorter than about 150 s can fall between
+a dense pass every 50 s inside each stretch where legible handwriting was seen, from 150 s before its
+first sighting to 150 s after its last. The dense pass is skipped when the handwriting cannot be read
+in the recording (Weeks 9 and 10: the document camera shows only on a small projector in the room
+view), since denser frames would not add text. A handwriting stretch shorter than about 150 s can fall between
 two sparse frames and be missed; the week's files say which mode was used. The transcript and its
 audit are the same in both modes.
 5. Analysis: the week's `README.md`, and exam hints added to `course-materials/06-study-guides/exam-focus.html`

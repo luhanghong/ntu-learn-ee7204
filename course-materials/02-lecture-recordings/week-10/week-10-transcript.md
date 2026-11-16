@@ -3,7 +3,7 @@ course: 26S1 EE7204 Linear Systems
 course_part: "Part II (Prof. Su Rong, School of EEE)"
 content_item: "Week 10 lecture recording (20 October 2026): cleaned transcript"
 source: week-10-captions.json (Media Gallery caption attachment of "26S1-EE7204-Week 10")
-conversion: automatic captions cleaned block by block by two extraction passes; an independent audit compared the 37 blocks that mention the exam, quizzes, assignments, tests or "important" and 10 random blocks with the raw captions, and its 26 corrections were applied; the other 35 blocks are unaudited
+conversion: automatic captions cleaned block by block by two extraction passes; an independent audit compared the 37 blocks that mention the exam, quizzes, assignments, tests or "important" and 10 random blocks with the raw captions, and its 26 corrections were applied (marks it listed as optional were left); the other 35 blocks are unaudited
 ---
 
 # Week 10 lecture recording: cleaned transcript

@@ -22,7 +22,7 @@ No remark from this lecture was found by the caption scan. The full transcript a
 
 - 0:30 to 0:34: "one very important lemma": the dimension of any realization is at least the McMillan degree, and one construction reaches it, "the McMillan degree is the minimum realization degree". This is the step behind the "dimension of a minimal realization" parts of 2023-2024 Q4 and 2025-2026 Q4.
 - 1:06: after the construction of Theorem 8.1, "In the exam, of course, I mean, I'm not [going?] [to?] actually, [the?] [go?] [so?] many troubles". This matches his Week 11 remark (0:28:31) that constructing a minimal realization "will never be tested"; you should still know the procedure.
-- 1:12: "in the quiz, I may actually give you the $G(s)$ or give you the $N(s)$, $D(s)$ ... you can find the $N(s)$, $D(s)$. And then later on, I may actually ask you, how do you construct the $A_0$, $B_0$". That was about Quiz 2, not the final.
+- 1:12: "So [in?] [the?] quiz, I may actually give you the $G(s)$ or give you the [SDS?] ... And then later on, I may actually ask you, how do you construct the A [zero?] [B?] zero" ("SDS" is probably $N(s)$, $D(s)$; the matrices are $A_0$, $B_0$ of Theorem 8.1). That was about Quiz 2, not the final.
 - 1:18: "The second one is very important": poles and zeros, "because later on we talk about the pole assignment". 2025-2026 Q4 asks for the poles and transmission zeros of a $2\times3$ $G(s)$; Example 8.2 is the warning that the zeros of the entries are not the transmission zeros.
 
 ## After this week

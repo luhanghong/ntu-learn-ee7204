@@ -25,10 +25,10 @@ Already on the [exam focus](../../06-study-guides/exam-focus.html#hints) page fr
 
 - 0:52:02, after Ackermann's formula and the diagonal canonical form formula: "the exam, I probably will not ask you to memorize all this kind of a formula ... Later on, in a week [13,?] I'll give you a summary."
 - 2:20 to 2:24, on the worked tracking example (p. 31 to 32):
-  - "[In?] the exam, if I ask [the?] design, [You're?] [going?] [to?] [first?] [actually?] need to check, well, whether or not my [open?] [loop?] system actually is stable." The next sentence ("If yes, then I can certainly design state feedback control to move my poles to any location") shows the check he means is controllability of the augmented system.
+  - "[In?] the exam, if I ask [the?] design, [You're?] [going?] [to?] [first?] [actually?] need to check, well, whether or not my [open?] [loop?] system actually is stable." From the next sentence ("If yes, then I can certainly design state feedback control to move my poles to any location") the check he means is probably controllability of the augmented system; listen at about 2:21:50 to confirm.
   - Then the design by "the brute force method": write $\det(sI-A_c)$, choose the desired poles ("in the exam, you can do arbitrary [law.?] You can choose one guy as [negative?] two, the other one [negative?] three, [negative?] four"), and match coefficients term by term. "I never really recommend using the [APL?] method because it's too complex."
   - Coefficient matching is also how the past Q5s and Prof. Su's Week 13 review exercises are solved (the 2025-2026 Q5 with gains $K_1$, $K_2$; the 2023-2024 and 2024-2025 Q5s with a compensator).
-- 2:56: the quiz in Week 11, "half an hour", "most likely will test up to today"; the assignment "will be given next week" and is due within two weeks. Quiz 2 was in fact held in Week 12 (see [key information](../../00-index/key-information.md#quiz-2)).
+- 2:56: the quiz in Week 11, "half an hour", "most likely will test up to today"; the assignment "will be given next week. You need to submit it within two weeks, by the end of the week" (the captions stop there). Quiz 2 was in fact held in Week 12 (see [key information](../../00-index/key-information.md#quiz-2)).
 
 ## After this week
 
