@@ -24,7 +24,7 @@
     leftMin: 0.25, leftMax: 0.75, leftDefault: 0.54,
     mainMinFrac: 0.45, splitPx: 7, tocAutoHideBelow: 760,
     fitMin: 0.62,
-    warmGapMs: 60, warmTimeoutMs: 1500, fitMargin: "300px 0px",
+    warmGapMs: 60, warmTimeoutMs: 1500, eagerSteps: 4, fitMargin: "300px 0px",
     xp: { firstRate: 5, master: 10, solved: 30 },
     xpPerLevel: 120,
     review: { days: [0, 1, 3, 7] },
@@ -358,7 +358,9 @@
     if (changed) {
       cur.s = null;
       revealed = {};
+      openTarget = sid || null;
       renderProblem();
+      openTarget = null;
       renderTocActive();
       S.seen[pid] = Date.now();
     }
@@ -591,6 +593,8 @@
 
   /* ---------- problem (left pane) ---------- */
   var revealed = {};
+  var renderToken = 0;
+  var openTarget = null;
   function badge(cls, html, title) {
     return "<span class=\"bd " + cls + "\"" + (title ? " title=\"" + esc(title) + "\"" : "") + ">" + html + "</span>";
   }
@@ -678,6 +682,12 @@
     var keepScroll = left.scrollTop;
     list.innerHTML = "";
     var lastPart = null;
+    /* First visit: the formulas of the first steps (and of the step being opened) render now,
+       the rest one frame later, so the problem appears at once. */
+    var target = p.steps.findIndex(function (x) { return x.id === (openTarget || cur.s); });
+    var eagerUntil = Math.max(CFG.eagerSteps, target + 2);
+    var pending = [];
+    var token = renderToken = renderToken + 1;
     p.steps.forEach(function (st, i) {
       if (st.part && st.part !== lastPart) {
         var ph = el("li", "part-h", esc(st.part) + (st.partNote ? " <span>" + T$(st.partNote) + "</span>" : ""));
@@ -698,7 +708,9 @@
         "</div>" +
         (hidden
           ? "<div class=\"cover\" tabindex=\"0\"><span>" + esc(UI("coverText")) + "</span>" + (st.prompt ? "<em>" + T$(st.prompt) + "</em>" : "") + "</div>"
-          : "<div class=\"sb\">" + T$(st.math) + "</div>") +
+          : (i < eagerUntil || TEX_CACHE.has(st.math)
+            ? "<div class=\"sb\">" + T$(st.math) + "</div>"
+            : (pending.push(st), "<div class=\"sb\" data-pending=\"" + esc(st.id) + "\"></div>"))) +
         "<div class=\"sf\">" +
         "<button type=\"button\" class=\"lost\" data-lost=\"1\">" + esc(UI("lostBtn")) + "</button>" +
         ratingBar(p.id, st.id) + flagBar(p.id, st.id) +
@@ -710,6 +722,18 @@
     left.scrollTop = keepScroll;
     markActive();
     renderProgress();
+    if (pending.length) {
+      requestAnimationFrame(function () {
+        setTimeout(function () {
+          if (token !== renderToken || !list.isConnected) { return; }
+          pending.forEach(function (st) {
+            var box = list.querySelector("[data-pending=\"" + st.id + "\"]");
+            if (box) { box.innerHTML = T$(st.math); box.removeAttribute("data-pending"); }
+          });
+          fitSteps(list);
+        }, 0);
+      });
+    }
   }
   function renderProgress() {
     var p = REG.problems[cur.p];

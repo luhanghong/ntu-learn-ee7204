@@ -265,8 +265,11 @@
           tm = (tm + dt * (t1 - t0) / 4) % (t1 - t0);
           var c = P.curves[f.marker];
           var t = t0 + tm;
+          var v = c.f(t);
+          if (!isFinite(v)) { return; }
+          v = Math.max(y0 - (y1 - y0), Math.min(y1 + (y1 - y0), v));
           marker.setAttribute("cx", sx(t));
-          marker.setAttribute("cy", sy(c.f(t)));
+          marker.setAttribute("cy", sy(v));
           marker.setAttribute("fill", api.color(c.color));
         },
         resize: function () { build(); show(cur); }
