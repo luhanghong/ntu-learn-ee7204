@@ -13,7 +13,7 @@ The screen was captured in the sparse mode of [docs/lecture-recordings.md](../..
 | 0:04 to 0:31 | p. 1 (on screen), handwritten | Review of Week 8 on one $1\times2$ example, $G(s)=\begin{bmatrix}\frac{1}{s+2}&\frac{s}{(s+1)(s+3)}\end{bmatrix}$ as reconstructed from the spoken $D$ and $N$: $D(s)=\mathrm{diag}(s+2,(s+1)(s+3))$ by column denominators, $N(s)=[1\ \ s]$, then coprimeness by row operations on $\begin{bmatrix}D\\N\end{bmatrix}$ ("not necessarily row Hermite form ... as long as ... the bottom block becomes zero"), then column reducedness |
 | 0:31 to 0:46 | p. 2 to 4 | McMillan degree (Definition 8.1); the lemma that every realization has dimension at least the McMillan degree; integrator coefficient matrices |
 | 0:46 to 1:16 | p. 5 to 10 | Lemma 8.2, Theorem 8.1: a minimal realization built from a coprime, column reduced fraction ($A_0$, $B_0$, $D_{hc}$, $D_L$), with an example giving a $5\times5$ $A$; left versions |
-| 1:16 to 1:59 | p. 11 to 19 | Poles and zeros of a MIMO $G(s)$: poles as roots of $\det D$, transmission zeros as the values where $N(s)$ loses rank, Example 8.2 (no transmission zeros although entries have zeros), the input that is blocked at a zero |
+| 1:16 to 1:59 | p. 11 to 19 | Poles and zeros of a MIMO $G(s)$: poles as roots of $\det D$, transmission zeros as the values where $N(s)$ loses rank, Example 8.2 (a pole and a zero at the same point without cancelling) and Example 8.3 (no transmission zeros although entries have zeros), the input that is blocked at a zero |
 | 2:09 to 2:34 | p. 20 to 24 | State feedback in fraction form: pseudo-state $\xi(s)$, $D(s)-K\Psi(s)$, the column degree coefficient matrix, choosing $K$ and $M$ for pole assignment; announced for next week: pole assignment and noise rejection |
 
 ## Exam relevance
@@ -23,7 +23,7 @@ No remark from this lecture was found by the caption scan. The full transcript a
 - 0:30 to 0:34: "one very important lemma": the dimension of any realization is at least the McMillan degree, and one construction reaches it, "the McMillan degree is the minimum realization degree". This is the step behind the "dimension of a minimal realization" parts of 2023-2024 Q4 and 2025-2026 Q4.
 - 1:06: after the construction of Theorem 8.1, "In the exam, of course, I mean, I'm not [going?] [to?] actually, [the?] [go?] [so?] many troubles". This matches his Week 11 remark (0:28:31) that constructing a minimal realization "will never be tested"; you should still know the procedure.
 - 1:12: "So [in?] [the?] quiz, I may actually give you the $G(s)$ or give you the [SDS?] ... And then later on, I may actually ask you, how do you construct the A [zero?] [B?] zero" ("SDS" is probably $N(s)$, $D(s)$; the matrices are $A_0$, $B_0$ of Theorem 8.1). That was about Quiz 2, not the final.
-- 1:18: "The second one is very important": poles and zeros, "because later on we talk about the pole assignment". 2025-2026 Q4 asks for the poles and transmission zeros of a $2\times3$ $G(s)$; Example 8.2 is the warning that the zeros of the entries are not the transmission zeros.
+- 1:18: "The second one is very important": poles and zeros, "because later on we talk about the pole assignment". 2025-2026 Q4 asks for the poles and transmission zeros of a $2\times3$ $G(s)$; Example 8.3 is the warning that the zeros of the entries are not the transmission zeros.
 
 ## After this week
 
