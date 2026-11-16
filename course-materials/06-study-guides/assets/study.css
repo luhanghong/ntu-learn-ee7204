@@ -91,11 +91,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 }
 .guides a:hover { background: rgba(255,255,255,.07); color: #fff; }
 .guides .num {
-  flex: none; display: grid; place-items: center;
+  flex: none; display: flex; align-items: center; justify-content: center;
   width: 24px; height: 24px; border-radius: 50%;
   border: 1.5px solid rgba(255,255,255,.35);
   font-family: var(--font-head); font-size: 13px;
 }
+/* Trim the label to its cap height and baseline, so the glyph itself (not its line box,
+   whose ascent and descent differ) sits on the circle's center. */
+.guides .num > span { display: block; line-height: 1; text-box: trim-both cap alphabetic; }
+.guides .num > span.two { font-size: 11.5px; letter-spacing: -.02em; }
+.guides .num > span.emo { text-box: normal; }
 .guides .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .guides .pct { flex: none; font-size: 12.5px; color: #8496b3; font-variant-numeric: tabular-nums; }
 .guides a.on { background: rgba(255,255,255,.13); color: #fff; font-weight: 600; }
@@ -112,8 +117,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   border-left: 3px solid transparent;
   font-size: 15.5px; line-height: 1.4; color: #b9c6dc;
 }
+#toc a .ic { flex: none; width: 1.35em; align-self: flex-start; height: 1.4em; display: inline-flex; align-items: center; justify-content: center; }
 #toc a .t { flex: 1; min-width: 0; }
 #toc a .cnt { flex: none; font-size: 12.5px; color: #8496b3; font-variant-numeric: tabular-nums; }
+/* counts as fixed cells (setFraction in study.js): numerator right-aligned, denominator
+   left-aligned, so every slash in a column sits on the same vertical line */
+.cnt, .pct { display: inline-flex; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cnt .fn, .pct .fn { min-width: 2ch; text-align: right; }
+.cnt .fs, .pct .fs { padding: 0 .08em; }
+.cnt .fd, .pct .fd { min-width: 2ch; text-align: left; }
+.guides a.on .pct { font-weight: 400; } /* bold digits are wider and would shift the slash */
 #toc a .cnt.full { color: #7fd1b0; }
 #toc a:hover { color: #fff; }
 #toc a.on { color: #fff; border-left-color: var(--key-line); background: rgba(255,255,255,.07); }
@@ -651,3 +664,112 @@ body.no-zh .worked .step.pivot h5::after { content: "Key step"; }
 h2 + .lede + .zh-line { margin: -14px 0 20px; }
 li > .zh-line, td > .zh-line, .map .zh-line { margin: 2px 0 0; }
 .map .zh-line { font-size: 13px; }
+
+/* ---------- final exam levels (study.js, initExam) ----------
+   Filled badges are the levels to study first; outlined ones can wait. */
+.xb {
+  display: inline-flex; align-items: baseline; gap: 6px; vertical-align: middle;
+  margin-left: 8px; padding: 1px 9px 2px; border-radius: 4px;
+  border: 1.5px solid var(--xb-c); background: var(--xb-bg); color: var(--xb-fg);
+  font-family: var(--font-head); font-size: 13px; font-weight: 600; line-height: 1.45; letter-spacing: .02em;
+  text-decoration: none; white-space: nowrap;
+}
+a.xb:hover { box-shadow: 2px 2px 0 var(--ink); }
+.xb .xl { text-transform: uppercase; }
+.xb .xl .zh { text-transform: none; margin-left: 4px; font-weight: 600; color: inherit; opacity: .9; }
+.xb .xe { font-family: var(--font-body); font-weight: 400; font-size: 12.5px; letter-spacing: 0; white-space: normal; opacity: .92; }
+.xb-core { --xb-c: var(--mA); --xb-bg: var(--mA); --xb-fg: #fff; }
+.xb-high { --xb-c: var(--mB); --xb-bg: var(--mB); --xb-fg: #fff; }
+.xb-med { --xb-c: var(--mX); --xb-bg: #eaf1fd; --xb-fg: var(--mX); }
+.xb-low { --xb-c: #8a97ab; --xb-bg: #f3f5f8; --xb-fg: #5b6b84; border-style: dashed; }
+.xb-out { --xb-c: #8a97ab; --xb-bg: #e4e8ee; --xb-fg: #5b6b84; }
+.xb-out .xl { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+h2 .xb { font-size: 14px; position: relative; top: -2px; white-space: normal; flex-wrap: wrap; }
+.map a .xb { margin: 0 0 6px; }
+.r-sec > .xb { margin: 0 0 8px; }
+.xc-level .xb { margin-left: 0; font-size: 14.5px; }
+
+/* dots in the table of contents (they take the emoji's place in the icon column) */
+.xd { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--xd-c); background: var(--xd-bg); }
+.xd-core { --xd-c: #ff6b81; --xd-bg: #ff6b81; }
+.xd-high { --xd-c: #f3a64a; --xd-bg: #f3a64a; }
+.xd-med { --xd-c: #7aa7f0; --xd-bg: transparent; }
+.xd-low, .xd-out { --xd-c: #6d7d96; --xd-bg: transparent; }
+.xd-out { border-style: dashed; }
+/* guide switcher: every number is the same quiet ring; only Core and High chapters get a
+   corner dot, in the same colors as the dots of the table of contents. Groups (Part I,
+   Part II, Final exam) are told apart by their headings, not by color. */
+.guides .num { position: relative; }
+.guides a.x-core .num::after, .guides a.x-high .num::after {
+  content: ""; position: absolute; top: -3px; right: -4px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--g-c); box-shadow: 0 0 0 2px var(--ink);
+}
+.guides a.x-core { --g-c: #ff6b81; }
+.guides a.x-high { --g-c: #f3a64a; }
+.guides a.on .num::after { box-shadow: 0 0 0 2px #39445a; } /* the highlighted row behind it */
+.guides .g-head {
+  padding: 10px 8px 3px; font-family: var(--font-head); font-size: 12px;
+  letter-spacing: .08em; text-transform: uppercase; color: #8496b3;
+}
+.guides .g-head:first-child { padding-top: 2px; }
+.guides .g-head .zh { text-transform: none; }
+/* the one legend for the dots of the guide switcher and the table of contents */
+.side-key {
+  flex: none; display: flex; flex-wrap: wrap; gap: 3px 12px;
+  padding: 8px 20px 10px; border-top: 1px solid rgba(255,255,255,.12);
+  font-size: 12px; color: #8496b3;
+}
+.side-key > span { display: inline-flex; align-items: center; gap: 5px; }
+#toc a.x-out .t { text-decoration: line-through; text-decoration-color: rgba(185,198,220,.5); }
+
+/* must-know marks */
+.xm {
+  display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+  margin: 0 8px 0 0; padding: 0 8px 1px; border-radius: 4px;
+  background: #ffe45c; color: var(--ink); border: 1.5px solid #e9b800;
+  font-family: var(--font-head); font-size: 12.5px; font-weight: 600; line-height: 1.5; vertical-align: middle;
+}
+.xm .zh { margin-left: 2px; }
+.xm small { font-family: var(--font-body); font-weight: 400; font-size: 12px; color: #5c4a00; }
+.xm-line { margin: 16px 0 -10px; position: relative; z-index: 1; }
+
+/* the final exam card at the top of a chapter */
+.exam-card {
+  margin: 26px 0 8px; background: var(--card);
+  border: 1.5px solid var(--ink); border-top: 6px solid var(--mA); border-radius: 6px;
+  padding: 14px 20px 16px;
+}
+.exam-card > header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 10px; }
+.exam-card > header h3 { margin: 0; font-size: 21px; }
+.exam-card .xc-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 16px; margin: 0 0 12px; }
+.exam-card .xc-facts > div { background: var(--note-bg); border-radius: 5px; padding: 6px 10px; }
+.exam-card dt { font-family: var(--font-head); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.exam-card dt .zh { text-transform: none; }
+.exam-card dd { margin: 2px 0 0; font-size: 15px; line-height: 1.45; }
+.exam-card .xc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 18px; }
+.exam-card .xc-cols h4 { margin: 0 0 4px; font-size: 16px; }
+.exam-card .xc-cols ul { margin: 0; padding-left: 20px; font-size: 15px; }
+.exam-card .xc-cols li { margin: 4px 0; }
+.exam-card .xc-must h4 { color: var(--mA); }
+.exam-card .xc-key h4 { color: var(--mB); }
+.exam-card .xc-skip h4 { color: var(--muted); }
+.exam-card .xc-ev { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
+
+/* exam-only view: low and not-tested sections fold to their heading */
+.x-open { display: none; }
+body.exam-only .x-fold:not(.x-opened) { display: none; }
+body.exam-only .x-open {
+  display: inline-flex; gap: 6px; align-items: baseline; vertical-align: middle;
+  margin-left: 8px; padding: 2px 10px; border-radius: 4px; cursor: pointer;
+  border: 1.5px dashed var(--muted); background: transparent; color: var(--muted);
+  font-family: var(--font-body); font-size: 13px; font-weight: 400;
+}
+body.exam-only .x-open:hover { color: var(--ink); border-color: var(--ink); }
+body.exam-only h2.x-head:has(.x-open):not(.x-opened) { color: var(--muted); font-size: 21px; margin-top: 28px; }
+body.exam-only #toc a.x-low, body.exam-only #toc a.x-out { opacity: .45; }
+#exam-only-toggle[aria-pressed="true"] { background: var(--ink); color: #fff; }
+#exam-only-toggle[aria-pressed="true"] .zh { color: inherit; opacity: .8; }
+@media print {
+  .x-open, .xm-line { display: none; }
+}

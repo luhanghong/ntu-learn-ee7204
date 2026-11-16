@@ -41,6 +41,12 @@
   };
 
   var SITE = window.STUDY_SITE || { course: "", pages: [] };
+  /* Group headings of the guide switcher, keyed by "group" in assets/pages.js. */
+  var GROUPS = {
+    p1: { en: "Part I", zh: zh(0x7B2C, 0x4E00, 0x90E8, 0x5206) },
+    p2: { en: "Part II", zh: zh(0x7B2C, 0x4E8C, 0x90E8, 0x5206) },
+    final: { en: "Final exam", zh: zh(0x671F, 0x672B) }
+  };
   var page = document.body.getAttribute("data-page") || location.pathname;
 
   function zh() { return String.fromCharCode.apply(null, arguments); }
@@ -89,18 +95,39 @@
     return e;
   }
 
+  /* Write "done/total" as numerator, slash and denominator in fixed-width cells (study.css),
+     so the slashes of stacked counts line up. */
+  function setFraction(el, done, total) {
+    el.textContent = "";
+    if (!total) { return el; }
+    el.appendChild(make("span", "fn", String(done)));
+    el.appendChild(make("span", "fs", "/"));
+    el.appendChild(make("span", "fd", String(total)));
+    return el;
+  }
+
   /* Plain text of an element without glosses, tags or step numbers. Math stays as $...$
      source because this runs before KaTeX renders the page. */
   function cleanText(el) {
     if (!el) { return ""; }
     var c = el.cloneNode(true);
-    c.querySelectorAll(".zh, .zh-line, .tag, .n").forEach(function (x) { x.remove(); });
+    c.querySelectorAll(".zh, .zh-line, .tag, .n, .xb, .xm, .xd, .x-open").forEach(function (x) { x.remove(); });
     return c.textContent.replace(/\s+/g, " ").trim();
   }
 
-  /* Drop a leading emoji and spaces, since the outline draws its own icon. */
-  function stripIcon(text) {
-    return text.replace(/^[^A-Za-z0-9$(\[]+/, "");
+  /* Split a label into its leading emoji (keycaps such as 1 + U+FE0F + U+20E3 included) and
+     the text after it. The outline draws its own icon; the table of contents puts the emoji
+     in its icon column. */
+  var LEAD_ICON = /^(?:[0-9#*]\uFE0F?\u20E3|[^A-Za-z0-9$(\[])+/;
+  function splitIcon(text) {
+    var m = text.match(LEAD_ICON);
+    return m ? [m[0].trim(), text.slice(m[0].length)] : ["", text];
+  }
+  function stripIcon(text) { return splitIcon(text)[1]; }
+
+  /* decodeURIComponent that never throws on a malformed hash such as "#100%". */
+  function safeDecode(text) {
+    try { return decodeURIComponent(text); } catch (e) { return text; }
   }
 
   /* ---------- math ---------- */
@@ -336,22 +363,31 @@
     var guides = make("nav", "guides");
     guides.setAttribute("aria-label", "Guides");
     var list = make("ol");
+    var group = null;
     SITE.pages.forEach(function (p) {
+      if (p.group && p.group !== group && GROUPS[p.group]) {
+        group = p.group;
+        var gh = glossed("li", "g-head", GROUPS[group].en, GROUPS[group].zh);
+        gh.setAttribute("role", "presentation");
+        list.appendChild(gh);
+      }
       var li = make("li");
       var a = make("a");
       a.href = p.file;
       a.title = pageName(p);
-      var num = make("span", "num", p.num || icon(0x1F3E0));
+      var num = make("span", "num");
+      /* inner box: trimmed to the glyph in CSS; an emoji is not trimmed, two digits are set smaller */
+      num.appendChild(make("span", p.num ? (p.num.length > 1 ? "two" : "") : "emo", p.num || icon(0x1F3E0)));
       a.appendChild(num);
       a.appendChild(make("span", "t", p.title));
       if (p.id === page) {
-        a.className = "on";
+        a.classList.add("on");
         a.setAttribute("aria-current", "page");
         a.appendChild(make("span", "pct"));
         shell.ownPct = a.lastChild;
       } else {
         var prog = guideProgress(p.id);
-        if (prog) { a.appendChild(make("span", "pct", prog.done + "/" + prog.total)); }
+        if (prog) { a.appendChild(setFraction(make("span", "pct"), prog.done, prog.total)); }
       }
       li.appendChild(a);
       list.appendChild(li);
@@ -377,7 +413,10 @@
         var li = make("li");
         var a = make("a");
         a.href = "#" + s.id;
-        a.appendChild(make("span", "t", s.label));
+        /* the leading emoji goes to a fixed icon column, where a level dot may replace it */
+        var parts = splitIcon(s.label);
+        a.appendChild(make("span", "ic", parts[0]));
+        a.appendChild(make("span", "t", parts[1]));
         var checks = s.blocks.filter(function (b) { return b.kind === "check"; }).length;
         if (checks) {
           var cnt = make("span", "cnt");
@@ -627,7 +666,8 @@
         setActiveSection(cur.id);
         var line = window.innerHeight * 0.4;
         var blk = null;
-        cur.blocks.forEach(function (b) { if (b.node.getBoundingClientRect().top <= line) { blk = b.node.id; } });
+        /* a block folded away by the exam-only view has no box (offsetParent null) and is skipped */
+        cur.blocks.forEach(function (b) { if (b.node.offsetParent !== null && b.node.getBoundingClientRect().top <= line) { blk = b.node.id; } });
         if (blk !== activeBlock) {
           if (activeBlock && shell.blockLinks[activeBlock]) { shell.blockLinks[activeBlock].a.classList.remove("on"); }
           if (blk && shell.blockLinks[blk]) { shell.blockLinks[blk].a.classList.add("on"); }
@@ -674,6 +714,213 @@
       entries.forEach(function (en) { en.target.classList.toggle("on-screen", en.isIntersecting); });
     }, { rootMargin: "80px 0px" });
     svgs.forEach(function (svg) { watch.observe(svg); });
+  }
+
+  /* ---------- final exam levels ----------
+     Markup contract (see README, "Final exam marks"):
+       <h2 id data-exam="core|high|med|low|out|none" data-exam-ev="3/3 finals" data-exam-ref="exam-focus.html#row">
+       <span class="xb" data-lvl="core"></span>   a static badge, filled here
+       class="x-must" data-exam-ev="..."           a must-know block or list item
+       .exam-card .xc-level                        filled with this page's level from assets/pages.js
+     Sections rated low or out fold away in the exam-only view (CSS only, scores unchanged). */
+
+  var LEVELS = {
+    core: { en: "Core", zh: zh(0x5FC5, 0x8003) },
+    high: { en: "High", zh: zh(0x5E38, 0x8003) },
+    med: { en: "Medium", zh: zh(0x53EF, 0x80FD, 0x8003) },
+    low: { en: "Low", zh: zh(0x4F4E, 0x4F18, 0x5148) },
+    out: { en: "Not tested", zh: zh(0x4E0D, 0x8003) }
+  };
+  var FOLD_LEVELS = ["low", "out"];
+  var ZH_EXAM = {
+    must: zh(0x5FC5, 0x4F1A),
+    view: zh(0x53EA, 0x770B, 0x8003, 0x70B9),
+    folded: zh(0x5DF2, 0x6298, 0x53E0),
+    open: zh(0x5C55, 0x5F00)
+  };
+
+  /* A level badge: the label with its gloss, then the evidence; a link when ref is given. */
+  function levelBadge(level, ev, ref) {
+    var L = LEVELS[level];
+    if (!L) { return null; }
+    var b = make(ref ? "a" : "span", "xb xb-" + level);
+    if (ref) { b.href = ref; }
+    b.appendChild(glossed("span", "xl", L.en, L.zh));
+    if (ev) { b.appendChild(make("span", "xe", ev)); }
+    b.title = "Final exam: " + L.en + (ev ? ". Evidence: " + ev : "") + (ref ? ". Click for the evidence." : "");
+    return b;
+  }
+
+  function pageExam(p) { return p && p.exam && LEVELS[p.exam.level] ? p.exam : null; }
+
+  function examSectionOf(sections, el) {
+    for (var i = sections.length - 1; i >= 0; i -= 1) {
+      var h = sections[i].head;
+      if (h === el || (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) { return sections[i]; }
+    }
+    return null;
+  }
+
+  function initExam(sections, main) {
+    /* static badges anywhere on the page (exam-focus tables, index legend) */
+    document.querySelectorAll("span.xb[data-lvl]").forEach(function (s) {
+      var b = levelBadge(s.getAttribute("data-lvl"), s.getAttribute("data-exam-ev") || "", "");
+      if (b) { s.replaceWith(b); }
+    });
+
+    /* guide switcher dots and index cards, from the manifest */
+    SITE.pages.forEach(function (p) {
+      var ex = pageExam(p);
+      if (!ex) { return; }
+      document.querySelectorAll(".guides a[href='" + p.file + "']").forEach(function (a) {
+        a.classList.add("x-" + ex.level);
+        a.title += " (final exam: " + LEVELS[ex.level].en + ")";
+      });
+      if (main) {
+        main.querySelectorAll(".map a[href='" + p.file + "']").forEach(function (a) {
+          a.insertBefore(levelBadge(ex.level, ex.ev, ""), a.firstChild);
+        });
+      }
+    });
+
+    /* this chapter's exam card */
+    var me = pageExam(SITE.pages[pageIndex()]);
+    document.querySelectorAll(".exam-card .xc-level").forEach(function (slot) {
+      if (me) { slot.appendChild(levelBadge(me.level, me.ev, me.ref || "")); }
+    });
+
+    if (!main) { return; }
+    var rated = sections.filter(function (s) { return LEVELS[s.head.getAttribute("data-exam")]; });
+
+    /* one legend at the foot of the sidebar for the dots of both lists, naming only the levels
+       that appear on this page */
+    var used = {};
+    SITE.pages.forEach(function (p) {
+      var ex = pageExam(p);
+      if (ex && (ex.level === "core" || ex.level === "high")) { used[ex.level] = true; }
+    });
+    rated.forEach(function (s) { used[s.head.getAttribute("data-exam")] = true; });
+    var side = document.getElementById("side");
+    var levels = Object.keys(LEVELS).filter(function (k) { return used[k]; });
+    if (side && levels.length) {
+      var key = make("div", "side-key");
+      key.setAttribute("aria-label", "Final-exam level dots");
+      levels.forEach(function (k) {
+        var sp = make("span");
+        sp.appendChild(make("span", "xd xd-" + k));
+        sp.appendChild(document.createTextNode(LEVELS[k].en));
+        key.appendChild(sp);
+      });
+      side.appendChild(key);
+    }
+    if (!rated.length) { return; }
+
+    /* section badges: heading, table of contents, rail title, exam map entry */
+    var foldable = [];
+    rated.forEach(function (s) {
+      var h = s.head;
+      var level = h.getAttribute("data-exam");
+      var ev = h.getAttribute("data-exam-ev") || "";
+      var ref = h.getAttribute("data-exam-ref") || "";
+      s.exam = level;
+      h.classList.add("x-head");
+      h.appendChild(levelBadge(level, ev, ref));
+      var link = shell.tocLinks[s.id];
+      if (link) {
+        var ic = link.querySelector(".ic");
+        var d = make("span", "xd xd-" + level);
+        d.title = "Final exam: " + LEVELS[level].en;
+        ic.textContent = "";
+        ic.appendChild(d);
+        link.classList.add("x-" + level);
+      }
+      shell.railSecs.forEach(function (r) {
+        if (r.id !== s.id) { return; }
+        var t = r.el.querySelector(".r-title");
+        if (t) { t.insertAdjacentElement("afterend", levelBadge(level, ev, "")); }
+      });
+      main.querySelectorAll(".map a[href='#" + s.id + "']").forEach(function (a) {
+        a.insertBefore(levelBadge(level, ev, ""), a.firstChild);
+      });
+      if (FOLD_LEVELS.indexOf(level) >= 0 && h.parentElement === main) { foldable.push(s); }
+    });
+
+    /* must-know marks: a line above a block, or a pill inside a list item or table row */
+    main.querySelectorAll(".x-must").forEach(function (el) {
+      var ev = el.getAttribute("data-exam-ev") || "";
+      var pill = glossed("span", "xm", icon(0x2605) + " Must know", ZH_EXAM.must);
+      if (ev) { pill.appendChild(make("small", "", ev)); pill.title = "Evidence: " + ev; }
+      if (/^(LI|TR|TD|P|H3|H4|DT|DD)$/.test(el.tagName)) {
+        var host = el.tagName === "TR" ? el.firstElementChild : el;
+        if (host) { host.insertBefore(pill, host.firstChild); }
+      } else {
+        var line = make("div", "xm-line");
+        line.appendChild(pill);
+        el.parentNode.insertBefore(line, el);
+      }
+    });
+
+    if (!foldable.length) { return; }
+
+    /* exam-only view: low and not-tested sections fold to their heading */
+    foldable.forEach(function (s) {
+      var n = s.head.nextElementSibling;
+      while (n && !(n.matches("h2[id]") || n.matches("nav.pager-end"))) {
+        n.classList.add("x-fold");
+        n.setAttribute("data-xsec", s.id);
+        n = n.nextElementSibling;
+      }
+      var btn = make("button", "x-open");
+      btn.type = "button";
+      btn.appendChild(glossed("span", "", "Folded in the exam-only view: show", ZH_EXAM.folded));
+      btn.addEventListener("click", function () { openSection(s, !s.head.classList.contains("x-opened")); });
+      s.head.appendChild(btn); /* inside the heading, so "h2 + .lede" still matches */
+      s.foldBtn = btn;
+    });
+
+    function openSection(s, on) {
+      s.head.classList.toggle("x-opened", on);
+      main.querySelectorAll(".x-fold[data-xsec='" + s.id + "']").forEach(function (n) { n.classList.toggle("x-opened", on); });
+      s.foldBtn.firstChild.firstChild.textContent = on ? "Opened in the exam-only view: fold again" : "Folded in the exam-only view: show";
+      s.foldBtn.firstChild.lastChild.textContent = on ? ZH_EXAM.open : ZH_EXAM.folded;
+      /* the ResizeObserver fits formulas as they appear; without it, refit by hand */
+      if (on && !window.ResizeObserver) { refitAll(); }
+    }
+
+    /* a link into a folded section opens it first */
+    function reveal(id) {
+      var el = id && document.getElementById(id);
+      if (!el || !document.body.classList.contains("exam-only")) { return; }
+      var s = examSectionOf(foldable, el);
+      if (s && examSectionOf(sections, el) === s && !s.head.classList.contains("x-opened")) { openSection(s, true); }
+    }
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("a[href^='#']");
+      if (a) { reveal(safeDecode(a.getAttribute("href").slice(1))); }
+    }, true);
+    window.addEventListener("hashchange", function () { reveal(safeDecode(location.hash.slice(1))); });
+
+    var tools = document.querySelector(".rail .r-tools");
+    var viewBtn = make("button", "btn");
+    viewBtn.id = "exam-only-toggle";
+    viewBtn.type = "button";
+    function apply(on) {
+      document.body.classList.toggle("exam-only", on);
+      viewBtn.textContent = on ? "Show every section" : "Exam-only view";
+      viewBtn.appendChild(make("span", "zh", ZH_EXAM.view));
+      viewBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      /* turning the view on folds every low and not-tested section again */
+      if (on) { foldable.forEach(function (s) { if (s.head.classList.contains("x-opened")) { openSection(s, false); } }); }
+      if (!on && !window.ResizeObserver) { refitAll(); }
+    }
+    viewBtn.addEventListener("click", function () {
+      var on = !document.body.classList.contains("exam-only");
+      save("exam-only", on);
+      apply(on);
+    });
+    if (tools) { tools.insertBefore(viewBtn, tools.querySelector("h4").nextSibling); }
+    apply(load("exam-only", false));
+    reveal(safeDecode(location.hash.slice(1)));
   }
 
   /* ---------- Chinese gloss toggle ---------- */
@@ -792,7 +1039,7 @@
     }
     var bar = document.getElementById("score-bar");
     if (bar) { bar.style.width = (total ? (100 * done / total) : 0) + "%"; }
-    if (shell.ownPct) { shell.ownPct.textContent = total ? done + "/" + total : ""; }
+    if (shell.ownPct) { setFraction(shell.ownPct, done, total); }
     if (total) { save(page + ":total", total); }
     updateStatus();
   }
@@ -810,7 +1057,7 @@
       var c = shell.tocCounts[id];
       var qs = c.section.blocks.filter(function (b) { return b.kind === "check"; });
       var done = qs.filter(function (b) { return has(results, b.node.getAttribute("data-qid")); }).length;
-      c.el.textContent = done + "/" + qs.length;
+      setFraction(c.el, done, qs.length);
       c.el.classList.toggle("full", done === qs.length);
     });
     var list = document.getElementById("wrong-list");
@@ -1066,6 +1313,7 @@
     buildSide(sections);
     buildRail(sections);
     buildBars();
+    initExam(sections, main);
     renderMath(document.body);
     sectionNames = sections.map(function (s) {
       var t = shell.tocLinks[s.id] && shell.tocLinks[s.id].querySelector(".t");
