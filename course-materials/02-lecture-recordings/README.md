@@ -12,7 +12,7 @@ Weeks 1 to 7 are Part I (Prof. Xie Lihua, School of EEE); Weeks 8 to 13 are Part
 | 04 | 1 September 2026 | Prof. Xie Lihua | Ch.3 to 4 (e^(At), solutions, BIBO and internal stability) | captions only; exam remarks scanned |
 | 05 | 8 September 2026 | Prof. Xie Lihua | Ch.4 to 5 (stability, controllability) | captions only; exam remarks scanned |
 | 06 | 15 September 2026 | Prof. Xie Lihua | Ch.5 (controllability, observability, decompositions, stabilizability, detectability) | captions only; exam remarks scanned |
-| [07](week-07/README.md) | 22 September 2026 | Prof. Xie Lihua | Ch.6 (state feedback, observers), Part I exam summary read off Ch.6 p. 24 to 25, Quiz 1 | 0:54 to 1:04 done: 6 transcript blocks, 14 frames (8 re-checked by audit); rest captions only |
+| [07](week-07/README.md) | 22 September 2026 | Prof. Xie Lihua | Ch.6 (state feedback, observers), Part I exam summary read off Ch.6 p. 24 to 25, Quiz 1 | 0:54 to 1:04 done: 6 transcript blocks, 14 frames (6 re-checked by audit, plus 2 extra time points); rest captions only |
 | 08 | 6 October 2026 | Prof. Su Rong | Ch.7 (polynomial matrices, unimodular, coprime, column reduced) | captions only; exam remarks scanned |
 | 09 | 13 October 2026 | Prof. Su Rong | Ch.7 to 8 (realization, poles and transmission zeros) | captions only; exam remarks scanned |
 | 10 | 20 October 2026 | Prof. Su Rong | Ch.9 (state feedback, tracking, estimators) | captions only; exam remarks scanned |

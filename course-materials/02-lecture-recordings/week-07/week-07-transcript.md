@@ -3,7 +3,7 @@ course: 26S1 EE7204 Linear Systems
 course_part: "Part I (Prof. Xie Lihua, School of EEE)"
 content_item: "Week 7 lecture recording (22 September 2026), 0:54 to 1:04: cleaned transcript"
 source: week-07-captions.json (Media Gallery caption attachment of "26S1-EE7204-Week 7")
-conversion: automatic captions cleaned block by block by an extraction pass; every block was then compared with the raw captions and three changes were reverted to the raw words (low-confidence marks restored in the exam remark at 1:02 and in block 4, and a symbol not in the raw words removed)
+conversion: automatic captions cleaned block by block by an extraction pass; the main session then compared every block with the raw captions and returned to the raw words the changes they do not support (low-confidence marks restored in the remarks at 0:58, 1:01:40 and 1:02:17, and spoken symbols rebuilt in blocks 2 and 4 removed); no independent audit of the transcript
 ---
 
 # Week 7 lecture recording (0:54 to 1:04): cleaned transcript
@@ -26,7 +26,7 @@ Then from ODE, from transfer function, how to obtain a state space representatio
 
 analyze and design the system, but nonlinear system typically involved, but we have a lot of tool for linear system. We have [work?] [out?] [with?] [we?] [do?] [iniz?] certain operating point. So basically, in this case, A here, basically you take a partial derivative of, and you set x and u here to be the [operating?] point, right. Let's say operating point $x_0$, $u_0$, right. Then B here, you will be the partial, partial $u$, and then you set x and u to be at operating point. You do linearization, right.
 
-If we don't have a [input?], which we call autonomous system, right. So in this case, we have state equation, then you need to know what the concept about the equilibrium point, right. Equilibrium point basically means [stationary?] point, so that $\dot x$ equal to zero, $f(x)$ equal to zero means $\dot x$ equal to zero, system will stop here. You will not change. You need to know how to work out the equilibrium point. Equilibrium point basically, you set this equal to zero, you work out equilibrium point, right. Okay.
+If we don't have a [input?], which we call autonomous system, right. So in this case, we have state equation, then you need to know what the concept about the equilibrium point, right. Equilibrium point basically means [stationary?] point, so that x equal to zero, [B?] [F?] x equal to zero means [X?] equal to zero, system [will?] stop here. You will not change [by?] [e?]. You need to know how to work out the equilibrium point. Equilibrium point basically, you set this equal to zero, you work out equilibrium point, right. Okay.
 
 Given the equilibrium point, how to do the linearization, which is simple. You just work out the equilibrium point and then you work out the partial derivative of $f$ with respect to $x$. This is linearization.
 
@@ -34,7 +34,7 @@ Then we talk about state space solution. Again, I just focus on the linear time 
 
 ## [0:58:00 - 0:59:59]
 
-we call zero state response, right? So it's totally due to the input, right, input. Okay. So the key is to find the state transition matrix $e^{At}$, right. And we have a three method here to find the $e^{At}$. I need to emphasize here. If you ask to find a linear transformation to transform A into diagonal [Jordan?] form, then in this case, you need to work out the eigenvalue and eigenvector and generalized eigenvector, to form the transformation matrix T, and then from there, you work out what the $e^{At}$, which give $e^{At}$ here is equal to t inverse A T and E, [s?] t here. You need to work out that.
+we call zero state response, right? So it's totally due to the input, right, input. Okay. So the key is to find the state transition matrix $e^{At}$, right. And we have a three method here to find the $e^{At}$. I need to emphasize here. If you ask to find a linear transformation to transform A into diagonal [Jordan?] form, then in this case, you need to work out the eigenvalue and eigenvector and generalized eigenvector, to form the transformation matrix T, and then from there, you work out what the $e^{At}$, which give $e^{At}$ here is equal to t [inverse?] A T and E, [s?] t here. You need to work out that.
 
 If you I mean, if I did not specify to use linear [transformation?], you may use [a?] [Laplace?] [inversion?] form, [et?] [on?] if [you?] [quiz?], if I did not specify, you just use the [Laplace?] [inversion?] form to do it, which sometimes can be easier.
 
@@ -44,11 +44,11 @@ Then we talk about stability, and there are two concepts here, one is the bounde
 
 stable [in.?] But [it?] will be.
 
-Then we talk about the Lyapunov stability. The key here is to construct the [energy?] function here. And you along the [trajectory?] we show that derivative of here is negative. Then in this case, we can have the stability. For linear time [invariant?] system here, for this system here to determine the stability, we can just check the eigenvalue. Or we can use the [Lyapunov?] equation here which says, given any positive [definite?] [matrix?], this [p?] equation must have a positive definite solution P, if A is stable. Okay. This is a Lyapunov stability.
+Then we talk about the Lyapunov stability. The key here is to [construct?] the [cont?] energy function here. And you [along?] [the?] [star?] we show [that?] [derivative?] [of?] [here?] [is?] negative. Then in this case, we can have the stability. For linear time [invariant?] system here, for this system here to determine the stability, we can just check the eigenvalue. Or we can use the [Lyapunov?] equation here which says, given any positive [definite?] [matrix?], this [p?] equation must have a positive definite solution P, if A is stable. Okay. This is a Lyapunov stability.
 
 Then we talk about stability of nonlinear system in terms of linearized system. Remember, for this nonlinear system, if I do the linearization to get that linearized system. Linearized system at the equilibrium point, we get linearized system here is [le?] one here. If the linearized system is stable, then the original system is locally exponentially stable. If the linearized system is unstable, the original nonlinear system is unstable. But if the system here has eigenvalue with the imaginary axis, real part equal to zero, then, we cannot determine. Cannot determine. Okay.
 
-We also talk about domain of attraction, global stability, which you take a look at the example.
+We also talk about domain of attraction, global stability, which [you?] take a look [at?] the example.
 
 Of course, the key concept here is the controllability and observability. You need to be able to determine whether the system is controllable and observable and then understand the concept of stabilizability and detectability. If the system is not controllable,
 

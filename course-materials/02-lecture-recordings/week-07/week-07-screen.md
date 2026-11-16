@@ -39,14 +39,14 @@ conversion: screen captures at the planned times (every 50 s plus one by hand at
 - view: slides with ink
 - slide title: "Overview of Part I"
 - notes page: lecture-07 Page 24
-- added content: previous ink kept; new red underline under "transfer function to" in the second bullet; red underline under "around operating point:" and under "$f(x,u)$" (second line of arrow end) in the linearization sub-bullet; handwriting right of the linearization lines: $A = \frac{\partial f}{\partial x}\Big|_{(x,u)}$ and after $B\bar{u}$ a small annotation $(\bar{x}_e,\ \bar{u}_e)$, with $\bar{u}_e$ on a second line <!-- uncertain: small; the audit reading, the second line least certain -->.
+- added content: previous ink kept; new red underline under "transfer function to" in the second bullet; red underline under "around operating point:" and under "$f(x,u)$" (second line of arrow end) in the linearization sub-bullet; handwriting right of the linearization lines: $A = \frac{\partial f}{\partial x}\Big|_{(x,u)}$ and after $B\bar{u}$ a small annotation "$=(\bar{x}_e,$", cut off at the slide edge, the second component not yet written <!-- uncertain: small; the audit reading -->.
 - legibility: partial
 
 ### F005 target 0:57:20, player 0:57:20
 - view: slides with ink
 - slide title: "Overview of Part I"
 - notes page: lecture-07 Page 24
-- added content: all ink of F004 kept; new handwriting at the top right: $B = \frac{\partial f}{\partial u}\Big|_{(x,u)}$ followed by a small "$= x_e, u_e$" <!-- uncertain: small, least certain reading -->.
+- added content: all ink of F004 kept; new handwriting at the top right: $B = \frac{\partial f}{\partial u}\Big|_{(x,u)}$ with a small "$= x_e, u_e$" under its subscript <!-- uncertain: small, least certain reading -->; the annotation after $B\bar{u}$ now reads $=(\bar{x}_e,\ \bar{u}_e)$, with $\bar{u}_e$ on a second line <!-- uncertain: small; the audit reading -->.
 - legibility: partial
 
 ### F006 target 0:58:10, player 0:58:10
