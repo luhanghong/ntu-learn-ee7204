@@ -7,7 +7,7 @@ file is the single source of instructions; edit it, never an adapter file.
 
 ntu-learn-ee7204: private workspace for NTULearn course EE7204: archived course PDFs, searchable Markdown derivatives, and later study notes.
 
-The course has two parts: Part I (Chapters 1 to 6), taught by Prof. Xie Lihua (School of EEE), and Part II (Chapters 7 to 10), taught by Prof. Su Rong (School of EEE). The reading materials and Assignment 1 belong to Part I; the Part II items collected so far are its four lecture decks. New docs, transcription front matter (`course_part`), and source comments state the part and lecturer, as `"Part I (Prof. Xie Lihua, School of EEE)"` or `"Part II (Prof. Su Rong, School of EEE)"`; take the part of any other new item (Assignment 2, quizzes, tutorials) from the item itself instead of assuming either part.
+The course has two parts: Part I (Chapters 1 to 6), taught by Prof. Xie Lihua (School of EEE), and Part II (Chapters 7 to 10), taught by Prof. Su Rong (School of EEE). The reading materials and Assignment 1 belong to Part I; the Part II items collected so far are its four lecture decks and Assignment 2. New docs, transcription front matter (`course_part`), and source comments state the part and lecturer, as `"Part I (Prof. Xie Lihua, School of EEE)"` or `"Part II (Prof. Su Rong, School of EEE)"`; take the part of any other new item (quizzes, tutorials) from the item itself instead of assuming either part.
 
 ## Commands
 

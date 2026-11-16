@@ -24,7 +24,7 @@ conversion: manual transcription from rendered page images, verified page by pag
 ...
 ```
 
-- `course_part` names the part of the course the material belongs to and its lecturer. Part I materials (Chapters 1 to 6, the reading materials, Assignment 1) use `"Part I (Prof. Xie Lihua, School of EEE)"`; Part II materials (Chapters 7 to 10) use `"Part II (Prof. Su Rong, School of EEE)"`.
+- `course_part` names the part of the course the material belongs to and its lecturer. Part I materials (Chapters 1 to 6, the reading materials, Assignment 1) use `"Part I (Prof. Xie Lihua, School of EEE)"`; Part II materials (Chapters 7 to 10, Assignment 2) use `"Part II (Prof. Su Rong, School of EEE)"`.
 - Exactly one `## Page N` section per PDF page, N = 1..source_pages, in order. Blank pages get `_[Blank page]_`.
 - Inside a page, keep the page's own structure: `###` headings for slide titles and section headings, lists, numbered lists, bold labels for Theorem / Definition / Lemma / Example, Markdown tables.
 - Math in LaTeX: inline `$...$`, display `$$...$$` on their own lines, source equation numbers as `\tag{...}`, matrices as `bmatrix`, derivations as `aligned`. Every non-final row ends with `\\`.

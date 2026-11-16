@@ -24,6 +24,7 @@ SHA-256 hashes verify that the source PDFs remain unchanged after organisation. 
 | `03-reading-materials/03-system-modelling/system-modelling-lecture-03-modelling-of-physical-systems.pdf` | `Reading materials modeling/Lecture 3.pdf` | 24 | 194,012 | `ee3b6ddb2c4d9d32337e7dc7ec6ff69157f681cc7f65873772f023310c471a0f` |
 | `03-reading-materials/04-linear-algebra/simple-notes-on-linear-algebra.pdf` | `Reading materials simple notes on linear algebra/Simple notes on linear algebra.pdf` | 14 | 683,882 | `2fe13766c85bc32957d33b7eccff19732efaf542d4d18be8947608b322e3f4a3` |
 | `04-assignments/01-assignment-1/assignment-01.pdf` | `EE7204-Assignment #1_2026.pdf` | 4 | 263,907 | `8e183da7fe698615fcbc54a8913118a5d9c0cbe04ad06ae87718ce8449f2348a` |
+| `04-assignments/02-assignment-2/assignment-02.pdf` | `EE7204_2526S1_Assignment.pdf` | 1 | 218,858 | `58a49879277bec46b74dc8cff31e4f1fa7fdc67742941a0dfcec05602881a32b` |
 | `05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.pdf` | `EE7204 2023-2024 Semester 1.pdf` | 8 | 3,864,250 | `6de4a387f4d87ef5861034f0d16ea773292cb12e28944e5f075e3f9067ba8ca3` |
 | `05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.pdf` | `EE7204 2024-2025 Semester 1.pdf` | 8 | 4,145,195 | `ac37c3b05af3a149d1bd0086ef8e7d9561f11345aaf40fd7a920f5a8c1d18d3a` |
 | `05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.pdf` | `EE7204 2025-2026 Semester 1.pdf` | 8 | 3,989,008 | `702651cd63d0f3ac4bc155fdf2dd85517f10849deaf2f196f959abc7fe9763a0` |

@@ -1,6 +1,6 @@
 # Key information
 
-Source: course overview slides in [lecture-01-02-introduction-to-dynamical-systems.pdf](../01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.pdf) (slides 1 to 3) and the Quiz 1 slide in [lecture-06-controllability-and-observability.pdf](../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.pdf); the Assignment 1 section comes from [assignment-01.pdf](../04-assignments/01-assignment-1/assignment-01.pdf).
+Source: course overview slides in [lecture-01-02-introduction-to-dynamical-systems.pdf](../01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.pdf) (slides 1 to 3) and the Quiz 1 slide in [lecture-06-controllability-and-observability.pdf](../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.pdf); the Assignment 1 section comes from [assignment-01.pdf](../04-assignments/01-assignment-1/assignment-01.pdf) and the Assignment 2 section from [assignment-02.pdf](../04-assignments/02-assignment-2/assignment-02.pdf) and the lecture captions.
 
 ## Lecturer (Part I)
 
@@ -12,7 +12,7 @@ Source: course overview slides in [lecture-01-02-introduction-to-dynamical-syste
 ## Lecturer (Part II)
 
 - **Prof. Su Rong**, School of Electrical and Electronic Engineering (EEE), NTU (as stated by the student; the Part II decks carry no title slide, so contact details are not recorded)
-- The Part II lecture notes (Chapters 7 to 10) belong to Part II.
+- The Part II lecture notes (Chapters 7 to 10) and Assignment 2 belong to Part II.
 
 ## Course structure
 
@@ -50,6 +50,15 @@ Source: [assignment-01.pdf](../04-assignments/01-assignment-1/assignment-01.pdf)
 - Submit a hard copy to Professor Xie Lihua at S2-B2c-94.
 - Deadline as printed: "Friday, 20 October 2026". 20 Oct 2026 is a Tuesday (the Fridays either side are 16 Oct and 23 Oct 2026), so the weekday or the date is misprinted; confirm the actual date on NTULearn or in class.
 - Five questions spanning Part I Chapters 1 to 6; see [04-assignments/README.md](../04-assignments/README.md).
+
+## Assignment 2
+
+Source: [assignment-02.pdf](../04-assignments/02-assignment-2/assignment-02.pdf) (one page, four questions on Chapters 7 to 9) and the lecture captions.
+
+- The sheet prints no title, instructions, submission place or deadline. Its part is taken from the item itself: PDF author "Su Rong", Part II content.
+- Received as `EE7204_2526S1_Assignment.pdf`; the PDF was last modified on 27 October 2025 and the file name says "2526S1", so it may be the previous run's sheet issued again. Confirm on NTULearn that it is the 2026 Assignment 2, and how to submit it.
+- Deadline from the lectures only: Week 8 (recording 2:40:07 to 2:40:14), "assignment two will also be given in Week 11", handed in "by the end of the week 14 before your exam start"; Week 10 (recording 2:56), "You need to submit it within two weeks, by the end of the week" (the captions stop there). By the Media Gallery dates, Week 14 is the week of 17 November 2026.
+- Questions and notes: see [04-assignments/README.md](../04-assignments/README.md).
 
 ## Textbook and references
 

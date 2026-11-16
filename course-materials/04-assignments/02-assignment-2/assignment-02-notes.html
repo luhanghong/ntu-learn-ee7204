@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 2 Notes</title>
+<!-- Checks, remarks and alternative methods for Assignment 2. -->
+<!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE). -->
+<link rel="stylesheet" href="../../06-study-guides/assets/third-party/katex/katex.min.css">
+<script defer src="../../06-study-guides/assets/third-party/katex/katex.min.js"></script>
+<script defer src="../../06-study-guides/assets/third-party/katex/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1f2328; --muted: #5b636e; --line: #d9d5cc;
+    --card: #ffffff; --accent: #2f5d8a; --check: #2e7d4f; --remark: #8a5a00; --alt: #6b3fa0;
+    --code: #f1eee8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16181c; --fg: #e6e6e3; --muted: #a0a6ae; --line: #33373e;
+      --card: #1e2126; --accent: #8ab4e0; --check: #6cc28f; --remark: #e0b35c; --alt: #b99be0;
+      --code: #262a30;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16181c; --fg: #e6e6e3; --muted: #a0a6ae; --line: #33373e;
+    --card: #1e2126; --accent: #8ab4e0; --check: #6cc28f; --remark: #e0b35c; --alt: #b99be0;
+    --code: #262a30;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 Georgia, "Times New Roman", serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.35rem; margin: 40px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 1.08rem; margin: 22px 0 6px; color: var(--accent); }
+  p { margin: 8px 0; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+  nav a {
+    color: var(--accent); text-decoration: none; border: 1px solid var(--line);
+    border-radius: 6px; padding: 2px 10px; background: var(--card);
+  }
+  a { color: var(--accent); }
+  .note {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--muted);
+    border-radius: 6px; padding: 8px 14px; margin: 10px 0;
+  }
+  .note > .tag {
+    font: 600 0.78rem/1 "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .check { border-left-color: var(--check); } .check > .tag { color: var(--check); }
+  .remark { border-left-color: var(--remark); } .remark > .tag { color: var(--remark); }
+  .alt { border-left-color: var(--alt); } .alt > .tag { color: var(--alt); }
+  table.map { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; display: block; overflow-x: auto; }
+  table.map th, table.map td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.map th { background: var(--code); }
+  ul { margin: 6px 0; padding-left: 22px; }
+  code { background: var(--code); border-radius: 4px; padding: 0 4px; font: 0.9em Consolas, Menlo, "Courier New", monospace; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.3em 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>EE7204 Assignment 2: notes</h1>
+<p class="sub">Checks, remarks, alternative methods and background for the four questions.</p>
+
+<nav>
+  <a href="#conv">Conventions</a><a href="#sheet">The sheet</a><a href="#q1">Q1</a><a href="#q2">Q2</a>
+  <a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#verify">Verification</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="conv">Conventions and sources</h2>
+<table class="map">
+  <thead><tr><th>Result</th><th>Used in</th><th>Where the course covers it</th></tr></thead>
+  <tbody>
+    <tr><td>Rank test for right coprimeness</td><td>1(1), 2(1), 3</td>
+      <td>Chapter 7, Theorem 7.3 (iii), p. 21: \(N, D\) right coprime iff \(\begin{bmatrix} D(s_0) \\ N(s_0) \end{bmatrix}\)
+      has full column rank for every \(s_0\); only the roots of \(\det D\) can fail. Theorem 7.7 (p. 32) is the left
+      version, \(\operatorname{rank}\begin{bmatrix} D(s_0) & N(s_0) \end{bmatrix}\).</td></tr>
+    <tr><td>Elementary row operations, row Hermite form, GCRD</td><td>1(2)</td>
+      <td>Chapter 7, the three elementary row operations (p. 12), the row Hermite form (p. 13), Theorem 7.2 and its
+      procedure (p. 14), "If reduction to row Hermite form is used ..., then GCRD will be an upper-triangular
+      polynomial matrix" (p. 15).</td></tr>
+    <tr><td>Column degrees, \(D_{hc}\), column reduced</td><td>1(3), 2(3), 3</td>
+      <td>Chapter 7, the column degree coefficient matrix \(P_{hc}\), Theorem 7.10 (p. 43: column reduced iff
+      \(P_{hc}\) invertible), Theorem 7.11 (p. 47: strictly proper implies \(c_j[N] &lt; c_j[D]\)) and the converse for
+      column reduced \(D\) that follows it.</td></tr>
+    <tr><td>McMillan degree, poles, transmission zeros</td><td>2(2)</td>
+      <td>Chapter 8, Definitions 8.1 to 8.3, Example 8.2.</td></tr>
+    <tr><td>Realization with integrator coefficient matrices</td><td>2(4), 3</td>
+      <td>Chapter 8, (13.22), (4), Lemma 8.2 and Theorem 8.1, worked in Example 8.1.</td></tr>
+    <tr><td>Lyapunov-equation method, multi-input</td><td>3</td>
+      <td>Chapter 9, Procedure 9.3 (section 9.5.1, p. 40); the single-input Procedure 9.1 and Theorem 9.4 (p. 17 to 19).</td></tr>
+    <tr><td>Robust tracking and disturbance rejection</td><td>4</td>
+      <td>Chapter 9, section 9.2.1 (p. 24 to 30): augmented system (29), Theorem 9.5, \(\Delta_f = s\bar D + k_a\bar N\),
+      \(T_{yr}(0) = 1\), \(T_{yw}(0) = 0\).</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Q4 uses the sign convention of its figure and of the notes, \(u = \mathbf{k}x + k_ax_a\) (closed loop
+    \(A + b\mathbf{k}\)); Q3 asks for \(u = r - Kx\) (closed loop \(A - BK\)). The two conventions differ only in the
+    sign of the gain.</li>
+  <li>Misprints are read as intended: "metrices" means "matrices" (Q3); "\(u = r - kx\)" in Q3 has a \(2\times3\) gain
+    matrix \(K\); in Q4 "\(k = [k\ \ k_a]\)" uses \(k\) for both the whole gain and its state part, written
+    \(\mathbf{k} = [k_1\ \ k_2]\) here; the text of Q4 calls the input matrix \(B\), the figure \(\mathbf{b}\).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="sheet">About the sheet</h2>
+<div class="note remark"><span class="tag">Which sheet this is</span>
+<p>The sheet prints no title, course part, instructions or deadline. It came as <code>EE7204_2526S1_Assignment.pdf</code>;
+the PDF properties give the author "Su Rong" and a last modification on 27 October 2025, and the file name says
+"2526S1". It may therefore be the sheet of the previous run of the course, issued again. Confirm on NTULearn that this
+is the 2026 Assignment 2 and how it is to be handed in.</p>
+<p>What the lectures said: in Week 8 (recording 2:40:07 to 2:40:14) Prof. Su said "assignment two will also be given
+in Week 11" and can be handed in "by the end of the week 14 before your exam start"; in Week 10 (2:56) "You need to
+submit it within two weeks, by the end of the week" (the captions stop there). Week 14 is the week of
+17 November 2026. See <a href="../../02-lecture-recordings/week-08/README.md">Week 8</a> and
+<a href="../../02-lecture-recordings/week-10/README.md">Week 10</a>.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="q1">Question 1: GCRD and row Hermite form</h2>
+
+<h3>Producing a constant in column 2</h3>
+<div class="note remark"><span class="tag">The unimodular matrix is not unique</span>
+<p>The row Hermite form is unique; \(U(s)\) is not. Any sequence of elementary row operations that ends in the Hermite
+form is acceptable. Combining \(r_2 + r_3 = -(7s + 1)\) with \(r_4 = -(3s + 14)\) is quick, because
+\(3(-(7s + 1)) - 7(-(3s + 14)) = 95\) reaches a constant in two operations. The literal procedure of Theorem 7.2
+(bring the lowest-degree entry up, divide, repeat) uses \(-(3s + 14)\) as the pivot and leaves the remainders
+\(\frac{340}{9}\) and \(-\frac{55}{9}\); it reaches the same Hermite form with a different \(U(s)\). The constant
+entries of \(U\) have fractions in either route.</p>
+<p>The lower two rows of \(U\) can also be changed (for instance by adding polynomial multiples of each other)
+without changing \(UM\), so two correct answers can look very different. Check an answer by \(UM\) and by
+\(\det U\) being a nonzero constant.</p>
+</div>
+<div class="note remark"><span class="tag">Lecture remarks</span>
+<p>In Week 8 Prof. Su said the row Hermite form makes the answer unique, "Easy for me to mark" (recording 1:14), and
+that the calculator "will not allow you [to?] directly calculate" it (1:38, caption words), so the row operations
+must be shown.</p>
+</div>
+
+<h3>(3) Column reducedness of \(\hat D\)</h3>
+<div class="note check"><span class="tag">Checks</span>
+<ul>
+  <li>\(\hat D = D/(s + 2)\) and \(\hat N = N/(s + 2)\) entry by entry, since \(R = (s + 2)I_2\) is a scalar
+    matrix.</li>
+  <li>\(\hat N\hat D^{-1}\) is proper but not strictly proper: \(c_1[\hat N] = 1 = c_1[\hat D]\) and
+    \(c_2[\hat N] = 2 = c_2[\hat D]\). The question does not ask for a realization, so this does not matter here.</li>
+  <li>The question says only "coprime". It is read as right coprimeness, the sense in which \(\begin{bmatrix} D \\ N \end{bmatrix}\)
+    and a GCRD are used; left coprimeness fails too.</li>
+</ul>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="q2">Question 2: a rank-one transfer matrix</h2>
+
+<h3>Rank of \(G\)</h3>
+<div class="note remark"><span class="tag">Why the transmission zeros need care</span>
+<p>All three rows of \(G\) are multiples of \(\begin{bmatrix} \frac{1}{s + 1} & \frac{1}{s + 4} \end{bmatrix}\):
+\[
+G(s) = \begin{bmatrix} 2 \\ \frac{s + 2}{s + 1} \\ \frac{s + 2}{s + 4} \end{bmatrix}
+\begin{bmatrix} \frac{1}{s + 1} & \frac{1}{s + 4} \end{bmatrix},
+\]
+so \(G\) has normal rank 1. Definition 8.3 assumes normal rank \(\min[m, p] = 2\). Read literally ("\(s_0\) is a
+transmission zero if \(\operatorname{rank}N(s_0) &lt; 2\)"), it would make every complex number a zero. The
+hypothesis fails, so use the general reading (rank drops below the normal rank), under which there are no
+zeros because \(n(s)\) never vanishes. If the sheet meant a full-rank \(G\), one entry is probably misprinted; the notes
+take the sheet as printed.</p>
+<p>The Week 13 summary of Part II (0:44:38) calls poles and zeros from a coprime fraction "one very typical questions
+frequently appeared in the exam", by \(\det N\) when \(N\) is square and by minors when it is not. Here every
+\(2\times2\) minor of \(N\) is zero, which is the same observation.</p>
+</div>
+
+<h3>Removing a common right divisor</h3>
+<div class="note alt"><span class="tag">How to find \(R\) without guessing</span>
+<p>Row operations on \(\begin{bmatrix} D_0 \\ N_0 \end{bmatrix}\) give the same \(R\). The entries of \(n(s)\) have
+no common root, so row operations among the three \(N_0\) rows turn \(n(s)\) into \(\begin{bmatrix} 1 & 0 & 0 \end{bmatrix}^T\)
+and \(N_0\) into a single row \(\begin{bmatrix} 1 & 1 \end{bmatrix}\) over two zero rows. Then
+\(r_{D,1} - d_1\begin{bmatrix} 1 & 1 \end{bmatrix} = \begin{bmatrix} 0 & -d_1 \end{bmatrix}\), and the two entries
+\(-d_1\) and \(d_2\) in column 2 reduce to their greatest common divisor \((s + 1)(s + 4)\). The Hermite form is
+\(\begin{bmatrix} 1 & 1 \\ 0 & (s + 1)(s + 4) \end{bmatrix}\) over zeros, which is \(R\).</p>
+</div>
+<div class="note alt"><span class="tag">Another coprime fraction</span>
+<p>By inspection, \(D' = \begin{bmatrix} (s + 1)^2(s + 4) & s + 1 \\ 0 & -(s + 4) \end{bmatrix}\) with
+\(N' = n(s)\begin{bmatrix} 1 & 0 \end{bmatrix}\) also works: the second column of \(D'\) is chosen so that
+\((s + 4)\cdot(s + 1) + (s + 1)\cdot(-(s + 4)) = 0\). Any two coprime fractions differ only by a unimodular right
+factor.</p>
+</div>
+
+<h3>(3) Column reducedness</h3>
+<div class="note remark"><span class="tag">Remark</span>
+<p>The column-wise \(D_0 = \operatorname{diag}(d_1, d_2)\) is column reduced too (its \(D_{hc}\) is \(I\)), but it is
+not coprime, so Theorem 8.1 would give a 6-dimensional realization that is not minimal. Coprimeness first, then
+column reducedness: that is the order of the question.</p>
+</div>
+
+<h3>(4) Minimal realization</h3>
+<div class="note check"><span class="tag">Checks</span>
+<ul>
+  <li>\(C(sI - A)^{-1}B = G(s)\) entry by entry, and the controllability and observability matrices of
+    \((A, B, C)\) have rank 4.</li>
+  <li>The rows of \(A\) and \(B\) follow the pattern noted under Example 8.1: row 3 of \(A\) (the last row of the
+    first chain) is the first row of \(-D_{hc}^{-1}D_l\), row 4 is the second, and the same rows of \(B\) are the rows
+    of \(D_{hc}^{-1}\).</li>
+</ul>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="q3">Question 3: realization and Lyapunov design</h2>
+
+<h3>Coprime and column reduced fraction</h3>
+<div class="note remark"><span class="tag">Remark</span>
+<p>This \(G\) is the first two rows of the Question 2 matrix, so it is square but singular:
+\(\det G(s) = 0\). Its McMillan degree is 3, not 4, because \(m(s) = \begin{bmatrix} 2(s + 1) & s + 2 \end{bmatrix}^T\)
+absorbs one factor \((s + 4)\): with only the first two rows, the column-2 denominator is \((s + 1)(s + 4)\)
+instead of \((s + 1)(s + 4)^2\).</p>
+</div>
+
+<h3>Lyapunov-equation method</h3>
+<div class="note remark"><span class="tag">Why a Jordan block, and why \(T\) can still be singular</span>
+<ul>
+  <li>With \(F = -3I\), \(\bar KF^k = (-3)^k\bar K\), so the observability matrix of \((F, \bar K)\) has rank at
+    most \(\operatorname{rank}\bar K \le 2 &lt; 3\). A single Jordan block avoids this.</li>
+  <li>Procedure 9.3 warns that in the multi-input case \(T\) may be singular even when \((A, B)\) is controllable
+    and \((F, \bar K)\) is observable. This happens here: \(\bar K = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}\),
+    \(\begin{bmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \end{bmatrix}\) and \(\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}\)
+    all make \((F, \bar K)\) observable but give a singular \(T\). The first two use one input only, and neither
+    \((A, b_1)\) nor \((A, b_2)\) is controllable (the third component of \(b_1, Ab_1, A^2b_1\) is always zero, and
+    \(\det\begin{bmatrix} b_2 & Ab_2 & A^2b_2 \end{bmatrix} = 0\)). If \(T\) comes out singular, change \(\bar K\) and
+    solve again.</li>
+  <li>Other admissible choices, with the resulting \(K\):
+    \(\bar K = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}\) gives
+    \(K = \begin{bmatrix} 8 & 4 & -\frac94 \\ 0 & 0 & -1 \end{bmatrix}\);
+    \(\bar K = \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \end{bmatrix}\) gives
+    \(K = \begin{bmatrix} \frac{10}{3} & 2 & -\frac43 \\ 6 & 2 & -1 \end{bmatrix}\). In multi-input design the gain is not unique.</li>
+</ul>
+</div>
+<div class="note check"><span class="tag">Checks</span>
+<ul>
+  <li>\(AT - TF - B\bar K = 0\) for the computed \(T\), and \(\bar KT^{-1} = K\).</li>
+  <li>\(A - BK = TFT^{-1}\) is similar to a single Jordan block, so \(\operatorname{rank}(A - BK + 3I) = 2\): the
+    closed loop has one chain of length 3 at \(-3\), not three independent modes.</li>
+</ul>
+</div>
+<div class="note alt"><span class="tag">Other methods</span>
+<p>Matching the coefficients of \(\det(sI - A + BK)\) with \((s + 3)^3\) for a \(2\times3\) \(K\) with six unknowns
+also works (Prof. Su said in Week 10, 2:55:04, that no specific pole-assignment method has to be memorized), but the
+question names the Lyapunov method, which is Procedure 9.3.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="q4">Question 4: robust tracking with integral action</h2>
+<div class="note remark"><span class="tag">Choice of poles</span>
+<p>The sheet gives no closed-loop poles. Any stable set works; \(-2, -3, -4\) gives integer gains. For comparison,
+\((s + 3)^3\) gives \(k_a = 9\), \(\mathbf{k} = \begin{bmatrix} -4.2 & -6.8 \end{bmatrix}\). Faster poles need larger
+gains.</p>
+</div>
+<div class="note check"><span class="tag">Checks</span>
+<ul>
+  <li>The closed-loop matrix \(\begin{bmatrix} -6 & -4 & 8 \\ -2 & -3 & 8 \\ -1 & -1 & 0 \end{bmatrix}\) has eigenvalues
+    \(-2, -3, -4\).</li>
+  <li>\(T_{yr}(s) = \frac{8(2s + 3)}{(s + 2)(s + 3)(s + 4)}\) and \(T_{yw}(s) = \frac{s(2s + 3)}{(s + 2)(s + 3)(s + 4)}\),
+    computed from the augmented system directly, agree with the formulas of section 9.2.1.</li>
+  <li>The plant zero \(-\frac32\) is not at \(s = 0\), the condition of Theorem 9.5. A zero at the origin would cancel
+    the integrator and make the augmented pair uncontrollable.</li>
+</ul>
+</div>
+<div class="note remark"><span class="tag">Exam relevance</span>
+<p>In Week 10 (2:00:52) Prof. Su said robust tracking "appears almost every time in a final exam", and (2:55:04) that
+you must know how to do perfect tracking. See the <a href="../../06-study-guides/exam-focus.html">exam focus</a>
+page.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="verify">How the answers were verified</h2>
+<ul>
+  <li>Every printed matrix and transfer function was checked against the page of <code>assignment-02.pdf</code>
+    rendered at 400 dpi.</li>
+  <li>All results were recomputed symbolically with sympy: \(UM\) and \(\det U\) in Q1; \(ND^{-1} = G\), the gcd of the
+    \(2\times2\) minors of \(\begin{bmatrix} D \\ N \end{bmatrix}\) and \(C(sI - A)^{-1}B = G\) with the ranks of the
+    controllability and observability matrices in Q2 and Q3; the Lyapunov residual, \(\bar KT^{-1} = K\) and the
+    closed-loop polynomial in Q3; the augmented characteristic polynomial, \(T_{yr}\) and \(T_{yw}\) in Q4.</li>
+</ul>
+</main>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  });
+</script>
+</body>
+</html>

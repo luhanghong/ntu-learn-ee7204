@@ -2,9 +2,9 @@
 
 Course: **EE7204 Linear Systems**: Part I (Chapters 1 to 6, lecturer Prof. Xie Lihua, School of EEE) and Part II (Chapters 7 to 10, lecturer Prof. Su Rong, School of EEE)
 
-The reading materials and Assignment 1 belong to Part I. The four Part II items collected so far are lecture decks (Chapters 7 to 10).
+The reading materials and Assignment 1 belong to Part I. The Part II items collected so far are the four lecture decks (Chapters 7 to 10) and Assignment 2.
 
-Collection date: 2026-09-21 (Asia/Singapore); Assignment 1 added 2026-10-16; Part II lecture notes added 2026-10-25; past exam papers added 2026-11-16
+Collection date: 2026-09-21 (Asia/Singapore); Assignment 1 added 2026-10-16; Part II lecture notes added 2026-10-25; past exam papers added 2026-11-16; Assignment 2 added 2026-11-16
 
 Part I chapter numbers follow the course overview slide dated August 2026; several Part I decks still carry older chapter numbers in their title slides. Part II chapter numbers follow the NTULearn file names ("Chapter 7" to "Chapter 10"); the Part II decks title themselves "Lecture N", and the Chapter 8 deck reads "Lecture 9". The "Slide label" column records the label printed on each deck's first slide, "Chapter N" or "Lecture N" as printed. File names follow AGENTS.md: printed lecture numbers for Part I decks, NTULearn chapter numbers for Part II decks.
 
@@ -53,6 +53,7 @@ Weekly Media Gallery recordings (3 hours each, 13 weeks; Weeks 1 to 7 Prof. Xie 
 | Order | Item | Local status | Location |
 | ---: | --- | --- | --- |
 | 1 | EE7204 Linear Systems-Assignment #1 (take-home, 2026) | PDF + MD transcription + HTML notes | `../04-assignments/01-assignment-1/` |
+| 2 | Assignment 2 (untitled one-page sheet, Part II; no deadline printed) | PDF + MD transcription + HTML notes | `../04-assignments/02-assignment-2/` |
 
 ## Past exam papers
 
@@ -70,8 +71,8 @@ Interactive HTML speed guides live in `../06-study-guides/` (scope: all of Part 
 
 ## Not collected yet
 
-- Any Part II material beyond the four lecture decks (the overview lists 39 lecture hours, 21 of them in Part I).
-- Quiz materials, the second take-home assignment, tutorial sheets, and all official solutions (including solutions to the past exam papers).
+- Any Part II material beyond the four lecture decks and Assignment 2 (the overview lists 39 lecture hours, 21 of them in Part I).
+- Quiz materials, tutorial sheets, and all official solutions (including solutions to the past exam papers and the assignments).
 
 ## Conversion notes
 
