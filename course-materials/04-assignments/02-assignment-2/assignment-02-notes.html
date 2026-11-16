@@ -175,14 +175,12 @@ frequently appeared in the exam", by \(\det N\) when \(N\) is square and by mino
 \(2\times2\) minor of \(N\) is zero, which is the same observation.</p>
 </div>
 
-<h3>Removing a common right divisor</h3>
-<div class="note alt"><span class="tag">How to find \(R\) without guessing</span>
-<p>Row operations on \(\begin{bmatrix} D_0 \\ N_0 \end{bmatrix}\) give the same \(R\). The entries of \(n(s)\) have
-no common root, so row operations among the three \(N_0\) rows turn \(n(s)\) into \(\begin{bmatrix} 1 & 0 & 0 \end{bmatrix}^T\)
-and \(N_0\) into a single row \(\begin{bmatrix} 1 & 1 \end{bmatrix}\) over two zero rows. Then
-\(r_{D,1} - d_1\begin{bmatrix} 1 & 1 \end{bmatrix} = \begin{bmatrix} 0 & -d_1 \end{bmatrix}\), and the two entries
-\(-d_1\) and \(d_2\) in column 2 reduce to their greatest common divisor \((s + 1)(s + 4)\). The Hermite form is
-\(\begin{bmatrix} 1 & 1 \\ 0 & (s + 1)(s + 4) \end{bmatrix}\) over zeros, which is \(R\).</p>
+<h3>A GCRD by row operations</h3>
+<div class="note remark"><span class="tag">Remark</span>
+<p>Row operations that turn \(n(s)\) into \(\begin{bmatrix} 1 & 0 & 0 \end{bmatrix}^T\)
+exist because the three entries have greatest common divisor 1, and only the resulting Hermite form is needed
+for \(R\). The equal columns of \(N_0\) and the common factor \((s + 1)(s + 4)\) of \(d_1\) and \(d_2\) also let you
+see \(R\) at once; a rank test then confirms coprimeness independently.</p>
 </div>
 <div class="note alt"><span class="tag">Another coprime fraction</span>
 <p>By inspection, \(D' = \begin{bmatrix} (s + 1)^2(s + 4) & s + 1 \\ 0 & -(s + 4) \end{bmatrix}\) with
@@ -194,7 +192,8 @@ factor.</p>
 <h3>(3) Column reducedness</h3>
 <div class="note remark"><span class="tag">Remark</span>
 <p>The column-wise \(D_0 = \operatorname{diag}(d_1, d_2)\) is column reduced too (its \(D_{hc}\) is \(I\)), but it is
-not coprime, so Theorem 8.1 would give a 6-dimensional realization that is not minimal. Coprimeness first, then
+not coprime, so Theorem 8.1 does not apply to it: the construction (8) built from \(D_0\) would give a 6-state
+realization that is not observable, hence not minimal. Coprimeness first, then
 column reducedness: that is the order of the question.</p>
 </div>
 
@@ -215,9 +214,8 @@ column reducedness: that is the order of the question.</p>
 <h3>Coprime and column reduced fraction</h3>
 <div class="note remark"><span class="tag">Remark</span>
 <p>This \(G\) is the first two rows of the Question 2 matrix, so it is square but singular:
-\(\det G(s) = 0\). Its McMillan degree is 3, not 4, because \(m(s) = \begin{bmatrix} 2(s + 1) & s + 2 \end{bmatrix}^T\)
-absorbs one factor \((s + 4)\): with only the first two rows, the column-2 denominator is \((s + 1)(s + 4)\)
-instead of \((s + 1)(s + 4)^2\).</p>
+\(\det G(s) = 0\). Its McMillan degree is 3, not 4: dropping row 3, the only entry with \((s + 4)^2\), makes the column-2
+denominator \((s + 1)(s + 4)\) instead of \((s + 1)(s + 4)^2\).</p>
 </div>
 
 <h3>Lyapunov-equation method</h3>
