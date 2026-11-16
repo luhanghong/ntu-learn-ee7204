@@ -7,7 +7,7 @@ TRAINER.add({
   order: 40,
   part: "II",
   level: "high",
-  levelWhy: String.raw`苏老师（Week 8, 1:20:16）：用初等行变换求 GCRD "frequently appear in the final exam"，并要求化到行 Hermite 形（Week 8, 1:14）；2023-2024 与 2024-2025 的 Q4 都先判互质再约去公因子。`,
+  levelWhy: String.raw`苏老师（Week 8, 1:20:16）：用初等行变换求 GCRD "frequently appear in the final exam"，并要求化到行 Hermite 形（Week 8, 1:14）；2023-2024 与 2024-2025 的 Q4 都要求判互质并给出互质分式（不互质时约去 GCRD）。`,
   levelRef: "exam-focus.html#h-gcrd",
   title: String.raw`Coprimeness, row Hermite form and GCRD, then column reducedness`,
   titleZh: String.raw`互质、行 Hermite 形与 GCRD、列既约`,
@@ -103,7 +103,7 @@ $$\det U=-1\ \Rightarrow\ \text{unimodular}$$`,
       kps: ["q3b-gcrd", "q3b-hermite", "q3b-bezout-u"]
     },
     {
-      id: "s7", part: "(3)", must: true, result: true,
+      id: "s7", part: "(3)", method: "b7", must: true, result: true,
       title: String.raw`$\hat D$ is column reduced`,
       short: "列既约：是",
       math: String.raw`$$\hat D(s)\bm{s^{-1} & 0\\ 0 & s^{-2}}=\bm{1+\frac2s & \frac1{s^2}\\[3pt] \frac1s & 1-\frac2s+\frac4{s^2}}\ \xrightarrow{\ s\to\infty\ }\ I_2$$

@@ -8,7 +8,7 @@ TRAINER.add({
   part: "I",
   level: "high",
   levelWhy: String.raw`线性化判指数稳定是 2025-2026 Q3(a)(i) 的考法，谢老师第 6 周说"是要求的"；吸引域在第 7 周范围清单里，讲到这一条时他让大家看讲义的例子（第 7 周 1:01:40，字幕部分不清）。期末还没单独考过吸引域。`,
-  levelRef: "exam-focus.html#h-nl",
+  levelRef: "exam-focus.html#p-q3a",
   title: String.raw`Linearize, then estimate the domain of attraction`,
   titleZh: String.raw`线性化判指数稳定，再估计吸引域`,
   source: {

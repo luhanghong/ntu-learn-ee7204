@@ -33,7 +33,7 @@ TRAINER.add({
   kps: ["q5-realization", "q5-lyap-method", "q5-state-fb"],
   steps: [
     {
-      id: "s1",
+      id: "s1", method: "d9",
       out: String.raw`构造最小实现不考（苏老师，Week 11, 0:28:31）。`,
       title: "Coprime, column reduced fraction",
       short: "互质列既约分式",
@@ -45,7 +45,7 @@ $$D=\bm{0 & s+1\\ (s+1)(s+4) & -(s+4)},\qquad N=\bm{2(s+1) & 0\\ s+2 & 0}$$`,
       kps: ["q5-realization"]
     },
     {
-      id: "s2", result: true,
+      id: "s2", method: "d9", result: true,
       out: String.raw`构造最小实现不考（苏老师，Week 11, 0:28:31）。`,
       title: "Minimal realization",
       short: "最小实现",
@@ -56,7 +56,7 @@ $$A=\bm{0 & 1 & 0\\ -4 & -5 & 3\\ 0 & 0 & -1},\qquad B=\bm{0 & 0\\ 1 & 1\\ 1 & 0
       kps: ["q5-realization"]
     },
     {
-      id: "s3",
+      id: "s3", method: "d9",
       out: String.raw`用 Lyapunov 型方程求 $K$ 不考（苏老师，Week 13, 0:48:04）。`,
       title: String.raw`Choose $F$ with two blocks`,
       short: "选 $F$、$\\bar K$",
@@ -65,7 +65,7 @@ $$A=\bm{0 & 1 & 0\\ -4 & -5 & 3\\ 0 & 0 & -1},\qquad B=\bm{0 & 0\\ 1 & 1\\ 1 & 0
       kps: ["q5-lyap-method"]
     },
     {
-      id: "s4",
+      id: "s4", method: "d9",
       out: String.raw`用 Lyapunov 型方程求 $K$ 不考（苏老师，Week 13, 0:48:04）。`,
       title: String.raw`Solve $AT-TF=B\bar K$ by columns`,
       short: "逐列解 $T$",
@@ -76,7 +76,7 @@ $$T=\bm{-\frac14 & -\frac14 & \frac12\\[2pt] \frac34 & \frac12 & -\frac32\\[2pt]
       kps: ["q5-lyap-method"]
     },
     {
-      id: "s5", result: true,
+      id: "s5", method: "d9", result: true,
       out: String.raw`用 Lyapunov 型方程求 $K$ 不考（苏老师，Week 13, 0:48:04）。`,
       title: "The gain",
       short: "$K=\\bar KT^{-1}$",
@@ -85,7 +85,7 @@ $$T=\bm{-\frac14 & -\frac14 & \frac12\\[2pt] \frac34 & \frac12 & -\frac32\\[2pt]
       kps: ["q5-lyap-method"]
     },
     {
-      id: "s6", must: true,
+      id: "s6", method: "d9", must: true,
       title: "Check the closed-loop poles",
       short: "验算 $(s+3)^3$",
       math: String.raw`$$A-BK=\left[\begin{array}{cc|c}0 & 1 & 0\\ -9 & -6 & 0\\ \hline -6 & -2 & -3\end{array}\right]$$

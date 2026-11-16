@@ -84,7 +84,7 @@ $$x_e=(0,0)\ \text{is the unique equilibrium}$$`,
         math: String.raw`$$\frac{\partial f}{\partial x}\Big|_{x=0}=\bm{-x_2^2 & 1-2x_1x_2\\ -2 & -3x_2^2}\Big|_{x=0}=\bm{0 & 1\\ -2 & 0},\qquad \lambda=\pm j\sqrt2$$`,
         why: String.raw`<p>这一步试卷不要求，但它说明了<mark>为什么题目必须给 $V$</mark>：Jacobian 的特征值在虚轴上，是 Theorem 5.14 的"无法判断"情形，稳定性由高阶项 $-x_1x_2^2$、$-x_2^3$ 决定。</p>`,
         deep: String.raw`<p>$\det(\lambda I-A)=\lambda^2+2$，所以 $\lambda=\pm j\sqrt2$。线性化系统是无阻尼振荡，原点只是 Lyapunov 意义下稳定；非线性系统里，三次项提供了阻尼。</p>
-<p>后果：本题的原点<b>渐近稳定但不是指数稳定</b>，收敛很慢（下面 s6 的动画能看到 $V(t)$ 衰减得很慢）。</p>`,
+<p>后果：本题的原点<b>渐近稳定但不是指数稳定</b>，收敛很慢（s7 的动画能看到 $V(t)$ 衰减得很慢）。</p>`,
         pre: ["q3a-jacobian"],
         kps: ["q3a-thm514"]
       },
@@ -161,12 +161,13 @@ $$\Rightarrow\ \text{by Corollary 5.1 with (ii)', } x_e=0\ \text{is globally asy
             t: [0, 20], y: [-1.1, 2.4], yticks: [-1, 0, 1, 2],
             curves: [
               { f: run.V, tex: String.raw`$V(x(t))$`, color: "X" },
-              { f: run.x2, tex: String.raw`$x_2(t)$`, color: "B" }
+              { f: run.x2, tex: String.raw`$x_2(t)$`, color: "B" },
+              { f: function (t) { return 10 * run.V(t); }, tex: String.raw`$10\,V(x(t))$`, color: "C", dash: true }
             ],
             frames: [
               { show: [0], marker: 0, note: String.raw`$V(t)$ 从 $2.25$ 一路下降，从不上升：$\dot V\le0$。` },
               { show: [0, 1], note: String.raw`$x_2(t)$ 每次穿过 0，$V(t)$ 就出现一段很平的地方（$\dot V=0$ 的瞬间），之后继续下降。` },
-              { show: [0], marker: 0, note: String.raw`后期 $V$ 衰减很慢：线性化是 $\pm j\sqrt2$，没有线性阻尼，所以只是渐近稳定，不是指数稳定。` }
+              { show: [0, 2], marker: 2, note: String.raw`把 $V$ 放大 10 倍（虚线）看尾部：从 $t=3$ 到 $t=20$，$V$ 只从约 $0.17$ 降到约 $0.025$。线性化是 $\pm j\sqrt2$，没有线性阻尼，所以只是渐近稳定，不是指数稳定。` }
             ]
           }
         }

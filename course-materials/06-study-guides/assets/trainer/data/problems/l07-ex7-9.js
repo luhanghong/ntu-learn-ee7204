@@ -127,6 +127,7 @@ $$\bar N=NR^{-1}=\bm{\frac12(s+2) & -\frac12 & 1\\[2pt] \frac12s(s+1) & \frac12(
 $$\Delta_G=s^2(s+2)\ \Rightarrow\ \delta G=3=\deg\det\bar D$$`,
       why: String.raw`<p>独立核对：<mark>用子式算出 McMillan 阶 3，等于 $\deg\det\bar D$</mark>，说明新分式已经是最小的（互质）。也可以直接在 $0$、$-2$ 处验 $\bm{\bar D\\ \bar N}$ 满秩。</p>`,
       deep: String.raw`<p>$G$ 的元素分母的 lcm 是 $s^2(s+2)$；三个 $2\times2$ 子式：$m_{12}=0-\frac{s+1}{s^2}\cdot\frac{s+1}{s+2}$，$m_{13}=\frac1s\cdot\frac{s}{s+2}-0$，$m_{23}=\frac{s+1}{s^2}\cdot\frac{s}{s+2}-0$。所有分母的 lcm 仍是 $s^2(s+2)$。</p>`,
+      trap: String.raw`<p>互质不等于列既约：$\bar D$ 的列次数 $(2,1,1)$ 之和为 4，大于 $\deg\det\bar D=3$。本题只要 CRPFD，可以停；若题目接着问列既约（像 2024-2025 Q4(c)），再做一次 $c_1-\frac s2c_3$，得 $\bm{s & \frac12(s+2) & s\\ 0 & -s & 0\\ -\frac s2 & 0 & 1}$，列次数 $(1,1,1)$，$\det D_{hc}=-\frac12\ne0$；$\bar N$ 的第 1 列同时变成 $[1\ \ \frac12s]^T$。</p>`,
       kps: ["q4-mcmillan", "q4-pole-poly"]
     }
   ]

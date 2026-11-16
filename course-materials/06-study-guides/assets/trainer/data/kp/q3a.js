@@ -45,7 +45,7 @@ TRAINER.kp([
   },
   {
     id: "q3a-doa", title: "吸引域的估计", en: "estimate of the domain of attraction",
-    body: String.raw`$V$ 沿轨线只减不增，所以从水平集 $\Omega_c=\{V\lt c\}$ 内出发的轨线出不去。若在 $\Omega_c$ 内（原点除外）$\dot V<0$，则 $\Omega_c$ 属于吸引域。估计取<b>满足这一条件的最大 $c$</b>（讲义第 40 页）；其他平衡点一定不在估计里面。`,
+    body: String.raw`取正定的 $V$（通常 $V=x^TPx$）和有界的水平集 $\Omega_c=\{V\lt c\}$。若在 $\Omega_c$ 内（原点除外）$\dot V<0$，则 $V$ 沿轨线只减不增，从 $\Omega_c$ 内出发的轨线出不去，并且收敛到原点，所以 $\Omega_c$ 属于吸引域。估计取<b>满足这一条件的最大 $c$</b>（讲义第 40 页）；其他平衡点一定不在估计里面。`,
     guide: "chapter-04-stability.html#nl"
   },
   {
@@ -80,7 +80,7 @@ TRAINER.kp([
   },
   {
     id: "q3a-unobs-mode", title: "不可观模态：$Cv=0$", en: "unobservable mode (PBH)",
-    body: String.raw`若 $Av=\lambda v$ 且 $Cv=0$，则从 $x(0)=v$ 出发 $y(t)=e^{\lambda t}Cv\equiv0$：这个模态从输出看不到，在 $G(s)$ 里被约掉。友矩阵形式的 $(A,B)$ 一定能控，所以对消只能来自不可观。`,
+    body: String.raw`若 $Av=\lambda v$ 且 $Cv=0$，则从 $x(0)=v$ 出发 $y(t)=e^{\lambda t}Cv\equiv0$：这个模态从输出看不到，在 $G(s)$ 里被约掉。友矩阵形式的 $(A,B)$（$B=be_n$，$b\ne0$）一定能控，所以对消只能来自不可观。`,
     guide: "chapter-05-controllability-and-observability.html#pbh"
   },
   {

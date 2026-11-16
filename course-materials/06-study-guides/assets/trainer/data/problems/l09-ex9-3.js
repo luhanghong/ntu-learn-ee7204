@@ -37,7 +37,8 @@ $$G(s)=\frac{s-1}{(s+3)(s+5)}$$
   notes: [
     String.raw`讲义第 32 页展开 $|sI-A_c|$ 时漏了一个符号，写成 $(15-k_1-k_a)s$，并给出 $k_1=11$；正确的是 $(15-k_1+k_a)s$，$k_1=-5$（$k_2=2$、$k_a=-8$ 无误）。用 $k_1=11$ 得到 $s^3+6s^2-4s+8$，不稳定。课上苏老师也说"there's a typo here somewhere"（Week 10, 2:22）。`,
     String.raw`题目只要求极点在 $s=-1$ 左边；讲义和课上都取 $(s+2)^3$。苏老师补充：考试中可以自选，例如 $-2,-3,-4$。`,
-    String.raw`本例的课堂讲解即 Week 10 README 中的"worked tracking example (p. 31 to 32)"，与例 9.3 是同一道题。`
+    String.raw`本例的课堂讲解即 Week 10 README 中的"worked tracking example (p. 31 to 32)"，与例 9.3 是同一道题。`,
+    String.raw`Week 10, 2:21 的"先检查"在字幕里是"open loop ... stable"；从下一句看，指的可能是增广系统的能控性。`
   ],
   kps: ["q5-ccf", "q5-integral", "q5-aug-ctrb", "q5-coef-match", "q5-fvt", "q5-sign", "q5-low-order-stab"],
   steps: [
@@ -57,7 +58,7 @@ $$G(s)=\frac{s-1}{(s+3)(s+5)}$$
       short: "检查并增广",
       math: String.raw`$$N(0)=-1\neq0,\ (A,b)\ \text{controllable}\ \Rightarrow\ \text{augmented pair controllable (Theorem 9.5)}$$
 $$\dot x_a=r-y=-cx+r-w,\qquad u=Kx+k_ax_a,\quad K=\bm{k_1 & k_2}$$`,
-      why: String.raw`<p><mark>先写定理 9.5 的检查</mark>：能控且对象在原点没有零点，三个闭环极点才能任意配置。课上苏老师说考试时要先做检查（Week 10, 2:21；字幕为"open loop ... stable"，从下文看可能指增广系统的能控性）。</p>`,
+      why: String.raw`<p><mark>先写定理 9.5 的检查</mark>：能控且对象在原点没有零点，三个闭环极点才能任意配置。课上苏老师说考试时要先做检查（Week 10, 2:21）。</p>`,
       deep: String.raw`<p>若对象在 $s=0$ 有零点，它会和积分器 $\frac1s$ 对消，增广系统失去能控性。本例零点是 $1$，没有问题。</p>
 <p>控制律按 9.2.1 节是加号 $u=Kx+k_ax_a$，闭环左上块是 $A+bK$。</p>`,
       kps: ["q5-aug-ctrb", "q5-sign"]

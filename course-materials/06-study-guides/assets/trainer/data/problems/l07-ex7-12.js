@@ -17,7 +17,7 @@ TRAINER.add({
     kind: "lecture", label: "Lecture 7, Example 7.12", short: "例 7.12",
     ref: "../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md"
   },
-  badges: [{ kind: "class", text: "苏老师课上讲过：Week 8, 2:36" }],
+  badges: [{ kind: "class", text: "苏老师课上讲过：Week 8, 2:33 到 2:38" }],
   statement: String.raw`<p>Let</p>
 $$N(s)=\bm{s^2 & 1},\qquad D(s)=\bm{s^3+1 & s+1\\ s^2 & 1}.$$
 <p>All column degrees of $N(s)$ are less than those of $D(s)$. Is $N(s)D^{-1}(s)$ strictly proper? Explain the result with $D_{hc}$, then make $D(s)$ column reduced by elementary column operations and apply Theorem 7.11 again.</p>`,
@@ -31,7 +31,7 @@ $$N(s)=\bm{s^2 & 1},\qquad D(s)=\bm{s^3+1 & s+1\\ s^2 & 1}.$$
   ],
   time: String.raw`讲义例题。期末相当于"判断列既约并化简"（5 到 6 分），约 10 分钟：先求 $D_{hc}$ 的零空间向量，再决定列变换。`,
   notes: [
-    String.raw`讲义只给出 $ND^{-1}=[0\ \ 1]$ 和奇异的 $D_{hc}$；列既约化的两步取自第 7 章指南（用例 7.11 的 $U'$）。讲义在例 7.11 中用一步 $c_1-(s^2-s+1)c_2$，得到 $D=\bm{0&s+1\\s-1&1}$、$N=[s-1\ \ 1]$，同样列既约，两种结果只差一个幺模因子。`,
+    String.raw`讲义只给出 $ND^{-1}=[0\ \ 1]$ 和奇异的 $D_{hc}$；列既约化的两步取自第 7 章指南（用例 7.11 的 $U'$）。讲义在例 7.11 中用一步 $c_1-(s^2-s+1)c_2$，得到 $D=\bm{0&s+1\\s-1&1}$、$N=[s-1\ \ 1]$，同样列既约，两种结果只差一个幺模因子。Week 8 录音 2:33 到 2:35 他正是对这个 $D$ 做这一步列变换，2:36 起讲定理 7.11。`,
     String.raw`这一对 $N$、$D$ 并不互质：在 $s_0=\pm1$ 处 $\bm{D\\N}$ 的秩为 1。讲义只用它说明列次数的陷阱。`
   ],
   kps: ["q4-strict-proper", "q4-coldeg", "q4-colop", "q4-unimodular"],

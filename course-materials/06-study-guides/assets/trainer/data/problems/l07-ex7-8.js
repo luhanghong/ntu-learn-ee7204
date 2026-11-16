@@ -48,7 +48,9 @@ $$N,D\ \text{right coprime}\iff\rank M(s_0)=2\ \ \forall s_0\in\mathbb C\quad(\t
       id: "s2", method: "b5", must: true,
       title: String.raw`The three $2\times2$ minors`,
       short: "三个二阶子式",
-      math: String.raw`$$\begin{aligned}\text{rows }1,2&:\ (s+1)(s-1),&& s=-1,\ 1\\ \text{rows }2,3&:\ (s^2+s-2)(s+1)-(s-1)(s+2)=s(s-1)(s+2),&& s=0,\ 1,\ -2\\ \text{rows }1,3&:\ (s+1)^2,&& s=-1,\ -1\end{aligned}$$`,
+      math: String.raw`$$\begin{aligned}m_{12}&=(s+1)(s-1)\\ m_{23}&=(s^2+s-2)(s+1)-(s-1)(s+2)=s(s-1)(s+2)\\ m_{13}&=(s+1)^2\end{aligned}$$
+$$\text{roots: }\ m_{12}:\ \pm1;\qquad m_{23}:\ 0,\ 1,\ -2;\qquad m_{13}:\ -1\ (\text{double})$$
+<p>($m_{ij}$: the minor of rows $i$ and $j$.)</p>`,
       why: String.raw`<p>每个子式都<mark>先提公因式再分解</mark>：第 2、3 行的子式里 $(s^2+s-2)=(s+2)(s-1)$，与 $(s-1)(s+2)$ 有公因式。</p>`,
       deep: String.raw`<p>第 2、3 行：</p>
 $$(s+2)(s-1)(s+1)-(s-1)(s+2)=(s+2)(s-1)\big[(s+1)-1\big]=s(s-1)(s+2)$$
@@ -85,7 +87,8 @@ $$(s+2)(s-1)(s+1)-(s-1)(s+2)=(s+2)(s-1)\big[(s+1)-1\big]=s(s-1)(s+2)$$
       title: String.raw`Faster: test only the roots of $\det D$`,
       short: "快法：只代 $\\pm1$",
       math: String.raw`$$\det D=(s+1)(s-1):\ \text{test } s_0=-1,\ 1\ \text{only}$$
-$$M(-1)=\bm{0 & 0\\ -2 & -2\\ 1 & 0},\ \ \begin{vmatrix}-2 & -2\\ 1 & 0\end{vmatrix}=2\ne0;\qquad M(1)=\bm{2 & 0\\ 0 & 0\\ 3 & 2},\ \ \begin{vmatrix}2 & 0\\ 3 & 2\end{vmatrix}=4\ne0$$`,
+$$M(-1)=\bm{0 & 0\\ -2 & -2\\ 1 & 0},\ \ \begin{vmatrix}-2 & -2\\ 1 & 0\end{vmatrix}=2\ne0$$
+$$M(1)=\bm{2 & 0\\ 0 & 0\\ 3 & 2},\ \ \begin{vmatrix}2 & 0\\ 3 & 2\end{vmatrix}=4\ne0$$`,
       why: String.raw`<p>$\det D(s_0)\ne0$ 时 $D(s_0)$ 自己就有秩 2，<mark>只有 $\det D$ 的根可能出问题</mark>。代入两个数，各找一个非零子式就完成了。</p>`,
       deep: String.raw`<p>$s_0=-1$：$D(-1)=\bm{0&0\\-2&-2}$，$N(-1)=\bm{1&0}$。取第 2、3 行：$(-2)(0)-(-2)(1)=2$。</p>
 <p>$s_0=1$：$D(1)=\bm{2&0\\0&0}$，$N(1)=\bm{3&2}$。取第 1、3 行：$2\cdot2-0\cdot3=4$。</p>

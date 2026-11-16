@@ -49,7 +49,7 @@ $$\lambda_1=2,\qquad \lambda_2=1,\qquad \lambda_3=-1$$`,
       id: "s2", method: "m2",
       title: "Distinct eigenvalues: diagonalizable",
       short: "互异特征值：可对角化",
-      math: String.raw`$$\lambda_1\ne\lambda_2\ne\lambda_3\ \Rightarrow\ \text{three independent eigenvectors},\qquad A=P\Sigma P^{-1}$$`,
+      math: String.raw`$$\lambda_1,\ \lambda_2,\ \lambda_3\ \text{distinct}\ \Rightarrow\ \text{three independent eigenvectors},\qquad A=P\Sigma P^{-1}$$`,
       why: String.raw`<p>不同特征值的特征向量线性无关，所以 <mark>$n$ 个互异特征值保证可对角化</mark>，这一步不需要求秩。</p>`,
       deep: String.raw`<p>每个单根的几何重数都是 1（至少 1，又不超过代数重数 1），三个加起来是 3，正好张成 $\mathbb R^3$。只有出现重根时，才需要用 $3-\rank(A-\lambda I)$ 判断。</p>`,
       kps: ["geo-mult"]
@@ -107,6 +107,7 @@ $$\lambda_1=2,\qquad \lambda_2=1,\qquad \lambda_3=-1$$`,
       short: "$e^{\\Sigma t}$",
       math: String.raw`$$e^{\Sigma t}=\bm{e^{2t} & 0 & 0\\ 0 & e^{t} & 0\\ 0 & 0 & e^{-t}}$$`,
       why: String.raw`<p>对角矩阵：<mark>每个对角元分别取指数</mark>。</p>`,
+      deep: String.raw`<p>$\Sigma^k=\diag(2^k,1,(-1)^k)$，代入级数 $e^{\Sigma t}=\sum_k\frac{(\Sigma t)^k}{k!}$，每个对角元各自求和：$\sum_k\frac{(2t)^k}{k!}=e^{2t}$，$\sum_k\frac{t^k}{k!}=e^{t}$，$\sum_k\frac{(-t)^k}{k!}=e^{-t}$。顺序与 $P$ 的列顺序一致。</p>`,
       kps: ["eJt"]
     },
     {

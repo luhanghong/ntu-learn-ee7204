@@ -5,7 +5,7 @@
 TRAINER.kp([
   {
     id: "q3b-factor", title: "先把每个元素因式分解", en: "factor every entry first", must: true,
-    body: String.raw`多项式矩阵题的第一步：把每个元素分解成一次因式，例如 $s^2+5s+6=(s+2)(s+3)$、$s^2-4=(s+2)(s-2)$、$s^3+8=(s+2)(s^2-2s+4)$。公因式会直接告诉你：哪一行可以先提出因子、哪个 $s_0$ 可能使秩下降、最大公右因子里可能有什么。`,
+    body: String.raw`多项式矩阵题的第一步：把每个元素尽量分解（分到一次因式，或实数范围内不能再分的二次因式），例如 $s^2+5s+6=(s+2)(s+3)$、$s^2-4=(s+2)(s-2)$、$s^3+8=(s+2)(s^2-2s+4)$。公因式会直接告诉你：哪一行可以先提出因子、哪个 $s_0$ 可能使秩下降、最大公右因子里可能有什么。`,
     guide: "chapter-07-polynomial-fraction-description.html#basics"
   },
   {
@@ -55,7 +55,7 @@ $$\begin{aligned}&\text{(i)}\ N,D\ \text{右互质}\ (\text{GCRD 幺模})\\ \iff
   },
   {
     id: "q3b-bezout-u", title: "从 $U$ 读出 Bezout 解", en: "Bezout pair from U",
-    body: String.raw`$$U=\bm{U_{11} & U_{12}\\ U_{21} & U_{22}},\quad U\bm{D\\ N}=\bm{I\\ 0}\ \Rightarrow\ U_{11}D+U_{12}N=I,\quad U_{21}D+U_{22}N=0$$ 所以 $Y=U_{11}$、$X=U_{12}$ 就是一组 Bezout 解；解不唯一。苏老师（Week 11, 0:24）：求出具体 $X$、$Y$ 很费时间，考试一般不要求。`,
+    body: String.raw`$$U=\bm{U_{11} & U_{12}\\ U_{21} & U_{22}},\quad U\bm{D\\ N}=\bm{I\\ 0}\ \Rightarrow\ U_{11}D+U_{12}N=I,\quad U_{21}D+U_{22}N=0$$ 按 Theorem 7.3 的写法 $XN+YD=I$，$Y=U_{11}$、$X=U_{12}$ 就是一组 Bezout 解；解不唯一。2025-2026 Q3(b) 写成 $XP+YQ=I$，$P$ 相当于 $D$，所以那里字母对调：$X=U_{11}$、$Y=U_{12}$。苏老师（Week 11, 0:24）：求出具体 $X$、$Y$ 很费时间，考试一般不要求。`,
     guide: "chapter-07-polynomial-fraction-description.html#coprime"
   },
   {

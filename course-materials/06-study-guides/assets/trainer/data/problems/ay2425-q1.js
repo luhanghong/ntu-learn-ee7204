@@ -190,6 +190,7 @@ $$J=Q^{-1}AQ=\bm{-1 & 1 & 0\\ 0 & -1 & 0\\ 0 & 0 & 0}$$`,
       why: String.raw`<p><mark>先写 $Qe^{Jt}$，它的列是"模态乘向量"</mark>：$e^{-t}v_1$、$e^{-t}(tv_1+v_2)$、$1\cdot v_3$，再右乘 $Q^{-1}$。</p>`,
       deep: String.raw`$$Qe^{Jt}=\bm{e^{-t} & te^{-t} & 1\\ -e^{-t} & -te^{-t} & 0\\ 0 & e^{-t} & 1}$$
 <p>例如 $(1,1)$ 元：第 1 行 $[e^{-t}\ te^{-t}\ 1]$ 乘 $Q^{-1}$ 第 1 列 $[0\ -1\ 1]^T$，得 $-te^{-t}+1$。动画逐行演示全部乘法。</p>`,
+      trap: String.raw`<p>顺序是 $Qe^{Jt}Q^{-1}$（因为 $x=Q\bar x$）；写反成 $Q^{-1}e^{Jt}Q$，$t=0$ 时照样是 $I$，只有导数自检能发现。</p>`,
       check: String.raw`<p>$t=0$ 得 $I$ ✓。再验 $\frac{d}{dt}e^{At}\big|_{t=0}=A$：$(1,3)$ 元 $\frac{d}{dt}te^{-t}\big|_0=1=a_{13}$ ✓，$(3,2)$ 元 $\frac{d}{dt}(1-e^{-t})\big|_0=1=a_{32}$ ✓。</p>`,
       kps: ["eAt"],
       anim: {

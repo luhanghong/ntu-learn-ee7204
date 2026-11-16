@@ -28,7 +28,7 @@ $$\dot{\mathbf x}(t)=\bm{0 & -1\\ 1 & -2}\mathbf x(t)+\bm{0\\ 1}u(t)$$
   ],
   time: String.raw`讲义例题没有分值；求 $e^{At}$ 约 8 分钟，写出 $x(t)$ 约 3 分钟。`,
   notes: [
-    String.raw`同一个 $A$ 也是 2025-2026 Q1 中 $A$ 的左上角 $2\times2$ 块和 Assignment 1 Q2(b) 中的 $A_{22}$ 块：那两题 $e^{At}$ 里的 $(1+t)e^{-t}$、$-te^{-t}$、$te^{-t}$、$(1-t)e^{-t}$ 就来自这里。`,
+    String.raw`同一个 $A$ 也是 2025-2026 Q1 中 $A$ 的左上角 $2\times2$ 块，以及 2023-2024 Q1（与 Assignment 1 Q2(b) 是同一系统）中 $A$ 的右下角 $2\times2$ 块：那两份期末 $e^{At}$ 里对应位置的 $(1+t)e^{-t}$、$-te^{-t}$、$te^{-t}$、$(1-t)e^{-t}$ 就来自这里。`,
     String.raw`讲义只写到卷积积分为止。第 3 章速查页把它补成 $x(0)=e_1$、$u=1$ 的具体数值，可作为额外练习（不属于本例题）。`
   ],
   kps: ["charpoly", "q1-laplace-eat", "partial-fraction", "eAt", "response"],
@@ -39,6 +39,8 @@ $$\dot{\mathbf x}(t)=\bm{0 & -1\\ 1 & -2}\mathbf x(t)+\bm{0\\ 1}u(t)$$
       short: "$\\Delta(s)=(s+1)^2$",
       math: String.raw`$$sI-A=\bm{s & 1\\ -1 & s+2},\qquad \Delta(s)=s(s+2)+1=(s+1)^2$$`,
       why: String.raw`<p>非对角元变号：$a_{12}=-1$ 变 $1$，$a_{21}=1$ 变 $-1$。<mark>二重根 $-1$</mark>：答案里一定有 $e^{-t}$ 和 $te^{-t}$。</p>`,
+      deep: String.raw`<p>$\det\bm{s&1\\-1&s+2}=s(s+2)-(1)(-1)=s^2+2s+1=(s+1)^2$。</p>
+<p>为什么一定有 $te^{-t}$：$A+I=\bm{1&-1\\1&-1}$ 秩为 1，$-1$ 只有一个特征向量，$A$ 是一个 $2\times2$ Jordan 块，不能对角化。</p>`,
       check: String.raw`<p>$\operatorname{tr}A=-2=(-1)+(-1)$，$\det A=0\cdot(-2)-(-1)(1)=1=(-1)(-1)$ ✓。</p>`,
       kps: ["charpoly"]
     },
@@ -48,6 +50,8 @@ $$\dot{\mathbf x}(t)=\bm{0 & -1\\ 1 & -2}\mathbf x(t)+\bm{0\\ 1}u(t)$$
       short: "$(sI-A)^{-1}$",
       math: String.raw`$$(sI-A)^{-1}=\frac{1}{(s+1)^2}\bm{s+2 & -1\\ 1 & s}=\bm{\frac{s+2}{(s+1)^2} & \frac{-1}{(s+1)^2}\\ \frac{1}{(s+1)^2} & \frac{s}{(s+1)^2}}$$`,
       why: String.raw`<p><mark>主对角互换，副对角变号</mark>，除以 $\Delta(s)$。$1$ 和 $-1$ 各自变号，变成 $-1$ 和 $1$。</p>`,
+      deep: String.raw`<p>$\bm{a&b\\c&d}^{-1}=\frac{1}{ad-bc}\bm{d&-b\\-c&a}$。这里 $a=s$，$b=1$，$c=-1$，$d=s+2$，$ad-bc=(s+1)^2$，所以伴随矩阵是 $\bm{s+2&-1\\1&s}$。</p>
+<p>自检：$\bm{s&1\\-1&s+2}\bm{s+2&-1\\1&s}=\bm{s^2+2s+1&0\\0&s^2+2s+1}=(s+1)^2I$。</p>`,
       trap: String.raw`<p>副对角元先在 $sI-A$ 里变一次号，求逆时再变一次：$a_{12}=-1$ 最后在 $(1,2)$ 位置出现为 $-1$，与 $A$ 同号。</p>`,
       kps: ["q1-laplace-eat"]
     },
@@ -80,6 +84,8 @@ $$\frac{s}{(s+1)^2}=\frac{(s+1)-1}{(s+1)^2}=\frac{1}{s+1}-\frac{1}{(s+1)^2}$$`,
       short: "$e^{At}$",
       math: String.raw`$$e^{At}=\mathcal L^{-1}(sI-A)^{-1}=\bm{(1+t)e^{-t} & -te^{-t}\\ te^{-t} & (1-t)e^{-t}}$$`,
       why: String.raw`<p>$\frac{1}{s+1}\to e^{-t}$，$\frac{1}{(s+1)^2}\to te^{-t}$，逐个元素反变换。<mark>十秒自检：$t=0$ 得 $I$，求导后令 $t=0$ 得 $A$</mark>。</p>`,
+      deep: String.raw`<p>四个元素：$(1,1)$ $\frac{1}{s+1}+\frac{1}{(s+1)^2}\to e^{-t}+te^{-t}=(1+t)e^{-t}$；$(1,2)$ $\frac{-1}{(s+1)^2}\to-te^{-t}$；$(2,1)$ $\frac{1}{(s+1)^2}\to te^{-t}$；$(2,2)$ $\frac{1}{s+1}-\frac{1}{(s+1)^2}\to(1-t)e^{-t}$。</p>
+<p>依据：$e^{At}$ 的拉氏变换是 $(sI-A)^{-1}$（由 $sX-x(0)=AX$ 得 $X=(sI-A)^{-1}x(0)$，而 $x(t)=e^{At}x(0)$）。</p>`,
       check: String.raw`$$\frac{d}{dt}e^{At}\Big|_{t=0}=\bm{-te^{-t} & (t-1)e^{-t}\\ (1-t)e^{-t} & (t-2)e^{-t}}\Big|_{t=0}=\bm{0 & -1\\ 1 & -2}=A\ \checkmark$$`,
       kps: ["eAt", "q1-laplace-eat"]
     },
@@ -92,7 +98,7 @@ $$\mathbf x(t)=\bm{(1+t)e^{-t} & -te^{-t}\\ te^{-t} & (1-t)e^{-t}}\mathbf x(0)+\
       why: String.raw`<p>完整解 $=$ 零输入 $+$ 零状态。<mark>$B=e_2$，所以 $e^{A(t-\tau)}B$ 就是 $e^{A(t-\tau)}$ 的第 2 列</mark>，把 $t$ 换成 $t-\tau$。</p>`,
       deep: String.raw`<p>$e^{A\sigma}$ 的第 2 列是 $[-\sigma e^{-\sigma}\ \ (1-\sigma)e^{-\sigma}]^T$，令 $\sigma=t-\tau$ 并乘 $u(\tau)$，就是讲义中的两个积分。</p>
 <p>给定具体的 $x(0)$ 和 $u$ 时：先写零输入部分（$e^{At}$ 乘 $x(0)$），再逐分量做积分；常值输入可换元成 $\int_0^te^{A\sigma}B\,d\sigma$。</p>`,
-      trap: String.raw`<p>积分号内是 $e^{A(t-\tau)}$ 配 $u(\tau)$，不是 $e^{A\tau}$ 配 $u(t-\tau)$ 的混搭；只有常值输入才能直接换元。</p>`,
+      trap: String.raw`<p>积分号内 $e^{A(t-\tau)}$ 配 $u(\tau)$；换元 $\sigma=t-\tau$ 后是 $e^{A\sigma}$ 配 $u(t-\sigma)$，两种写法相等。<mark>不要混搭</mark>成 $e^{A\tau}$ 配 $u(\tau)$。只有常值输入时 $u(t-\sigma)=u$，才能写成 $\int_0^te^{A\sigma}B\,d\sigma\cdot u$。</p>`,
       kps: ["response"],
       anim: {
         type: "plot",

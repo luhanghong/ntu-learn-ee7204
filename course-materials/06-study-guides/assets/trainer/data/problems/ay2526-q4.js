@@ -33,7 +33,7 @@ $$G(s)=\bm{\dfrac{1}{s+1} & \dfrac{s}{(s+2)(s+3)} & \dfrac{1}{s+1}\\[8pt] \dfrac
     String.raw`各子式写成 $\frac{n_i}{\Delta}$，$\gcd(n_i)$：零点`,
     String.raw`(b) $\dim_{\min}=\deg\Delta$`
   ],
-  time: String.raw`(a) 14 分，约 25 分钟；(b) 6 分，约 10 分钟。最耗时的是三个 $2\times2$ 子式的通分，括号里先合并成常数再写分母。`,
+  time: String.raw`(a) 14 分，约 25 分钟；(b) 6 分，约 11 分钟。最耗时的是三个 $2\times2$ 子式的通分，括号里先合并成常数再写分母。`,
   notes: [
     String.raw`Week 11 的课堂题单在本题前加了三问（分式、互质、列既约），本页只按试卷的 (a)、(b) 作答；课上的分式作为第 5 步的交叉验证。`,
     String.raw`课上手写的极点只写了 $s=-1,-2,-3,-4$，没有标重数；按子式（以及课上 $\det D$ 的次数 7）应为 $-1,-2,-3$ 各二重、$-4$ 单重，与 past exam 页一致。`,
@@ -152,7 +152,7 @@ $$\begin{aligned}\frac{\Delta}{(s+1)(s+2)^2(s+3)(s+4)}&=(s+1)(s+3)\\ \frac{\Delt
           frames: [
             { show: ["surface"], note: String.raw`高度是 $\log_{10}\sqrt{|m_{12}|^2+|m_{13}|^2+|m_{23}|^2}$：只有三个子式同时为零时，曲面才会掉成凹坑。` },
             { show: ["surface", "p1", "p2", "p3", "p4"], note: String.raw`山峰在 $-1,-2,-3,-4$：子式的分母在这里为零，就是极点。` },
-            { show: ["surface", "p1", "p2", "p3", "p4", "o"], note: String.raw`$s=0$ 处 $m_{12}$、$m_{23}$ 为零，但 $m_{13}(0)=\frac13$，曲面在这里只是平地（高度 $\log_{10}\frac13$）。` },
+            { show: ["surface", "p1", "p2", "p3", "p4", "o"], note: String.raw`$s=0$ 处 $m_{12}$、$m_{23}$ 为零，但 $m_{13}(0)=\frac13$，曲面在这里只是斜坡上的一点（高度 $\log_{10}\frac13$），没有凹坑。` },
             { show: ["surface", "p1", "p2", "p3", "p4", "o"], spin: true, note: String.raw`转一圈看：整个 s 平面上没有一处掉到 $-\infty$，所以 $G(s)$ 没有有限传输零点。` }
           ]
         }

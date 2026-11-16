@@ -126,7 +126,7 @@ $$Q=\bm{1 & 1 & 0\\ 0 & -\tfrac12 & 0\\ -\tfrac12 & -\tfrac12 & 1},\qquad Q^{-1}
       pre: ["det-expand"]
     },
     {
-      id: "s7", part: "(b)", method: "n7", must: true,
+      id: "s7", part: "(b)", method: "n7", must: true, result: true,
       title: String.raw`$\alpha=-\frac12$: decomposed system`,
       short: "$\\bar A=Q^{-1}AQ$ 块上三角",
       math: String.raw`$$\bar A=Q^{-1}AQ=\left[\begin{array}{cc|c}0 & -2 & 2\\ 1 & 2 & -2\\ \hline 0 & 0 & 1\end{array}\right],\qquad \bar B=Q^{-1}B=\bm{1\\ 0\\ 0}$$`,

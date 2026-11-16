@@ -144,9 +144,9 @@ $$F\ \text{stable}:\quad \lim_{t\to\infty}y_w(t)=\lim_{s\to0}s\hat y_w=0,\qquad 
         type: "plot",
         title: String.raw`阶跃参考加阶跃扰动：(a) 与 (b) 两种设计`,
         params: {
-          t: [0, 14], y: [-0.2, 2.2], yticks: [0, 1, 2],
+          t: [0, 16], y: [-0.2, 2.2], yticks: [0, 1, 2],
           curves: (function () {
-            var h = 0.01, T = 14, kw = 500, ta = null, tb = null;
+            var h = 0.01, T = 16, kw = 700, ta = null, tb = null;
             function run(rhs, x0) {
               var x = x0.slice(), ys = [x[0]], n = Math.round(T / h);
               function add(a, b, c) { return a.map(function (v, i) { return v + c * b[i]; }); }
@@ -164,13 +164,13 @@ $$F\ \text{stable}:\quad \lim_{t\to\infty}y_w(t)=\lim_{s\to0}s\hat y_w=0,\qquad 
             return [
               { f: ya, tex: String.raw`$y(t)$, (a) $C=\frac{10s+2}{s(s+5)}$`, color: "X" },
               { f: function () { return 1; }, tex: String.raw`$r=1$`, color: "M", dash: true },
-              { f: function (t) { return t >= 5 ? 1 : 0; }, tex: String.raw`$w$ (step at $t=5$)`, color: "A", dash: true },
+              { f: function (t) { return t >= 7 ? 1 : 0; }, tex: String.raw`$w$ (step at $t=7$)`, color: "A", dash: true },
               { f: yb, tex: String.raw`$y(t)$, (b) $C=\frac{3s+1}{s}$`, color: "C" }
             ];
           })(),
           frames: [
-            { show: [0, 1], marker: 0, note: String.raw`(a) 的设计：单位阶跃参考 $r=1$。零点 $-0.2$ 离原点很近，所以超调较大，但 $y\to1$，误差趋于 0。` },
-            { show: [0, 1, 2], note: String.raw`$t=5$ 加入阶跃扰动 $w=1$：输出被推高，随后积分器把它拉回 $1$，扰动被完全抑制。` },
+            { show: [0, 1], marker: 0, note: String.raw`(a) 的设计：单位阶跃参考 $r=1$。零点 $-0.2$ 离原点很近，所以超调很大（峰值约 $1.98$），但 $y\to1$，误差趋于 0。$t=7$ 处的第二个峰来自扰动，见下一帧。` },
+            { show: [0, 1, 2], note: String.raw`$t=7$ 加入阶跃扰动 $w=1$：输出被推高（约 $1.84$），随后积分器把它拉回 $1$，扰动被完全抑制。` },
             { show: [0, 1, 2, 3], note: String.raw`(b) 的 PI 设计 $C=\frac{3s+1}{s}$，闭环 $(s+1)^2$：同样跟踪、同样抑制扰动，只是闭环只有两个极点。` }
           ]
         }
@@ -207,7 +207,8 @@ $$\text{stable}\iff b_1>1,\ b_0>0;\qquad F=(s+1)^2:\ \ b_1=3,\ b_0=1$$`,
       title: String.raw`Answer to (b)`,
       short: "(b) 结论",
       math: String.raw`$$\text{Yes: }\ C(s)=\frac{3s+1}{s},\qquad F(s)=(s+1)^2,\qquad \deg A=1$$
-<p>$\deg A=0$ is impossible: without the factor $s$ in $A(s)$ a step $w$ is not rejected. The catch: $C(s)$ is proper but not strictly proper.</p>`,
+$$\deg A=0:\ A(0)\neq0\ \Rightarrow\ \text{step } w \text{ not rejected}$$
+$$\text{catch: } C \text{ proper, not strictly proper}$$`,
       why: String.raw`<p>回答"Yes"并给出设计，再补一句为什么不能到 0 次。苏老师（Week 13）指出的<mark>代价：$\deg B=\deg A$，$C$ 不再严格真</mark>，有直通项 $3$。</p>`,
       deep: String.raw`<p>(a) 是定理 10.3 的串联形式 $C=\frac{B}{\bar A\phi}$，一定严格真；(b) 是"把内模并入 $A(s)$"（例 10.2、10.3 的做法），阶数更低，但只真有理。</p>
 <p>闭环极点个数也变了：(a) 三个，(b) 两个，所以 (b) 不能同时满足 (a) 的极点要求。</p>`,

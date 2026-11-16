@@ -47,7 +47,7 @@ $$\Delta(\theta)=(I+mL^2)(m+M)-m^2L^2\cos^2\theta\ge(I+mL^2)M+mI>0$$</li>
   ],
   steps: [
     {
-      id: "s1", part: "(a)",
+      id: "s1", method: "a9", part: "(a)",
       title: "Acceleration of the proof mass in rotating axes",
       short: "转动坐标轴下的加速度",
       math: String.raw`$$e_r=\bm{\sin\theta\\ \cos\theta},\quad e_t=\bm{\cos\theta\\ -\sin\theta},\qquad \dot e_r=\dot\theta e_t,\quad \dot e_t=-\dot\theta e_r$$
@@ -58,7 +58,7 @@ $$p=x_ce_x+Le_r\ \Rightarrow\ \ddot p=\ddot x_ce_x+L\ddot\theta\,e_t-L\dot\theta
       kps: ["q3a-state-eq"]
     },
     {
-      id: "s2", part: "(a)", result: true,
+      id: "s2", method: "a9", part: "(a)", result: true,
       title: "Two projections give the two rows",
       short: "切向投影、水平投影",
       math: String.raw`$$F_yL\sin\theta-F_xL\cos\theta=-L\,e_t^TF=-mL\big(\ddot x_c\cos\theta+L\ddot\theta\big)$$
@@ -69,7 +69,7 @@ $$\begin{aligned}I\ddot\theta&=u-mL(\ddot x_c\cos\theta+L\ddot\theta)\\ M\ddot x
       kps: ["q3a-state-eq"]
     },
     {
-      id: "s3", part: "(a)", result: true,
+      id: "s3", method: "a9", part: "(a)", result: true,
       title: "Lower bound of the determinant, then Cramer's rule",
       short: "$\\Delta>0$，解出加速度",
       math: String.raw`$$\Delta(\theta)=(I+mL^2)(m+M)-m^2L^2\cos^2\theta\ \ge\ (I+mL^2)(m+M)-m^2L^2=(I+mL^2)M+mI>0$$
@@ -80,7 +80,7 @@ $$h:=mL\dot\theta^2\sin\theta-kx_c:\qquad \ddot\theta=\frac{(m+M)u-mL\cos\theta\
       kps: ["q3a-inv2"]
     },
     {
-      id: "s4", part: "(b)", must: true, result: true,
+      id: "s4", method: "a9", part: "(b)", must: true, result: true,
       title: String.raw`State equation in the form $f(x)+g(x)u$`,
       short: "(b) $\\dot x=f(x)+g(x)u$",
       math: String.raw`$$\dot x=\underbrace{\bm{x_2\\ -\frac{mL\cos x_1}{\Delta(x_1)}h(x)\\ x_4\\ \frac{I+mL^2}{\Delta(x_1)}h(x)}}_{f(x)}+\underbrace{\bm{0\\ \frac{m+M}{\Delta(x_1)}\\ 0\\ -\frac{mL\cos x_1}{\Delta(x_1)}}}_{g(x)}u,\qquad h(x)=mLx_2^2\sin x_1-kx_3$$`,

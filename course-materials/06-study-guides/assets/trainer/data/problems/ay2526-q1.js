@@ -15,7 +15,9 @@ TRAINER.add({
     kind: "final", label: "Final 2025-2026 Q1", short: "25/26 Q1", marks: "14 + 6",
     ref: "../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
   },
-  statement: String.raw`<p>Consider $\dot x=Ax+Bu$, $y=Cx$, where</p>
+  statement: String.raw`<p>Consider the following linear time-invariant system</p>
+$$\begin{aligned}\dot x(t)&=Ax(t)+Bu(t),\\ y(t)&=Cx(t),\end{aligned}$$
+<p>where</p>
 $$A=\bm{0 & -1 & 0\\ 1 & -2 & 1\\ 0 & 0 & 1},\quad B=\bm{1\\ 0\\ 0},\quad C=\bm{0 & 1 & 0},$$
 <p>$x$ is the state, $y$ is the output, and $u$ is the control input.</p>
 <ol class="parts">
@@ -109,7 +111,7 @@ $$\Rightarrow\ c=0,\ \ a-b=1,\qquad v_2=\bm{1\\ 0\\ 0}$$`,
       title: String.raw`Eigenvector for $\lambda=1$`,
       short: "$\\lambda=1$ 的特征向量",
       math: String.raw`$$A-I=\bm{-1 & -1 & 0\\ 1 & -3 & 1\\ 0 & 0 & 0},\qquad (A-I)v_3=0:\quad v_3=\bm{-1\\ 1\\ 4}$$`,
-      why: String.raw`<p>单根直接解齐次方程 $(A-I)v=0$：两条有效方程、三个未知数，自由取一个分量。</p>`,
+      why: String.raw`<p>单根直接解齐次方程 $(A-I)v=0$：两条有效方程、三个未知数，<mark>自由取一个分量</mark>。</p>`,
       deep: String.raw`<p>设 $v_3=[a\ b\ c]^T$。第 1 行：$-a-b=0$，即 $b=-a$；第 2 行：$a-3b+c=0$，即 $c=3b-a=-4a$。取 $a=-1$ 得 $v_3=[-1\ 1\ 4]^T$。</p>`,
       check: String.raw`<p>$Av_3=[-1,\ -1-2+4,\ 4]^T=[-1\ 1\ 4]^T=v_3$。✓</p>`,
       kps: ["charpoly"]
@@ -142,6 +144,7 @@ $$J=Q^{-1}AQ=\bm{-1 & 1 & 0\\ 0 & -1 & 0\\ 0 & 0 & 1}$$`,
       math: String.raw`$$e^{At}=\bm{(1+t)e^{-t} & -te^{-t} & \tfrac14\big[(1+2t)e^{-t}-e^{t}\big]\\ te^{-t} & (1-t)e^{-t} & \tfrac14\big[e^{t}+(2t-1)e^{-t}\big]\\ 0 & 0 & e^{t}}$$`,
       why: String.raw`<p>先算 $Qe^{Jt}$：<mark>它的每一列就是"模态乘向量"</mark>（$e^{-t}v_1$、$e^{-t}(tv_1+v_2)$、$e^{t}v_3$），再右乘 $Q^{-1}$。这样比三个矩阵硬乘快得多，也不容易错。</p>`,
       deep: String.raw`<p>$Qe^{Jt}$ 的第 2 列：$Q$ 乘 $e^{Jt}$ 的第 2 列 $[te^{-t}\ e^{-t}\ 0]^T$，等于 $te^{-t}v_1+e^{-t}v_2$。</p><p>然后用 $Qe^{Jt}$ 的每一行去乘 $Q^{-1}$ 的每一列。动画逐行演示了这个过程。</p>`,
+      trap: String.raw`<p>顺序是 $Qe^{Jt}Q^{-1}$（因为 $x=Q\bar x$），写成 $Q^{-1}e^{Jt}Q$ 结果完全不同，而且 $t=0$ 的自检照样得到 $I$，查不出来；要再验一下导数 $\frac{d}{dt}e^{At}\big|_{t=0}=A$。</p>`,
       check: String.raw`<p>$t=0$ 时得到 $I$。✓ 不稳定模态 $e^{t}$ 只出现在第三列，与 $v_3$ 的方向一致。再验 $\frac{d}{dt}(1,3)\text{ 元}\big|_{t=0}=\frac{2-1-1}{4}=0=a_{13}$。✓</p>`,
       kps: ["eAt"],
       anim: {
@@ -188,7 +191,10 @@ $$C_{12}=(-1)^{1+2}\begin{vmatrix}-1 & -1\\ 0 & s-1\end{vmatrix}=-\big[-(s-1)\bi
       title: "Output response",
       short: "$y(t)$",
       math: String.raw`$$y(t)=1-e^{-t}-te^{-t}=1-(1+t)e^{-t},\qquad t\ge0$$`,
-      why: String.raw`<p>查拉氏表：$\frac1s\to1$，$\frac{1}{s+1}\to e^{-t}$，$\frac{1}{(s+1)^2}\to te^{-t}$。</p>`,
+      why: String.raw`<p>查拉氏表：$\frac1s\to1$，$\frac{1}{s+1}\to e^{-t}$，<mark>$\frac{1}{(s+1)^2}\to te^{-t}$</mark>（二重极点给出 $t$ 乘指数）。</p>`,
+      deep: String.raw`<p>逐项反变换：$Y(s)=\frac1s-\frac{1}{s+1}-\frac{1}{(s+1)^2}$，所以 $y(t)=1-e^{-t}-te^{-t}$，后两项合并成 $-(1+t)e^{-t}$。</p>
+<p>时域核对：$Ce^{A\sigma}B=[e^{A\sigma}]_{21}=\sigma e^{-\sigma}$，</p>
+$$y(t)=\int_0^t\sigma e^{-\sigma}d\sigma=\Big[-(1+\sigma)e^{-\sigma}\Big]_0^t=1-(1+t)e^{-t}$$`,
       check: String.raw`<p>$y(0)=0$（零初始状态）✓；$y(\infty)=G(0)\cdot1=1$ ✓；$\dot y(0)=0$（相对阶为 2）✓。</p>`,
       kps: ["partial-fraction"],
       anim: {
@@ -216,7 +222,10 @@ $$C_{12}=(-1)^{1+2}\begin{vmatrix}-1 & -1\\ 0 & s-1\end{vmatrix}=-\big[-(s-1)\bi
       short: "为什么输出有界",
       math: String.raw`$$\dot x_3=x_3,\ \ x_3(0)=0\ \Rightarrow\ x_3(t)\equiv0$$
 <p>$B=e_1$ never drives $x_3$, so the mode $e^{t}$ ($\lambda=1$) is uncontrollable and cancels in $G(s)$.</p>`,
-      why: String.raw`<p>卷面上写一句原因能拿分：$A$ 的第三行是 $[0\ 0\ 1]$，$\dot x_3=x_3$ 不含 $u$，零初始状态下 $x_3$ 永远是 0，所以 $e^{t}$ 不出现在零状态响应里。</p><p>这也是 Q2"能控性"的伏笔：$\lambda=1$ 是不能控的模态。</p>`,
+      why: String.raw`<p>卷面上写一句原因能拿分：$A$ 的第三行是 $[0\ 0\ 1]$，$\dot x_3=x_3$ 不含 $u$，零初始状态下 $x_3$ 永远是 0，所以 <mark>$e^{t}$ 不出现在零状态响应里</mark>。</p><p>这也是 Q2"能控性"的伏笔：$\lambda=1$ 是不能控的模态。</p>`,
+      deep: String.raw`<p>$x_3$ 不受 $u$ 影响，$x_3\equiv0$；于是前两个状态满足</p>
+$$\dot x_1=-x_2+u,\qquad \dot x_2=x_1-2x_2+x_3=x_1-2x_2$$
+<p>这个 $2\times2$ 子系统的矩阵 $\bm{0&-1\\1&-2}$ 只有特征值 $-1,-1$，所以 $y=x_2$ 只含 $e^{-t}$、$te^{-t}$ 和常数。注意：$A$ 本身仍不稳定，只要 $x_3(0)\ne0$，$x_3=x_3(0)e^{t}$ 就会发散（内部不稳定，输出看不出来）。</p>`,
       kps: ["hidden-mode"]
     }
   ]

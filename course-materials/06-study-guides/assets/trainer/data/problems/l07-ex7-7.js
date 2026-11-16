@@ -110,7 +110,7 @@ $$-s^2-2s+1=-\big(s+\tfrac83\big)\big(s-\tfrac23\big)-\tfrac79\ \Rightarrow\ \xr
       }
     },
     {
-      id: "s5", part: "U(s)", method: "b4",
+      id: "s5", part: "U(s)", method: "b4", result: true,
       title: String.raw`The unimodular $U(s)$`,
       short: "$U(s)$，$\\det U=\\frac37$",
       math: String.raw`$$U=\bm{-\frac17s(3s+8) & 1+\frac67s & \frac17(3s^3-s^2+6s+14)\\[2pt] \frac17(3s+8) & -\frac67 & -\frac17(3s^2-s+13)\\[2pt] -\frac37(s^2+2s-1) & \frac37(2s+1) & \frac37(s^3-s^2+3s+1)},\qquad \det U=\frac37$$`,

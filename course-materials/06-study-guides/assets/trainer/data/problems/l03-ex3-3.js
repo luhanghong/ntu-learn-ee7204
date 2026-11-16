@@ -38,6 +38,7 @@ $$A=\bm{1 & 1 & 2\\ 0 & 1 & 3\\ 0 & 0 & 2}.$$
       short: "特征值 $1,1,2$",
       math: String.raw`$$\det(\lambda I-A)=(\lambda-1)(\lambda-1)(\lambda-2)\qquad \lambda_{1,2}=1,\ \ \lambda_3=2$$`,
       why: String.raw`<p>上三角矩阵：<mark>特征值就是对角元</mark>。二重根 1 要接着判断几何重数。</p>`,
+      deep: String.raw`<p>$\lambda I-A=\bm{\lambda-1&-1&-2\\0&\lambda-1&-3\\0&0&\lambda-2}$ 仍是上三角，沿第一列逐次展开，每次只剩对角元，所以行列式是三个对角元之积；上方的 $-1$、$-2$、$-3$ 不影响结果。</p>`,
       check: String.raw`<p>$\operatorname{tr}A=1+1+2=4$ ✓。</p>`,
       kps: ["charpoly"]
     },

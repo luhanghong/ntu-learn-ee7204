@@ -36,7 +36,7 @@ TRAINER.add({
       short: "写出 $A^TP+PA=-I$",
       math: String.raw`$$\bm{-1 & 2\\ 1 & -3}\bm{p_{11} & p_{12}\\ p_{12} & p_{22}}+\bm{p_{11} & p_{12}\\ p_{12} & p_{22}}\bm{-1 & 1\\ 2 & -3}=\bm{-1 & 0\\ 0 & -1}$$`,
       why: String.raw`<p>第一项是 <mark>$A^T$：它的行是 $A$ 的列</mark>。$P$ 设成对称矩阵，未知数只有 $p_{11},p_{12},p_{22}$。</p>`,
-      trap: String.raw`<p>写成 $AP+PA$，或者右边写成 $+I$，都会得到错误的 $P$ 和相反的结论。</p>`,
+      trap: String.raw`<p>写成 $AP+PA$ 会得到错误的 $P$；右边写成 $+I$ 会解出 $-P$，它负定，于是得出"不稳定"这个相反的结论。</p>`,
       kps: ["q3a-lyap-eq"]
     },
     {
@@ -52,7 +52,7 @@ $$A^TP+PA=\bm{2(-p_{11}+2p_{12}) & p_{11}-4p_{12}+2p_{22}\\ p_{11}-4p_{12}+2p_{2
       kps: ["q3a-lyap-eq"]
     },
     {
-      id: "s3", part: "solve", method: "a8",
+      id: "s3", part: "solve", method: "a8", result: true,
       title: "Solve",
       short: "$p_{12}=\\frac58$，$p_{11}=\\frac74$，$p_{22}=\\frac38$",
       math: String.raw`$$p_{11}=2p_{12}+\tfrac12,\qquad p_{22}=\frac{2p_{12}+1}{6}$$

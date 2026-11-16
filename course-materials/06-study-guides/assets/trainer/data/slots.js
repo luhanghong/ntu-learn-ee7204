@@ -44,7 +44,8 @@ TRAINER.slots({
       title: "Stability",
       zh: "稳定性（含非线性系统）",
       method: [
-        { id: "a1", label: "平衡点：解 $f(x)=0$", must: true },
+        { id: "a9", label: "建模：由运动方程写状态方程" },
+        { id: "a1", label: "平衡点：解 $f(x)=0$", must: true, deps: ["a9"] },
         { id: "a2", label: "线性化：Jacobian 矩阵", must: true, deps: ["a1"] },
         { id: "a3", label: "$\\lambda$(Jacobian) 定局部（指数）稳定", must: true, deps: ["a2"] },
         { id: "a4", label: "检查 $V$ 正定、径向无界", deps: ["a1"] },
@@ -64,7 +65,8 @@ TRAINER.slots({
         { id: "b3", label: "化为 $\\bm{R\\\\ 0}$ 或行 Hermite 形", must: true, deps: ["b2"] },
         { id: "b4", label: "$U=E_k\\cdots E_1$，$\\det U$ 为非零常数", deps: ["b3"] },
         { id: "b5", label: "秩与降秩点：子式的公共根", must: true, deps: ["b1"] },
-        { id: "b6", label: "互质与 Bezout：对所有 $s$ 列满秩", must: true, deps: ["b5", "b3"] }
+        { id: "b6", label: "互质与 Bezout：对所有 $s$ 列满秩", must: true, deps: ["b5", "b3"] },
+        { id: "b7", label: "列次数与 $D_{hc}$：列既约判定", deps: ["b3"] }
       ]
     },
     {
@@ -95,7 +97,8 @@ TRAINER.slots({
         { id: "d5", label: "检验跟踪与扰动抑制", must: true, deps: ["d4"] },
         { id: "d6", label: "多变量：常数 $N$，矩阵多项式匹配", deps: ["d1"] },
         { id: "d7", label: "状态空间积分作用：增广系统能控，求 $k$、$k_a$", deps: ["d1"] },
-        { id: "d8", label: "降阶追问：$\\phi$ 放进 $A(s)$ 的代价", deps: ["d4"] }
+        { id: "d8", label: "降阶追问：$\\phi$ 放进 $A(s)$ 的代价", deps: ["d4"] },
+        { id: "d9", label: "最小实现与 Lyapunov 法求 $K$（不考）", out: true }
       ]
     }
   ],

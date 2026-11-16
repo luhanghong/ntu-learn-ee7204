@@ -61,7 +61,7 @@ $$\rank=2<3\ \Rightarrow\ \lambda_1\ \text{uncontrollable}$$`,
 $$\lambda_1\ne\lambda_2:\ \rank=3\ \Rightarrow\ \lambda_2\ \text{controllable}$$`,
       why: String.raw`<p>第 1、3、4 列各有一个主元，秩 3。<mark>$\lambda_2$ 的 Jordan 块由 $B$ 推动它的最后一个状态 $x_3$，再经块内的 1 传到 $x_2$</mark>，整块都能控。</p>`,
       deep: String.raw`<p>$A-\lambda_2I$ 本身的秩是 2（$\lambda_2$ 只有一个 Jordan 块，缺一个方向）；$B=e_3$ 正好提供第 3 行的主元，补上了缺的方向。</p>
-<p>规律：单输入时，一个 Jordan 块能控 $\iff$ $B$ 在该块最后一行的元素非零。</p>`,
+<p>规律：单输入、且不同 Jordan 块的特征值互不相同时，一个 Jordan 块能控 $\iff$ $B$ 在该块最后一行的元素非零。若同一个特征值有两个 Jordan 块，单输入系统一定不能控。</p>`,
       kps: ["q2-pbh"],
       pre: ["geo-mult"]
     },

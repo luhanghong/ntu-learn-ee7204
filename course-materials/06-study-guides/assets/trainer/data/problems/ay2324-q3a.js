@@ -79,7 +79,8 @@ $$sw_1-w_2=0,\qquad sw_2-w_3=0,\qquad -w_1+sw_3=1$$
 $$\operatorname{Re}p<0\ \Rightarrow\ \text{the system is BIBO stable}$$`,
       why: String.raw`<p>分子 $s-1$ 正好约掉分母里的不稳定因子，<mark>剩下的极点全在开左半平面</mark>，所以 BIBO 稳定。两种稳定性的结论不同，这正是本题要考的。</p>`,
       deep: String.raw`<p>BIBO 稳定的判据：真有理 $G(s)$ 的所有极点（约分之后）实部为负。等价地，脉冲响应绝对可积：$g(t)=\frac{2}{\sqrt3}e^{-t/2}\sin\frac{\sqrt3}{2}t$，$\int_0^\infty|g|\,dt\le\frac{2}{\sqrt3}\cdot2<\infty$。</p>
-<p>动画：左边是 $A$ 的三个特征值，加上分子的零点 $s=1$ 后，右半平面的极点与零点重合而对消。</p>`,
+<p>动画：先画 $A$ 的三个特征值，再加上分子的零点 $s=1$：右半平面的极点与零点重合而对消，只剩左半平面的两个极点。</p>`,
+      trap: String.raw`<p>最常见的错误：看到分母 $s^3-1$ 有根 $s=1$，不约分就写"not BIBO stable"。BIBO 稳定要看<b>约去公因式之后</b>的极点。</p>`,
       check: String.raw`<p>$G(0)=1$：从 $\frac{s-1}{s^3-1}$ 在 $s=0$ 处得 $\frac{-1}{-1}=1$，与约分后的 $\frac{1}{1}$ 一致。✓</p>`,
       kps: ["q3a-bibo"],
       anim: {

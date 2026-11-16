@@ -72,6 +72,7 @@ $$E_{ij}:\ r_i\leftrightarrow r_j,\qquad E_i(c):\ c\,r_i\ (c\ne0),\qquad E_{ij}(
 $$(s+2)(s-2)-(s+3)(s+2)=(s+2)\big[(s-2)-(s+3)\big]=-5(s+2)$$
 <p>不分解直接算也可以：$s^2-4-(s^2+5s+6)=-5s-10$。</p>`,
       check: String.raw`<p>$\det(E_1P)=(s+2)\cdot(-5)(s+2)=-5(s+2)^2=\det P$，因为 $\det E_1=1$。✓</p>`,
+      trap: String.raw`<p>只能用<b>行</b>变换：$U$ 在左边，$U(s)P(s)$ 只改行。用列变换（例如第 2 列减第 1 列）得到的是 $P(s)V(s)$，不是题目要的 $U(s)P(s)$。</p>`,
       kps: ["q3b-elementary"]
     },
     {
@@ -117,7 +118,7 @@ $$(s+2)(s-2)-(s+3)(s+2)=(s+2)\big[(s-2)-(s+3)\big]=-5(s+2)$$
       math: String.raw`$$U(s)P(s)=\bm{s+2 & 0\\ 0 & -5(s+2)}$$
 <p>Yes, such a unimodular $U(s)$ exists ($\det U=1$). Check: $\det(UP)=-5(s+2)^2=\det P$.</p>`,
       why: String.raw`<p>答案三要素：<mark>写出 $U$、说明 $\det U$ 是非零常数、写出对角阵 $UP$</mark>。</p>`,
-      deep: String.raw`<p>对角阵不唯一：再做 $E_3=E_2(-\frac15)$（第二行乘 $-\frac15$）得到首一的 $(s+2)I_2$，对应</p>
+      deep: String.raw`<p>对角阵不唯一：再做 $E_3$：第二行乘 $-\frac15$，得到首一的 $(s+2)I_2$，对应</p>
 $$U'=\bm{\frac{2-s}{5} & \frac15\\ \frac{s+3}{5} & -\frac15},\qquad \det U'=-\tfrac15,\qquad U'P=(s+2)I_2.$$
 <p>两者都对。题目只问"是否存在"，写出一个即可。</p>`,
       check: String.raw`<p>$\det(UP)=(s+2)\cdot\big(-5(s+2)\big)=-5(s+2)^2$，与第 1 步的 $\det P$ 相同（因为 $\det U=1$）。✓</p>`,

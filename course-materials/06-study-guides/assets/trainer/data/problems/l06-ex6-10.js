@@ -96,7 +96,7 @@ $$\bar A=TAT^{-1}=\left[\begin{array}{cc|c}1 & 0 & 0\\ 1 & 1 & 0\\ \hline 0 & 0 
       math: String.raw`$$\bar A_{22}=1:\ \text{uncontrollable mode } \lambda=1>0\ \Rightarrow\ \text{not stabilizable}$$
 $$\rank\bm{A-I & B}=2<3$$`,
       why: String.raw`<p>不能控模态 $=\lambda(\bar A_{22})$。<mark>它等于 1，在右半平面</mark>，任何状态反馈都动不了，所以不可镇定。</p>`,
-      deep: String.raw`<p>$A$ 的特征值是三重的 1（下三角加一个上方的 1，对角线全是 1）。三个 1 中有两个在能控块 $\bar A_{11}$，一个在不能控块。</p>
+      deep: String.raw`<p>$sI-A$ 的第 2 行只有 $s-1$ 非零，按第 2 行展开：$\det(sI-A)=(s-1)\begin{vmatrix}s-1&0\\0&s-1\end{vmatrix}=(s-1)^3$，特征值是三重的 1。三个 1 中有两个在能控块 $\bar A_{11}$，一个在不能控块 $\bar A_{22}$。</p>
 <p>左特征向量 $w=[1\ 0\ -1]$：$wA=[1,\ 1-1,\ -1]=w$，$wB=[0-0,\ 1-1]=[0\ 0]$。</p>`,
       kps: ["q2-stab-detect", "q2-pbh"]
     },

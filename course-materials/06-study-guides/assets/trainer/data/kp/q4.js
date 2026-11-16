@@ -35,7 +35,7 @@ TRAINER.kp([
   },
   {
     id: "q4-colop", title: "幺模列变换降列次数", en: "column reduction by unimodular column operations",
-    body: String.raw`取 $D_{hc}v=0$ 的向量 $v$，在次数最高的列上减去其他列乘 $s^{k_i-k_j}$ 的组合，使该列次数下降。把所有列变换合成 $U(s)$，同时做 $D'=DU$、$N'=NU$。反复直到 $\det D_{hc}\ne0$。`,
+    body: String.raw`取 $D_{hc}v=0$ 的非零向量 $v$，在 $v_j\ne0$ 的列中选次数 $k_j$ 最大的第 $j$ 列，把它换成 $\frac{1}{v_j}\sum_i v_i\,s^{k_j-k_i}\times(\text{第 } i \text{ 列})$，该列的 $s^{k_j}$ 项就抵消了（例：$v=[1\ 0\ {-1}]^T$、$k_1-k_3=1$ 给出 $c_1-s\,c_3$）。把所有列变换合成 $U(s)$，同时做 $D'=DU$、$N'=NU$。反复直到 $\det D_{hc}\ne0$。`,
     guide: "chapter-07-polynomial-fraction-description.html#colred"
   },
   {
