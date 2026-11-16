@@ -21,6 +21,7 @@
     tocMin: 72, tocMaxFrac: 0.55, tocDefault: 190,
     mapMin: 110, mapMaxFrac: 0.6, mapDefault: 210,
     leftMin: 0.25, leftMax: 0.75, leftDefault: 0.54,
+    mainMinFrac: 0.45, splitPx: 7, tocAutoHideBelow: 760,
     fitMin: 0.62,
     xp: { firstRate: 5, master: 10, solved: 30 },
     xpPerLevel: 120,
@@ -130,7 +131,7 @@
   function blankState() {
     return {
       v: 1, xp: 0, days: {}, ratings: {}, flags: {}, notes: {}, done: {}, seen: {},
-      layout: { toc: CFG.tocDefault, map: CFG.mapDefault, left: CFG.leftDefault, showToc: true, showMap: true },
+      layout: { toc: CFG.tocDefault, map: CFG.mapDefault, left: CFG.leftDefault, showToc: window.innerHeight >= CFG.tocAutoHideBelow, showMap: true },
       mode: "learn", last: null
     };
   }
@@ -321,8 +322,17 @@
     L.toc = clamp(L.toc, CFG.tocMin, vh * CFG.tocMaxFrac);
     L.map = clamp(L.map, CFG.mapMin, vh * CFG.mapMaxFrac);
     L.left = clamp(L.left, CFG.leftMin, CFG.leftMax);
-    app.style.setProperty("--toc-h", L.toc + "px");
-    app.style.setProperty("--map-h", L.map + "px");
+    /* On short windows the contents and map shrink (not below their minimum) so that the
+       problem row keeps at least CFG.mainMinFrac of the height; the saved sizes are kept. */
+    var t = L.showToc ? L.toc : 0, m = L.showMap ? L.map : 0;
+    var room = vh - (hud ? hud.offsetHeight : 0) - 2 * CFG.splitPx - CFG.mainMinFrac * vh;
+    if (t + m > room && t + m > 0) {
+      var k = Math.max(0, room) / (t + m);
+      if (t) { t = Math.max(CFG.tocMin, t * k); }
+      if (m) { m = Math.max(CFG.mapMin, m * k); }
+    }
+    app.style.setProperty("--toc-h", (L.showToc ? t : L.toc) + "px");
+    app.style.setProperty("--map-h", (L.showMap ? m : L.map) + "px");
     app.style.setProperty("--left-w", (L.left * 100).toFixed(2) + "%");
     app.classList.toggle("no-toc", !L.showToc);
     app.classList.toggle("no-map", !L.showMap);
@@ -596,6 +606,7 @@
     var p = REG.problems[cur.p];
     var list = $(".steps", left);
     if (!list) { return; }
+    var keepScroll = left.scrollTop;
     list.innerHTML = "";
     var lastPart = null;
     p.steps.forEach(function (st, i) {
@@ -627,6 +638,7 @@
       list.appendChild(li);
     });
     renderMath(list);
+    left.scrollTop = keepScroll;
     markActive();
     renderProgress();
   }
@@ -672,11 +684,15 @@
       li.setAttribute("data-r", String(r));
       $all(".rb", li).forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-rate") === r); });
     }
+    /* Update the analysis pane in place: rebuilding it would reset its scroll position,
+       restart the animation and close the opened explanation layers. */
+    if (cur.s === st.id) {
+      $all(".i-rate .rb", right).forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-rate") === r); });
+    }
     renderProgress();
     renderTocState();
     renderHud();
     if (window.TRAINER_MAP) { window.TRAINER_MAP.update(); }
-    if (cur.s === st.id) { renderInfo(); }
   }
   function toggleFlag(pid, sid, f) {
     var k = key(pid, sid || "_");
