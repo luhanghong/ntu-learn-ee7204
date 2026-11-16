@@ -73,18 +73,55 @@
   </figure>
 </section>
 
+<section class="exam-card" id="exam-card" aria-label="Final exam card">
+  <header><h3>&#x1F3AF; Final exam card<span class="zh">期末考点卡</span></h3><span class="xc-level"></span></header>
+  <dl class="xc-facts">
+    <div><dt>Slot<span class="zh">题号</span></dt><dd>No slot of its own: a step inside Q2 and Q3(a); the question map names Ch.1 in 2 of 3 finals, and the 2023-2024 BIBO test in Q3(a) also needs $C(sI-A)^{-1}B$<div class="zh-line">没有单独的题号：是 Q2 和 Q3(a) 中的一步；题目对照表中三年有两年列出第 1 章，2023-2024 Q3(a) 判断 BIBO 稳定时也要用 $C(sI-A)^{-1}B$</div></dd></div>
+    <div><dt>Marks<span class="zh">分值</span></dt><dd>Counted inside Q2 (with Ch.5, 60 / 300) and Q3(a) (with Ch.4, 30 / 300); the only stand-alone part is 2024-2025 Q2(c), 4 marks<div class="zh-line">分值计入 Q2（与第 5 章合计 60 分）和 Q3(a)（与第 4 章合计 30 分）；唯一单独计分的小问是 2024-2025 Q2(c)，4 分</div></dd></div>
+    <div><dt>Asked as<span class="zh">考法</span></dt><dd>The controllable canonical form (CCF) of a third-order $G(s)$ (2025-2026 Q2(a)), $C(sI-A)^{-1}B$ of a $3\times3$ system (2024-2025 Q2(c)), the equilibrium and its linearization (2025-2026 Q3(a)(i))<div class="zh-line">三阶 $G(s)$ 的能控标准型（2025-2026 Q2(a)）、$3\times3$ 系统的 $C(sI-A)^{-1}B$（2024-2025 Q2(c)）、平衡点及其线性化（2025-2026 Q3(a)(i)）</div></dd></div>
+    <div><dt>Lecturer<span class="zh">老师</span></dt><dd>Prof. Xie: the conversions to state space and back, and linearization, are on his Part I exam list (Week 7); using linearization to judge stability is required (Week 6)<div class="zh-line">谢老师：状态空间与其他描述的相互转换、线性化都在第一部分考试清单上（第 7 周）；要求会用线性化判断稳定性（第 6 周）</div></dd></div>
+  </dl>
+  <div class="xc-cols">
+    <div class="xc-must">
+      <h4>&#x2705; Must know<span class="zh">必会</span></h4>
+      <ul>
+        <li>The CCF (companion form) from a transfer function: last row $-a_0,\dots,-a_{n-1}$, $B=[0\cdots0\;1]^T$, $C=[b_0\cdots b_{n-1}]$ (<a href="#ccf">Type 1</a>)<div class="zh-line">由传递函数写能控标准型：$A$ 最后一行按升幂抄分母系数并变号，$B$ 末位为 1，$C$ 按升幂抄分子系数</div></li>
+        <li>$G(s)=C\,\mathrm{adj}(sI-A)\,B/\det(sI-A)+D$ for a $3\times3$ $A$, computing only the entries you need (<a href="#ss2tf">Type 4</a>)<div class="zh-line">$3\times3$ 系统求传递函数：只算 $C\,\mathrm{adj}(sI-A)\,B$ 需要的那几项</div></li>
+        <li>Equilibrium from $f(x_0,u_0)=0$, then the Jacobian $A=\partial f/\partial x$ at that point (<a href="#lin">Type 5</a>)<div class="zh-line">由 $f(x_0,u_0)=0$ 求平衡点，再在该点求雅可比矩阵 $A=\partial f/\partial x$</div></li>
+      </ul>
+    </div>
+    <div class="xc-key">
+      <h4>&#x1F511; Key points and traps<span class="zh">重点与陷阱</span></h4>
+      <ul>
+        <li>The 2025-2026 Q2 $G(s)$ hides the factor $s+1$ in numerator and denominator: write the CCF from the unreduced fraction, and that common factor is why it comes out unobservable<div class="zh-line">2025-2026 Q2 的 $G(s)$ 分子分母都含因式 $s+1$：按未约分的分式写能控标准型，正是这个公因式使它不可观</div></li>
+        <li>Coefficients go in ascending powers, minus signs only in $A$, a missing power is a 0 in its slot<div class="zh-line">系数按升幂填写，只有 $A$ 变号，缺项的位置填 0</div></li>
+        <li>Inverting up to $3\times3$ by hand is required (Week 1): drill the adjugate<div class="zh-line">考试要求会手算最多 $3\times3$ 的逆矩阵（第 1 周），要练熟伴随矩阵</div></li>
+      </ul>
+    </div>
+    <div class="xc-skip">
+      <h4>&#x1F4A4; Low or not tested<span class="zh">低优先或不考</span></h4>
+      <ul>
+        <li>Discrete-time models, <a href="#dt">Discrete time</a>: not required (Week 4)<div class="zh-line">离散时间模型不要求（第 4 周）</div></li>
+        <li>The rocket Example 1.9 and other time-varying results of linearization: LTV systems are not in the exam (Weeks 3 and 4); the rest of <a href="#lin">Type 5</a> stays must-know<div class="zh-line">火箭例 1.9 这类线性化后得到的时变模型不考，时变系统不在考试范围（第 3、4 周）；线性化本身仍是必会内容</div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
+</section>
+
 <!-- ============================ EXAM MAP ============================ -->
-<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
-<p class="lede">Quiz 1 lists "state-space representation" as its first topic. That is this chapter. Stars show how likely each type is to carry marks<span class="zh">星级表示该题型的得分概率</span>.</p>
-<p class="zh-line">Quiz 1 公布的第一个考点就是“状态空间表示”，也就是本章内容。</p>
+<h2 id="map" data-exam="none" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">This chapter has no slot of its own in the final: its conversions are steps inside Q2 (the CCF of 2025-2026, the transfer function of 2024-2025) and its linearization starts Q3(a) (2025-2026). Each card shows the final-exam level of its type<span class="zh">每张卡片标出该题型的期末考查等级</span>; the section headings carry the same badge, and a click on a heading badge opens its evidence on the Exam Focus page.</p>
+<p class="zh-line">本章在期末没有单独的题号：它的模型转换是 Q2 中的一步（2025-2026 的能控标准型、2024-2025 的传递函数），线性化是 Q3(a) 的第一步（2025-2026）。卡片上的标签是期末考查等级，各节标题上有同样的标签，点击标题上的标签可查看 Exam Focus 页上的依据。</p>
 
 <div class="map">
-  <a href="#ccf"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 1: ODE or TF &rarr; state space</span><span class="d">Companion form, read coefficients straight into the matrices</span><span class="d zh-line">微分方程或传递函数 → 状态空间：友矩阵形式，直接抄系数</span></a>
-  <a href="#diag"><span class="stars">&#9733;&#9733;</span><span class="t">Type 2: TF &rarr; diagonal form</span><span class="d">Partial fractions, distinct real poles</span><span class="d zh-line">传递函数 → 对角型：部分分式，互异实极点</span></a>
-  <a href="#block"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: block diagram &rarr; state space</span><span class="d">One state per first-order block</span><span class="d zh-line">方框图 → 状态空间：一个一阶环节对应一个状态</span></a>
-  <a href="#ss2tf"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 4: state space &rarr; TF</span><span class="d">$G(s)=C(sI-A)^{-1}B+D$, reused in every later chapter</span><span class="d zh-line">状态空间 → 传递函数：后面每一章都会用到</span></a>
-  <a href="#lin"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: linearization</span><span class="d">Jacobians at an operating point</span><span class="d zh-line">线性化：在工作点求雅可比矩阵</span></a>
-  <a href="#vocab"><span class="stars">&#9733;</span><span class="t">Concept checks</span><span class="d">Causal, lumped, linear, time-invariant, proper</span><span class="d zh-line">概念判断：因果、集总、线性、时不变、真有理</span></a>
+  <a href="#ccf"><span class="t">Type 1: ODE or TF &rarr; state space</span><span class="d">Companion form, read coefficients straight into the matrices</span><span class="d zh-line">微分方程或传递函数 → 状态空间：友矩阵形式，直接抄系数</span></a>
+  <a href="#diag"><span class="t">Type 2: TF &rarr; diagonal form</span><span class="d">Partial fractions, distinct real poles</span><span class="d zh-line">传递函数 → 对角型：部分分式，互异实极点</span></a>
+  <a href="#block"><span class="t">Type 3: block diagram &rarr; state space</span><span class="d">One state per first-order block</span><span class="d zh-line">方框图 → 状态空间：一个一阶环节对应一个状态</span></a>
+  <a href="#ss2tf"><span class="t">Type 4: state space &rarr; TF</span><span class="d">$G(s)=C(sI-A)^{-1}B+D$, reused in every later chapter</span><span class="d zh-line">状态空间 → 传递函数：后面每一章都会用到</span></a>
+  <a href="#lin"><span class="t">Type 5: linearization</span><span class="d">Jacobians at an operating point</span><span class="d zh-line">线性化：在工作点求雅可比矩阵</span></a>
+  <a href="#vocab"><span class="t">Concept checks</span><span class="d">Causal, lumped, linear, time-invariant, proper</span><span class="d zh-line">概念判断：因果、集总、线性、时不变、真有理</span></a>
 </div>
 
 <div class="call tip">
@@ -94,9 +131,9 @@
 </div>
 
 <!-- ============================ VOCAB ============================ -->
-<h2 id="vocab" data-toc="&#x1F9E9; Vocabulary">&#x1F9E9; Vocabulary in one table</h2>
-<p class="lede">Short-answer and true/false material. Memorize the test in the middle column.</p>
-<p class="zh-line">简答题和判断题的素材。重点记住中间一列的判别方法。</p>
+<h2 id="vocab" data-exam="med" data-exam-ev="concepts behind Q2, 0/3 asked alone" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x1F9E9; Vocabulary">&#x1F9E9; Vocabulary in one table</h2>
+<p class="lede">Concept material: no final asked it alone, but these terms are the language of the longer questions. Memorize the test in the middle column.</p>
+<p class="zh-line">概念素材：期末从未单独考过，但这些术语是大题的基本用语。重点记住中间一列的判别方法。</p>
 <ul class="recall">
   <li>Linear means superposition: $\mathcal L(c_1u_1+c_2u_2)=c_1\mathcal L(u_1)+c_2\mathcal L(u_2)$. Fastest test: zero input must give zero output.<div class="zh-line">线性就是满足叠加原理；最快的检验：零输入必须得到零输出</div></li>
   <li>Causal: $y(t)$ uses only $u(\tau)$ with $\tau\le t$. Lumped: finitely many state variables (continuous delay is distributed, discrete delay is lumped).<div class="zh-line">因果：只用过去和现在的输入；集总：状态变量个数有限（连续延迟是分布的，离散延迟是集总的）</div></li>
@@ -204,7 +241,7 @@
 </div>
 
 <!-- ============================ DESCRIPTIONS ============================ -->
-<h2 id="models" data-toc="&#x1F4E6; Two descriptions">&#x1F4E6; Two ways to describe the same system</h2>
+<h2 id="models" data-exam="med" data-exam-ev="Week 7 scope: the descriptions, 0/3 asked alone" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x1F4E6; Two descriptions">&#x1F4E6; Two ways to describe the same system</h2>
 <p class="lede">Input-output<span class="zh">输入输出描述</span> treats the system as a black box. State space<span class="zh">状态空间描述</span> shows the inside.</p>
 <p class="zh-line">输入输出描述把系统当作黑箱，只看外部关系；状态空间描述则能看到系统内部的状态。</p>
 <ul class="recall">
@@ -237,7 +274,7 @@
   $$\cA{A}: n\times n \qquad \cB{B}: n\times p \qquad \cC{C}: q\times n \qquad \cD{D}: q\times p \qquad \hat G(s): q\times p$$
 </div>
 
-<h3>Proper or not? <span class="tag must">must know</span></h3>
+<h3>Proper or not?</h3>
 <p>Write $\hat g(s)=N(s)/D(s)$. Compare degrees, or look at $\hat g(\infty)$.</p>
 <p class="zh-line">比较分子分母的次数，或者看 $s\to\infty$ 时的极限值。</p>
 <div class="tbl-wrap">
@@ -295,7 +332,7 @@
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="ccf" data-toc="&#x1F501; Type 1: ODE/TF to SS">&#x1F501; Type 1: ODE or transfer function &rarr; state space <span class="tag hot">exam hot</span></h2>
+<h2 id="ccf" data-exam="high" data-exam-ev="2025-2026 Q2 asks the canonical form; Week 7 scope" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F501; Type 1: ODE/TF to SS">&#x1F501; Type 1: ODE or transfer function &rarr; state space</h2>
 <p class="lede">The companion form<span class="zh">友矩阵形式 / 能控标准型</span> needs no calculation. You copy coefficients into fixed slots.</p>
 <p class="zh-line">友矩阵形式不需要任何计算，只要把系数抄到固定位置。</p>
 <ul class="recall">
@@ -304,7 +341,7 @@
   <li>ODE without $\dot u$ terms: take $x_1=y,\ x_2=\dot y,\dots$ directly.<div class="zh-line">右边没有 $u$ 的导数时，直接取 $y$ 及其各阶导数作状态</div></li>
 </ul>
 
-<div class="formula">
+<div class="formula x-must" data-exam-ev="2025-2026 Q2(a) asks the CCF">
   <div class="name">Given $\;\hat g(s)=\dfrac{b_{n-1}s^{n-1}+\dots+b_1s+b_0}{s^n+a_{n-1}s^{n-1}+\dots+a_1s+a_0}\;$ (strictly proper, leading coefficient 1)</div>
   $$\dot x=\cA{\bm{0 & 1 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & 1 \\ -a_0 & -a_1 & \cdots & -a_{n-1}}}x+\cB{\bm{0\\ \vdots\\ 0\\ 1}}u, \qquad y=\cC{\bm{b_0 & b_1 & \cdots & b_{n-1}}}x$$
 </div>
@@ -450,7 +487,7 @@
 </details>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="diag" data-toc="&#x1FA9C; Type 2: diagonal form">&#x1FA9C; Type 2: transfer function &rarr; diagonal form</h2>
+<h2 id="diag" data-exam="med" data-exam-ev="Week 7 scope (conversions), 0/3 finals" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x1FA9C; Type 2: diagonal form">&#x1FA9C; Type 2: transfer function &rarr; diagonal form</h2>
 <p class="lede">When the poles are <strong>real and distinct</strong><span class="zh">互异实极点</span>, partial fractions<span class="zh">部分分式展开</span> give a diagonal $A$. Asked for as "another realization" or "diagonal / modal form".</p>
 <p class="zh-line">极点为互异实数时，部分分式展开直接给出对角型 $A$。题目常以“另一种实现”或“对角型 / 模态型”的说法出现。</p>
 <ul class="recall">
@@ -525,7 +562,7 @@
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="block" data-toc="&#x1F9F1; Type 3: block diagram">&#x1F9F1; Type 3: block diagram &rarr; state space</h2>
+<h2 id="block" data-exam="med" data-exam-ev="Week 7 scope (conversions), 0/3 finals" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x1F9F1; Type 3: block diagram">&#x1F9F1; Type 3: block diagram &rarr; state space</h2>
 <p class="lede">Rule of thumb: <strong>one first-order block = one state</strong><span class="zh">一个一阶环节对应一个状态变量</span>.</p>
 <p class="zh-line">经验法则：方框图里每个一阶环节的输出取作一个状态变量。</p>
 <ul class="recall">
@@ -615,7 +652,7 @@
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="ss2tf" data-toc="&#x1F504; Type 4: SS to TF">&#x1F504; Type 4: state space &rarr; transfer function <span class="tag hot">exam hot</span></h2>
+<h2 id="ss2tf" data-exam="high" data-exam-ev="2024-2025 Q2(c); the BIBO test in 2023-2024 Q3(a)" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F504; Type 4: SS to TF">&#x1F504; Type 4: state space &rarr; transfer function</h2>
 <p class="lede">The most reused formula of Part I. It returns in stability, controllability and observer design.</p>
 <p class="zh-line">Part I 中复用率最高的公式：稳定性、能控性、观测器设计都会再用到。</p>
 <ul class="recall">
@@ -643,7 +680,7 @@
   </div>
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="2024-2025 Q2(c) asks the transfer function">
   <li><strong>Form $sI-A$</strong>: $s$ on the diagonal, flip the sign of every entry of $A$.<div class="zh-line">写出 $sI-A$：对角线放 $s$，$A$ 的每个元素变号</div></li>
   <li><strong>Determinant</strong> $\det(sI-A)$: this is the denominator (the characteristic polynomial<span class="zh">特征多项式</span>).<div class="zh-line">这个行列式就是传递函数的分母，也就是特征多项式</div></li>
   <li><strong>Only compute what you need.</strong> $C\,\mathrm{adj}(\cdot)\,B$ picks out a few entries of the adjugate<span class="zh">伴随矩阵</span>. Zeros in $B$ or $C$ remove whole columns or rows.<div class="zh-line">只算需要的部分：$B$ 或 $C$ 中的 0 可以让整列或整行不必计算</div></li>
@@ -730,7 +767,7 @@
 </details>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="lin" data-toc="&#x1F4D0; Type 5: linearization">&#x1F4D0; Type 5: linearization</h2>
+<h2 id="lin" data-exam="high" data-exam-ev="2025-2026 Q3(a); Weeks 6 and 7: required" data-exam-ref="exam-focus.html#h-nl" data-toc="&#x1F4D0; Type 5: linearization">&#x1F4D0; Type 5: linearization</h2>
 <p class="lede">Replace a nonlinear model by its tangent<span class="zh">切线近似</span> at an operating point<span class="zh">工作点</span>. The answer is four Jacobian matrices<span class="zh">雅可比矩阵</span>.</p>
 <p class="zh-line">在工作点附近用切线近似非线性模型，答案就是四个雅可比矩阵，分别对应 $A$、$B$、$C$、$D$。</p>
 <ul class="recall">
@@ -744,7 +781,7 @@
   $$\begin{gathered}\dot{\bar x}=\cA{A}\bar x+\cB{B}\bar u,\quad \bar y=\cC{C}\bar x+\cD{D}\bar u \\ \cA{A=\frac{\partial f}{\partial x}}\quad \cB{B=\frac{\partial f}{\partial u}}\quad \cC{C=\frac{\partial h}{\partial x}}\quad \cD{D=\frac{\partial h}{\partial u}}\quad\text{all at }(x_0,u_0)\end{gathered}$$
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="2025-2026 Q3(a)(i) asks the linearization">
   <li><strong>Put the model in first-order form</strong> $\dot x=f(x,u)$. Introduce states for higher derivatives if needed.<div class="zh-line">先化成一阶形式，必要时为高阶导数引入新的状态</div></li>
   <li><strong>Find the operating point.</strong> For an equilibrium<span class="zh">平衡点</span>, solve $f(x_0,u_0)=0$. It may also be a given trajectory $x_0(t)$.<div class="zh-line">求平衡点就是解 $f(x_0,u_0)=0$；工作点也可以是一条给定的轨迹</div></li>
   <li><strong>Differentiate symbolically.</strong> Row $i$, column $j$ of $\partial f/\partial x$ is $\partial f_i/\partial x_j$.<div class="zh-line">先用符号求偏导：雅可比矩阵第 $i$ 行第 $j$ 列是 $f_i$ 对 $x_j$ 的偏导</div></li>
@@ -867,12 +904,12 @@
 
 <details class="note">
   <summary>Side note: the satellite example (Example 1.7) &#x1F6F0;&#xFE0F; skim only</summary>
-  <p>Six states $(r,\dot r,\theta,\dot\theta,\phi,\dot\phi)$, three thrust inputs, linearized about a circular equatorial orbit with $r_0^3\omega_0^2=k$. The point of the slide is the <em>result</em>: the $6\times6$ matrix $A$ is block diagonal, so the in-plane motion $(r,\theta)$ decouples from the out-of-plane motion $\phi$. Too long to derive in a 30-minute quiz; know the method, not the matrix.</p>
+  <p>Six states $(r,\dot r,\theta,\dot\theta,\phi,\dot\phi)$, three thrust inputs, linearized about a circular equatorial orbit with $r_0^3\omega_0^2=k$. The point of the slide is the <em>result</em>: the $6\times6$ matrix $A$ is block diagonal, so the in-plane motion $(r,\theta)$ decouples from the out-of-plane motion $\phi$. Too long to derive in an exam answer; know the method, not the matrix.</p>
   <p class="zh-line">卫星例题：结果是分块对角矩阵，轨道平面内运动与平面外运动解耦。推导量太大，考试不太可能要求完整推导，掌握方法即可。</p>
 </details>
 
 <!-- ============================ DISCRETE ============================ -->
-<h2 id="dt" data-toc="&#x23F1;&#xFE0F; Discrete time">&#x23F1;&#xFE0F; Discrete time in 60 seconds</h2>
+<h2 id="dt" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="exam-focus.html#h-dt" data-toc="&#x23F1;&#xFE0F; Discrete time">&#x23F1;&#xFE0F; Discrete time in 60 seconds</h2>
 <p class="lede">Everything carries over. Swap the derivative for a one-step shift and $s$ for $z$.</p>
 <p class="zh-line">连续时间的结论全部照搬：把导数换成一步移位，把 $s$ 换成 $z$。</p>
 <ul class="recall">
@@ -911,7 +948,7 @@
 </div>
 
 <!-- ============================ EXERCISES ============================ -->
-<h2 id="ex" data-toc="&#x1F3CB;&#xFE0F; Lecture exercises">&#x1F3CB;&#xFE0F; Lecture exercises (slide 47)</h2>
+<h2 id="ex" data-exam="none" data-toc="&#x1F3CB;&#xFE0F; Lecture exercises">&#x1F3CB;&#xFE0F; Lecture exercises (slide 47)</h2>
 <p class="lede">The slides give no solutions. The answers below were worked out for this guide and cross-checked numerically. Do them on paper first.</p>
 <p class="zh-line">讲义没有给出答案。下面的解答由本指南推导，并经过数值验证。请先在纸上做一遍。</p>
 
@@ -1030,9 +1067,9 @@
 </div>
 
 <!-- ============================ CHEAT SHEET ============================ -->
-<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
-<p class="lede">Closed-book quiz: this is what has to be in your head.</p>
-<p class="zh-line">闭卷考试：这些内容必须记在脑子里。</p>
+<h2 id="sheet" data-exam="none" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<p class="lede">The final is closed book, with only a Laplace table appended: this is what has to be in your head.</p>
+<p class="zh-line">期末闭卷，只附拉氏变换表：这些内容必须记在脑子里。</p>
 
 <div class="sheet">
   <h3>Formulas<span class="zh">公式</span></h3>

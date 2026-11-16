@@ -41,8 +41,8 @@
   <div class="kicker">Lecture 3, slides 1 to 39 (the deck's own title slide says "Chapter 3")</div>
   <h1>The toolbox behind every later chapter</h1>
   <div class="hero-eq">$\cA{A}=T\,J\,T^{-1}$ $\Longrightarrow\ f(\cA{A})=T\,f(J)\,T^{-1}$</div>
-  <p class="sub">No quiz question says "linear algebra", yet <strong>every quiz question runs on it</strong>. This page keeps only the tools that solve problems: rank, eigenvalues, Jordan form, functions of a matrix, and the positive definite test.</p>
-  <p class="zh-line">考试不会单独考“线性代数”，但每道题都要用到它。本页只保留解题用得上的工具：秩、特征值、若尔当型、矩阵函数、正定性判别。</p>
+  <p class="sub">No final exam question says "linear algebra", yet <strong>every Part I question runs on it</strong>. This page keeps only the tools that solve problems: rank, eigenvalues, Jordan form, functions of a matrix, and the positive definite test.</p>
+  <p class="zh-line">期末不会单独考“线性代数”，但第一部分的每道题都要用到它。本页只保留解题用得上的工具：秩、特征值、若尔当型、矩阵函数、正定性判别。</p>
 
   <figure>
     <svg viewBox="0 0 860 312" role="img" aria-label="Map from the five tools of this chapter to the later chapters. Jordan form and functions of a matrix feed Chapter 3, eigenvalues and positive definite matrices feed Chapter 4, rank and null space feed Chapter 5.">
@@ -106,19 +106,56 @@
   </figure>
 </section>
 
+<section class="exam-card" id="exam-card" aria-label="Final exam card">
+  <header><h3>&#x1F3AF; Final exam card<span class="zh">期末考点卡</span></h3><span class="xc-level"></span></header>
+  <dl class="xc-facts">
+    <div><dt>Slot<span class="zh">题号</span></dt><dd>Q1 (20 marks) in all three finals, together with Ch.3; the rank tests of every Q2 also run on Tool 1<div class="zh-line">三年期末的 Q1（20 分），与第 3 章合考；每年 Q2 的秩判据也要用工具 1</div></dd></div>
+    <div><dt>Marks<span class="zh">分值</span></dt><dd>60 / 300 over the three papers (Ch.2 and 3 together); the Q2 marks count under Ch.5<div class="zh-line">三份试卷共 60 分（第 2、3 章合计）；Q2 的分数算在第 5 章</div></dd></div>
+    <div><dt>Asked as<span class="zh">考法</span></dt><dd>"Find a linear transformation" that brings a $3\times3$ $A$ to diagonal or Jordan form, then $e^{At}$ (the 12 to 15 mark part, shared with Ch.3)<div class="zh-line">求把 $3\times3$ 矩阵 $A$ 化为对角形或 Jordan 形的线性变换，再求 $e^{At}$（12 到 15 分的小题，与第 3 章合考）</div></dd></div>
+    <div><dt>Lecturer<span class="zh">老师</span></dt><dd>Prof. Xie: inverses up to $3\times3$ by hand (Week 1); a requested transformation means eigenvectors and generalized eigenvectors (Week 7)<div class="zh-line">谢老师：考试要会手算最多 $3\times3$ 的逆矩阵（第 1 周）；题目要求变换矩阵时用特征向量和广义特征向量（第 7 周）</div></dd></div>
+  </dl>
+  <div class="xc-cols">
+    <div class="xc-must">
+      <h4>&#x2705; Must know<span class="zh">必会</span></h4>
+      <ul>
+        <li>The Jordan route: eigenvalues, the eigenvector count $n-\mathrm{rank}(A-\lambda I)$, the chain $(A-\lambda I)v_2=v_1$, then $T=[v_1\ v_2\ v_3]$ and $J$ by inspection (<a href="#jordan">Tool 4</a>)<div class="zh-line">Jordan 法：求特征值，用 $n-\mathrm{rank}(A-\lambda I)$ 数特征向量，由 $(A-\lambda I)v_2=v_1$ 求广义特征向量，拼成 $T$ 并直接写出 $J$</div></li>
+        <li>A $3\times3$ inverse by the transposed cofactor matrix over $\det$, for $T^{-1}$ and $(sI-A)^{-1}$ (<a href="#det">Tool 2</a>)<div class="zh-line">三阶逆矩阵：代数余子式矩阵转置后除以行列式，用于求 $T^{-1}$ 和 $(sI-A)^{-1}$</div></li>
+        <li>The rank of a matrix with a parameter, by row reduction or by where $\det$ vanishes: every controllability and observability test of Q2 (<a href="#rank">Tool 1</a>)<div class="zh-line">含参数矩阵的秩：行化简，或看行列式在哪些参数值为零；Q2 的能控、能观判据都靠它</div></li>
+      </ul>
+    </div>
+    <div class="xc-key">
+      <h4>&#x1F511; Key points and traps<span class="zh">重点与陷阱</span></h4>
+      <ul>
+        <li>All three Q1s had a repeated eigenvalue with only one eigenvector, so a generalized eigenvector was needed<div class="zh-line">三年的 Q1 都有只对应一个特征向量的重特征值，必须求广义特征向量</div></li>
+        <li>Put $v_1$ before $v_2$ in $T$ and check $AT=TJ$ column by column before you invert $T$<div class="zh-line">$T$ 中 $v_1$ 在 $v_2$ 前面；求逆之前先逐列验证 $AT=TJ$</div></li>
+        <li>The adjugate is the <em>transposed</em> cofactor matrix; expand along the row with the most zeros, as the exam matrices may have many (Week 1)<div class="zh-line">伴随矩阵是代数余子式矩阵的转置；沿零最多的一行展开，考试的矩阵可能有很多零（第 1 周）</div></li>
+      </ul>
+    </div>
+    <div class="xc-skip">
+      <h4>&#x1F4A4; Low or not tested<span class="zh">低优先或不考</span></h4>
+      <ul>
+        <li>Norms, SVD and the skim shelves, <a href="#norms">Tool 7</a>: 0/3 finals; keep its Laplace transform rules for Ch.3<div class="zh-line">范数、奇异值分解和略读内容：三年期末都没考；其中的拉氏变换性质第 3 章还要用</div></li>
+        <li>The discrete-time sub-parts ($A^k$ in <a href="#fa">Tool 5</a>, the z-transform column in Tool 7): discrete time is not required (Week 4)<div class="zh-line">离散时间相关的小部分（工具 5 中的 $A^k$、工具 7 中的 z 变换）不要求（第 4 周）</div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
+</section>
+
 <!-- ============================ EXAM MAP ============================ -->
-<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: the tools and how often you need them</h2>
-<p class="lede">Quiz 1 covers state-space models, solving the state equation (with $e^{At}$), stability, controllability and observability. Stars show how often each tool is needed to finish those questions<span class="zh">星级表示解题时用到该工具的频率</span>.</p>
-<p class="zh-line">Quiz 1 的范围是状态空间模型、状态方程求解（含矩阵指数）、稳定性、能控性与能观性。这些题全都要靠本章的工具才能算出来。</p>
+<h2 id="map" data-exam="none" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: the tools and how often you need them</h2>
+<p class="lede">This chapter is the Part I toolbox of the final: the Jordan form of every Q1 is computed here, every Q2 runs on rank tests, and positive definiteness serves the Lyapunov parts. Each card shows the final-exam level of its tool<span class="zh">每张卡片标出该工具的期末考查等级</span>; the section headings carry the same badge, and a click on a heading badge opens its evidence on the Exam Focus page.</p>
+<p class="zh-line">本章是期末第一部分的工具箱：每年 Q1 的 Jordan 形在这里求，每道 Q2 都靠求秩，正定性用于 Lyapunov 相关小题。卡片上的标签是期末考查等级，各节标题上有同样的标签，点击标题上的标签可查看 Exam Focus 页上的依据。</p>
 
 <div class="map">
-  <a href="#rank"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Tool 1: rank, null space, $Ax=y$</span><span class="d">Row reduce once, read rank, nullity and all solutions</span><span class="d zh-line">秩、零空间、线性方程组：第 5 章的能控性、能观性判据就是求秩</span></a>
-  <a href="#det"><span class="stars">&#9733;&#9733;</span><span class="t">Tool 2: determinant and inverse</span><span class="d">The 2&times;2 and 3&times;3 hand formulas behind $(sI-A)^{-1}$</span><span class="d zh-line">行列式与逆矩阵：手算 $(sI-A)^{-1}$ 时必用</span></a>
-  <a href="#eig"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Tool 3: eigenvalues and eigenvectors</span><span class="d">Characteristic polynomial, trace and determinant checks</span><span class="d zh-line">特征值与特征向量：决定系统的模态与稳定性</span></a>
-  <a href="#jordan"><span class="stars">&#9733;&#9733;</span><span class="t">Tool 4: diagonal and Jordan form</span><span class="d">$T^{-1}AT$, generalized eigenvectors for repeated eigenvalues</span><span class="d zh-line">对角化与若尔当型：重特征值时要用广义特征向量</span></a>
-  <a href="#fa"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Tool 5: functions of a matrix</span><span class="d">Cayley-Hamilton route to $e^{At}$ and $A^k$</span><span class="d zh-line">矩阵函数：用凯莱哈密顿定理求矩阵指数和矩阵的高次幂</span></a>
-  <a href="#pd"><span class="stars">&#9733;&#9733;</span><span class="t">Tool 6: positive definite test</span><span class="d">Quadratic forms, leading principal minors</span><span class="d zh-line">正定性判别：第 4 章李雅普诺夫方法要用</span></a>
-  <a href="#norms"><span class="stars">&#9733;</span><span class="t">Tool 7: norms, SVD and the skim shelf</span><span class="d">Definitions only, one line each</span><span class="d zh-line">范数、奇异值分解及其他：只需记定义</span></a>
+  <a href="#rank"><span class="t">Tool 1: rank, null space, $Ax=y$</span><span class="d">Row reduce once, read rank, nullity and all solutions</span><span class="d zh-line">秩、零空间、线性方程组：第 5 章的能控性、能观性判据就是求秩</span></a>
+  <a href="#det"><span class="t">Tool 2: determinant and inverse</span><span class="d">The 2&times;2 and 3&times;3 hand formulas behind $(sI-A)^{-1}$</span><span class="d zh-line">行列式与逆矩阵：手算 $(sI-A)^{-1}$ 时必用</span></a>
+  <a href="#eig"><span class="t">Tool 3: eigenvalues and eigenvectors</span><span class="d">Characteristic polynomial, trace and determinant checks</span><span class="d zh-line">特征值与特征向量：决定系统的模态与稳定性</span></a>
+  <a href="#jordan"><span class="t">Tool 4: diagonal and Jordan form</span><span class="d">$T^{-1}AT$, generalized eigenvectors for repeated eigenvalues</span><span class="d zh-line">对角化与若尔当型：重特征值时要用广义特征向量</span></a>
+  <a href="#fa"><span class="t">Tool 5: functions of a matrix</span><span class="d">Cayley-Hamilton route to $e^{At}$ and $A^k$</span><span class="d zh-line">矩阵函数：用凯莱哈密顿定理求矩阵指数和矩阵的高次幂</span></a>
+  <a href="#pd"><span class="t">Tool 6: positive definite test</span><span class="d">Quadratic forms, leading principal minors</span><span class="d zh-line">正定性判别：第 4 章李雅普诺夫方法要用</span></a>
+  <a href="#norms"><span class="t">Tool 7: norms, SVD and the skim shelf</span><span class="d">Definitions only, one line each</span><span class="d zh-line">范数、奇异值分解及其他：只需记定义</span></a>
 </div>
 
 <div class="call tip">
@@ -128,7 +165,7 @@
 </div>
 
 <!-- ============================ TOOL 1: RANK ============================ -->
-<h2 id="rank" data-toc="&#x1F4CF; Tool 1: rank, $Ax=y$">&#x1F4CF; Tool 1: rank, null space and $Ax=y$ <span class="tag hot">exam hot</span></h2>
+<h2 id="rank" data-exam="core" data-exam-ev="rank tests in every Q2" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F4CF; Tool 1: rank, $Ax=y$">&#x1F4CF; Tool 1: rank, null space and $Ax=y$</h2>
 <p class="lede">Rank<span class="zh">秩</span> is the number of linearly independent<span class="zh">线性无关</span> columns, which always equals the number of independent rows. One row reduction<span class="zh">行化简</span> gives you rank, null space<span class="zh">零空间</span> and every solution of $Ax=y$ at the same time.</p>
 <p class="zh-line">秩就是线性无关的列数，也等于线性无关的行数。做一次行化简，秩、零空间、方程组的全部解就都能读出来。</p>
 <ul class="recall">
@@ -150,7 +187,7 @@
 
 <ol class="recipe">
   <li><strong>Row reduce the augmented matrix</strong><span class="zh">增广矩阵</span> $[A\,|\,y]$ to echelon form<span class="zh">阶梯形</span>. Row operations never change the rank.<div class="zh-line">对增广矩阵做行变换化成阶梯形；行变换不改变秩</div></li>
-  <li><strong>Rank = number of non-zero rows</strong> (number of pivots<span class="zh">主元</span>).<div class="zh-line">秩等于非零行的行数，也就是主元的个数</div></li>
+  <li class="x-must" data-exam-ev="every Q2 asks a rank test"><strong>Rank = number of non-zero rows</strong> (number of pivots<span class="zh">主元</span>).<div class="zh-line">秩等于非零行的行数，也就是主元的个数</div></li>
   <li><strong>Solvable?</strong> A row $[0\ \cdots\ 0\,|\,c]$ with $c\ne0$ means no solution. Otherwise a solution exists.<div class="zh-line">如果出现“左边全 0、右边非 0”的行，方程组无解；否则有解</div></li>
   <li><strong>Free variables</strong><span class="zh">自由变量</span> are the columns without a pivot. There are $n-\mathrm{rank}(A)$ of them. Set one free variable to 1 and the others to 0, solve the homogeneous system<span class="zh">齐次方程</span> $Ax=0$: that is one null vector $\cC{n_i}$.<div class="zh-line">没有主元的列对应自由变量，共 $n-\mathrm{rank}(A)$ 个。轮流令一个自由变量为 1、其余为 0，解齐次方程 $Ax=0$，就得到零空间的一组基</div></li>
   <li><strong>Particular solution</strong><span class="zh">特解</span> $\cX{x_p}$: set all free variables to 0 and back-substitute.<div class="zh-line">求特解 $x_p$：令所有自由变量为 0，回代求出其余变量</div></li>
@@ -315,7 +352,7 @@
 </div>
 
 <!-- ============================ TOOL 2: DET / INVERSE ============================ -->
-<h2 id="det" data-toc="&#x1F9EE; Tool 2: det, inverse">&#x1F9EE; Tool 2: determinant and inverse by hand</h2>
+<h2 id="det" data-exam="core" data-exam-ev="every Q1 and transfer function; Week 1: up to 3x3 by hand" data-exam-ref="exam-focus.html#h-inverse" data-toc="&#x1F9EE; Tool 2: det, inverse">&#x1F9EE; Tool 2: determinant and inverse by hand</h2>
 <p class="lede">You will compute $\det(sI-A)$ and $(sI-A)^{-1}$ many times under time pressure. These are the only formulas you need.</p>
 <p class="zh-line">考试中要多次手算 $\det(sI-A)$ 和 $(sI-A)^{-1}$，只需要下面这几个公式。</p>
 <ul class="recall">
@@ -351,7 +388,7 @@
   $$\begin{gathered}\det(AB)=\det A\,\det B\qquad \det(A^T)=\det A\\ \det(cA)=c^{\,n}\det A\qquad \det\bm{X & Z\\ 0 & Y}=\det X\,\det Y\end{gathered}$$
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="Week 1: inverse up to 3x3 by hand">
   <li><strong>Determinant first.</strong> If it is 0, stop: no inverse.<div class="zh-line">先算行列式；等于 0 就不可逆，不用往下算</div></li>
   <li><strong>Cofactors</strong><span class="zh">代数余子式</span>: entry $(i,j)$ is $(-1)^{i+j}$ times the $2\times2$ determinant left after deleting row $i$ and column $j$.<div class="zh-line">第 $(i,j)$ 个代数余子式：划掉第 $i$ 行第 $j$ 列，剩下的二阶行列式乘上棋盘格符号 $(-1)^{i+j}$</div></li>
   <li><strong>Transpose</strong> the cofactor matrix (this is the adjugate<span class="zh">伴随矩阵</span>), then divide by the determinant.<div class="zh-line">把代数余子式矩阵转置得到伴随矩阵，再除以行列式</div></li>
@@ -419,7 +456,7 @@
 </div>
 
 <!-- ============================ TOOL 3: EIGEN ============================ -->
-<h2 id="eig" data-toc="&#x1F3AF; Tool 3: eigenvalues">&#x1F3AF; Tool 3: eigenvalues and eigenvectors <span class="tag hot">exam hot</span></h2>
+<h2 id="eig" data-exam="core" data-exam-ev="every Q1" data-exam-ref="exam-focus.html#s-q1" data-toc="&#x1F3AF; Tool 3: eigenvalues">&#x1F3AF; Tool 3: eigenvalues and eigenvectors</h2>
 <p class="lede">An eigenvector<span class="zh">特征向量</span> is a direction that $A$ only stretches: $Ax=\lambda x$. The stretch factor $\lambda$ is the eigenvalue<span class="zh">特征值</span>.</p>
 <p class="zh-line">特征向量是被 $A$ 作用后方向不变、只被拉伸的方向，即 $Ax=\lambda x$；拉伸的倍数 $\lambda$ 就是特征值。</p>
 <ul class="recall">
@@ -600,7 +637,7 @@
 </details>
 
 <!-- ============================ TOOL 4: JORDAN ============================ -->
-<h2 id="jordan" data-toc="&#x1FA9C; Tool 4: Jordan form">&#x1FA9C; Tool 4: diagonalization and Jordan form</h2>
+<h2 id="jordan" data-exam="core" data-exam-ev="every Q1 asks for the Jordan form" data-exam-ref="exam-focus.html#s-q1" data-toc="&#x1FA9C; Tool 4: Jordan form">&#x1FA9C; Tool 4: diagonalization and Jordan form</h2>
 <p class="lede">Change coordinates with $T$ built from eigenvectors and $A$ becomes diagonal<span class="zh">对角化</span>. When a repeated eigenvalue<span class="zh">重特征值</span> has too few eigenvectors, generalized eigenvectors<span class="zh">广义特征向量</span> fill the gap and you get Jordan blocks<span class="zh">若尔当块</span> instead.</p>
 <p class="zh-line">用特征向量拼成变换矩阵 $T$，$A$ 就变成对角阵。重特征值的特征向量不够用时，用广义特征向量补齐，得到的是若尔当块。</p>
 <ul class="recall">
@@ -625,11 +662,11 @@
   <tr><th>Situation</th><th>What you get</th><th>Work needed</th></tr>
   <tr><td>All eigenvalues distinct<span class="zh">互异</span></td><td>Diagonal form, always</td><td>$n$ ordinary eigenvectors<div class="zh-line">特征值互不相同：一定可以对角化</div></td></tr>
   <tr><td>$\lambda$ repeated $m$ times, $n-\mathrm{rank}(A-\lambda I)=m$</td><td>Still diagonal for that $\lambda$</td><td>$m$ ordinary eigenvectors from the null space<div class="zh-line">重特征值但特征向量够数：仍可对角化</div></td></tr>
-  <tr><td>$\lambda$ repeated $m$ times, $n-\mathrm{rank}(A-\lambda I)&lt;m$</td><td><span class="hl-A">Jordan blocks</span></td><td>Chains of generalized eigenvectors<div class="zh-line">特征向量不够数：出现若尔当块，需要求广义特征向量链</div></td></tr>
+  <tr class="x-must" data-exam-ev="all three Q1s: one eigenvector for a repeated eigenvalue"><td>$\lambda$ repeated $m$ times, $n-\mathrm{rank}(A-\lambda I)&lt;m$</td><td><span class="hl-A">Jordan blocks</span></td><td>Chains of generalized eigenvectors<div class="zh-line">特征向量不够数：出现若尔当块，需要求广义特征向量链</div></td></tr>
 </table>
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="every Q1 asks for the Jordan form">
   <li><strong>Eigenvalues with multiplicities</strong> (Tool 3).<div class="zh-line">先求特征值及其重数</div></li>
   <li><strong>For each repeated $\lambda$ compute $\mathrm{rank}(A-\lambda I)$.</strong> The number of blocks is $n-\mathrm{rank}$. If it equals the multiplicity, no chain is needed.<div class="zh-line">对每个重特征值求 $\mathrm{rank}(A-\lambda I)$；块数等于 $n-\mathrm{rank}$。如果块数等于重数，就不需要广义特征向量</div></li>
   <li><strong>Build the chain.</strong> Eigenvector first: $(A-\lambda I)\cX{v_1}=0$. Then solve $(A-\lambda I)\cX{v_2}=\cX{v_1}$, then $(A-\lambda I)\cX{v_3}=\cX{v_2}$, and so on until the chain is long enough.<div class="zh-line">构造链：先求特征向量 $v_1$，再解 $(A-\lambda I)v_2=v_1$，依此类推，直到链够长</div></li>
@@ -788,7 +825,7 @@
 </details>
 
 <!-- ============================ TOOL 5: f(A) ============================ -->
-<h2 id="fa" data-toc="&#x1F680; Tool 5: $f(A)$, $e^{At}$">&#x1F680; Tool 5: functions of a matrix <span class="tag hot">exam hot</span></h2>
+<h2 id="fa" data-exam="med" data-exam-ev="a second route to the matrix exponential; Q1 asks the Jordan route" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x1F680; Tool 5: $f(A)$, $e^{At}$">&#x1F680; Tool 5: functions of a matrix</h2>
 <p class="lede">Any function of an $n\times n$ matrix, including $e^{At}$ and $A^{100}$, equals a polynomial in $A$ of degree at most $n-1$. You only need $n$ numbers $\beta_0,\dots,\beta_{n-1}$, and the eigenvalues give them to you.</p>
 <p class="zh-line">$n$ 阶方阵的任何函数（包括 $e^{At}$ 和 $A^{100}$）都等于一个不超过 $n-1$ 次的 $A$ 的多项式。只要求出 $n$ 个系数，而这些系数由特征值决定。</p>
 <ul class="recall">
@@ -846,7 +883,7 @@
 </div>
 
 <div class="worked">
-  <header>&#x270D;&#xFE0F; Warm-up <span class="tag src">self-made</span> <span class="tag">2&times;2, distinct eigenvalues: the most likely quiz size</span></header>
+  <header>&#x270D;&#xFE0F; Warm-up <span class="tag src">self-made</span> <span class="tag">2&times;2, distinct eigenvalues: the warm-up case</span></header>
   <div class="given"><p>Compute $e^{At}$ for</p>
     $$\cA{A=\bm{0 & 1\\ -2 & -3}}.$$</div>
   <div class="step">
@@ -1017,7 +1054,7 @@
 </details>
 
 <!-- ============================ TOOL 6: POSITIVE DEFINITE ============================ -->
-<h2 id="pd" data-toc="&#x2705; Tool 6: positive definite">&#x2705; Tool 6: quadratic forms and positive definite matrices</h2>
+<h2 id="pd" data-exam="med" data-exam-ev="Week 7 scope (Lyapunov equation); no final needed the matrix test" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x2705; Tool 6: positive definite">&#x2705; Tool 6: quadratic forms and positive definite matrices</h2>
 <p class="lede">A quadratic form<span class="zh">二次型</span> $x^TPx$ is a scalar "energy". $P$ is positive definite<span class="zh">正定</span>, written $P&gt;0$, when that energy is positive for every $x\ne0$.</p>
 <p class="zh-line">二次型 $x^TPx$ 是一个标量，可以理解为“能量”。对任意 $x\ne0$ 能量都为正，就称 $P$ 正定，记作 $P&gt;0$。</p>
 <ul class="recall">
@@ -1179,7 +1216,7 @@
 </div>
 
 <!-- ============================ TOOL 7: NORMS, SVD, SHELF ============================ -->
-<h2 id="norms" data-toc="&#x1F4D0; Tool 7: norms, SVD">&#x1F4D0; Tool 7: norms, SVD and the skim shelf</h2>
+<h2 id="norms" data-exam="low" data-exam-ev="0/3 finals; not in the Week 7 scope list" data-exam-ref="exam-focus.html#w-skim" data-toc="&#x1F4D0; Tool 7: norms, SVD">&#x1F4D0; Tool 7: norms, SVD and the skim shelf</h2>
 <p class="lede">Definitions only. In Part I norms appear inside stability definitions ("$\|x(t)\|$ stays bounded"), never as a long calculation.</p>
 <p class="zh-line">只需记住定义。Part I 中范数只出现在稳定性的定义里（例如“$\|x(t)\|$ 有界”），不会有大段计算。</p>
 <ul class="recall">
@@ -1286,7 +1323,7 @@
 </details>
 
 <!-- ============================ EXERCISES ============================ -->
-<h2 id="ex" data-toc="&#x1F3CB;&#xFE0F; Lecture exercises">&#x1F3CB;&#xFE0F; Lecture exercises (slides 38 and 39)</h2>
+<h2 id="ex" data-exam="none" data-toc="&#x1F3CB;&#xFE0F; Lecture exercises">&#x1F3CB;&#xFE0F; Lecture exercises (slides 38 and 39)</h2>
 <p class="lede">The slides give no solutions. The answers below were worked out for this guide and cross-checked numerically. Do them on paper first.</p>
 <p class="zh-line">讲义没有给出答案。下面的解答由本指南推导，并经过数值验证。请先在纸上做一遍。</p>
 
@@ -1439,9 +1476,9 @@
 </div>
 
 <!-- ============================ CHEAT SHEET ============================ -->
-<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
-<p class="lede">Closed-book quiz: this is what has to be in your head.</p>
-<p class="zh-line">闭卷考试：这些内容必须记在脑子里。</p>
+<h2 id="sheet" data-exam="none" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<p class="lede">The final is closed book: this is what has to be in your head.</p>
+<p class="zh-line">期末闭卷：这些内容必须记在脑子里。</p>
 
 <div class="sheet">
   <h3>Formulas<span class="zh">公式</span></h3>

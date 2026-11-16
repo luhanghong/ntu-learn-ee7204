@@ -116,20 +116,58 @@
   </figure>
 </section>
 
+<section class="exam-card" id="exam-card" aria-label="Final exam card">
+  <header><h3>&#x1F3AF; Final exam card<span class="zh">期末考点卡</span></h3><span class="xc-level"></span></header>
+  <dl class="xc-facts">
+    <div><dt>Slot<span class="zh">题号</span></dt><dd>Q3(a) (10 marks) in all three finals; also the stability verdict in 2024-2025 Q1(b)(ii)<div class="zh-line">三年期末的 Q3(a)（10 分）；另外 2024-2025 Q1(b)(ii) 也要判断稳定性</div></dd></div>
+    <div><dt>Marks<span class="zh">分值</span></dt><dd>30 / 300 over the three papers (with Ch.1 linearization); the 2024-2025 Q1 verdict is counted under Ch.2 and 3<div class="zh-line">三份试卷共 30 分（含第 1 章的线性化）；2024-2025 Q1 中的稳定性判断计入第 2、3 章</div></dd></div>
+    <div><dt>Asked as<span class="zh">考法</span></dt><dd>2023-2024: internal vs BIBO stability of a $3\times3$ system with an unstable cancellation. 2024-2025 and 2025-2026: equilibrium and global asymptotic stability of a nonlinear system with a given $V(x)$ (2025-2026 adds linearization and exponential stability)<div class="zh-line">2023-2024：$3\times3$ 系统的内部稳定与 BIBO 稳定，含不稳定的零极点对消。2024-2025 和 2025-2026：非线性系统的平衡点，以及用给定的 $V(x)$ 判断全局渐近稳定（2025-2026 还要求线性化并判断指数稳定）</div></dd></div>
+    <div><dt>Lecturer<span class="zh">老师</span></dt><dd>Prof. Xie: using linearization to judge nonlinear stability "is required" (Week 6); his Part I summary also lists BIBO vs internal, Lyapunov stability, the domain of attraction and global stability (Week 7)<div class="zh-line">谢老师：要求会用线性化判断非线性系统的稳定性（第 6 周）；第一部分总结里还列了 BIBO 与内部稳定、Lyapunov 稳定性、吸引域与全局稳定（第 7 周）</div></dd></div>
+  </dl>
+  <div class="xc-cols">
+    <div class="xc-must">
+      <h4>&#x2705; Must know<span class="zh">必会</span></h4>
+      <ul>
+        <li>The direct method with a given $V$: check $V&gt;0$ and radially unbounded, compute $\dot V=\frac{\partial V}{\partial x}f(x)$, and when $\dot V\le0$ only, show no trajectory other than $x\equiv0$ stays in $\{\dot V=0\}$ (<a href="#nl">Type 7, Recipe B</a>)<div class="zh-line">给定 $V$ 的直接法：验证 $V$ 正定且径向无界，沿轨迹求 $\dot V$；$\dot V$ 只是半负定时，要证明除原点外没有轨迹能一直留在 $\dot V=0$ 的集合里</div></li>
+        <li>Linearization: equilibria from $f(x_e)=0$, Jacobian at $x_e$, eigenvalues; all $\mathrm{Re}&lt;0$ means locally exponentially stable (<a href="#nl">Type 7, Recipe A</a>)<div class="zh-line">线性化：由 $f(x_e)=0$ 求平衡点，求雅可比矩阵和特征值；实部全为负则局部指数稳定</div></li>
+        <li>Internal stability from $\lambda(A)$, BIBO from the poles left in $\hat g(s)$ after cancellation (<a href="#versus">Type 4</a>)<div class="zh-line">内部稳定看 $\lambda(A)$，BIBO 稳定看约分后传递函数剩下的极点</div></li>
+        <li>A simple eigenvalue on the imaginary axis, the rest in the open left half plane: stable in the sense of Lyapunov, not asymptotically stable (<a href="#internal">Type 3</a>)<div class="zh-line">虚轴上只有单重特征值、其余在开左半平面：李雅普诺夫意义下稳定，但不渐近稳定</div></li>
+      </ul>
+    </div>
+    <div class="xc-key">
+      <h4>&#x1F511; Key points and traps<span class="zh">重点与陷阱</span></h4>
+      <ul>
+        <li>Both nonlinear Q3(a)s gave a $V$ whose $\dot V$ is only negative semidefinite: "$\dot V\le0$" is not the end of the answer<div class="zh-line">两道非线性 Q3(a) 给出的 $V$，其 $\dot V$ 都只是半负定：写出 $\dot V\le0$ 还没答完</div></li>
+        <li>Factor the numerator: in 2023-2024 the eigenvalue $+1$ cancels, so the system is BIBO stable but not internally stable<div class="zh-line">分子要因式分解：2023-2024 中特征值 $+1$ 被对消，系统 BIBO 稳定但内部不稳定</div></li>
+        <li>"Globally" needs $V$ radially unbounded; a Jacobian only gives a local verdict<div class="zh-line">“全局”需要 $V$ 径向无界；雅可比矩阵只能给出局部结论</div></li>
+      </ul>
+    </div>
+    <div class="xc-skip">
+      <h4>&#x1F4A4; Low or not tested<span class="zh">低优先或不考</span></h4>
+      <ul>
+        <li>Discrete-time counterparts, <a href="#dt">Type 6</a>: not required (Week 4)<div class="zh-line">离散时间部分不要求（第 4 周）</div></li>
+        <li>Formal definitions and time-varying systems, <a href="#formal">skim section</a>: LTV not tested (Weeks 3 and 4), definitions 0/3 finals<div class="zh-line">形式定义与时变系统：时变部分不考（第 3、4 周），定义题三年期末都没考</div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
+</section>
+
 <!-- ============================ EXAM MAP ============================ -->
-<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
-<p class="lede">Quiz 1 lists "stability (BIBO and internal)" by name. Stars show how likely each type is to carry marks<span class="zh">星级表示该题型的得分概率</span>.</p>
-<p class="zh-line">Quiz 1 的考点里明确写了“稳定性（BIBO 稳定与内部稳定）”，也就是本章内容。</p>
+<h2 id="map" data-exam="none" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">This chapter is Q3(a) of every final: BIBO versus internal stability once, a nonlinear system with a given Lyapunov function twice, and 2024-2025 Q1 also asked for a Lyapunov and asymptotic stability verdict. Each card shows the final-exam level of its type<span class="zh">每张卡片标出该题型的期末考查等级</span>; the section headings carry the same badge, and a click on a heading badge opens its evidence on the Exam Focus page.</p>
+<p class="zh-line">本章就是每年期末的 Q3(a)：一次考 BIBO 稳定与内部稳定的区别，两次考给定 Lyapunov 函数的非线性系统；2024-2025 Q1 还要求判断 Lyapunov 稳定与渐近稳定。卡片上的标签是期末考查等级，各节标题上有同样的标签，点击标题上的标签可查看 Exam Focus 页上的依据。</p>
 
 <div class="map">
-  <a href="#bibo"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 1: is it BIBO stable?</span><span class="d">Integrate $|g(t)|$, or check the poles of $\hat g(s)$; MIMO entry by entry</span><span class="d zh-line">判断 BIBO 稳定：对脉冲响应取绝对值积分，或看传递函数极点；多变量系统逐个元素检查</span></a>
-  <a href="#ss"><span class="stars">&#9733;&#9733;</span><span class="t">Type 2: steady-state output</span><span class="d">Step gives $\hat g(0)a$, sinusoid gives $|\hat g(j\omega_0)|$ and a phase shift</span><span class="d zh-line">稳态输出：阶跃输入看 $\hat g(0)$，正弦输入看 $\hat g(j\omega_0)$ 的幅值和相角</span></a>
-  <a href="#internal"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 3: internal stability of $\dot x=Ax$</span><span class="d">Eigenvalue test: asymptotic, marginal, unstable; Jordan blocks on the imaginary axis</span><span class="d zh-line">内部稳定性：用特征值判断渐近稳定、临界稳定、不稳定；注意虚轴上的若尔当块</span></a>
-  <a href="#versus"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 4: BIBO versus internal</span><span class="d">Pole-zero cancellation hides an unstable mode</span><span class="d zh-line">BIBO 稳定与内部稳定的区别：零极点对消会把不稳定模态藏起来</span></a>
-  <a href="#lyap"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: Lyapunov equation</span><span class="d">Solve $A^TP+PA=-Q$ by hand, test $P&gt;0$</span><span class="d zh-line">李雅普诺夫方程：手算求 $P$，再判断 $P$ 是否正定</span></a>
-  <a href="#dt"><span class="stars">&#9733;&#9733;</span><span class="t">Type 6: discrete time</span><span class="d">Unit circle, $\hat g(1)$, $A^TPA-P=-Q$</span><span class="d zh-line">离散时间：单位圆判据、稳态增益 $\hat g(1)$、离散李雅普诺夫方程</span></a>
-  <a href="#nl"><span class="stars">&#9733;</span><span class="t">Type 7: nonlinear systems</span><span class="d">Jacobian eigenvalues, or an energy-like $V(x)$</span><span class="d zh-line">非线性系统：看雅可比矩阵的特征值，或构造类似能量的函数 $V$</span></a>
-  <a href="#formal"><span class="stars">&#9733;</span><span class="t">Concept checks</span><span class="d">$\epsilon$-$\delta$ definitions, uniform stability, LTV results</span><span class="d zh-line">概念题：$\epsilon$-$\delta$ 定义、一致稳定、线性时变系统的结论</span></a>
+  <a href="#bibo"><span class="t">Type 1: is it BIBO stable?</span><span class="d">Integrate $|g(t)|$, or check the poles of $\hat g(s)$; MIMO entry by entry</span><span class="d zh-line">判断 BIBO 稳定：对脉冲响应取绝对值积分，或看传递函数极点；多变量系统逐个元素检查</span></a>
+  <a href="#ss"><span class="t">Type 2: steady-state output</span><span class="d">Step gives $\hat g(0)a$, sinusoid gives $|\hat g(j\omega_0)|$ and a phase shift</span><span class="d zh-line">稳态输出：阶跃输入看 $\hat g(0)$，正弦输入看 $\hat g(j\omega_0)$ 的幅值和相角</span></a>
+  <a href="#internal"><span class="t">Type 3: internal stability of $\dot x=Ax$</span><span class="d">Eigenvalue test: asymptotic, marginal, unstable; Jordan blocks on the imaginary axis</span><span class="d zh-line">内部稳定性：用特征值判断渐近稳定、临界稳定、不稳定；注意虚轴上的若尔当块</span></a>
+  <a href="#versus"><span class="t">Type 4: BIBO versus internal</span><span class="d">Pole-zero cancellation hides an unstable mode</span><span class="d zh-line">BIBO 稳定与内部稳定的区别：零极点对消会把不稳定模态藏起来</span></a>
+  <a href="#lyap"><span class="t">Type 5: Lyapunov equation</span><span class="d">Solve $A^TP+PA=-Q$ by hand, test $P&gt;0$</span><span class="d zh-line">李雅普诺夫方程：手算求 $P$，再判断 $P$ 是否正定</span></a>
+  <a href="#dt"><span class="t">Type 6: discrete time</span><span class="d">Unit circle, $\hat g(1)$, $A^TPA-P=-Q$</span><span class="d zh-line">离散时间：单位圆判据、稳态增益 $\hat g(1)$、离散李雅普诺夫方程</span></a>
+  <a href="#nl"><span class="t">Type 7: nonlinear systems</span><span class="d">Jacobian eigenvalues, or an energy-like $V(x)$</span><span class="d zh-line">非线性系统：看雅可比矩阵的特征值，或构造类似能量的函数 $V$</span></a>
+  <a href="#formal"><span class="t">Concept checks</span><span class="d">$\epsilon$-$\delta$ definitions, uniform stability, LTV results</span><span class="d zh-line">概念题：$\epsilon$-$\delta$ 定义、一致稳定、线性时变系统的结论</span></a>
 </div>
 
 <div class="call tip">
@@ -139,7 +177,7 @@
 </div>
 
 <!-- ============================ TWO NOTIONS ============================ -->
-<h2 id="notions" data-toc="&#x2696;&#xFE0F; Which test?">&#x2696;&#xFE0F; Two notions of stability, and which test to pick</h2>
+<h2 id="notions" data-exam="none" data-toc="&#x2696;&#xFE0F; Which test?">&#x2696;&#xFE0F; Two notions of stability, and which test to pick</h2>
 <p class="lede">BIBO stability<span class="zh">有界输入有界输出稳定</span> asks about the input-output map. Internal stability<span class="zh">内部稳定性</span> asks about the state when no input is applied. They are different questions with different data.</p>
 <p class="zh-line">BIBO 稳定性关心输入到输出的关系；内部稳定性关心没有输入时状态本身的行为。两者是不同的问题，用到的数据也不同。</p>
 <ul class="recall">
@@ -167,7 +205,7 @@
   </div>
 </div>
 
-<h3>Decision table <span class="tag must">must know</span></h3>
+<h3>Decision table</h3>
 <div class="tbl-wrap">
 <table>
   <tr><th>You are given</th><th>Stability notion</th><th>Test to run</th></tr>
@@ -206,7 +244,7 @@
 </div>
 
 <!-- ============================ TYPE 1 BIBO ============================ -->
-<h2 id="bibo" data-toc="&#x1F4E5; Type 1: BIBO test">&#x1F4E5; Type 1: is it BIBO stable? <span class="tag hot">exam hot</span></h2>
+<h2 id="bibo" data-exam="high" data-exam-ev="2023-2024 Q3(a); Week 7 scope" data-exam-ref="exam-focus.html#s-q3a" data-toc="&#x1F4E5; Type 1: BIBO test">&#x1F4E5; Type 1: is it BIBO stable?</h2>
 <p class="lede">Three equivalent tests. Pick the one that matches the data you were given.</p>
 <p class="zh-line">三个等价的判据，题目给什么数据就用哪一个。</p>
 <ul class="recall">
@@ -348,7 +386,7 @@
 </details>
 
 <!-- ============================ TYPE 2 STEADY STATE ============================ -->
-<h2 id="ss" data-toc="&#x1F4C8; Type 2: steady state">&#x1F4C8; Type 2: steady-state output of a BIBO stable system</h2>
+<h2 id="ss" data-exam="med" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch4" data-toc="&#x1F4C8; Type 2: steady state">&#x1F4C8; Type 2: steady-state output of a BIBO stable system</h2>
 <p class="lede">For a BIBO stable system the transient dies out, and the output settles to a value you can read from $\hat g(s)$ without any inverse Laplace transform.</p>
 <p class="zh-line">BIBO 稳定的系统，暂态会衰减掉，稳态输出可以直接从传递函数读出，不需要做拉普拉斯反变换。</p>
 <ul class="recall">
@@ -440,7 +478,7 @@
 </div>
 
 <!-- ============================ TYPE 3 INTERNAL ============================ -->
-<h2 id="internal" data-toc="&#x1F300; Type 3: internal stability">&#x1F300; Type 3: internal stability of $\dot x=Ax$ <span class="tag hot">exam hot</span></h2>
+<h2 id="internal" data-exam="core" data-exam-ev="eigenvalue verdicts in all 3 finals" data-exam-ref="exam-focus.html#w-ch4" data-toc="&#x1F300; Type 3: internal stability">&#x1F300; Type 3: internal stability of $\dot x=Ax$</h2>
 <p class="lede">With $u=0$ the state is $x(t)=e^{\cA{A}t}x(0)$, a mix of modes<span class="zh">模态</span> $t^{k}e^{\lambda_it}$. The eigenvalues of $\cA{A}$ decide everything; on the imaginary axis the Jordan structure<span class="zh">若尔当结构</span> decides the rest.</p>
 <p class="zh-line">输入为零时，状态由各个模态叠加而成。稳定性完全由 $A$ 的特征值决定；特征值落在虚轴上时，还要再看若尔当块的大小。</p>
 <ul class="recall">
@@ -449,7 +487,7 @@
   <li>$2\times2$: asymptotically stable $\iff\mathrm{tr}\,A&lt;0$ and $\det A&gt;0$.<div class="zh-line">二阶十秒判据：迹为负且行列式为正</div></li>
 </ul>
 
-<div class="formula">
+<div class="formula x-must" data-exam-ev="2024-2025 Q1: Lyapunov vs asymptotic verdict">
   <div class="name">Eigenvalue test for $\dot x=\cA{A}x$ (Theorem 5.10 and slide 27)</div>
   <div class="tbl-wrap">
   <table>
@@ -668,7 +706,7 @@
 </div>
 
 <!-- ============================ TYPE 4 VERSUS ============================ -->
-<h2 id="versus" data-toc="&#x1F3AD; Type 4: BIBO vs internal">&#x1F3AD; Type 4: BIBO versus internal stability <span class="tag hot">exam hot</span></h2>
+<h2 id="versus" data-exam="high" data-exam-ev="2023-2024 Q3(a); Week 7 scope" data-exam-ref="exam-focus.html#s-q3a" data-toc="&#x1F3AD; Type 4: BIBO vs internal">&#x1F3AD; Type 4: BIBO versus internal stability</h2>
 <p class="lede">The classic two-part question: "(a) asymptotically stable? (b) BIBO stable?". The answers can differ, because a pole-zero cancellation<span class="zh">零极点对消</span> can remove an eigenvalue from the transfer function.</p>
 <p class="zh-line">经典的两问题型：(a) 是否渐近稳定？(b) 是否 BIBO 稳定？两个答案可以不同，因为零极点对消会让某个特征值从传递函数里消失。</p>
 <ul class="recall">
@@ -683,7 +721,7 @@
   $$\begin{gathered}\text{asymptotically stable}\ \Longrightarrow\ \text{BIBO stable}\\ \text{BIBO stable}\ \not\Longrightarrow\ \text{asymptotically stable}\end{gathered}$$
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="2023-2024 Q3(a): internal vs BIBO">
   <li><strong>Part (a): eigenvalues of $\cA{A}$</strong> with the Type 3 recipe. Use $\cA{A}$ only, never the transfer function.<div class="zh-line">第 (a) 问：按题型 3 求 $A$ 的特征值。只用 $A$，不要用传递函数</div></li>
   <li><strong>If $\cA{A}$ is asymptotically stable</strong>, the system is BIBO stable as well. Done.<div class="zh-line">如果 $A$ 渐近稳定，系统一定 BIBO 稳定，两问同时答完</div></li>
   <li><strong>Otherwise compute $\hat g(s)$</strong> (companion shortcut from Ch.1 when it applies) and <strong>factor</strong> numerator and denominator.<div class="zh-line">否则求传递函数（$A$ 为友矩阵时用第 1 章的捷径），并把分子分母都因式分解</div></li>
@@ -787,7 +825,7 @@
 </div>
 
 <!-- ============================ TYPE 5 LYAPUNOV ============================ -->
-<h2 id="lyap" data-toc="&#x1F50B; Type 5: Lyapunov equation">&#x1F50B; Type 5: the Lyapunov equation</h2>
+<h2 id="lyap" data-exam="med" data-exam-ev="Week 7 scope; a second route to the Q1 stability verdict, no final needed it" data-exam-ref="exam-focus.html#p-q1" data-toc="&#x1F50B; Type 5: Lyapunov equation">&#x1F50B; Type 5: the Lyapunov equation</h2>
 <p class="lede">A stability test that never computes an eigenvalue: solve a <em>linear</em> matrix equation for $P$ and check whether $P$ is positive definite<span class="zh">正定</span>.</p>
 <p class="zh-line">不用求特征值的稳定性判据：解一个关于 $P$ 的线性矩阵方程，再检查 $P$ 是否正定。</p>
 <ul class="recall">
@@ -940,7 +978,7 @@
 </details>
 
 <!-- ============================ TYPE 6 DISCRETE ============================ -->
-<h2 id="dt" data-toc="&#x23F1;&#xFE0F; Type 6: discrete time">&#x23F1;&#xFE0F; Type 6: discrete-time counterparts</h2>
+<h2 id="dt" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="exam-focus.html#h-dt" data-toc="&#x23F1;&#xFE0F; Type 6: discrete time">&#x23F1;&#xFE0F; Type 6: discrete-time counterparts</h2>
 <p class="lede">Every result carries over. Swap the integral for a sum, the left half plane for the <strong>inside of the unit circle</strong><span class="zh">单位圆内部</span>, and $s=0$ for $z=1$.</p>
 <p class="zh-line">所有结论都可以照搬：积分换成求和，左半平面换成单位圆内部，$s=0$ 换成 $z=1$。</p>
 <ul class="recall">
@@ -1035,7 +1073,7 @@
 </div>
 
 <!-- ============================ TYPE 7 NONLINEAR ============================ -->
-<h2 id="nl" data-toc="&#x1F3A2; Type 7: nonlinear">&#x1F3A2; Type 7: nonlinear systems</h2>
+<h2 id="nl" data-exam="high" data-exam-ev="2024-2025 and 2025-2026 Q3(a); Week 6" data-exam-ref="exam-focus.html#p-q3a" data-toc="&#x1F3A2; Type 7: nonlinear">&#x1F3A2; Type 7: nonlinear systems</h2>
 <p class="lede">Two tools. The indirect method<span class="zh">间接法</span> linearizes and reads eigenvalues: fast, but local and sometimes silent. The direct method<span class="zh">直接法</span> needs a Lyapunov function $V(x)$: harder to start, but it can give global results.</p>
 <p class="zh-line">两种工具。间接法：线性化后看特征值，快，但只是局部结论，有时还判断不了。直接法：构造李雅普诺夫函数 $V$，起步难一些，但可以得到全局结论。</p>
 <ul class="recall">
@@ -1058,14 +1096,14 @@
 </div>
 
 <h3>Recipe A: indirect method (linearization)</h3>
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="2025-2026 Q3(a)(i); Week 6: linearization required">
   <li><strong>Find the equilibria:</strong> solve $f(x_e)=0$. There may be several; each one gets its own verdict.<div class="zh-line">求平衡点：解 $f(x)=0$。平衡点可能不止一个，要逐个判断</div></li>
   <li><strong>Jacobian</strong> $\cA{A}=\partial f/\partial x$, differentiate first, substitute $x_e$ afterwards (Ch.1, Type 5).<div class="zh-line">求雅可比矩阵：先求偏导，再代入平衡点（方法同第 1 章题型 5）</div></li>
   <li><strong>Eigenvalues of $\cA{A}$</strong>, then read the table above. Say "locally": the verdict holds near $x_e$ only.<div class="zh-line">求 $A$ 的特征值并查上表。结论要写“局部”，因为只在平衡点附近成立</div></li>
 </ol>
 
 <h3>Recipe B: direct method</h3>
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="2024-2025 and 2025-2026 Q3(a): a given V">
   <li><strong>Pick a candidate $V$:</strong> the physical energy, or $x_1^2+x_2^2$, or $x^TPx$ from the Lyapunov equation of the linearization.<div class="zh-line">选候选函数 $V$：物理能量、各状态的平方和，或者用线性化系统的李雅普诺夫方程解出的 $P$ 构造二次型</div></li>
   <li><strong>Check $V$:</strong> $V(0)=0$ and $V(x)&gt;0$ elsewhere (positive definite).<div class="zh-line">检查 $V$：原点处为零，其他地方为正，即正定</div></li>
   <li><strong>Differentiate along trajectories:</strong> $\dot V=\sum_i\dfrac{\partial V}{\partial x_i}\dot x_i$, and substitute the state equations for $\dot x_i$.<div class="zh-line">沿轨迹求导：用链式法则，并把状态方程代进去</div></li>
@@ -1246,9 +1284,9 @@
 </details>
 
 <!-- ============================ FORMAL ============================ -->
-<h2 id="formal" data-toc="&#x1F4DA; Definitions, LTV (skim)">&#x1F4DA; Formal definitions and time-varying systems <span class="tag skim">skim</span></h2>
-<p class="lede">Short-answer material. Know what each word adds; the $\epsilon$-$\delta$ wording itself is rarely asked in a calculation question.</p>
-<p class="zh-line">简答题素材。弄清每个词比前一个多要求了什么即可；计算题一般不会要求默写 $\epsilon$-$\delta$ 定义。</p>
+<h2 id="formal" data-exam="low" data-exam-ev="LTV not tested; definitions 0/3" data-exam-ref="exam-focus.html#h-ltv" data-toc="&#x1F4DA; Definitions, LTV (skim)">&#x1F4DA; Formal definitions and time-varying systems</h2>
+<p class="lede">The words behind a verdict such as "stable in the sense of Lyapunov" or "globally asymptotically stable". Know what each word adds; no final has asked for the $\epsilon$-$\delta$ wording itself.</p>
+<p class="zh-line">写结论时用到的术语（如李雅普诺夫意义下稳定、全局渐近稳定）。弄清每个词比前一个多要求了什么即可；三年期末都没有要求默写 $\epsilon$-$\delta$ 定义。</p>
 
 <div class="tbl-wrap">
 <table>
@@ -1278,7 +1316,7 @@
 </details>
 
 <!-- ============================ EXERCISES ============================ -->
-<h2 id="ex" data-toc="&#x1F3CB;&#xFE0F; Lecture exercises">&#x1F3CB;&#xFE0F; Lecture exercises (slide 44)</h2>
+<h2 id="ex" data-exam="none" data-toc="&#x1F3CB;&#xFE0F; Lecture exercises">&#x1F3CB;&#xFE0F; Lecture exercises (slide 44)</h2>
 <p class="lede">The slides give no solutions. The answers below were worked out for this guide and cross-checked numerically. Do them on paper first.</p>
 <p class="zh-line">讲义没有给出答案。下面的解答由本指南推导，并经过数值验证。请先在纸上做一遍。</p>
 
@@ -1410,9 +1448,9 @@
 </div>
 
 <!-- ============================ CHEAT SHEET ============================ -->
-<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
-<p class="lede">Closed-book quiz: this is what has to be in your head.</p>
-<p class="zh-line">闭卷考试：这些内容必须记在脑子里。</p>
+<h2 id="sheet" data-exam="none" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<p class="lede">The final is closed book: this is what has to be in your head.</p>
+<p class="zh-line">期末闭卷：这些内容必须记在脑子里。</p>
 
 <div class="sheet">
   <h3>Formulas<span class="zh">公式</span></h3>

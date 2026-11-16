@@ -103,19 +103,56 @@
   </figure>
 </section>
 
+<section class="exam-card" id="exam-card" aria-label="Final exam card">
+  <header><h3>&#x1F3AF; Final exam card<span class="zh">期末考点卡</span></h3><span class="xc-level"></span></header>
+  <dl class="xc-facts">
+    <div><dt>Slot<span class="zh">题号</span></dt><dd>Q5 (20 marks) in all three finals, with Ch.9 in 2025-2026<div class="zh-line">三年期末的 Q5（20 分），2025-2026 年与第 9 章合考</div></dd></div>
+    <div><dt>Marks<span class="zh">分值</span></dt><dd>60 / 300 over the three papers (Ch.10 with Ch.9)<div class="zh-line">三份试卷共 60 分（第 10 章含第 9 章）</div></dd></div>
+    <div><dt>Asked as<span class="zh">考法</span></dt><dd>A unity-feedback $C(s)=B/A$ for given poles with step tracking and an internal model: five poles at $-1$ (2023-2024, 14 + 6 marks), poles $-1,-1,-2$ and then "can $\deg A$ be lower?" (2024-2025, 12 + 8); in 2025-2026 a MIMO loop with gains $K_1$ and $K_2/s$ (20)<div class="zh-line">单位反馈补偿器 $C(s)=B/A$：配置给定极点并加内模跟踪阶跃。2023-2024 年五个极点都在 $-1$（14 + 6 分），2024-2025 年极点 $-1,-1,-2$，再问能否降低 $\deg A$（12 + 8 分）；2025-2026 年是带增益 $K_1$、$K_2/s$ 的多变量回路（20 分）</div></dd></div>
+    <div><dt>Lecturer<span class="zh">老师</span></dt><dd>Prof. Su: robust tracking appears "almost every time" in a final (Week 10); the reference need not be a step (Week 13)<div class="zh-line">苏老师：鲁棒跟踪"几乎每次期末都出现"（第 10 周）；参考信号不一定是阶跃（第 13 周）</div></dd></div>
+  </dl>
+  <div class="xc-cols">
+    <div class="xc-must">
+      <h4>&#x2705; Must know<span class="zh">必会</span></h4>
+      <ul>
+        <li>The internal model: $\phi(s)$ from the unstable poles of $r$ and $w$ ($s$, $s^2$, $s^2+\omega_0^2$), check that no root of $\phi$ is a plant zero, solve $AD\phi+BN=F$, then $C=B/(A\phi)$ (<a href="#imp">Type 4</a>)<div class="zh-line">内模：由 $r$、$w$ 的不稳定极点取 $\phi(s)$（$s$、$s^2$、$s^2+\omega_0^2$），检查 $\phi$ 的根不是对象零点，解 $AD\phi+BN=F$，得 $C=B/(A\phi)$</div></li>
+        <li>Count the poles first: $\deg F=\deg A+\deg D$, so five poles for $n=2$ give $\deg A=3$, and three poles for $\frac{1}{s-1}$ give $\deg A=2$ (<a href="#dioph">Type 2</a>)<div class="zh-line">先数极点：$\deg F=\deg A+\deg D$，$n=2$ 配五个极点时 $\deg A=3$，对象 $\frac{1}{s-1}$ 配三个极点时 $\deg A=2$</div></li>
+        <li>A lower $\deg A$: embed the model, $A=s\tilde A$ with $\deg\tilde A=n-1$; 2024-2025 Q5(b) gives $C=\frac{3s+1}{s}$ with two poles (<a href="#embed">Type 5</a>)<div class="zh-line">降低 $\deg A$：把内模并入 $A=s\tilde A$，$\deg\tilde A=n-1$；2024-2025 年 Q5(b) 得 $C=\frac{3s+1}{s}$，闭环两个极点</div></li>
+      </ul>
+    </div>
+    <div class="xc-key">
+      <h4>&#x1F511; Key points and traps<span class="zh">重点与陷阱</span></h4>
+      <ul>
+        <li>No pre-gain in the loop: step tracking needs $A(0)=0$ (as $D(0)\neq0$), so 2023-2024 Q5(a) and (b) end with the same $C(s)$<div class="zh-line">环路没有前置增益时，跟踪阶跃要求 $A(0)=0$（因为 $D(0)\neq0$），所以 2023-2024 年 Q5(a)、(b) 得到同一个 $C(s)$</div></li>
+        <li>Twists Prof. Su named (Week 13): a ramp or sinusoidal reference ($\phi=s^2$, $s^2+\omega_0^2$), only some poles given, $\phi$ placed in $A$ instead of $D$<div class="zh-line">苏老师提到的变化（第 13 周）：斜坡或正弦参考（$\phi=s^2$、$s^2+\omega_0^2$）、只给部分极点、把 $\phi$ 并入 $A$ 而不是 $D$</div></li>
+        <li>The 2025-2026 "MIMO servo" is a transfer-function design with constant $N$ and gains $K_1$, $K_2/s$ (<a href="past-exam-ay2025-2026-sem1.html#q5">past paper</a>), not the state-space servomechanism of Type 6<div class="zh-line">2025-2026 年的"多变量伺服"是常数 $N$ 加增益 $K_1$、$K_2/s$ 的传递函数设计，不是题型 6 的状态空间伺服机构</div></li>
+      </ul>
+    </div>
+    <div class="xc-skip">
+      <h4>&#x1F4A4; Low or not tested<span class="zh">低优先或不考</span></h4>
+      <ul>
+        <li>The state-space servomechanism, <a href="#servo">Type 6</a> (slides 21 to 28): not tested (Weeks 12 and 13)<div class="zh-line">状态空间伺服机构（第 21 到 28 页）不考（第 12、13 周）</div></li>
+        <li>Proofs and slide corrections, <a href="#skim">Skim only</a><div class="zh-line">证明和讲义勘误只需略读</div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
+</section>
+
 <!-- ============================ EXAM MAP ============================ -->
-<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
-<p class="lede">The deck is short on theory and long on one technique: turn a design wish into a linear system for the compensator coefficients. Stars show how likely each type is to carry marks<span class="zh">星级表示该题型的得分概率</span>.</p>
-<p class="zh-line">本章理论不多，核心是一种技巧：把设计要求变成关于补偿器系数的线性方程组。星级表示该题型的得分可能性。</p>
+<h2 id="map" data-exam="none" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">This chapter is Q5 of every final (with Ch.9 in 2025-2026): a compensator placed by the Diophantine equation, then made to track steps and reject disturbances by an internal model. Each card shows the final-exam level of its type<span class="zh">每张卡片标出该题型的期末考查等级</span>; the section headings carry the same badge, and a click on a heading badge opens its evidence on the Exam Focus page.</p>
+<p class="zh-line">本章就是每年期末的 Q5（2025-2026 年与第 9 章合考）：先用丢番图方程配置补偿器，再用内模实现阶跃跟踪和扰动抑制。卡片上的标签是期末考查等级，各节标题上有同样的标签，点击标题上的标签可查看 Exam Focus 页上的依据。</p>
 
 <div class="map">
-  <a href="#config"><span class="stars">&#9733;</span><span class="t">Type 1: configurations, zeros</span><span class="d">Four loop structures, closed-loop poles and zeros, minimum-phase versus nonminimum-phase</span><span class="d zh-line">四种控制结构、闭环零极点、最小相位与非最小相位零点</span></a>
-  <a href="#dioph"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: Diophantine pole placement</span><span class="d">Coprime test, build $S_m$, $m=n-1$, solve $AD+BN=F$ for a proper $C=B/A$</span><span class="d zh-line">丢番图方程极点配置：互质判断、构造 $S_m$、取 $m=n-1$、解出真有理补偿器</span></a>
-  <a href="#ptrack"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: step tracking with $p$</span><span class="d">$p=F_0/(B_0N_0)$, and why it fails when the plant changes</span><span class="d zh-line">用前置增益 $p$ 跟踪阶跃，以及对象参数变化时为何失效</span></a>
-  <a href="#imp"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 4: internal model principle</span><span class="d">Choose $\phi(s)$, check the zero condition, solve $AD\phi+BN=F$, $C=B/(A\phi)$</span><span class="d zh-line">内模原理：选 $\phi(s)$、检查零点条件、解方程、写出补偿器</span></a>
-  <a href="#embed"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: embedded internal model</span><span class="d">Raise $\deg A$ to $n$ and force $A_0=0$; integrator plants need only the disturbance model</span><span class="d zh-line">内嵌内模：把 $\deg A$ 提高到 $n$ 并令 $A_0=0$；对象自带积分时只需扰动模型</span></a>
-  <a href="#servo"><span class="stars">&#9733;&#9733;</span><span class="t">Type 6: servomechanism (state space)</span><span class="d">Augmented observer, $u=K_1\hat x+K_2\hat w+Nr$, formulas for $N$ and $K_2$</span><span class="d zh-line">状态空间伺服问题：增广观测器、控制律、$N$ 与 $K_2$ 的公式</span></a>
-  <a href="#practice"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Exam-style question</span><span class="d">One plant: plain design, $p$, a parameter change, robust design, embedded design</span><span class="d zh-line">综合题：同一对象走完普通设计、前置增益、参数变化、鲁棒设计、内嵌设计</span></a>
+  <a href="#config"><span class="t">Type 1: configurations, zeros</span><span class="d">Four loop structures, closed-loop poles and zeros, minimum-phase versus nonminimum-phase</span><span class="d zh-line">四种控制结构、闭环零极点、最小相位与非最小相位零点</span></a>
+  <a href="#dioph"><span class="t">Type 2: Diophantine pole placement</span><span class="d">Coprime test, build $S_m$, $m=n-1$, solve $AD+BN=F$ for a proper $C=B/A$</span><span class="d zh-line">丢番图方程极点配置：互质判断、构造 $S_m$、取 $m=n-1$、解出真有理补偿器</span></a>
+  <a href="#ptrack"><span class="t">Type 3: step tracking with $p$</span><span class="d">$p=F_0/(B_0N_0)$, and why it fails when the plant changes</span><span class="d zh-line">用前置增益 $p$ 跟踪阶跃，以及对象参数变化时为何失效</span></a>
+  <a href="#imp"><span class="t">Type 4: internal model principle</span><span class="d">Choose $\phi(s)$, check the zero condition, solve $AD\phi+BN=F$, $C=B/(A\phi)$</span><span class="d zh-line">内模原理：选 $\phi(s)$、检查零点条件、解方程、写出补偿器</span></a>
+  <a href="#embed"><span class="t">Type 5: embedded internal model</span><span class="d">Raise $\deg A$ to $n$ and force $A_0=0$; integrator plants need only the disturbance model</span><span class="d zh-line">内嵌内模：把 $\deg A$ 提高到 $n$ 并令 $A_0=0$；对象自带积分时只需扰动模型</span></a>
+  <a href="#servo"><span class="t">Type 6: servomechanism (state space)</span><span class="d">Augmented observer, $u=K_1\hat x+K_2\hat w+Nr$, formulas for $N$ and $K_2$</span><span class="d zh-line">状态空间伺服问题：增广观测器、控制律、$N$ 与 $K_2$ 的公式</span></a>
+  <a href="#practice"><span class="t">Exam-style question</span><span class="d">One plant: plain design, $p$, a parameter change, robust design, embedded design</span><span class="d zh-line">综合题：同一对象走完普通设计、前置增益、参数变化、鲁棒设计、内嵌设计</span></a>
 </div>
 
 <div class="call tip">
@@ -125,7 +162,7 @@
 </div>
 
 <!-- ============================ CONCEPTS ============================ -->
-<h2 id="defs" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
+<h2 id="defs" data-exam="none" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
 <p class="lede">Short-answer material first, then the decision table.</p>
 <p class="zh-line">先是简答题素材，然后是方法选择表。</p>
 <ul class="recall">
@@ -157,7 +194,7 @@
   </ul>
 </div>
 
-<h3>Which method when <span class="tag must">must know</span></h3>
+<h3>Which method when</h3>
 <div class="tbl-wrap">
 <table>
   <tr><th>What the question looks like</th><th>Fastest tool</th><th>Go to</th></tr>
@@ -189,7 +226,7 @@
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="config" data-toc="&#x1F500; Type 1: configurations">&#x1F500; Type 1: control configurations and zeros</h2>
+<h2 id="config" data-exam="med" data-exam-ev="short-answer only, 0/3 finals" data-exam-ref="exam-focus.html#s-q5" data-toc="&#x1F500; Type 1: configurations">&#x1F500; Type 1: control configurations and zeros</h2>
 <p class="lede">Slides 1 and 2 list four ways to connect a compensator. Only the unity-feedback loop is designed in this chapter, but a short-answer question may ask you to name or compare them.</p>
 <p class="zh-line">第 1、2 页列出四种补偿器连接方式。本章只设计单位反馈回路，但简答题可能要求说出或比较这几种结构。</p>
 <ul class="recall">
@@ -258,7 +295,7 @@
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="dioph" data-toc="&#x1F3AF; Type 2: Diophantine">&#x1F3AF; Type 2: unity-feedback pole placement by the Diophantine equation <span class="tag hot">exam hot</span></h2>
+<h2 id="dioph" data-exam="high" data-exam-ev="2023-2024 and 2024-2025 Q5" data-exam-ref="exam-focus.html#s-q5" data-toc="&#x1F3AF; Type 2: Diophantine">&#x1F3AF; Type 2: unity-feedback pole placement by the Diophantine equation</h2>
 <p class="lede">Pick the closed-loop polynomial $F(s)$ from the desired poles, then find $A(s)$ and $B(s)$ with $AD+BN=F$. Matching coefficients turns this into a square linear system when $\deg A=\deg B=n-1$ (slides 3 to 8).</p>
 <p class="zh-line">由期望极点写出闭环多项式 $F(s)$，再求满足 $AD+BN=F$ 的 $A(s)$、$B(s)$。取 $\deg A=\deg B=n-1$ 时，比较系数得到一个方阵线性方程组。</p>
 <ul class="recall">
@@ -289,7 +326,7 @@
   <ul>
     <li><strong>Order of the unknowns.</strong> The row vector is interleaved, $[A_0\;B_0\;A_1\;B_1\cdots]$, and the columns run from $s^0$ up. Writing $D$ high to low inside $S_m$ scrambles everything.<div class="zh-line">未知量按 $A_0,B_0,A_1,B_1,\dots$ 交替排列，列从 $s^0$ 开始；把系数从高到低写进 $S_m$ 会全部错位</div></li>
     <li><strong>$\deg F=n+m$, not $m$.</strong> Slide 8 prints "$\deg F(s)=m$"; the theorem on slide 7 and the count of columns both say $n+m$.<div class="zh-line">讲义第 8 页把 $\deg F$ 印成了 $m$，正确的是 $n+m$</div></li>
-    <li><strong>Wrong number of poles.</strong> For $n=2$ you need three poles, not two: the compensator adds $m=1$ pole of its own.<div class="zh-line">极点个数要对：$n=2$ 时需要 3 个极点，补偿器自身贡献 $m$ 个</div></li>
+    <li class="x-must" data-exam-ev="2023-2024 Q5(a): five poles for n=2"><strong>Wrong number of poles.</strong> For $n=2$ you need three poles, not two: the compensator adds $m=1$ pole of its own.<div class="zh-line">极点个数要对：$n=2$ 时需要 3 个极点，补偿器自身贡献 $m$ 个</div></li>
     <li><strong>Common factor.</strong> If $D$ and $N$ share $s+a$, every $F$ contains it; with $a\le0$ the loop can never be stable.<div class="zh-line">若 $D$、$N$ 有公因式 $s+a$，它会出现在每个 $F$ 中；若该根不稳定，闭环永远不稳定</div></li>
   </ul>
 </div>
@@ -486,7 +523,7 @@
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="ptrack" data-toc="&#x1F4CF; Type 3: tracking with $p$">&#x1F4CF; Type 3: step tracking with the gain $p$, and why it is fragile</h2>
+<h2 id="ptrack" data-exam="high" data-exam-ev="2023-2024 Q5(a) tracking condition" data-exam-ref="exam-focus.html#s-q5" data-toc="&#x1F4CF; Type 3: tracking with $p$">&#x1F4CF; Type 3: step tracking with the gain $p$, and why it is fragile</h2>
 <p class="lede">Pole placement makes the loop stable; the gain $p$ in front of the loop then fixes the final value for a step. It works only for the exact plant (slides 9 and 10).</p>
 <p class="zh-line">极点配置使闭环稳定；回路前的增益 $p$ 再把阶跃响应的终值调到正确值。但这只对精确的对象模型成立。</p>
 <ul class="recall">
@@ -494,7 +531,7 @@
   <li>Not robust: a change in $N_0$, $D_0$, $B_0$ or $p$ moves $y(\infty)$ away from $a$.<div class="zh-line">不鲁棒：任何一个系数变化，终值就偏离参考值</div></li>
 </ul>
 
-<div class="formula">
+<div class="formula x-must" data-exam-ev="2023-2024 Q5(a): no pre-gain, so the DC gain must be 1">
   <div class="name">Slide 9, equation (15). Step reference $\hat r(s)=a/s$, all roots of $F$ stable</div>
   $$\lim_{t\to\infty}y(t)=\lim_{s\to0}s\,\hat g_c(s)\frac as=\hat g_c(0)\,a=\frac{pB_0N_0}{F_0}\,a\qquad\Longrightarrow\qquad p=\frac{F_0}{B_0N_0}$$
 </div>
@@ -601,7 +638,7 @@
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="imp" data-toc="&#x1F6E1;&#xFE0F; Type 4: internal model">&#x1F6E1;&#xFE0F; Type 4: robust tracking and disturbance rejection, the internal model principle <span class="tag hot">exam hot</span></h2>
+<h2 id="imp" data-exam="core" data-exam-ev="every Q5; Week 10: &quot;almost every time&quot;" data-exam-ref="exam-focus.html#h-robust" data-toc="&#x1F6E1;&#xFE0F; Type 4: internal model">&#x1F6E1;&#xFE0F; Type 4: robust tracking and disturbance rejection, the internal model principle</h2>
 <p class="lede">Model the signals: $\hat r=N_r/D_r$ and $\hat w=N_w/D_w$ with known denominators. Put their unstable poles, collected in $\phi(s)$, into the compensator. Then the error and the disturbance response have only the stable roots of $F$ as poles, for any plant that keeps the loop stable (slides 10 to 14).</p>
 <p class="zh-line">先给信号建模：参考和扰动的分母已知、分子未知。把它们的不稳定极点合成 $\phi(s)$ 放进补偿器。这样误差和扰动响应的极点只剩 $F$ 的稳定根，只要闭环稳定，对任何对象参数都成立。</p>
 <ul class="recall">
@@ -628,7 +665,7 @@
 </table>
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="2023-2024 Q5(b) and 2024-2025 Q5(a)">
   <li><strong>Collect the unstable poles</strong> of $\hat r$ and $\hat w$ (real part $\ge0$, the imaginary axis included) and form their least common denominator $\phi(s)$.<div class="zh-line">收集参考和扰动信号实部不小于零的极点（含虚轴上的），取最小公分母得到 $\phi(s)$</div></li>
   <li><strong>Check the condition:</strong> $N(\lambda)\neq0$ for every root $\lambda$ of $\phi$, and $D,N$ coprime. Write this line: it carries marks.<div class="zh-line">检查条件：$\phi$ 的每个根都不是对象零点，且 $D$、$N$ 互质；这一步要写出来，有分</div></li>
   <li><strong>Degrees:</strong> $\tilde D=D\phi$, $\tilde n=\deg\tilde D$, $m=\tilde n-1$, choose $2\tilde n-1$ stable poles for $F$.<div class="zh-line">定次数：$\tilde D=D\phi$，取 $m=\tilde n-1$，选 $2\tilde n-1$ 个稳定极点</div></li>
@@ -639,7 +676,7 @@
 <div class="call trap">
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
-    <li><strong>Least common denominator, not the product.</strong> A step reference and a step disturbance need $\phi=s$, not $s^2$.<div class="zh-line">取最小公分母而不是乘积：阶跃参考加阶跃扰动只需 $\phi=s$</div></li>
+    <li class="x-must" data-exam-ev="two finals: a step reference and a step disturbance"><strong>Least common denominator, not the product.</strong> A step reference and a step disturbance need $\phi=s$, not $s^2$.<div class="zh-line">取最小公分母而不是乘积：阶跃参考加阶跃扰动只需 $\phi=s$</div></li>
     <li><strong>Only unstable poles.</strong> Stable parts of $r$ and $w$ decay anyway; adding them only raises the degree.<div class="zh-line">只取不稳定极点；稳定分量自己会衰减，加进去只会提高阶数</div></li>
     <li><strong>The degree grows.</strong> Example 10.1: a second-order plant gets a third-order $C(s)$ and five closed-loop poles. Type 5 saves one order.<div class="zh-line">阶数会升高：例 10.1 中二阶对象配三阶补偿器、五个闭环极点；题型 5 可以省一阶</div></li>
     <li><strong>Example 10.1 is misprinted.</strong> Slide 16 gives $A_1=0$; its own system gives $A_1=8$. With $A_1=0$ the loop polynomial has no $s^4$ term, so it is not even stable.<div class="zh-line">例 10.1 讲义印错：第 16 页写 $A_1=0$，但方程组本身给出 $A_1=8$；若 $A_1=0$，闭环多项式缺 $s^4$ 项，根本不稳定</div></li>
@@ -794,7 +831,7 @@
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="embed" data-toc="&#x1F9F3; Type 5: embedded model">&#x1F9F3; Type 5: embedding the internal model in $A(s)$</h2>
+<h2 id="embed" data-exam="high" data-exam-ev="2023-2024 Q5(a) and 2024-2025 Q5(b)" data-exam-ref="exam-focus.html#s-q5" data-toc="&#x1F9F3; Type 5: embedded model">&#x1F9F3; Type 5: embedding the internal model in $A(s)$</h2>
 <p class="lede">Theorem 10.3 puts $1/\phi$ in series with a full $B/A$. Cheaper: raise $\deg A$ to $n$, which frees one parameter, and spend it on $A_0=0$ so that $A(s)$ itself contains $s$ (slides 17 to 20, Section 9.2.3 of Chen).</p>
 <p class="zh-line">定理 10.3 把 $1/\phi$ 串在完整的 $B/A$ 后面。更省的做法：把 $\deg A$ 提高到 $n$，多出一个自由参数，用它令 $A_0=0$，让 $A(s)$ 自己含有因子 $s$。</p>
 <ul class="recall">
@@ -803,7 +840,7 @@
   <li>Example 10.3: plant $1/s$ already tracks steps; only the disturbance model $s^2+4$ goes into $A$.<div class="zh-line">例 10.3：对象 $1/s$ 已能跟踪阶跃，只需把扰动模型 $s^2+4$ 放进 $A$</div></li>
 </ul>
 
-<div class="formula">
+<div class="formula x-must" data-exam-ev="2024-2025 Q5(b): can deg A be lower">
   <div class="name">Slides 17 to 20, Figure 9.2(b). $\phi_c$ = the factors the compensator must supply</div>
   $$A(s)=\tilde A(s)\,\phi_c(s),\qquad \tilde A\,\big(D\phi_c\big)+BN=F,\qquad C(s)=\frac{B(s)}{\tilde A(s)\,\phi_c(s)}$$
   $$\deg\tilde A=n-1,\qquad \deg B=\deg A=n-1+\deg\phi_c,\qquad \deg F=2n-1+\deg\phi_c$$
@@ -927,7 +964,7 @@
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
-<h2 id="servo" data-toc="&#x2699;&#xFE0F; Type 6: servomechanism">&#x2699;&#xFE0F; Type 6: the servomechanism problem in state space</h2>
+<h2 id="servo" data-exam="out" data-exam-ev="Week 12: slides 21 to 28 not tested" data-exam-ref="exam-focus.html#h-servo" data-toc="&#x2699;&#xFE0F; Type 6: servomechanism">&#x2699;&#xFE0F; Type 6: the servomechanism problem in state space</h2>
 <p class="lede">The same goal in state-space form: track a constant reference despite an unknown constant disturbance, using only $y$. Model the disturbance as a state, $\dot w=A_ww$, estimate $x$ and $w$ with one observer, and feed both estimates back (slides 21 to 28).</p>
 <p class="zh-line">同一目标的状态空间版本：只用输出 $y$，在未知常值扰动下跟踪常值参考。把扰动当作状态 $\dot w=A_ww$，用一个观测器同时估计 $x$ 和 $w$，再把两个估计值都反馈回去。</p>
 <ul class="recall">
@@ -1064,7 +1101,7 @@
 </div>
 
 <!-- ============================ PRACTICE ============================ -->
-<h2 id="practice" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one plant, every step <span class="tag src">self-made</span></h2>
+<h2 id="practice" data-exam="none" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one plant, every step <span class="tag src">self-made</span></h2>
 <p class="lede">The slides have no exercise set for this chapter. This question strings Types 2 to 5 together the way an exam would. Try it on paper with a timer (about 20 minutes), fill in the boxes, then reveal the solution.</p>
 <p class="zh-line">本章讲义没有习题。下面这道综合题按考试的顺序把题型 2 到 5 串起来。建议计时约 20 分钟在纸上完成，先填答案，再看解答。</p>
 
@@ -1129,7 +1166,7 @@
 </div>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only <span class="tag skim">low priority</span></h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch10" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
 <p class="lede">Proofs and source corrections. Read once, do not memorize.</p>
 <p class="zh-line">证明和原始资料的勘误，看一遍即可，不必记忆。</p>
 
@@ -1165,9 +1202,9 @@
 </details>
 
 <!-- ============================ CHEAT SHEET ============================ -->
-<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
-<p class="lede">What has to be in your head for a closed-book paper.</p>
-<p class="zh-line">闭卷考试必须记住的内容。</p>
+<h2 id="sheet" data-exam="none" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<p class="lede">What has to be in your head for Q5 of the closed-book final. The servo formulas are for reference only: Type 6 is not tested (Week 12).</p>
+<p class="zh-line">闭卷期末 Q5 必须记住的内容；伺服公式仅供参考，题型 6 不考（第 12 周）。</p>
 
 <div class="sheet">
   <h3>Formulas<span class="zh">公式</span></h3>

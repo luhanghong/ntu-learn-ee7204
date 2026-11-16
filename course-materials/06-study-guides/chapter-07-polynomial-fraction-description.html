@@ -90,19 +90,57 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
   </figure>
 </section>
 
+<section class="exam-card" id="exam-card" aria-label="Final exam card">
+  <header><h3>&#x1F3AF; Final exam card<span class="zh">期末考点卡</span></h3><span class="xc-level"></span></header>
+  <dl class="xc-facts">
+    <div><dt>Slot<span class="zh">题号</span></dt><dd>Q3(b) (10 marks) in all three finals; Q4 (20 marks), shared with Ch.8, asked the fraction steps in 2023-2024 and 2024-2025<div class="zh-line">三年期末的 Q3(b)（10 分）；Q4（20 分）与第 8 章合考，2023-2024 和 2024-2025 两年考的是分式步骤</div></dd></div>
+    <div><dt>Marks<span class="zh">分值</span></dt><dd>30 / 300 over the three papers for Q3(b), plus a share of the 60 / 300 of Q4 (Ch.7 and 8)<div class="zh-line">三份试卷中 Q3(b) 共 30 分，另与第 8 章共享 Q4 的 60 分</div></dd></div>
+    <div><dt>Asked as<span class="zh">考法</span></dt><dd>Q3(b): the rank of $P(s)$ and where it drops, a unimodular $U$ with $UP$ diagonal, or whether $XP+YQ=I$ has a solution; Q4: a fraction with $N$ or $D$ given (5), coprime or not and a CRPFD (6 or 10), column reduced (6 or 5), the McMillan degree (3, 2023-2024)<div class="zh-line">Q3(b)：求 $P(s)$ 的秩和降秩点、求使 $UP$ 为对角阵的幺模 $U$，或判断 $XP+YQ=I$ 是否有解；Q4：给定 $N$ 或 $D$ 写分式（5 分）、判断互质并求互质分式（6 或 10 分）、列既约（6 或 5 分）、McMillan 阶（3 分，2023-2024）</div></dd></div>
+    <div><dt>Lecturer<span class="zh">老师</span></dt><dd>Prof. Su: the GCRD by row operations appears "frequently", finished at the row Hermite form (Week 8); a Bezout existence answer must be justified by the rank test (Week 11)<div class="zh-line">苏老师：用行变换求最大公右因子期末经常出现，要化到行 Hermite 形（第 8 周）；Bezout 存在性必须给出理由，即秩检验（第 11 周）</div></dd></div>
+  </dl>
+  <div class="xc-cols">
+    <div class="xc-must">
+      <h4>&#x2705; Must know<span class="zh">必会</span></h4>
+      <ul>
+        <li>The rank test: $N,D$ right coprime, and $XN+YD=I$ solvable, iff $\mathrm{rank}[D(s_0);\,N(s_0)]=m$ at every root of $\det D$ (<a href="#coprime">Type 4</a>)<div class="zh-line">秩检验：在 $\det D$ 的每个根处 $[D(s_0);\,N(s_0)]$ 列满秩，等价于右互质，也等价于 Bezout 恒等式有解</div></li>
+        <li>The GCRD: row reduce $[D;\,N]$ to $[R;\,0]$, finish at the row Hermite form, then $\tilde N=NR^{-1}$, $\tilde D=DR^{-1}$ (<a href="#gcrd">Type 3</a>, <a href="#crpfd">Type 5</a>)<div class="zh-line">最大公右因子：把 $[D;\,N]$ 行变换成 $[R;\,0]$ 并化到行 Hermite 形，再右乘 $R^{-1}$ 得到互质分式</div></li>
+        <li>Classify $P(s)$ by $\det P$; its rank comes from the minors, and it drops exactly where all its largest nonzero minors vanish together (<a href="#basics">Type 1</a>)<div class="zh-line">用 $\det P$ 判断类型；秩由子式决定，降秩点就是最高阶非零子式的公共根</div></li>
+        <li>Column reduced $\iff\det D_{hc}\neq0$; a coprime $D$ has $\deg\det D=\delta G$ (<a href="#colred">Type 6</a>, <a href="#mcmillan">Type 2</a>)<div class="zh-line">列既约等价于 $D_{hc}$ 可逆；互质分式的 $\deg\det D$ 等于 McMillan 阶</div></li>
+      </ul>
+    </div>
+    <div class="xc-key">
+      <h4>&#x1F511; Key points and traps<span class="zh">重点与陷阱</span></h4>
+      <ul>
+        <li>Factor every polynomial first: the past Q3(b)s and Q4s hide common factors in expanded entries<div class="zh-line">先分解所有多项式，往年 Q3(b) 和 Q4 的公因式都藏在展开式里</div></li>
+        <li>Test the rank at the roots of $\det D$ first and row reduce only when a root fails (Week 8); for a Bezout question the test is the answer, and $X$, $Y$ are typically not asked (Week 11)<div class="zh-line">先在 $\det D$ 的根处查秩，有根不通过才做行变换（第 8 周）；Bezout 题写出秩检验即可，一般不要求求出 $X$、$Y$（第 11 周）</div></li>
+        <li>The lcm of the entry denominators understates the McMillan degree: use all minors<div class="zh-line">只看元素分母的最小公倍式会低估 McMillan 阶，要看所有子式</div></li>
+      </ul>
+    </div>
+    <div class="xc-skip">
+      <h4>&#x1F4A4; Low or not tested<span class="zh">低优先或不考</span></h4>
+      <ul>
+        <li>Left fractions, the left-fraction part of <a href="#crpfd">Type 5</a> and the row-degree duals in <a href="#colred">Type 6</a>: not tested (Week 8)<div class="zh-line">左分式不考（第 8 周）：题型 5 中的左分式部分和题型 6 中的行次数对偶</div></li>
+        <li>Proof ideas, Theorem 7.9's proof and the side examples, <a href="#skim">Skim only</a>: 0/3 finals<div class="zh-line">证明思路、定理 7.9 的证明和旁支例题只需略读，三年期末都没考</div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
+</section>
+
 <!-- ============================ EXAM MAP ============================ -->
-<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
-<p class="lede">The slides say nothing about how Part II is assessed. The stars are this guide's estimate from where the deck spends its worked examples and from what such courses usually ask: short classification questions, a McMillan degree, a coprimeness test, one GCRD by row operations, and column degrees<span class="zh">列次数</span>.</p>
-<p class="zh-line">讲义没有说明第二部分怎么考。星级是本指南根据讲义例题的分布和此类课程的常见考法估计的：判断题、求 McMillan 阶、判断互质、用行变换求一个最大公右因子、求列次数。</p>
+<h2 id="map" data-exam="none" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">This chapter is Q3(b) in every final and, with Ch.8, the fraction half of Q4 in two of the three: rank and unimodular tests, coprimeness, a coprime fraction, column reduction. Each card shows the final-exam level of its type<span class="zh">每张卡片标出该题型的期末考查等级</span>; the section headings carry the same badge, and a click on a heading badge opens its evidence on the Exam Focus page.</p>
+<p class="zh-line">本章是每年期末的 Q3(b)，并在三年中的两年与第 8 章合占 Q4 的分式部分：秩与幺模判断、互质、互质分式、列既约。卡片上的标签是期末考查等级，各节标题上有同样的标签，点击标题上的标签可查看 Exam Focus 页上的依据。</p>
 
 <div class="map">
-  <a href="#basics"><span class="stars">&#9733;&#9733;</span><span class="t">Type 1: nonsingular, unimodular, rank</span><span class="d">Classify a square polynomial matrix by $\det P(s)$; rank from minors</span><span class="d zh-line">用行列式判断非奇异、幺模、奇异；用子式求秩</span></a>
-  <a href="#mcmillan"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: McMillan degree</span><span class="d">Least common denominator of all minors of $G(s)$, not only of its entries</span><span class="d zh-line">特征多项式是所有阶子式的最小公分母，不只是元素的分母</span></a>
-  <a href="#gcrd"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: fractions and GCRD</span><span class="d">Row reduce $[D;\,N]$ to $[R;\,0]$; degree of a fraction $=\deg\det D$</span><span class="d zh-line">对 $[D;\,N]$ 做行变换得到 $[R;\,0]$；分式的阶等于 $\deg\det D$</span></a>
-  <a href="#coprime"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 4: coprimeness tests</span><span class="d">Rank of $[D(s_0);\,N(s_0)]$ at the roots of $\det D$, Bezout identity</span><span class="d zh-line">在 $\det D$ 的根处检查秩，或用 Bezout 恒等式</span></a>
-  <a href="#crpfd"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: coprime fractions, left fractions</span><span class="d">$NR^{-1}$, $DR^{-1}$; unique up to unimodular $U$; $\det D=\alpha\det D_L$</span><span class="d zh-line">除掉最大公右因子得到互质分式；唯一到幺模因子；左右分母行列式只差常数</span></a>
-  <a href="#colred"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 6: column degrees, column reduced</span><span class="d">$c_j[D]$, $D_{hc}$, $\det D_{hc}\neq0$; strict properness needs $c_j[N]&lt;c_j[D]$</span><span class="d zh-line">列次数、最高列次系数矩阵、列既约判据；严格真需要 $c_j[N]&lt;c_j[D]$</span></a>
-  <a href="#practice"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Exam-style question</span><span class="d">One $G(s)$, all steps: degree, test, GCRD, coprime fraction, column degrees</span><span class="d zh-line">综合题：一个 $G(s)$ 走完全部步骤</span></a>
+  <a href="#basics"><span class="t">Type 1: nonsingular, unimodular, rank</span><span class="d">Classify a square polynomial matrix by $\det P(s)$; rank from minors</span><span class="d zh-line">用行列式判断非奇异、幺模、奇异；用子式求秩</span></a>
+  <a href="#mcmillan"><span class="t">Type 2: McMillan degree</span><span class="d">Least common denominator of all minors of $G(s)$, not only of its entries</span><span class="d zh-line">特征多项式是所有阶子式的最小公分母，不只是元素的分母</span></a>
+  <a href="#gcrd"><span class="t">Type 3: fractions and GCRD</span><span class="d">Row reduce $[D;\,N]$ to $[R;\,0]$; degree of a fraction $=\deg\det D$</span><span class="d zh-line">对 $[D;\,N]$ 做行变换得到 $[R;\,0]$；分式的阶等于 $\deg\det D$</span></a>
+  <a href="#coprime"><span class="t">Type 4: coprimeness tests</span><span class="d">Rank of $[D(s_0);\,N(s_0)]$ at the roots of $\det D$, Bezout identity</span><span class="d zh-line">在 $\det D$ 的根处检查秩，或用 Bezout 恒等式</span></a>
+  <a href="#crpfd"><span class="t">Type 5: coprime fractions, left fractions</span><span class="d">$NR^{-1}$, $DR^{-1}$; unique up to unimodular $U$; $\det D=\alpha\det D_L$</span><span class="d zh-line">除掉最大公右因子得到互质分式；唯一到幺模因子；左右分母行列式只差常数</span></a>
+  <a href="#colred"><span class="t">Type 6: column degrees, column reduced</span><span class="d">$c_j[D]$, $D_{hc}$, $\det D_{hc}\neq0$; strict properness needs $c_j[N]&lt;c_j[D]$</span><span class="d zh-line">列次数、最高列次系数矩阵、列既约判据；严格真需要 $c_j[N]&lt;c_j[D]$</span></a>
+  <a href="#practice"><span class="t">Exam-style question</span><span class="d">One $G(s)$, all steps: degree, test, GCRD, coprime fraction, column degrees</span><span class="d zh-line">综合题：一个 $G(s)$ 走完全部步骤</span></a>
 </div>
 
 <div class="call tip">
@@ -112,7 +150,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ CONCEPTS ============================ -->
-<h2 id="defs" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
+<h2 id="defs" data-exam="none" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
 <p class="lede">Short-answer material first, then the decision table. Throughout, $G(s)$ is $p\times m$ ($p$ outputs, $m$ inputs); the slides call the input count $r$ in Theorems 7.1 to 7.3 and $m$ from Theorem 7.4 on.</p>
 <p class="zh-line">先是简答题素材，然后是方法选择表。全文 $G(s)$ 为 $p\times m$（$p$ 个输出、$m$ 个输入）；讲义在定理 7.1 到 7.3 中把输入个数记为 $r$，从定理 7.4 起记为 $m$。</p>
 <ul class="recall">
@@ -144,7 +182,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
   </ul>
 </div>
 
-<h3>Which method when <span class="tag must">must know</span></h3>
+<h3>Which method when</h3>
 <div class="tbl-wrap">
 <table>
   <tr><th>What the question looks like</th><th>Fastest tool</th><th>Go to</th></tr>
@@ -176,7 +214,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="basics" data-toc="&#x1F9EE; Type 1: unimodular, rank">&#x1F9EE; Type 1: nonsingular, unimodular, rank <span class="tag hot">exam hot</span></h2>
+<h2 id="basics" data-exam="high" data-exam-ev="2023-2024 and 2024-2025 Q3(b)" data-exam-ref="exam-focus.html#s-q3b" data-toc="&#x1F9EE; Type 1: unimodular, rank">&#x1F9EE; Type 1: nonsingular, unimodular, rank</h2>
 <p class="lede">Everything in the chapter is built from square polynomial matrices whose determinant is either a real polynomial or a nonzero constant. Classifying one takes a single determinant (slides 1 to 3).</p>
 <p class="zh-line">本章的一切都建立在多项式方阵上：行列式要么是非零多项式，要么是非零常数。判断它属于哪一类，只需要算一个行列式。</p>
 <ul class="recall">
@@ -204,7 +242,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
   <ul>
     <li><strong>"Unimodular" is about the determinant, not the entries.</strong> $P_3$ in Example 7.1 has entries of degree 1 and is unimodular; a diagonal matrix with entries $s$ and $1$ is not.<div class="zh-line">幺模看的是行列式，不是元素是否简单</div></li>
     <li><strong>Multiplying a row by $s$ is not elementary.</strong> It multiplies the determinant by $s$; only nonzero real constants are allowed as row multipliers.<div class="zh-line">把一行乘以 $s$ 不是初等变换，它会把行列式乘以 $s$；只能乘非零实常数</div></li>
-    <li><strong>Rank of $P(s)$ versus rank of $P(s_0)$.</strong> $P_1$ has rank 2 as a polynomial matrix, yet $P_1(-1)$ has rank 1. Rank tests in Type 4 use the pointwise rank.<div class="zh-line">多项式矩阵的秩与某点处常数矩阵的秩不同：$P_1$ 的秩为 2，但 $P_1(-1)$ 的秩为 1</div></li>
+    <li class="x-must" data-exam-ev="2023-2024 Q3(b): rank and where it drops"><strong>Rank of $P(s)$ versus rank of $P(s_0)$.</strong> $P_1$ has rank 2 as a polynomial matrix, yet $P_1(-1)$ has rank 1. Rank tests in Type 4 use the pointwise rank.<div class="zh-line">多项式矩阵的秩与某点处常数矩阵的秩不同：$P_1$ 的秩为 2，但 $P_1(-1)$ 的秩为 1</div></li>
     <li><strong>Slide misprints.</strong> Slide 2 says "$P_1(s)$ is nonlinear": <em>nonsingular</em> is meant. Slide 3 (Example 7.2) speaks of the minors "of $N(s)$" for the matrix $P(s)$.<div class="zh-line">讲义第 2 页“nonlinear”应为“nonsingular”；第 3 页的 $N(s)$ 应为 $P(s)$</div></li>
   </ul>
 </div>
@@ -319,7 +357,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="mcmillan" data-toc="&#x1F522; Type 2: McMillan degree">&#x1F522; Type 2: characteristic polynomial and McMillan degree <span class="tag hot">exam hot</span></h2>
+<h2 id="mcmillan" data-exam="high" data-exam-ev="2023-2024 Q4; 2025-2026 Q4 dimension" data-exam-ref="exam-focus.html#s-q4" data-toc="&#x1F522; Type 2: McMillan degree">&#x1F522; Type 2: characteristic polynomial and McMillan degree</h2>
 <p class="lede">For a scalar $n(s)/d(s)$ in lowest terms the "order" is $\deg d$. For a matrix you need the denominators of <em>all</em> its minors (Definition 7.4, slides 4 to 6).</p>
 <p class="zh-line">标量传递函数约分后的阶就是分母次数；矩阵则要看它所有阶子式的分母。</p>
 <ul class="recall">
@@ -470,7 +508,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="gcrd" data-toc="&#x1FA93; Type 3: GCRD by row ops">&#x1FA93; Type 3: polynomial fractions and the GCRD by row operations</h2>
+<h2 id="gcrd" data-exam="high" data-exam-ev="Q4 in 2 finals; Week 8: &quot;frequently&quot;" data-exam-ref="exam-focus.html#h-gcrd" data-toc="&#x1FA93; Type 3: GCRD by row ops">&#x1FA93; Type 3: polynomial fractions and the GCRD by row operations</h2>
 <p class="lede">A right fraction is never unique: any common right factor $R$ of $N$ and $D$ can be pulled out without changing $G$. The greatest one is found by row operations on the stacked matrix $[D;\,N]$ (Theorems 7.1 and 7.2, slides 9 to 20).</p>
 <p class="zh-line">右分式从来不唯一：$N$ 与 $D$ 的任何公共右因子都可以提出来而不改变 $G$。最大的那个可以通过对堆叠矩阵 $[D;\,N]$ 做行变换求得。</p>
 <ul class="recall">
@@ -486,12 +524,12 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
   <div class="name">Row Hermite form (slide 13): upper triangular, each diagonal entry $c_{kk}$ monic, and $\deg c_{ik}&lt;\deg c_{kk}$ above the diagonal</div>
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="Week 8: GCRD by row operations frequently">
   <li><strong>Stack</strong> $M=[D;\,N]$, an $(m+p)\times m$ matrix.<div class="zh-line">把 $D$ 放上、$N$ 放下，堆成 $(m+p)\times m$ 的矩阵</div></li>
   <li><strong>Pivot:</strong> in column 1, swap the nonzero entry of lowest degree to the top row.<div class="zh-line">选主元：把第一列中次数最低的非零元素换到第一行</div></li>
   <li><strong>Divide:</strong> for every other row, subtract $q(s)$ times the top row, $q$ the quotient of polynomial division of its column-1 entry by the pivot. The remainders have lower degree than the pivot.<div class="zh-line">做多项式除法：其余各行减去商 $q(s)$ 乘第一行，余数的次数低于主元</div></li>
   <li><strong>Repeat</strong> 2 and 3 until column 1 is zero below the top; then do column 2 ignoring row 1, and so on.<div class="zh-line">重复第 2、3 步直到第一列除顶行外全为零；再处理第二列（忽略第一行），依此类推</div></li>
-  <li><strong>Read off</strong> $R$ (top $m$ rows). Optional: scale the diagonal to monic and reduce the entries above it (Hermite form).<div class="zh-line">上方 $m$ 行就是 $R$；可以再把对角元化成首一、并降低对角线上方元素的次数，得到 Hermite 形</div></li>
+  <li><strong>Read off</strong> $R$ (top $m$ rows), then scale the diagonal to monic and reduce the entries above it: the row Hermite form makes the answer unique, and it is the form Prof. Su typically asks for (Week 8).<div class="zh-line">上方 $m$ 行就是 $R$；再把对角元化成首一、并降低对角线上方元素的次数，得到行 Hermite 形：答案唯一，也是苏老师通常要求的形式（第 8 周）</div></li>
   <li><strong>Need $U$ too?</strong> Apply the same operations to $[\,M\mid I\,]$; the right block ends as $U$ (slide 19).<div class="zh-line">如果还要求 $U$，对 $[\,M\mid I\,]$ 做同样的行变换，右边的块最后就是 $U$</div></li>
 </ol>
 
@@ -499,7 +537,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
     <li><strong>Only constants scale a row.</strong> Dividing a row by $s+1$ to "simplify" is not allowed; it changes the GCRD.<div class="zh-line">只能用常数去乘一行；把一行除以 $s+1$ 会改变最大公右因子</div></li>
-    <li><strong>A GCRD is not unique.</strong> Any $W(s)R(s)$ with $W$ unimodular is also one. Example 7.6's $R$ is not fully in Hermite form (its $(1,2)$ entry has degree $2\ge\deg(s+1)$); one more step (add $s$ times row 2 to row 1) turns that entry into the constant 2. Both are correct answers.<div class="zh-line">最大公右因子不唯一，左乘任意幺模矩阵仍是；例 7.6 的结果还可以再化简成 Hermite 形，两者都对</div></li>
+    <li><strong>A GCRD is not unique.</strong> Any $W(s)R(s)$ with $W$ unimodular is also one. Example 7.6's $R$ is not fully in Hermite form (its $(1,2)$ entry has degree $2\ge\deg(s+1)$); one more step (add $s$ times row 2 to row 1) turns that entry into the constant 2. Both are GCRDs; Prof. Su typically asks for the Hermite form, so give it in the final (Week 8).<div class="zh-line">最大公右因子不唯一，左乘任意幺模矩阵仍是；例 7.6 的结果还可以再化简成 Hermite 形，两者都是最大公右因子，苏老师通常要求 Hermite 形，期末最好写成这种形式（第 8 周）</div></li>
     <li><strong>Slide 14, Step 2</strong> says to make each entry's degree "strictly less than deg $m_{i1}(s)$": it means less than the pivot's degree, $\deg m_{11}(s)$.<div class="zh-line">讲义第 14 页第 2 步的 $\deg m_{i1}$ 应为主元的次数 $\deg m_{11}$</div></li>
     <li><strong>Slide 19 bookkeeping, two misprints</strong> (Example 7.7): in the fifth matrix the last entry of row 2 is printed $-\frac32s+\frac53$; it is $-\frac23s+\frac53$. In the last matrix the last entry of row 3 is printed $\frac43s^2-\frac19s+\frac{13}9$; it is $\frac13s^2-\frac19s+\frac{13}9$. The final $U$ on slide 20 is right.<div class="zh-line">讲义第 19 页有两处印错：$-\frac32s+\frac53$ 应为 $-\frac23s+\frac53$，$\frac43s^2$ 应为 $\frac13s^2$；第 20 页最终的 $U$ 是对的</div></li>
   </ul>
@@ -627,7 +665,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="coprime" data-toc="&#x1F50E; Type 4: coprimeness tests">&#x1F50E; Type 4: coprimeness tests <span class="tag hot">exam hot</span></h2>
+<h2 id="coprime" data-exam="core" data-exam-ev="all 3 finals (Q4 twice, Bezout in Q3(b))" data-exam-ref="exam-focus.html#s-q4" data-toc="&#x1F50E; Type 4: coprimeness tests">&#x1F50E; Type 4: coprimeness tests</h2>
 <p class="lede">You rarely need the whole Hermite reduction to answer "are $N$ and $D$ right coprime?". Theorem 7.3 gives two shortcuts: a rank test at finitely many points, and a Bezout identity as a certificate (slides 21 to 23).</p>
 <p class="zh-line">判断右互质通常不必做完整的 Hermite 化简。定理 7.3 给出两条捷径：在有限个点上检查秩，或者给出 Bezout 恒等式作为证明。</p>
 <ul class="recall">
@@ -642,7 +680,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
   <div class="name">Minors form of (iii), used in Example 7.8: the $m\times m$ minors of $[D;\,N]$ have no common root</div>
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="2025-2026 Q3(b); Week 11: justify by the rank test">
   <li><strong>Roots of $\det D(s)$</strong>: factor it, including complex roots.<div class="zh-line">求 $\det D(s)$ 的全部根，包括复根</div></li>
   <li><strong>Plug in each root</strong> $s_i$: the $(m+p)\times m$ constant matrix $[D(s_i);\,N(s_i)]$.<div class="zh-line">把每个根代入，得到常数矩阵 $[D(s_i);\,N(s_i)]$</div></li>
   <li><strong>Find one nonzero $m\times m$ minor</strong> at each root. Found everywhere: coprime. A root where all vanish: not coprime, and every GCRD has $\det R(s_i)=0$.<div class="zh-line">在每个根处找一个不为零的 $m$ 阶子式；都能找到就互质；某个根处全为零就不互质</div></li>
@@ -807,7 +845,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="crpfd" data-toc="&#x2702;&#xFE0F; Type 5: coprime fractions">&#x2702;&#xFE0F; Type 5: coprime fractions, left fractions, and Theorem 7.9</h2>
+<h2 id="crpfd" data-exam="high" data-exam-ev="2023-2024 and 2024-2025 Q4" data-exam-ref="exam-focus.html#s-q4" data-toc="&#x2702;&#xFE0F; Type 5: coprime fractions">&#x2702;&#xFE0F; Type 5: coprime fractions, left fractions, and Theorem 7.9</h2>
 <p class="lede">Put Types 3 and 4 together and you can produce a coprime right fraction for any $G(s)$. It is essentially unique, its left twin has the same determinant up to a constant, and the roots of that determinant are the poles of $G$ (slides 24 to 38).</p>
 <p class="zh-line">把题型 3 和 4 合起来，就能为任何 $G(s)$ 求出互质右分式。它在幺模意义下唯一，对应的互质左分式的分母行列式只差一个常数，这个行列式的根就是 $G$ 的极点。</p>
 <ul class="recall">
@@ -822,7 +860,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
   <div class="name">Standard consequence used in Chapter 8 (not stated on these slides): for a coprime fraction, $\deg\det D=\delta G$ and the roots of $\det D$ are the poles of $G$</div>
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="2023-2024 and 2024-2025 Q4(b): find a CRPFD">
   <li><strong>Start with an easy fraction.</strong> Either $d(s)I_m$ with $N_d=dG$, or one lcm per column: $D=\operatorname{diag}(d_1,\dots,d_m)$ with $d_j$ the lcm of the denominators in column $j$, and $N=GD$ (Example 7.9; usually smaller).<div class="zh-line">先写一个容易的分式：$d(s)I_m$，或者每列取分母的最小公倍式组成对角阵（例 7.9 的做法，通常阶数更低）</div></li>
   <li><strong>Test</strong> at the roots of $\det D$ (Type 4). Coprime: done.<div class="zh-line">在 $\det D$ 的根处做秩检验，互质就结束</div></li>
   <li><strong>Otherwise find a GCRD</strong> $R$ by row operations (Type 3).<div class="zh-line">否则用行变换求最大公右因子 $R$</div></li>
@@ -976,7 +1014,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
-<h2 id="colred" data-toc="&#x1F4CF; Type 6: column reduced">&#x1F4CF; Type 6: column degrees, $D_{hc}$, column reduced <span class="tag hot">exam hot</span></h2>
+<h2 id="colred" data-exam="high" data-exam-ev="Q4 in 2 finals; Week 13: only occasionally" data-exam-ref="exam-focus.html#h-colred" data-toc="&#x1F4CF; Type 6: column reduced">&#x1F4CF; Type 6: column degrees, $D_{hc}$, column reduced</h2>
 <p class="lede">Two coprime fractions of the same $G$ can have very different column degrees (Example 7.11). A <strong>column reduced</strong> $D$ is the one without hidden cancellation: its column degrees add up to $\deg\det D$, and only then do they decide strict properness. Chapter 8 builds its realization on such a $D$ (slides 39 to 50).</p>
 <p class="zh-line">同一个 $G$ 的两个互质分式，列次数可能相差很大（例 7.11）。列既约的 $D$ 没有“隐藏的抵消”：列次数之和等于 $\deg\det D$，也只有这时列次数才能判断严格真。第 8 章的实现就建立在这样的 $D$ 上。</p>
 <ul class="recall">
@@ -993,7 +1031,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
   <div class="name">Row duals for left fractions (Definition 7.11, Theorems 7.12, 7.13): row degrees $r_i$, $D_{hr}$, row reduced $\iff\det D_{hr}\neq0$; $D^{-1}N$ strictly proper $\iff r_i[N]&lt;r_i[D]$ when $D$ is row reduced</div>
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="2023-2024 and 2024-2025 Q4(c): column reduce">
   <li><strong>Column degrees</strong> $c_j$: scan each column for its highest power.<div class="zh-line">逐列找出最高次数</div></li>
   <li><strong>$D_{hc}$</strong>: in column $j$, write the coefficient of $s^{c_j}$ of every entry (0 for entries of lower degree).<div class="zh-line">第 $j$ 列每个元素取 $s^{c_j}$ 的系数，次数不够的记 0</div></li>
   <li><strong>$\det D_{hc}\neq0$</strong>: column reduced, $\deg\det D=\sum c_j$ and the leading coefficient of $\det D$ is $\det D_{hc}$.<div class="zh-line">$D_{hc}$ 可逆就是列既约，而且 $\det D$ 的首项系数就是 $\det D_{hc}$</div></li>
@@ -1154,7 +1192,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ PRACTICE ============================ -->
-<h2 id="practice" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one $G(s)$, every step <span class="tag src">self-made</span></h2>
+<h2 id="practice" data-exam="none" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one $G(s)$, every step <span class="tag src">self-made</span></h2>
 <p class="lede">The slides have no exercise set for this chapter. This question strings Types 2 to 6 together in the order an exam would. Try it on paper with a timer (about 20 minutes), fill in the boxes, then reveal the solution. The tool in Type 4 has this question as a preset.</p>
 <p class="zh-line">本章讲义没有习题。下面这道综合题按考试的顺序串起题型 2 到 6。建议计时约 20 分钟在纸上完成，先填答案，再看解答；题型 4 的工具里有这道题的预设。</p>
 
@@ -1228,7 +1266,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only <span class="tag skim">low priority</span></h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch78" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
 <p class="lede">Proof ideas, side examples and the full list of slide corrections. Read once, do not memorize.</p>
 <p class="zh-line">证明思路、旁支例题和讲义勘误的完整列表，看一遍即可，不必记忆。</p>
 
@@ -1280,7 +1318,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </details>
 
 <!-- ============================ CHEAT SHEET ============================ -->
-<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<h2 id="sheet" data-exam="none" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
 <p class="lede">What has to be in your head for a closed-book paper.</p>
 <p class="zh-line">闭卷考试必须记住的内容。</p>
 

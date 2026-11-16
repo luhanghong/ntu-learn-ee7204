@@ -108,21 +108,60 @@ table.cmp td, table.cmp th { font-size: 15px; }
   </figure>
 </section>
 
+<!-- ============================ FINAL EXAM CARD ============================ -->
+<section class="exam-card" id="exam-card" aria-label="Final exam card">
+  <header><h3>&#x1F3AF; Final exam card<span class="zh">期末考点卡</span></h3><span class="xc-level"></span></header>
+  <dl class="xc-facts">
+    <div><dt>Slot<span class="zh">题号</span></dt><dd>Q5 (20 marks), together with Ch.10; the question map lists Ch.9 in the 2025-2026 Q5 only<div class="zh-line">Q5（20 分），与第 10 章合考；题目对照表只在 2025-2026 年的 Q5 中列出第 9 章</div></dd></div>
+    <div><dt>Marks<span class="zh">分值</span></dt><dd>60 / 300 over the three papers (Ch.10 with Ch.9, every Q5); Ch.9 shares 20 of them (2025-2026 Q5)<div class="zh-line">三份试卷共 60 分（第 10 章连同第 9 章，每年的 Q5）；其中第 9 章参与的是 2025-2026 年 Q5 的 20 分</div></dd></div>
+    <div><dt>Asked as<span class="zh">考法</span></dt><dd>2025-2026 Q5: a MIMO servo with gains $K_1$ and $K_2/s$, four poles at $-2,-2,-3,-3$ by coefficient matching, step tracking and rejection of $w$ (20 marks); the two earlier Q5s were Ch.10 compensators<div class="zh-line">2025-2026 年 Q5：带增益 $K_1$ 和 $K_2/s$ 的多变量伺服系统，用比较系数把四个极点配置到 $-2,-2,-3,-3$，并跟踪阶跃、抑制 $w$（20 分）；前两年的 Q5 是第 10 章的补偿器设计</div></dd></div>
+    <div><dt>Lecturer<span class="zh">老师</span></dt><dd>Prof. Su: robust tracking "appears almost every time" in a final; pole assignment by any method, brute-force matching is fine (Week 10)<div class="zh-line">苏老师：鲁棒跟踪“几乎每次期末都考”；极点配置用什么方法都行，直接比较系数即可（第 10 周）</div></dd></div>
+  </dl>
+  <div class="xc-cols">
+    <div class="xc-must">
+      <h4>&#x2705; Must know<span class="zh">必会</span></h4>
+      <ul>
+        <li>Integral action: $\dot x_a=r-y$, $u=kx+k_ax_a$, then $\det(sI-A_c)$ of the $(n+1)$-state loop matched with the desired polynomial (<a href="#track">Type 5</a>)<div class="zh-line">积分作用：$\dot x_a=r-y$，$u=kx+k_ax_a$，求 $n+1$ 阶增广闭环的 $\det(sI-A_c)$，与期望多项式比较系数</div></li>
+        <li>Why it is robust: $\Delta_f=s\bar D+k_aN$, so $\hat g_{yr}(0)=1$ and $T_{yw}(0)=0$; the integrator is the internal model (<a href="#track">Type 5</a>)<div class="zh-line">鲁棒的原因：$\Delta_f=s\bar D+k_aN$，所以 $\hat g_{yr}(0)=1$、$T_{yw}(0)=0$，积分器就是内模</div></li>
+        <li>Pole placement by matching $\det(sI-A+bk)=\Delta_f(s)$; no gain formula has to be memorized (<a href="#place">Type 2</a>)<div class="zh-line">极点配置：令 $\det(sI-A+bk)=\Delta_f(s)$ 比较系数即可，不必背增益公式</div></li>
+      </ul>
+    </div>
+    <div class="xc-key">
+      <h4>&#x1F511; Key points and traps<span class="zh">重点与陷阱</span></h4>
+      <ul>
+        <li>The integrator must not be cancelled by a plant zero: check $N(0)\neq0$ in writing (Theorem 9.5)<div class="zh-line">积分器不能被对象零点对消：要书面检查 $N(0)\neq0$（定理 9.5）</div></li>
+        <li>The reference need not be a step (Week 13): one integrator handles steps only, so take $\phi(s)$ for ramps and sinusoids from <a href="chapter-10-pole-placement-and-robust-tracking.html#imp">Ch.10</a><div class="zh-line">参考信号不一定是阶跃（第 13 周）：一个积分器只能处理阶跃，斜坡和正弦信号的 $\phi(s)$ 见第 10 章</div></li>
+        <li>Separation is at most a concept question (Week 13): the eigenvalues of $A-bk$ together with those of $A-lc$ (<a href="#sep">Type 8</a>)<div class="zh-line">分离原理最多考概念题（第 13 周）：闭环特征值是 $A-bk$ 与 $A-lc$ 两组特征值之并</div></li>
+      </ul>
+    </div>
+    <div class="xc-skip">
+      <h4>&#x1F4A4; Low or not tested<span class="zh">低优先或不考</span></h4>
+      <ul>
+        <li>The Lyapunov-equation route for $k$, <a href="#lyap">Type 3</a>: not tested (Week 13)<div class="zh-line">用李雅普诺夫方程求 $k$ 不考（第 13 周）</div></li>
+        <li>Pole region, stabilization and the state estimator, <a href="#region">Types 4</a>, <a href="#stab">6</a> and <a href="#observer">7</a>: 0/3 finals, not in the Week 13 scope list<div class="zh-line">极点区域、镇定和状态估计器：三年期末都没考，也不在第 13 周的范围清单中</div></li>
+        <li>Proofs and slide misprints, <a href="#skim">Skim only</a><div class="zh-line">定理证明和讲义勘误只需略读</div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
+</section>
+
 <!-- ============================ EXAM MAP ============================ -->
-<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
-<p class="lede">Eight question types. Stars show how likely each type is to carry marks<span class="zh">星级表示该题型的得分概率</span>. Types 2 and 7 overlap with Ch.6; this page links there for the basics and spends its space on what this deck adds.</p>
-<p class="zh-line">共八种题型。题型 2 和 7 与第 6 章有重叠，基础部分请看第 6 章，本页重点讲本章新增的内容。</p>
+<h2 id="map" data-exam="none" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">This chapter feeds Q5 of the final together with Ch.10: the integral action of Type 5 is the state-space form of the $K_2/s$ loop in 2025-2026 Q5, and Type 2 supplies the coefficient matching. Each card shows the final-exam level of its type<span class="zh">每张卡片标出该题型的期末考查等级</span>; the section headings carry the same badge, and a click on a heading badge opens its evidence on the Exam Focus page.</p>
+<p class="zh-line">本章与第 10 章一起对应期末的 Q5：题型 5 的积分作用就是 2025-2026 年 Q5 中 $K_2/s$ 回路的状态空间形式，题型 2 提供比较系数的方法。卡片上的标签是期末考查等级，各节标题上有同样的标签，点击标题上的标签可查看 Exam Focus 页上的依据。</p>
 
 <div class="map">
-  <a href="#effect"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 1: what feedback changes</span><span class="d">Controllability kept, observability can be lost, zeros never move (Theorem 9.1, Example 9.1)</span><span class="d zh-line">状态反馈改变什么：能控性不变，能观性可能丢失，零点不动</span></a>
-  <a href="#place"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: SISO pole placement, four routes</span><span class="d">Matching, $k=\bar k\,\bar{\mathcal{C}}\mathcal{C}^{-1}$, Ackermann, $k=[1\cdots1][\xi_1\cdots\xi_n]^{-1}$</span><span class="d zh-line">单输入极点配置的四种方法：直接比较系数、标准型、Ackermann、特征向量公式</span></a>
-  <a href="#lyap"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: Lyapunov-equation method</span><span class="d">$AT-TF=b\bar k$, $k=\bar kT^{-1}$; why $A$ and $F$ must not share eigenvalues</span><span class="d zh-line">李雅普诺夫方程法；为什么 $A$ 与 $F$ 不能有公共特征值</span></a>
-  <a href="#region"><span class="stars">&#9733;</span><span class="t">Type 4: where to put the poles</span><span class="d">$\sigma=\zeta\omega_n$, $r=\omega_n$, damping about 0.7, effort grows with $\sigma$ and $r$</span><span class="d zh-line">期望极点区域：阻尼约 0.7，$\sigma$、$r$ 越大控制量越大</span></a>
-  <a href="#track"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 5: robust tracking, integral action</span><span class="d">Augmented system, Theorem 9.5, $\Delta_f=s\bar D+k_a\bar N$, Example 9.3 (corrected)</span><span class="d zh-line">鲁棒跟踪与积分作用：增广系统、定理 9.5、例 9.3（已改正）</span></a>
-  <a href="#stab"><span class="stars">&#9733;</span><span class="t">Type 6: stabilization</span><span class="d">Enough that the uncontrollable part is stable</span><span class="d zh-line">镇定：不能控部分稳定即可</span></a>
-  <a href="#observer"><span class="stars">&#9733;&#9733;</span><span class="t">Type 7: state estimator</span><span class="d">$\dot e=(A-lc)e$, duality, Lyapunov observer $TA-FT=lc$</span><span class="d zh-line">状态估计器：误差方程、对偶性、李雅普诺夫观测器</span></a>
-  <a href="#sep"><span class="stars">&#9733;&#9733;</span><span class="t">Type 8: separation, MIMO</span><span class="d">Block triangular (55), observer invisible in $G_f(s)$, $K$ is $p\times n$</span><span class="d zh-line">分离性质与多变量情形</span></a>
-  <a href="#practice"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Exam-style question</span><span class="d">One plant: tests, $k$, $l$, separation, integral action</span><span class="d zh-line">综合题：一个系统走完全部步骤</span></a>
+  <a href="#effect"><span class="t">Type 1: what feedback changes</span><span class="d">Controllability kept, observability can be lost, zeros never move (Theorem 9.1, Example 9.1)</span><span class="d zh-line">状态反馈改变什么：能控性不变，能观性可能丢失，零点不动</span></a>
+  <a href="#place"><span class="t">Type 2: SISO pole placement, four routes</span><span class="d">Matching, $k=\bar k\,\bar{\mathcal{C}}\mathcal{C}^{-1}$, Ackermann, $k=[1\cdots1][\xi_1\cdots\xi_n]^{-1}$</span><span class="d zh-line">单输入极点配置的四种方法：直接比较系数、标准型、Ackermann、特征向量公式</span></a>
+  <a href="#lyap"><span class="t">Type 3: Lyapunov-equation method</span><span class="d">$AT-TF=b\bar k$, $k=\bar kT^{-1}$; why $A$ and $F$ must not share eigenvalues</span><span class="d zh-line">李雅普诺夫方程法；为什么 $A$ 与 $F$ 不能有公共特征值</span></a>
+  <a href="#region"><span class="t">Type 4: where to put the poles</span><span class="d">$\sigma=\zeta\omega_n$, $r=\omega_n$, damping about 0.7, effort grows with $\sigma$ and $r$</span><span class="d zh-line">期望极点区域：阻尼约 0.7，$\sigma$、$r$ 越大控制量越大</span></a>
+  <a href="#track"><span class="t">Type 5: robust tracking, integral action</span><span class="d">Augmented system, Theorem 9.5, $\Delta_f=s\bar D+k_a\bar N$, Example 9.3 (corrected)</span><span class="d zh-line">鲁棒跟踪与积分作用：增广系统、定理 9.5、例 9.3（已改正）</span></a>
+  <a href="#stab"><span class="t">Type 6: stabilization</span><span class="d">Enough that the uncontrollable part is stable</span><span class="d zh-line">镇定：不能控部分稳定即可</span></a>
+  <a href="#observer"><span class="t">Type 7: state estimator</span><span class="d">$\dot e=(A-lc)e$, duality, Lyapunov observer $TA-FT=lc$</span><span class="d zh-line">状态估计器：误差方程、对偶性、李雅普诺夫观测器</span></a>
+  <a href="#sep"><span class="t">Type 8: separation, MIMO</span><span class="d">Block triangular (55), observer invisible in $G_f(s)$, $K$ is $p\times n$</span><span class="d zh-line">分离性质与多变量情形</span></a>
+  <a href="#practice"><span class="t">Exam-style question</span><span class="d">One plant: tests, $k$, $l$, separation, integral action</span><span class="d zh-line">综合题：一个系统走完全部步骤</span></a>
 </div>
 
 <div class="call tip">
@@ -132,7 +171,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ CONCEPTS ============================ -->
-<h2 id="defs" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
+<h2 id="defs" data-exam="none" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
 <p class="lede">Short-answer material first, then the decision table.</p>
 <p class="zh-line">先是简答题素材，然后是方法选择表。</p>
 <ul class="recall">
@@ -164,7 +203,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
   </ul>
 </div>
 
-<h3>Which method when <span class="tag must">must know</span></h3>
+<h3>Which method when</h3>
 <div class="tbl-wrap">
 <table>
   <tr><th>What the question looks like</th><th>Fastest tool</th><th>Go to</th></tr>
@@ -201,9 +240,9 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="effect" data-toc="&#x1F50D; Type 1: what feedback changes">&#x1F50D; Type 1: what state feedback changes, and what it cannot <span class="tag hot">exam hot</span></h2>
-<p class="lede">A favorite short-answer question. Theorem 9.1 says controllability survives any $k$; Example 9.1 shows observability does not; equations (16) and (17) show that only the poles move (slides 2 to 4 and 12).</p>
-<p class="zh-line">简答题常考。定理 9.1：任何 $k$ 都不改变能控性；例 9.1：能观性可能丢失；式 (16)、(17)：只有极点移动，零点不动。</p>
+<h2 id="effect" data-exam="med" data-exam-ev="a concept question, 0/3 finals" data-exam-ref="exam-focus.html#w-ch10" data-toc="&#x1F50D; Type 1: what feedback changes">&#x1F50D; Type 1: what state feedback changes, and what it cannot</h2>
+<p class="lede">Material for a short concept question; no final has asked it. Theorem 9.1 says controllability survives any $k$; Example 9.1 shows observability does not; equations (16) and (17) show that only the poles move (slides 2 to 4 and 12).</p>
+<p class="zh-line">可作为简短的概念题，三年期末都没有考过。定理 9.1：任何 $k$ 都不改变能控性；例 9.1：能观性可能丢失；式 (16)、(17)：只有极点移动，零点不动。</p>
 <ul class="recall">
   <li>$(A-bk,\,b)$ controllable $\iff(A,b)$ controllable: $r$ still reaches the state through $u=r-kx$.<div class="zh-line">反馈不改变能控性：$r$ 仍然可以通过 $u$ 作用到状态</div></li>
   <li>Same numerator: zeros of $\hat g_f(s)$ $=$ zeros of $\hat g(s)$; only the denominator becomes $\Delta_f(s)$.<div class="zh-line">分子不变，零点不变，只有分母变成 $\Delta_f(s)$</div></li>
@@ -310,7 +349,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="place" data-toc="&#x1F3AF; Type 2: four routes to $k$">&#x1F3AF; Type 2: SISO pole placement, four routes to the same $k$ <span class="tag hot">exam hot</span></h2>
+<h2 id="place" data-exam="high" data-exam-ev="2025-2026 Q5 gains; Week 13 scope" data-exam-ref="exam-focus.html#p-q5" data-toc="&#x1F3AF; Type 2: four routes to $k$">&#x1F3AF; Type 2: SISO pole placement, four routes to the same $k$</h2>
 <p class="lede">Theorem 9.3 guarantees a gain when $(A,b)$ is controllable. The deck gives four ways to compute it: direct matching (slide 14), the canonical-form route of the proof (slides 6 to 10), Ackermann's formula (slide 12) and the diagonal canonical form, or eigenvector, formula (slide 13). Ch.6 drilled the first and third; the <a href="chapter-06-time-domain-synthesis.html#direct">direct method</a> and <a href="chapter-06-time-domain-synthesis.html#canon">Ackermann</a> are explained there step by step.</p>
 <p class="zh-line">定理 9.3 保证能控时一定存在增益。讲义给出四种求法：直接比较系数、定理证明中的标准型法、Ackermann 公式、对角标准型（特征向量）公式。第 6 章已详细练习了直接法和 Ackermann 公式。</p>
 <ul class="recall">
@@ -346,7 +385,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 <ol class="recipe">
   <li><strong>Test controllability</strong> $\det\mathcal{C}\neq0$ and write it down; you need $\mathcal{C}$ for routes 2 and 3 anyway.<div class="zh-line">检验能控性并写出结论；标准型法和 Ackermann 公式都要用到 $\mathcal{C}$</div></li>
   <li><strong>Both polynomials:</strong> $\Delta(s)=\det(sI-A)$ gives $\alpha_i$, the desired poles give $\bar\alpha_i$.<div class="zh-line">求开环特征多项式（得 $\alpha_i$）和期望多项式（得 $\bar\alpha_i$）</div></li>
-  <li><strong>Pick a route.</strong> $n=2$: direct matching. "Use the canonical form": $\bar k$ by subtraction, then $k=\bar kP$; instead of inverting, you may solve $kQ=\bar k$ with $Q=P^{-1}=\mathcal{C}\,\bar{\mathcal{C}}^{-1}$ from (6).<div class="zh-line">选方法：二阶用直接法；要求标准型法时先相减得 $\bar k$，再 $k=\bar kP$；也可以不求逆，直接解 $kQ=\bar k$，其中 $Q=\mathcal{C}\bar{\mathcal{C}}^{-1}$</div></li>
+  <li class="x-must" data-exam-ev="Week 10: brute-force matching is fine"><strong>Pick a route.</strong> $n=2$: direct matching. "Use the canonical form": $\bar k$ by subtraction, then $k=\bar kP$; instead of inverting, you may solve $kQ=\bar k$ with $Q=P^{-1}=\mathcal{C}\,\bar{\mathcal{C}}^{-1}$ from (6).<div class="zh-line">选方法：二阶用直接法；要求标准型法时先相减得 $\bar k$，再 $k=\bar kP$；也可以不求逆，直接解 $kQ=\bar k$，其中 $Q=\mathcal{C}\bar{\mathcal{C}}^{-1}$</div></li>
   <li><strong>Eigenvector route:</strong> solve $(A-\mu_iI)\xi_i=b$ for each desired pole, then solve $k\,[\xi_1\cdots\xi_n]=[1\cdots1]$.<div class="zh-line">特征向量法：对每个期望极点解 $(A-\mu_iI)\xi_i=b$，再解 $k[\xi_1\cdots\xi_n]=[1\cdots1]$</div></li>
   <li><strong>Check:</strong> $\mathrm{tr}(A-bk)=-\bar\alpha_1$ (sum of the desired poles) and, for $n=2$, $\det(A-bk)=\bar\alpha_2$.<div class="zh-line">验算：迹等于 $-\bar\alpha_1$；二阶时行列式等于 $\bar\alpha_2$</div></li>
 </ol>
@@ -549,7 +588,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="lyap" data-toc="&#x1F9EE; Type 3: Lyapunov equation">&#x1F9EE; Type 3: the Lyapunov-equation method (Procedure 9.1)</h2>
+<h2 id="lyap" data-exam="out" data-exam-ev="Week 13: the Lyapunov route for k is not tested" data-exam-ref="exam-focus.html#h-w13" data-toc="&#x1F9EE; Type 3: Lyapunov equation">&#x1F9EE; Type 3: the Lyapunov-equation method (Procedure 9.1)</h2>
 <p class="lede">Instead of polynomials, pick a matrix $F$ that already has the wanted eigenvalues and solve a linear matrix equation for a similarity $T$ that turns $A-bk$ into $F$ (slides 17 to 21). New in this deck; it is also the method that generalizes to several inputs (Type 8).</p>
 <p class="zh-line">不用多项式，而是先选一个具有期望特征值的矩阵 $F$，再解一个线性矩阵方程得到相似变换 $T$，使 $A-bk$ 与 $F$ 相似。这是本章新内容，也是能推广到多输入情形的方法。</p>
 <ul class="recall">
@@ -669,7 +708,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="region" data-toc="&#x1F5FA;&#xFE0F; Type 4: where to put the poles">&#x1F5FA;&#xFE0F; Type 4: the preferred region for eigenvalues</h2>
+<h2 id="region" data-exam="low" data-exam-ev="0/3 finals; not in the Week 13 scope list" data-exam-ref="exam-focus.html#h-w13" data-toc="&#x1F5FA;&#xFE0F; Type 4: where to put the poles">&#x1F5FA;&#xFE0F; Type 4: the preferred region for eigenvalues</h2>
 <p class="lede">Slides 15 and 16 (Figure 8.3) give the rules of thumb for choosing the desired poles. Short checks only; the full specification formulas (overshoot, settling time) are in <a href="chapter-06-time-domain-synthesis.html#specs">Ch.6, Type 1</a>.</p>
 <p class="zh-line">讲义第 15、16 页（图 8.3）给出选择期望极点的经验规则，这里只做简单练习；超调、调节时间等完整公式见第 6 章题型 1。</p>
 <ul class="recall">
@@ -741,7 +780,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="track" data-toc="&#x1F3C1; Type 5: robust tracking">&#x1F3C1; Type 5: robust tracking and disturbance rejection with integral action <span class="tag hot">exam hot</span></h2>
+<h2 id="track" data-exam="core" data-exam-ev="robust tracking in every Q5; Week 10: &quot;almost every time&quot;" data-exam-ref="exam-focus.html#h-robust" data-toc="&#x1F3C1; Type 5: robust tracking">&#x1F3C1; Type 5: robust tracking and disturbance rejection with integral action</h2>
 <p class="lede">Ch.6 reached zero steady-state error with a reference gain $h$, which is exact only for the nominal plant and fails under a disturbance. Section 9.2.1 integrates the error instead: $\dot x_a=r-y$. The loop then tracks any step $r$ and rejects any step $w$, even when the plant parameters drift (slides 22 to 32).</p>
 <p class="zh-line">第 6 章用参考增益 $h$ 消除稳态误差，但只对标称对象准确，遇到扰动也会失效。9.2.1 节改为对误差积分：$\dot x_a=r-y$。这样即使对象参数漂移，也能跟踪任意阶跃参考并抑制任意阶跃扰动。</p>
 <ul class="recall">
@@ -750,7 +789,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
   <li>$T_{yw}=s\bar N/\Delta_f$ vanishes at $s=0$, and $\hat g_{yr}(0)=1$: robust, the integrator is the internal model.<div class="zh-line">扰动传递函数在 $s=0$ 处为零，参考到输出的直流增益为 1，这是内模原理</div></li>
 </ul>
 
-<div class="formula">
+<div class="formula x-must" data-exam-ev="2025-2026 Q5: step tracking and w rejection">
   <div class="name">Slides 24 to 29. Plant (26) with input disturbance $w$; $\bar N/\bar D$ is the loop with the state feedback closed</div>
   $$\bm{\dot x\\ \dot x_a}=\bm{\cA{A}+\cB{b}k & \cB{b}k_a\\ -\cC{c} & 0}\bm{x\\ x_a}+\bm{0\\1}r+\bm{\cB{b}\\0}w,\qquad y=[\,\cC{c}\;\;0\,]\bm{x\\ x_a}$$
   $$\frac{\bar N(s)}{\bar D(s)}=\cC{c}\,(sI-\cA{A}-\cB{b}k)^{-1}\cB{b},\qquad \Delta_f(s)=s\bar D(s)+k_a\bar N(s)$$
@@ -759,7 +798,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
   $$\Delta_f(s)=s^3+(\alpha_1-k_2)\,s^2+(\alpha_2-k_1+k_a\beta_1)\,s+k_a\beta_2$$
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="Week 10: check, then match coefficients (Example 9.3)">
   <li><strong>Realize the plant</strong> in a controllable form. Example 9.3 uses the companion form of slide 31 (ones above the diagonal, $b=e_2$), not form (7).<div class="zh-line">把对象写成能控形式；例 9.3 用的是第 31 页的友矩阵形式（$b=e_2$），不是式 (7) 的形式</div></li>
   <li><strong>Check Theorem 9.5</strong> in writing: controllable, and $N(0)=\beta_n\neq0$ (no plant zero at $s=0$).<div class="zh-line">书面检查定理 9.5：能控，且 $N(0)\neq0$（原点无零点）</div></li>
   <li><strong>Write the augmented matrix</strong> with the plus sign: top row $[\,A+bk\;\;bk_a\,]$, bottom row $[\,-c\;\;0\,]$.<div class="zh-line">写出增广矩阵，注意是 $A+bk$，最后一行是 $[-c\;\;0]$</div></li>
@@ -774,7 +813,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
     <li><strong>The sign switch.</strong> Here $u=+kx+k_ax_a$; gains come out with the opposite sign of the $u=r-kx$ convention. Example 9.3's $k=[-5\;\;2]$ means $u=-5x_1+2x_2-8x_a$.<div class="zh-line">符号约定切换：这里是 $u=+kx+k_ax_a$，增益与 $u=r-kx$ 约定下的符号相反</div></li>
     <li><strong>Slide 32 sign slip.</strong> The slide expands $|sI-A_c|$ as $s[s^2+(8-k_2)s-k_a]+\cdots$ and gets $(15-k_1-k_a)s$; the correct term is $(15-k_1+k_a)s$. Its answer $k_1=11$ gives $s^3+6s^2-4s+8$, which is <strong>unstable</strong>. Correct: $k_1=-5$ ($k_2=2$, $k_a=-8$ are right).<div class="zh-line">讲义第 32 页展开行列式时符号出错，应为 $(15-k_1+k_a)s$；讲义的 $k_1=11$ 会得到不稳定的 $s^3+6s^2-4s+8$，正确答案是 $k_1=-5$</div></li>
     <li><strong>Other slips:</strong> slide 24 "$x_a=r-y$" means $\dot x_a=r-y$; slide 27 "Figure 8.4(a)" means 8.4(b) (the two summers interchanged); slide 29 prints the inner fraction as $\bar N/\Delta_f$, it is $\bar N/\bar D$; slide 28 has an extra closing parenthesis.<div class="zh-line">其他笔误：第 24 页应为 $\dot x_a=r-y$；第 27 页应为图 8.4(b)；第 29 页内层分式应为 $\bar N/\bar D$；第 28 页多了一个右括号</div></li>
-    <li><strong>Zero at $s=0$ is fatal, a pole at $s=0$ is not.</strong> Theorem 9.5 forbids $N(0)=0$ (the zero would cancel the integrator); a plant that already has an integrator is fine.<div class="zh-line">原点处的零点不允许（会与积分器对消），原点处的极点没有问题</div></li>
+    <li class="x-must" data-exam-ev="exam-focus trap: the internal model must not be a plant zero"><strong>Zero at $s=0$ is fatal, a pole at $s=0$ is not.</strong> Theorem 9.5 forbids $N(0)=0$ (the zero would cancel the integrator); a plant that already has an integrator is fine.<div class="zh-line">原点处的零点不允许（会与积分器对消），原点处的极点没有问题</div></li>
     <li><strong>Example 9.3 puts the disturbance at the output</strong> ($y=Cx+w$), not at the input as in (26): the $w$ column becomes $[\,0;\,-1\,]$ and $T_{yw}=s\bar D/\Delta_f$, still zero at $s=0$.<div class="zh-line">例 9.3 的扰动加在输出端，不是式 (26) 的输入端；扰动传递函数变为 $s\bar D/\Delta_f$，在原点仍为零</div></li>
   </ul>
 </div>
@@ -950,7 +989,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
-<h2 id="stab" data-toc="&#x1F6DF; Type 6: stabilization">&#x1F6DF; Type 6: stabilization</h2>
+<h2 id="stab" data-exam="low" data-exam-ev="0/3 finals; not in the Week 13 scope list" data-exam-ref="exam-focus.html#h-w13" data-toc="&#x1F6DF; Type 6: stabilization">&#x1F6DF; Type 6: stabilization</h2>
 <p class="lede">Controllability is sufficient for stabilization but not necessary: it is enough that the uncontrollable part is already stable (slide 33). The PBH test and worked examples are in <a href="chapter-06-time-domain-synthesis.html#stab">Ch.6, Type 4</a>.</p>
 <p class="zh-line">能控是可镇定的充分条件而非必要条件：只要不能控部分本身稳定就够了。PBH 判据和例题见第 6 章题型 4。</p>
 <ul class="recall">
@@ -987,7 +1026,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 7 ============================ -->
-<h2 id="observer" data-toc="&#x1F52D; Type 7: state estimator">&#x1F52D; Type 7: state estimator, Luenberger and Lyapunov (slides 34 and 35)</h2>
+<h2 id="observer" data-exam="low" data-exam-ev="0/3 finals; not in the Week 13 scope list" data-exam-ref="exam-focus.html#h-w13" data-toc="&#x1F52D; Type 7: state estimator">&#x1F52D; Type 7: state estimator, Luenberger and Lyapunov (slides 34 and 35)</h2>
 <p class="lede">Only $y$ is measured. An open-loop copy of the plant would need a stable $A$; feeding back the output error $y-c\hat x$ lets you choose how fast the error dies. The direct and duality routes are drilled in <a href="chapter-06-time-domain-synthesis.html#observer">Ch.6, Type 5</a>; this deck adds the Lyapunov observer (Procedure 9.2).</p>
 <p class="zh-line">只能测量 $y$。开环副本要求 $A$ 稳定；加入输出误差反馈后，误差衰减速度可以任意设计。直接法和对偶法在第 6 章题型 5 已练过，本章新增李雅普诺夫观测器（步骤 9.2）。</p>
 <ul class="recall">
@@ -1118,7 +1157,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 8 ============================ -->
-<h2 id="sep" data-toc="&#x1F517; Type 8: separation, MIMO">&#x1F517; Type 8: feedback from estimated states, separation, and the multivariable case</h2>
+<h2 id="sep" data-exam="med" data-exam-ev="Week 13: at most a concept question" data-exam-ref="exam-focus.html#h-w13" data-toc="&#x1F517; Type 8: separation, MIMO">&#x1F517; Type 8: feedback from estimated states, separation, and the multivariable case</h2>
 <p class="lede">Feed the estimate: $u=r-k\hat x$. In the coordinates $(x,e)$ the closed loop (55) is block triangular, so $k$ and $l$ are designed independently, and the observer does not appear in the transfer function (slides 36 to 38). Sections 9.5 to 9.7 repeat everything for $p$ inputs; mostly concept questions.</p>
 <p class="zh-line">用估计状态反馈。在 $(x,e)$ 坐标下闭环矩阵是分块上三角的，所以 $k$ 和 $l$ 可以分开设计，观测器也不出现在传递函数中。9.5 到 9.7 节把这些推广到多输入情形，以概念题为主。</p>
 <ul class="recall">
@@ -1222,7 +1261,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ PRACTICE ============================ -->
-<h2 id="practice" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one plant, every step <span class="tag src">self-made</span></h2>
+<h2 id="practice" data-exam="none" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one plant, every step <span class="tag src">self-made</span></h2>
 <p class="lede">The deck has no exercise set. This question strings the chapter together in exam order. Give it about 25 minutes on paper, fill in the boxes, then reveal the solution.</p>
 <p class="zh-line">讲义没有习题。下面这道综合题按考试顺序串起整章。建议在纸上计时约 25 分钟，先填答案，再看解答。</p>
 
@@ -1295,7 +1334,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only <span class="tag skim">low priority</span></h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch10" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
 <p class="lede">Proofs and the list of slide misprints. Read once.</p>
 <p class="zh-line">定理证明和讲义勘误，看一遍即可。</p>
 
@@ -1337,9 +1376,9 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </details>
 
 <!-- ============================ CHEAT SHEET ============================ -->
-<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
-<p class="lede">What has to be in your head for a closed-book paper.</p>
-<p class="zh-line">闭卷考试必须记住的内容。</p>
+<h2 id="sheet" data-exam="none" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<p class="lede">What has to be in your head for the closed-book final.</p>
+<p class="zh-line">期末闭卷考试必须记住的内容。</p>
 
 <div class="sheet">
   <h3>Formulas<span class="zh">公式</span></h3>

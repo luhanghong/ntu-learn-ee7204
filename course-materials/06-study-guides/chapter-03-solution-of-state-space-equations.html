@@ -95,20 +95,59 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   </figure>
 </section>
 
+<!-- ============================ FINAL EXAM CARD ============================ -->
+<section class="exam-card" id="exam-card" aria-label="Final exam card">
+  <header><h3>&#x1F3AF; Final exam card<span class="zh">期末考点卡</span></h3><span class="xc-level"></span></header>
+  <dl class="xc-facts">
+    <div><dt>Slot<span class="zh">题号</span></dt><dd>Q1 (20 marks) in all three finals, together with Ch.2<div class="zh-line">三年期末的 Q1（20 分），与第 2 章合考</div></dd></div>
+    <div><dt>Marks<span class="zh">分值</span></dt><dd>60 / 300 over the three papers (Ch.2 and 3)<div class="zh-line">三份试卷共 60 分（第 2、3 章合计）</div></dd></div>
+    <div><dt>Asked as<span class="zh">考法</span></dt><dd>$Q$, $J$ and $e^{At}$ of a $3\times3$ $A$ (12 to 15 marks), then a response (5 to 8 marks)<div class="zh-line">$3\times3$ 矩阵的 $Q$、$J$、$e^{At}$（12 到 15 分），再求一个响应（5 到 8 分）</div></dd></div>
+    <div><dt>Lecturer<span class="zh">老师</span></dt><dd>Prof. Xie: $e^{At}$ and the solution are the part to "work out in the exam" (Week 4)<div class="zh-line">谢老师：考试要会求 $e^{At}$ 并由此求解（第 4 周）</div></dd></div>
+  </dl>
+  <div class="xc-cols">
+    <div class="xc-must">
+      <h4>&#x2705; Must know<span class="zh">必会</span></h4>
+      <ul>
+        <li>The Jordan route: eigenvalues, eigenvectors, a generalized eigenvector from $(A-\lambda I)v_2=v_1$, then $e^{At}=Te^{Jt}T^{-1}$ (<a href="#m-jor">Jordan method</a>)<div class="zh-line">Jordan 法：特征值、特征向量、由 $(A-\lambda I)v_2=v_1$ 求广义特征向量，再算 $e^{At}=Te^{Jt}T^{-1}$</div></li>
+        <li>The full response $x(t)=e^{At}x_0+\int_0^te^{A(t-\tau)}Bu(\tau)\,d\tau$ and $y=Cx+Du$ (<a href="#sol">Type 2</a>)<div class="zh-line">全响应公式：零输入加零状态，输出别漏 $Du$</div></li>
+        <li>$e^{Jt}$ of a $2\times2$ block: $te^{\lambda t}$ above the diagonal<div class="zh-line">二阶 Jordan 块的 $e^{Jt}$：对角线上方是 $te^{\lambda t}$</div></li>
+      </ul>
+    </div>
+    <div class="xc-key">
+      <h4>&#x1F511; Key points and traps<span class="zh">重点与陷阱</span></h4>
+      <ul>
+        <li>All three Q1s had a repeated eigenvalue with only one eigenvector<div class="zh-line">三年的 Q1 都有只对应一个特征向量的重特征值</div></li>
+        <li>When the question asks for the transformation, use eigenvectors; otherwise Laplace may be faster (Week 7)<div class="zh-line">题目要求变换矩阵时用特征向量；否则拉氏变换可能更快（第 7 周）</div></li>
+        <li>Modes can cancel in the output: the response is simpler than $e^{At}$, so say why<div class="zh-line">输出中可能有模态被抵消，响应比 $e^{At}$ 简单，要说明原因</div></li>
+      </ul>
+    </div>
+    <div class="xc-skip">
+      <h4>&#x1F4A4; Low or not tested<span class="zh">低优先或不考</span></h4>
+      <ul>
+        <li>Time-varying systems, <a href="#ltv">Type 7</a>: not in the exam (Weeks 3 and 4)<div class="zh-line">时变系统不考（第 3、4 周）</div></li>
+        <li>Discretization and the discrete-time solution, <a href="#disc">Types 4</a> and <a href="#dt">5</a>: not required (Week 4)<div class="zh-line">离散化与离散时间解不要求（第 4 周）</div></li>
+        <li>Existence theory and periodic systems, <a href="#skim">Skim only</a><div class="zh-line">存在唯一性与周期系统只需略读</div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
+</section>
+
 <!-- ============================ EXAM MAP ============================ -->
-<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
-<p class="lede">Quiz 1 lists "solution of state-space equations" by name. That is this chapter. Stars show how likely each type is to carry marks<span class="zh">星级表示该题型的得分概率</span>.</p>
-<p class="zh-line">Quiz 1 的考纲明确列出了“状态空间方程的解”，也就是本章内容。</p>
+<h2 id="map" data-exam="none" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">This chapter is half of Q1 in every final: after the Jordan form, the paper asks for $e^{At}$ and a response. Each card shows the final-exam level of its type<span class="zh">每张卡片标出该题型的期末考查等级</span>; the section headings carry the same badge, and a click on a heading badge opens its evidence on the Exam Focus page.</p>
+<p class="zh-line">本章在每年期末的 Q1 中都占一半：先求 Jordan 形，再求 $e^{At}$ 和响应。卡片上的标签是期末考查等级，各节标题上有同样的标签，点击标题上的标签可查看 Exam Focus 页上的依据。</p>
 
 <div class="map">
-  <a href="#pick"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 1: compute $e^{At}$</span><span class="d">Laplace, polynomial matching, or Jordan form. Same answer, different effort.</span><span class="d zh-line">求矩阵指数：拉普拉斯法、多项式匹配法、若尔当型法，答案相同，工作量不同</span></a>
-  <a href="#sol"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: full response $x(t)$, $y(t)$</span><span class="d">Zero-input part + convolution part, step response</span><span class="d zh-line">求完整响应：零输入部分加卷积部分，阶跃响应</span></a>
-  <a href="#prop"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: properties of $\Phi(t)$</span><span class="d">Is this a valid $\Phi$? Recover $A$ from $\Phi$. Invert it.</span><span class="d zh-line">状态转移矩阵的性质：判断合法性、由它反求 $A$、求逆</span></a>
-  <a href="#disc"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 4: discretization</span><span class="d">$A_d=e^{AT}$ and $B_d$ under a zero-order hold</span><span class="d zh-line">离散化：零阶保持下的 $A_d$ 和 $B_d$</span></a>
-  <a href="#dt"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: discrete-time solution</span><span class="d">$x(k)=A^kx(0)+\sum\cdots$, computing $A^k$</span><span class="d zh-line">离散时间方程的解：求 $A^k$</span></a>
-  <a href="#equiv"><span class="stars">&#9733;&#9733;</span><span class="t">Type 6: equivalence transformations</span><span class="d">$\bar x=Px$, companion form, modal form</span><span class="d zh-line">等价变换：友矩阵形式、模态型</span></a>
-  <a href="#ltv"><span class="stars">&#9733;&#9733;</span><span class="t">Type 7: time-varying systems</span><span class="d">Fundamental matrix, then $\Phi(t,t_0)$</span><span class="d zh-line">时变系统：先求基本解矩阵，再求状态转移矩阵</span></a>
-  <a href="#skim"><span class="stars">&#9733;</span><span class="t">Skim only</span><span class="d">Existence, equivalent LTV equations, periodic systems (Floquet)</span><span class="d zh-line">略读：存在唯一性、时变等价变换、周期系统</span></a>
+  <a href="#pick"><span class="t">Type 1: compute $e^{At}$</span><span class="d">Laplace, polynomial matching, or Jordan form. Same answer, different effort.</span><span class="d zh-line">求矩阵指数：拉普拉斯法、多项式匹配法、若尔当型法，答案相同，工作量不同</span></a>
+  <a href="#sol"><span class="t">Type 2: full response $x(t)$, $y(t)$</span><span class="d">Zero-input part + convolution part, step response</span><span class="d zh-line">求完整响应：零输入部分加卷积部分，阶跃响应</span></a>
+  <a href="#prop"><span class="t">Type 3: properties of $\Phi(t)$</span><span class="d">Is this a valid $\Phi$? Recover $A$ from $\Phi$. Invert it.</span><span class="d zh-line">状态转移矩阵的性质：判断合法性、由它反求 $A$、求逆</span></a>
+  <a href="#disc"><span class="t">Type 4: discretization</span><span class="d">$A_d=e^{AT}$ and $B_d$ under a zero-order hold</span><span class="d zh-line">离散化：零阶保持下的 $A_d$ 和 $B_d$</span></a>
+  <a href="#dt"><span class="t">Type 5: discrete-time solution</span><span class="d">$x(k)=A^kx(0)+\sum\cdots$, computing $A^k$</span><span class="d zh-line">离散时间方程的解：求 $A^k$</span></a>
+  <a href="#equiv"><span class="t">Type 6: equivalence transformations</span><span class="d">$\bar x=Px$, companion form, modal form</span><span class="d zh-line">等价变换：友矩阵形式、模态型</span></a>
+  <a href="#ltv"><span class="t">Type 7: time-varying systems</span><span class="d">Fundamental matrix, then $\Phi(t,t_0)$</span><span class="d zh-line">时变系统：先求基本解矩阵，再求状态转移矩阵</span></a>
+  <a href="#skim"><span class="t">Skim only</span><span class="d">Existence, equivalent LTV equations, periodic systems (Floquet)</span><span class="d zh-line">略读：存在唯一性、时变等价变换、周期系统</span></a>
 </div>
 
 <div class="call tip">
@@ -118,7 +157,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ TYPE 1: PICK A METHOD ============================ -->
-<h2 id="pick" data-toc="&#x1F9EE; Type 1: $e^{At}$, pick a method">&#x1F9EE; Type 1: compute $e^{At}$, first pick a method <span class="tag hot">exam hot</span></h2>
+<h2 id="pick" data-exam="core" data-exam-ev="every Q1 (3/3 finals)" data-exam-ref="exam-focus.html#s-q1" data-toc="&#x1F9EE; Type 1: $e^{At}$, pick a method">&#x1F9EE; Type 1: compute $e^{At}$, first pick a method</h2>
 <p class="lede">$e^{At}$ is the state transition matrix<span class="zh">状态转移矩阵</span> of an LTI system. The slides give three methods. They always agree, so pick by the shape of $A$.</p>
 <p class="zh-line">$e^{At}$ 就是线性时不变系统的状态转移矩阵。讲义给出三种求法，结果必然一致，根据 $A$ 的形状挑最省事的一种。</p>
 <ul class="recall">
@@ -137,7 +176,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <tr><th>What $A$ looks like</th><th>Use</th><th>Why</th></tr>
   <tr><td>Any $2\times2$ matrix</td><td><span class="chip L">Laplace</span></td><td>One $2\times2$ inverse plus partial fractions. Repeated and complex eigenvalues need no special treatment.<div class="zh-line">二阶矩阵首选：只需一次二阶求逆加部分分式，重根和复根都不用特殊处理</div></td></tr>
   <tr><td>$3\times3$, eigenvalues easy to find, no eigenvectors given</td><td><span class="chip P">Polynomial</span></td><td>No symbolic inverse and no eigenvectors. Solve $n$ linear equations for $\beta_i(t)$.<div class="zh-line">三阶且特征值好求：不用对含 $s$ 的矩阵求逆，也不用求特征向量，只解 $n$ 个线性方程</div></td></tr>
-  <tr><td>Eigenvectors given or obvious, or the question says "diagonalize", "modes", "Jordan form"</td><td><span class="chip J">Jordan</span></td><td>$e^{At}=Te^{Jt}T^{-1}$, and $e^{Jt}$ is written down by inspection.<div class="zh-line">已知特征向量，或题目要求对角化 / 模态 / 若尔当型：$e^{Jt}$ 可以直接写出</div></td></tr>
+  <tr class="x-must" data-exam-ev="Week 7: a requested transformation means eigenvectors"><td>Eigenvectors given or obvious, or the question says "diagonalize", "modes", "Jordan form"</td><td><span class="chip J">Jordan</span></td><td>$e^{At}=Te^{Jt}T^{-1}$, and $e^{Jt}$ is written down by inspection.<div class="zh-line">已知特征向量，或题目要求对角化 / 模态 / 若尔当型：$e^{Jt}$ 可以直接写出</div></td></tr>
   <tr><td>Already diagonal, a Jordan block, or $\bm{\alpha & \beta\\ -\beta & \alpha}$</td><td>read off</td><td>$\mathrm{diag}(e^{\lambda_it})$, &nbsp; $e^{\lambda t}\bm{1 & t\\ 0 & 1}$, &nbsp; $e^{\alpha t}\bm{\cos\beta t & \sin\beta t\\ -\sin\beta t & \cos\beta t}$<div class="zh-line">对角阵、若尔当块、旋转型矩阵：直接写答案</div></td></tr>
   <tr><td>Nilpotent, for example $\bm{0 & 1\\ 0 & 0}$</td><td>series</td><td>$A^2=0$, so $e^{At}=I+At$ exactly.<div class="zh-line">幂零矩阵：级数只有有限项</div></td></tr>
 </table>
@@ -213,7 +252,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ METHOD: LAPLACE ============================ -->
-<h2 id="m-lap" data-toc="&#x1F7E6; Method: Laplace">&#x1F7E6; <span class="chip L">Laplace</span> $e^{At}=\mathcal L^{-1}\big[(sI-A)^{-1}\big]$ <span class="tag must">default for 2&times;2</span></h2>
+<h2 id="m-lap" data-exam="high" data-exam-ev="2024-2025 Q1(a); Week 7: any method if none is asked" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x1F7E6; Method: Laplace">&#x1F7E6; <span class="chip L">Laplace</span> $e^{At}=\mathcal L^{-1}\big[(sI-A)^{-1}\big]$ <span class="tag">default for 2&times;2</span></h2>
 <p class="lede">The safest route for a $2\times2$ matrix. You already know $(sI-A)^{-1}$ from Chapter 1. (The slides call this Method 3.)</p>
 <p class="zh-line">二阶矩阵最稳妥的方法。$(sI-A)^{-1}$ 在第 1 章已经练过。讲义里把它称为方法 3。</p>
 <ul class="recall">
@@ -312,7 +351,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ METHOD: POLYNOMIAL ============================ -->
-<h2 id="m-poly" data-toc="&#x1F7EA; Method: polynomial">&#x1F7EA; <span class="chip P">Polynomial</span> matching on the spectrum (Cayley-Hamilton)</h2>
+<h2 id="m-poly" data-exam="med" data-exam-ev="a valid route, never required" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x1F7EA; Method: polynomial">&#x1F7EA; <span class="chip P">Polynomial</span> matching on the spectrum (Cayley-Hamilton)</h2>
 <p class="lede">By the Cayley-Hamilton theorem<span class="zh">凯莱-哈密顿定理</span>, any function of an $n\times n$ matrix equals a polynomial in $A$ of degree $n-1$. Find its coefficients from the eigenvalues only. (The slides call this Method 1; it is the Chapter 2 technique applied to $f(\lambda)=e^{\lambda t}$.)</p>
 <p class="zh-line">由凯莱-哈密顿定理，$n$ 阶矩阵的任何函数都能写成 $A$ 的 $n-1$ 次多项式，系数只靠特征值就能确定。讲义称之为方法 1，其实就是第 2 章的矩阵函数求法，取 $f(\lambda)=e^{\lambda t}$。</p>
 <ul class="recall">
@@ -446,7 +485,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ METHOD: JORDAN ============================ -->
-<h2 id="m-jor" data-toc="&#x1F7E9; Method: Jordan form">&#x1F7E9; <span class="chip J">Jordan</span> diagonalize, or use the Jordan form</h2>
+<h2 id="m-jor" data-exam="core" data-exam-ev="every Q1 asks for the Jordan form" data-exam-ref="exam-focus.html#s-q1" data-toc="&#x1F7E9; Method: Jordan form">&#x1F7E9; <span class="chip J">Jordan</span> diagonalize, or use the Jordan form</h2>
 <p class="lede">Change to eigenvector coordinates, where the exponential is written by inspection, then change back. (The slides call this Method 2.)</p>
 <p class="zh-line">换到特征向量坐标系，在那里矩阵指数可以直接写出，然后再换回来。讲义称之为方法 2。</p>
 <ul class="recall">
@@ -461,7 +500,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   $$\begin{gathered}e^{\mathrm{diag}(\lambda_i)t}=\mathrm{diag}(e^{\lambda_it})\\ \exp\!\left(\bm{\lambda & 1 & 0\\ 0 & \lambda & 1\\ 0 & 0 & \lambda}t\right)=e^{\lambda t}\bm{1 & t & t^2/2\\ 0 & 1 & t\\ 0 & 0 & 1}\\ \exp\!\left(\bm{\alpha & \beta\\ -\beta & \alpha}t\right)=e^{\alpha t}\bm{\cos\beta t & \sin\beta t\\ -\sin\beta t & \cos\beta t}\end{gathered}$$
 </div>
 
-<ol class="recipe J">
+<ol class="recipe J x-must" data-exam-ev="every Q1 asks for the Jordan form">
   <li><strong>Eigenvalues</strong> from $\det(\lambda I-A)=0$.<div class="zh-line">由特征方程求特征值</div></li>
   <li><strong>Eigenvectors</strong> from $(A-\lambda_iI)v=0$. For a repeated $\lambda$: the number of independent eigenvectors is $n-\mathrm{rank}(A-\lambda I)$, which is also the number of Jordan blocks<span class="zh">若尔当块</span>.<div class="zh-line">求特征向量；重特征值的独立特征向量个数等于 $n-\mathrm{rank}(A-\lambda I)$，也就是若尔当块的个数</div></li>
   <li><strong>Too few eigenvectors?</strong> Build a chain of generalized eigenvectors: $(A-\lambda I)v_2=v_1$, then $(A-\lambda I)v_3=v_2$.<div class="zh-line">特征向量不够时，用链式方程求广义特征向量：右边放上一个向量，而不是 0</div></li>
@@ -569,7 +608,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ TYPE 2: FULL RESPONSE ============================ -->
-<h2 id="sol" data-toc="&#x1F4C8; Type 2: full response">&#x1F4C8; Type 2: the full response $x(t)$ and $y(t)$ <span class="tag hot">exam hot</span></h2>
+<h2 id="sol" data-exam="core" data-exam-ev="every Q1 asks a response" data-exam-ref="exam-focus.html#s-q1" data-toc="&#x1F4C8; Type 2: full response">&#x1F4C8; Type 2: the full response $x(t)$ and $y(t)$</h2>
 <p class="lede">Once $e^{At}$ is known, the solution is one formula: a zero-input part<span class="zh">零输入响应</span> driven by $x(t_0)$ plus a zero-state part<span class="zh">零状态响应</span> driven by $u$.</p>
 <p class="zh-line">求出 $e^{At}$ 之后，解就是一个公式：由初始状态引起的零输入响应，加上由输入引起的零状态响应。</p>
 <ul class="recall">
@@ -578,7 +617,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <li>Stable $A$, step input $\bar u$: $x(\infty)=-A^{-1}B\bar u$. Use it to check every answer.<div class="zh-line">稳态值 $-A^{-1}B\bar u$ 是最快的自检</div></li>
 </ul>
 
-<div class="formula">
+<div class="formula x-must" data-exam-ev="every Q1 asks a response">
   <div class="name">Solution of $\dot x=\cA{A}x+\cB{B}u,\ x(t_0)=x_0$ (slides 3 and 4, equations (4) and (5))</div>
   $$\cX{x(t)}=\underbrace{e^{\cA{A}(t-t_0)}x(t_0)}_{\text{zero-input}}+\underbrace{\int_{t_0}^{t}e^{\cA{A}(t-\tau)}\cB{B}\,u(\tau)\,d\tau}_{\text{zero-state (convolution)}}\qquad\quad y(t)=\cC{C}\,\cX{x(t)}+\cD{D}\,u(t)$$
 </div>
@@ -614,7 +653,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
   <h4>&#x26A0;&#xFE0F; Where marks are lost</h4>
   <ul>
     <li>Inside the integral the pairing is $e^{A(t-\tau)}$ with $u(\tau)$. Only for a constant input may you swap to $\int_0^te^{A\sigma}d\sigma$.<div class="zh-line">积分号内 $e^{A(t-\tau)}$ 与 $u(\tau)$ 配对；只有常值输入才能换元成对 $e^{A\sigma}$ 的积分</div></li>
-    <li>A transfer function gives <strong>only the zero-state response</strong>. With $x(0)\ne0$ you must add $Ce^{At}x(0)$.<div class="zh-line">传递函数只给出零状态响应；初始状态非零时必须另外加上零输入部分 $Ce^{At}x(0)$</div></li>
+    <li class="x-must" data-exam-ev="2023-2024 Q1: an initial state and a step">A transfer function gives <strong>only the zero-state response</strong>. With $x(0)\ne0$ you must add $Ce^{At}x(0)$.<div class="zh-line">传递函数只给出零状态响应；初始状态非零时必须另外加上零输入部分 $Ce^{At}x(0)$</div></li>
     <li>Order matters: $e^{At}B$, never $Be^{At}$. And do not forget the $Du$ term in $y$.<div class="zh-line">矩阵乘法顺序不能换；求输出时别漏掉 $Du$ 项</div></li>
     <li>$A^{-1}(e^{At}-I)B$ is illegal when $A$ is singular (an eigenvalue at 0, such as an integrator). Integrate directly instead.<div class="zh-line">$A$ 奇异（有零特征值，例如含积分器）时不能用带 $A^{-1}$ 的公式，只能直接积分</div></li>
   </ul>
@@ -712,7 +751,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ TYPE 3: PROPERTIES ============================ -->
-<h2 id="prop" data-toc="&#x1F9F7; Type 3: properties of $\Phi$">&#x1F9F7; Type 3: properties of the state transition matrix</h2>
+<h2 id="prop" data-exam="med" data-exam-ev="self-checks, 0/3 asked alone" data-exam-ref="exam-focus.html#w-ch23" data-toc="&#x1F9F7; Type 3: properties of $\Phi$">&#x1F9F7; Type 3: properties of the state transition matrix</h2>
 <p class="lede">For an LTI system $\Phi(t-t_0)=e^{A(t-t_0)}$. Its properties are short-answer material and free self-checks.</p>
 <p class="zh-line">线性时不变系统的状态转移矩阵就是 $e^{A(t-t_0)}$。它的性质既是简答题考点，也是免费的自检工具。</p>
 <ul class="recall">
@@ -805,7 +844,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ TYPE 4: DISCRETIZATION ============================ -->
-<h2 id="disc" data-toc="&#x23F2;&#xFE0F; Type 4: discretization">&#x23F2;&#xFE0F; Type 4: discretization <span class="tag hot">exam hot</span></h2>
+<h2 id="disc" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="exam-focus.html#h-dt" data-toc="&#x23F2;&#xFE0F; Type 4: discretization">&#x23F2;&#xFE0F; Type 4: discretization</h2>
 <p class="lede">Sample every $T$ seconds and hold the input constant in between (zero-order hold<span class="zh">零阶保持</span>). The solution formula over one period gives an exact discrete-time model.</p>
 <p class="zh-line">每隔 $T$ 秒采样一次，输入在采样间隔内保持不变（零阶保持）。把解的公式用在一个采样周期上，就得到精确的离散时间模型。</p>
 <ul class="recall">
@@ -921,7 +960,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </details>
 
 <!-- ============================ TYPE 5: DISCRETE-TIME SOLUTION ============================ -->
-<h2 id="dt" data-toc="&#x1F522; Type 5: discrete solution">&#x1F522; Type 5: solution of the discrete-time equation</h2>
+<h2 id="dt" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="exam-focus.html#h-dt" data-toc="&#x1F522; Type 5: discrete solution">&#x1F522; Type 5: solution of the discrete-time equation</h2>
 <p class="lede">Iterate $x(k+1)=Ax(k)+Bu(k)$ and a pattern appears. $A^k$ plays the role of $e^{At}$.</p>
 <p class="zh-line">把差分方程逐步迭代就能看出规律。$A^k$ 扮演的角色与连续时间里的 $e^{At}$ 相同。</p>
 <ul class="recall">
@@ -1026,7 +1065,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ TYPE 6: EQUIVALENCE ============================ -->
-<h2 id="equiv" data-toc="&#x1F500; Type 6: equivalence">&#x1F500; Type 6: equivalence transformations and canonical forms</h2>
+<h2 id="equiv" data-exam="med" data-exam-ev="the change of basis behind Q1 and Q2, never asked alone" data-exam-ref="exam-focus.html#w-ch23" data-toc="&#x1F500; Type 6: equivalence">&#x1F500; Type 6: equivalence transformations and canonical forms</h2>
 <p class="lede">A change of state coordinates $\bar x=Px$ gives a different-looking model of the <em>same</em> system. Canonical forms<span class="zh">标准型</span> are just convenient choices of $P$.</p>
 <p class="zh-line">状态坐标变换 $\bar x=Px$ 得到的是同一个系统的另一种写法。各种标准型只不过是 $P$ 的几种方便选法。</p>
 <ul class="recall">
@@ -1162,7 +1201,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </details>
 
 <!-- ============================ TYPE 7: LTV ============================ -->
-<h2 id="ltv" data-toc="&#x1F300; Type 7: time-varying">&#x1F300; Type 7: linear time-varying systems</h2>
+<h2 id="ltv" data-exam="out" data-exam-ev="Weeks 3 and 4: LTV not in the exam" data-exam-ref="exam-focus.html#h-ltv" data-toc="&#x1F300; Type 7: time-varying">&#x1F300; Type 7: linear time-varying systems</h2>
 <p class="lede">When $A$ depends on $t$ there is no $e^{At}$. Solve the scalar equations one at a time, collect the solutions into a fundamental matrix<span class="zh">基本解矩阵</span>, then form $\Phi(t,t_0)$.</p>
 <p class="zh-line">$A$ 随时间变化时没有 $e^{At}$ 可用。做法是逐个解标量方程，把解排成基本解矩阵，再由它得到状态转移矩阵。</p>
 <ul class="recall">
@@ -1277,7 +1316,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </details>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-toc="&#x1F440; Skim only">&#x1F440; Skim only: theory with little quiz value <span class="tag skim">skim</span></h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch23" data-toc="&#x1F440; Skim only">&#x1F440; Skim only: theory with little exam value</h2>
 <p class="lede">Read the summaries once. They are collapsed because they rarely turn into a calculation.</p>
 <p class="zh-line">下面的内容看一遍摘要即可。它们很少变成计算题，所以默认折叠。</p>
 
@@ -1319,7 +1358,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ EXERCISES ============================ -->
-<h2 id="ex" data-toc="&#x1F3CB;&#xFE0F; Lecture exercises">&#x1F3CB;&#xFE0F; Lecture exercises (slide 43, and slides 34 to 35 of the older deck)</h2>
+<h2 id="ex" data-exam="none" data-toc="&#x1F3CB;&#xFE0F; Lecture exercises">&#x1F3CB;&#xFE0F; Lecture exercises (slide 43, and slides 34 to 35 of the older deck)</h2>
 <p class="lede">The slides give no solutions. The answers below were worked out for this guide and cross-checked numerically against a power series of $e^{At}$ and a Runge-Kutta integration. Do them on paper first.</p>
 <p class="zh-line">讲义没有给出答案。下面的解答由本指南推导，并用矩阵指数的幂级数和龙格-库塔数值积分做过核对。请先在纸上做一遍。</p>
 
@@ -1485,8 +1524,8 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ CHEAT SHEET ============================ -->
-<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
-<p class="lede">Closed-book quiz: this is what has to be in your head.</p>
+<h2 id="sheet" data-exam="none" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<p class="lede">Closed-book final: this is what has to be in your head.</p>
 <p class="zh-line">闭卷考试：这些内容必须记在脑子里。</p>
 
 <div class="sheet">

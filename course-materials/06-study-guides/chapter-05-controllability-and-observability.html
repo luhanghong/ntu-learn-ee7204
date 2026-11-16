@@ -102,21 +102,60 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   </figure>
 </section>
 
+<!-- ============================ FINAL EXAM CARD ============================ -->
+<section class="exam-card" id="exam-card" aria-label="Final exam card">
+  <header><h3>&#x1F3AF; Final exam card<span class="zh">期末考点卡</span></h3><span class="xc-level"></span></header>
+  <dl class="xc-facts">
+    <div><dt>Slot<span class="zh">题号</span></dt><dd>Q2 (20 marks) in all three finals; in 2024-2025 and 2025-2026 with a Ch.1 part (a transfer function, a CCF)<div class="zh-line">三年期末的 Q2（20 分）；2024-2025 和 2025-2026 年含第 1 章的小问（传递函数、能控标准型）</div></dd></div>
+    <div><dt>Marks<span class="zh">分值</span></dt><dd>60 / 300 over the three papers (the Ch.1 parts included)<div class="zh-line">三份试卷共 60 分（含第 1 章的小问）</div></dd></div>
+    <div><dt>Asked as<span class="zh">考法</span></dt><dd>Controllability (and observability when $C$ is given) by rank test, with a parameter $\alpha$ in 2023-2024 (8 to 10 marks); then a controllable or Kalman decomposition with stabilizable or detectable (8 to 12 marks)<div class="zh-line">用秩判据判断能控性（给出 $C$ 时还有能观性），2023-2024 年含参数 $\alpha$（8 到 10 分）；再做能控分解或卡尔曼分解，并判断可镇定或可检测（8 到 12 分）</div></dd></div>
+    <div><dt>Lecturer<span class="zh">老师</span></dt><dd>Prof. Xie: controllability and observability, stabilizability and detectability, and both decompositions are on his Part I exam list (Week 7)<div class="zh-line">谢老师：能控性与能观性、可镇定与可检测以及两种分解都在第一部分的考试要点清单上（第 7 周）</div></dd></div>
+  </dl>
+  <div class="xc-cols">
+    <div class="xc-must">
+      <h4>&#x2705; Must know<span class="zh">必会</span></h4>
+      <ul>
+        <li>$\mathcal{C}=[B\;\;AB\;\;A^2B]$ and $\mathcal{O}=[C;\,CA;\,CA^2]$ for $n=3$, with $\det\ne0$ in the SISO case; with a parameter, the roots of $\det\mathcal{C}(\alpha)$ are the bad values (<a href="#rank">Type 1</a>, <a href="#param">Type 7</a>)<div class="zh-line">$n=3$ 时的能控性矩阵与能观性矩阵，单输入单输出看行列式；含参数时 $\det\mathcal{C}(\alpha)=0$ 的根就是失去能控性的参数值</div></li>
+        <li>The decomposition: independent columns of $\mathcal{C}$ first in $T^{-1}$, a zero lower-left block in $\bar A$, uncontrollable modes $=\lambda(\bar A_{22})$; the observable one is the dual, with rows of $\mathcal{O}$ in $T$ (<a href="#kalman">Type 6</a>)<div class="zh-line">分解：能控性矩阵的无关列放在 $T^{-1}$ 的前几列，$\bar A$ 左下块为零，不能控模态就是 $\bar A_{22}$ 的特征值；能观分解对偶地把能观性矩阵的行放进 $T$</div></li>
+        <li>Stabilizable $\iff$ the uncontrollable block is stable; detectable $\iff$ the unobservable block is stable; $\mathrm{Re}\,\lambda=0$ counts as unstable (<a href="#stab">Type 5</a>)<div class="zh-line">可镇定等价于不能控块稳定，可检测等价于不能观块稳定；实部为零算不稳定</div></li>
+      </ul>
+    </div>
+    <div class="xc-key">
+      <h4>&#x1F511; Key points and traps<span class="zh">重点与陷阱</span></h4>
+      <ul>
+        <li>Name the eigenvalues of the uncontrollable or unobservable block, not just "yes": in 2023-2024 they are $1\pm j$ and then $1$ for the two bad values of $\alpha$, so not stabilizable<div class="zh-line">判断可镇定、可检测时要写出不能控（不能观）块的特征值，不能只答“是”；2023-2024 年两个参数值对应的不能控特征值分别是 $1\pm j$ 和 $1$，所以都不可镇定</div></li>
+        <li>2025-2026 starts from a $G(s)$ that hides a factor $(s+1)$: its CCF is controllable by construction, so the cancelled mode $-1$ is unobservable (stable, hence detectable)<div class="zh-line">2025-2026 年的 $G(s)$ 含公因子 $(s+1)$：能控标准型必然能控，所以被约掉的模态 $-1$ 不能观（稳定，因此可检测）</div></li>
+        <li>$T$ is not unique: any fill-in vector works, and the zero pattern and $\lambda(\bar A_{22})$ do not depend on it<div class="zh-line">$T$ 不唯一：补充的向量可以任选，零块位置和 $\bar A_{22}$ 的特征值都不受影响</div></li>
+      </ul>
+    </div>
+    <div class="xc-skip">
+      <h4>&#x1F4A4; Low or not tested<span class="zh">低优先或不考</span></h4>
+      <ul>
+        <li>Gramians, <a href="#gram">Type 8</a>: 0/3 finals and not on the Week 7 exam list<div class="zh-line">格拉姆矩阵：三年期末都没考，也不在第 7 周的考试要点清单上</div></li>
+        <li>Discrete time and sampling, <a href="#dt">Type 9</a>: not required (Week 4)<div class="zh-line">离散时间与采样不要求（第 4 周）</div></li>
+        <li>Indices, time-varying systems (not in the exam, Weeks 3 and 4), numerics and the pole-placement preview, <a href="#skim">Skim only</a><div class="zh-line">能控性指数、时变系统（不考，第 3、4 周）、数值计算和极点配置预告只需略读</div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
+</section>
+
 <!-- ============================ EXAM MAP ============================ -->
-<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
-<p class="lede">Slide 1 of this deck is the Quiz 1 announcement: <strong>two short questions, 30 minutes, closed book</strong>, and the topic list names "controllability and observability" explicitly. Stars show how likely each type is to carry marks<span class="zh">星级表示该题型的得分概率</span>.</p>
-<p class="zh-line">本讲义第 1 页就是 Quiz 1 通知：两道短题、30 分钟、闭卷，考点清单里明确写着“能控性与能观性”。</p>
+<h2 id="map" data-exam="none" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">This chapter is Q2 of every final: rank tests first, then a decomposition with stabilizability or detectability. Each card shows the final-exam level of its type<span class="zh">每张卡片标出该题型的期末考查等级</span>; the section headings carry the same badge, and a click on a heading badge opens its evidence on the Exam Focus page.</p>
+<p class="zh-line">本章就是每年期末的 Q2：先用秩判据，再做分解并判断可镇定或可检测。卡片上的标签是期末考查等级，各节标题上有同样的标签，点击标题上的标签可查看 Exam Focus 页上的依据。</p>
 
 <div class="map">
-  <a href="#rank"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 1: rank test</span><span class="d">Build $[B\;AB\cdots]$ and $[C;CA;\cdots]$, find the rank fast</span><span class="d zh-line">秩判据：构造能控性矩阵和能观性矩阵，快速求秩</span></a>
-  <a href="#pbh"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: PBH and eigenvector test</span><span class="d">Find WHICH mode is uncontrollable or unobservable</span><span class="d zh-line">PBH 判据与特征向量判据：找出到底是哪个模态不能控或不能观</span></a>
-  <a href="#modal"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 3: diagonal and Jordan form</span><span class="d">Read the answer off rows of $B$ and columns of $C$</span><span class="d zh-line">对角型与若尔当型：直接看 $B$ 的行和 $C$ 的列</span></a>
-  <a href="#dual"><span class="stars">&#9733;&#9733;</span><span class="t">Type 4: duality</span><span class="d">Observability of $(A,C)$ = controllability of $(A^T,C^T)$</span><span class="d zh-line">对偶原理：能观性问题可以转成能控性问题来做</span></a>
-  <a href="#stab"><span class="stars">&#9733;&#9733;</span><span class="t">Type 5: stabilizable, detectable</span><span class="d">Only the unstable modes have to pass the test</span><span class="d zh-line">可镇定与可检测：只要求不稳定模态通过判据</span></a>
-  <a href="#kalman"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 6: Kalman decomposition</span><span class="d">Build $T$, read off the controllable part, minimal realization, pole-zero cancellation</span><span class="d zh-line">卡尔曼分解：构造 $T$，读出能控部分；最小实现与零极点对消</span></a>
-  <a href="#param"><span class="stars">&#9733;&#9733;</span><span class="t">Type 7: parameter questions</span><span class="d">"For which $a$ is the system controllable?"</span><span class="d zh-line">含参数题：参数取何值时系统能控或能观</span></a>
-  <a href="#gram"><span class="stars">&#9733;</span><span class="t">Type 8: Gramians</span><span class="d">Definition, Lyapunov equation, minimum-energy input</span><span class="d zh-line">格拉姆矩阵：定义、李雅普诺夫方程、最小能量控制</span></a>
-  <a href="#dt"><span class="stars">&#9733;</span><span class="t">Type 9: discrete time and sampling</span><span class="d">Same rank test; sampling can destroy controllability</span><span class="d zh-line">离散时间与采样：秩判据相同；采样可能破坏能控性</span></a>
+  <a href="#rank"><span class="t">Type 1: rank test</span><span class="d">Build $[B\;AB\cdots]$ and $[C;CA;\cdots]$, find the rank fast</span><span class="d zh-line">秩判据：构造能控性矩阵和能观性矩阵，快速求秩</span></a>
+  <a href="#pbh"><span class="t">Type 2: PBH and eigenvector test</span><span class="d">Find WHICH mode is uncontrollable or unobservable</span><span class="d zh-line">PBH 判据与特征向量判据：找出到底是哪个模态不能控或不能观</span></a>
+  <a href="#modal"><span class="t">Type 3: diagonal and Jordan form</span><span class="d">Read the answer off rows of $B$ and columns of $C$</span><span class="d zh-line">对角型与若尔当型：直接看 $B$ 的行和 $C$ 的列</span></a>
+  <a href="#dual"><span class="t">Type 4: duality</span><span class="d">Observability of $(A,C)$ = controllability of $(A^T,C^T)$</span><span class="d zh-line">对偶原理：能观性问题可以转成能控性问题来做</span></a>
+  <a href="#stab"><span class="t">Type 5: stabilizable, detectable</span><span class="d">Only the unstable modes have to pass the test</span><span class="d zh-line">可镇定与可检测：只要求不稳定模态通过判据</span></a>
+  <a href="#kalman"><span class="t">Type 6: Kalman decomposition</span><span class="d">Build $T$, read off the controllable part, minimal realization, pole-zero cancellation</span><span class="d zh-line">卡尔曼分解：构造 $T$，读出能控部分；最小实现与零极点对消</span></a>
+  <a href="#param"><span class="t">Type 7: parameter questions</span><span class="d">"For which $a$ is the system controllable?"</span><span class="d zh-line">含参数题：参数取何值时系统能控或能观</span></a>
+  <a href="#gram"><span class="t">Type 8: Gramians</span><span class="d">Definition, Lyapunov equation, minimum-energy input</span><span class="d zh-line">格拉姆矩阵：定义、李雅普诺夫方程、最小能量控制</span></a>
+  <a href="#dt"><span class="t">Type 9: discrete time and sampling</span><span class="d">Same rank test; sampling can destroy controllability</span><span class="d zh-line">离散时间与采样：秩判据相同；采样可能破坏能控性</span></a>
 </div>
 
 <div class="call tip">
@@ -126,9 +165,9 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ DEFINITIONS ============================ -->
-<h2 id="defs" data-toc="&#x1F9E9; Concepts, which test">&#x1F9E9; Concepts in one table, and which test to use</h2>
-<p class="lede">Short-answer material first. Then the decision table that saves the most time in a 30 minute quiz.</p>
-<p class="zh-line">先是简答题素材，然后是在 30 分钟小测里最省时间的“判据选择表”。</p>
+<h2 id="defs" data-exam="none" data-toc="&#x1F9E9; Concepts, which test">&#x1F9E9; Concepts in one table, and which test to use</h2>
+<p class="lede">Short-answer material first. Then the decision table that saves the most time under exam conditions.</p>
+<p class="zh-line">先是简答题素材，然后是考试中最省时间的“判据选择表”。</p>
 <ul class="recall">
   <li>Controllable $\iff\mathrm{rank}\,\mathcal{C}=n$; observable $\iff\mathrm{rank}\,\mathcal{O}=n$.<div class="zh-line">能控看能控性矩阵满秩，能观看能观性矩阵满秩</div></li>
   <li>$D$ never matters, and a change of coordinates $z=Tx$ changes neither property.<div class="zh-line">$D$ 无关；坐标变换不改变能控性和能观性</div></li>
@@ -156,7 +195,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   </ul>
 </div>
 
-<h3>Which test when <span class="tag must">must know</span></h3>
+<h3>Which test when</h3>
 <div class="tbl-wrap">
 <table>
   <tr><th>What the question looks like</th><th>Fastest tool</th><th>Go to</th></tr>
@@ -210,7 +249,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="rank" data-toc="&#x1F9EE; Type 1: rank test">&#x1F9EE; Type 1: the rank test <span class="tag hot">exam hot</span></h2>
+<h2 id="rank" data-exam="core" data-exam-ev="every Q2" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F9EE; Type 1: rank test">&#x1F9EE; Type 1: the rank test</h2>
 <p class="lede">The default tool. Build the controllability matrix<span class="zh">能控性矩阵</span> column block by column block, or the observability matrix<span class="zh">能观性矩阵</span> row block by row block, and check for full rank<span class="zh">满秩</span>.</p>
 <p class="zh-line">最通用的方法：按列块构造能控性矩阵，或按行块构造能观性矩阵，然后判断是否满秩。</p>
 <ul class="recall">
@@ -219,7 +258,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <li>$\mathrm{rank}\,B=r$: the first $n-r+1$ blocks are enough (Corollary 6.1).<div class="zh-line">多输入捷径：只需 $n-r+1$ 个块</div></li>
 </ul>
 
-<div class="formula">
+<div class="formula x-must" data-exam-ev="every Q2 asks controllability by rank">
   <div class="name">Theorem 6.2 (iii) and Theorem 6.6 (iii) on the slides. $n$ states, $p$ inputs, $q$ outputs</div>
   $$\mathcal{C}=\bm{\cB{B} & \cA{A}\cB{B} & \cA{A}^2\cB{B} & \cdots & \cA{A}^{n-1}\cB{B}}_{\,n\times np}\qquad\qquad \mathcal{O}=\bm{\cC{C}\\ \cC{C}\cA{A}\\ \vdots\\ \cC{C}\cA{A}^{n-1}}_{\,nq\times n}$$
   $$(\cA{A},\cB{B})\ \text{controllable}\iff \mathrm{rank}\,\mathcal{C}=n \qquad\qquad (\cA{A},\cC{C})\ \text{observable}\iff \mathrm{rank}\,\mathcal{O}=n$$
@@ -438,7 +477,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="pbh" data-toc="&#x1F50E; Type 2: PBH test">&#x1F50E; Type 2: PBH test and eigenvector test <span class="tag hot">exam hot</span></h2>
+<h2 id="pbh" data-exam="med" data-exam-ev="a shortcut for Q2, 0/3 asked by name" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F50E; Type 2: PBH test">&#x1F50E; Type 2: PBH test and eigenvector test</h2>
 <p class="lede">The Popov-Belevitch-Hautus (PBH) test<span class="zh">PBH 判据</span> checks one eigenvalue at a time, so it tells you <strong>which mode</strong> is uncontrollable or unobservable. The slides abbreviate it "PHB".</p>
 <p class="zh-line">PBH 判据逐个特征值检查，所以能指出具体是哪个模态不能控或不能观。讲义上缩写成 PHB，是同一个东西。</p>
 <ul class="recall">
@@ -648,7 +687,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="modal" data-toc="&#x1FA9C; Type 3: diagonal, Jordan">&#x1FA9C; Type 3: diagonal and Jordan form, answer by inspection <span class="tag hot">exam hot</span></h2>
+<h2 id="modal" data-exam="med" data-exam-ev="a shortcut for Q2, 0/3 asked by name" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1FA9C; Type 3: diagonal, Jordan">&#x1FA9C; Type 3: diagonal and Jordan form, answer by inspection</h2>
 <p class="lede">When $A$ is diagonal<span class="zh">对角型</span> or in Jordan form<span class="zh">若尔当型</span>, each mode is its own little subsystem. You only have to look at which entries of $B$ and $C$ are zero.</p>
 <p class="zh-line">$A$ 为对角型或若尔当型时，每个模态都是一个独立的小子系统，只要看 $B$ 和 $C$ 中哪些元素为零即可。</p>
 <ul class="recall">
@@ -849,7 +888,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="dual" data-toc="&#x1FA9E; Type 4: duality">&#x1FA9E; Type 4: duality, learn one side only</h2>
+<h2 id="dual" data-exam="med" data-exam-ev="a shortcut for Q2, 0/3 asked by name" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1FA9E; Type 4: duality">&#x1FA9E; Type 4: duality, learn one side only</h2>
 <p class="lede">Every observability statement is a controllability statement about the transposed system. This is the duality principle<span class="zh">对偶原理</span>.</p>
 <p class="zh-line">每一条能观性结论，都是转置系统的一条能控性结论，这就是对偶原理。只需要记住一边。</p>
 <ul class="recall">
@@ -934,7 +973,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="stab" data-toc="&#x1F6DF; Type 5: stabilizable">&#x1F6DF; Type 5: stabilizability and detectability</h2>
+<h2 id="stab" data-exam="core" data-exam-ev="every Q2" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F6DF; Type 5: stabilizable">&#x1F6DF; Type 5: stabilizability and detectability</h2>
 <p class="lede">A weaker, more practical demand: the modes you cannot control (or observe) are allowed to exist as long as they are <strong>stable on their own</strong>.</p>
 <p class="zh-line">比能控、能观弱一些但更实用的要求：允许存在不能控（不能观）的模态，只要这些模态本身是稳定的。</p>
 <ul class="recall">
@@ -955,7 +994,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <li><strong>Verdict.</strong> One unstable mode that fails means not stabilizable (not detectable).<div class="zh-line">只要有一个不稳定模态没通过，就不可镇定（不可检测）</div></li>
 </ol>
 
-<div class="call key">
+<div class="call key x-must" data-exam-ev="every Q2 asks stabilizable or detectable">
   <h4>&#x1F511; The implication chain</h4>
   <p><mark>controllable $\Rightarrow$ stabilizable</mark> and <mark>observable $\Rightarrow$ detectable</mark>, never the other way round. In the Kalman decomposition: stabilizable $\iff$ $\bar A_{22}$ (the uncontrollable block) is stable; detectable $\iff$ the unobservable block is stable. Stabilizable and detectable are dual, like controllable and observable.</p>
   <p class="zh-line">能控一定可镇定，能观一定可检测，反过来不成立。用卡尔曼分解的语言：可镇定等价于不能控的那一块 $\bar A_{22}$ 稳定，可检测等价于不能观的那一块稳定。</p>
@@ -1021,7 +1060,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
-<h2 id="kalman" data-toc="&#x1F9F1; Type 6: Kalman decomp.">&#x1F9F1; Type 6: Kalman decomposition, minimal realization, pole-zero cancellation <span class="tag hot">exam hot</span></h2>
+<h2 id="kalman" data-exam="core" data-exam-ev="every Q2 asks a decomposition" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F9F1; Type 6: Kalman decomp.">&#x1F9F1; Type 6: Kalman decomposition, minimal realization, pole-zero cancellation</h2>
 <p class="lede">When a rank test fails, a change of coordinates separates the part the input can reach from the part it cannot. The transfer function only keeps the reachable and visible part.</p>
 <p class="zh-line">秩判据不通过时，可以通过坐标变换把“输入够得着的部分”和“够不着的部分”分开。传递函数里只保留既能控又能观的部分。</p>
 <ul class="recall">
@@ -1038,7 +1077,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   $$\bar A=\bm{\bar A_{11} & \cA{0}\\ \bar A_{21} & \bar A_{22}},\qquad \bar B=\bm{\bar B_1\\ \bar B_2},\qquad \bar C=\bm{\bar C_1 & \cA{0}},\qquad G(s)=\bar C_1(sI-\bar A_{11})^{-1}\bar B_1+D$$
 </div>
 
-<ol class="recipe">
+<ol class="recipe x-must" data-exam-ev="every Q2 asks a decomposition">
   <li><strong>Rank test.</strong> Compute $\mathcal{C}$ and $k_1=\mathrm{rank}\,\mathcal{C}$. If $k_1=n$ there is nothing to decompose.<div class="zh-line">先做秩判据，得到能控性矩阵的秩 $k_1$；如果 $k_1=n$，就不需要分解</div></li>
   <li><strong>Build $Q=T^{-1}$.</strong> First $k_1$ columns: independent columns of $\mathcal{C}$, picked left to right. Remaining $n-k_1$ columns: anything that makes $Q$ invertible (unit vectors are easiest).<div class="zh-line">构造 $Q=T^{-1}$：前 $k_1$ 列从能控性矩阵里从左到右挑线性无关的列；其余列随便补，只要 $Q$ 可逆，通常补单位向量</div></li>
   <li><strong>Transform.</strong> $\bar A=Q^{-1}AQ$, $\bar B=Q^{-1}B$, $\bar C=CQ$. Shortcut without inverting $Q$: column $j$ of $\bar A$ holds the coordinates of $Aq_j$ in the basis $q_1,\dots,q_n$; same for the columns of $B$.<div class="zh-line">做变换。不想求逆的话：$\bar A$ 的第 $j$ 列就是 $Aq_j$ 在基 $q_1,\dots,q_n$ 下的坐标，$\bar B$ 同理</div></li>
@@ -1125,7 +1164,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <h4>&#x1F511; The link to transfer functions and to Chapter 4</h4>
   <ul>
     <li><mark>$G(s)$ only contains the controllable and observable part</mark> (Theorem 6.12). Every uncontrollable or unobservable mode is removed by a <strong>pole-zero cancellation</strong><span class="zh">零极点对消</span>.<div class="zh-line">传递函数只包含既能控又能观的部分；每一个不能控或不能观的模态，都会以零极点对消的方式从传递函数里消失</div></li>
-    <li>SISO shortcut: compute
+    <li class="x-must" data-exam-ev="2025-2026 Q2: G(s) hides a factor (s+1)">SISO shortcut: compute
       $$G(s)=\frac{C\,\mathrm{adj}(sI-A)B}{\det(sI-A)}.$$
       <strong>No common factor $\iff$ controllable and observable $\iff$ minimal.</strong> A cancelled factor $(s-\lambda)$ marks the hidden mode; PBH tells you whether it is hidden from $u$, from $y$, or both.<div class="zh-line">单输入单输出的捷径：算出传递函数，分子分母没有公因子就说明既能控又能观，即最小实现；被约掉的因子就是隐藏模态，再用 PBH 判断它是不能控、不能观还是两者都有</div></li>
     <li><strong>BIBO stability</strong> looks at the poles of $G(s)$, that is the top block only. <strong>Internal (asymptotic) stability</strong> looks at all eigenvalues of $A$ (Remark 6.6). A hidden unstable mode gives "BIBO stable but internally unstable". For a minimal realization the two notions coincide.<div class="zh-line">BIBO 稳定只看传递函数的极点，也就是最上面那一块；内部（渐近）稳定要看 $A$ 的全部特征值。隐藏的不稳定模态会造成“BIBO 稳定但内部不稳定”。对最小实现，两种稳定性等价</div></li>
@@ -1207,7 +1246,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 7 ============================ -->
-<h2 id="param" data-toc="&#x1F39B;&#xFE0F; Type 7: parameters">&#x1F39B;&#xFE0F; Type 7: "for which values of $a$ ...?"</h2>
+<h2 id="param" data-exam="high" data-exam-ev="2023-2024 Q2 (a parameter)" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F39B;&#xFE0F; Type 7: parameters">&#x1F39B;&#xFE0F; Type 7: "for which values of $a$ ...?"</h2>
 <p class="lede">A parameter sits somewhere in $A$, $B$ or $C$. You are asked for the values that keep (or destroy) controllability or observability.</p>
 <p class="zh-line">矩阵里含有参数，题目问参数取何值时系统能控（能观），或者何时失去能控性（能观性）。</p>
 <ul class="recall">
@@ -1215,7 +1254,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
   <li>Explain a bad value: substitute it, find the cut connection, or name the lost mode with PBH.<div class="zh-line">解释原因：代入坏值，找出被切断的通道，或用 PBH 指出丢失的模态</div></li>
 </ul>
 
-<div class="formula">
+<div class="formula x-must" data-exam-ev="2023-2024 Q2(a): controllability in alpha">
   <div class="name">Single input or single output: the test matrix is square, so one determinant decides</div>
   $$\text{controllable}\iff\det\mathcal{C}(a)\neq0\qquad\qquad\text{observable}\iff\det\mathcal{O}(a)\neq0$$
 </div>
@@ -1319,7 +1358,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 8 ============================ -->
-<h2 id="gram" data-toc="&#x1F4CA; Type 8: Gramians">&#x1F4CA; Type 8: Gramians</h2>
+<h2 id="gram" data-exam="low" data-exam-ev="0/3 finals; not in the Week 7 scope list" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x1F4CA; Type 8: Gramians">&#x1F4CA; Type 8: Gramians</h2>
 <p class="lede">The controllability Gramian<span class="zh">能控性格拉姆矩阵</span> is the integral version of the rank test. It is the only test that also works for time-varying systems, and it hands you the steering input.</p>
 <p class="zh-line">格拉姆矩阵是秩判据的“积分版本”。它是唯一对时变系统也适用的判据，而且能直接给出把状态转移到目标的控制输入。</p>
 <ul class="recall">
@@ -1412,7 +1451,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 9 ============================ -->
-<h2 id="dt" data-toc="&#x23F1;&#xFE0F; Type 9: discrete, sampled">&#x23F1;&#xFE0F; Type 9: discrete time and sampled-data systems</h2>
+<h2 id="dt" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="exam-focus.html#h-dt" data-toc="&#x23F1;&#xFE0F; Type 9: discrete, sampled">&#x23F1;&#xFE0F; Type 9: discrete time and sampled-data systems</h2>
 <p class="lede">The algebraic tests carry over unchanged. Two things are new: a discrete system needs up to $n$ steps, and sampling a controllable system can make it uncontrollable.</p>
 <p class="zh-line">代数判据原样照搬。新内容有两点：离散系统最多需要 $n$ 步才能到达目标；对能控的连续系统采样，可能得到不能控的离散系统。</p>
 <ul class="recall">
@@ -1525,9 +1564,9 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only <span class="tag skim">low priority</span></h2>
-<p class="lede">Know that these exist and what they say in one sentence. They are unlikely to fit into a 30 minute quiz.</p>
-<p class="zh-line">知道有这些内容、各用一句话说得出大意即可，30 分钟的小测里不太可能考。</p>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch5" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
+<p class="lede">Know that these exist and what they say in one sentence. None of them was asked in the three past finals.</p>
+<p class="zh-line">知道有这些内容、各用一句话说得出大意即可，三年期末都没有考过。</p>
 
 <details class="note">
   <summary>Controllability and observability indices (slides 17 to 21, 33, 34)</summary>
@@ -1554,7 +1593,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </details>
 
 <!-- ============================ EXERCISES ============================ -->
-<h2 id="ex" data-toc="&#x1F3CB;&#xFE0F; Lecture exercises">&#x1F3CB;&#xFE0F; Lecture exercises (slides 59 and 60)</h2>
+<h2 id="ex" data-exam="none" data-toc="&#x1F3CB;&#xFE0F; Lecture exercises">&#x1F3CB;&#xFE0F; Lecture exercises (slides 59 and 60)</h2>
 <p class="lede">The slides give no solutions. The answers below were worked out for this guide and checked numerically. Do them on paper first.</p>
 <p class="zh-line">讲义没有给出答案。下面的解答由本指南推导，并经过数值验证。请先在纸上做一遍。</p>
 
@@ -1756,9 +1795,9 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ CHEAT SHEET ============================ -->
-<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
-<p class="lede">Closed-book quiz: this is what has to be in your head.</p>
-<p class="zh-line">闭卷考试：这些内容必须记在脑子里。</p>
+<h2 id="sheet" data-exam="none" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<p class="lede">Closed-book final: this is what has to be in your head.</p>
+<p class="zh-line">闭卷期末考试：这些内容必须记在脑子里。</p>
 
 <div class="sheet">
   <h3>Formulas<span class="zh">公式</span></h3>

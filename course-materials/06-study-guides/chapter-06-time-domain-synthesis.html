@@ -94,20 +94,59 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   </figure>
 </section>
 
+<section class="exam-card" id="exam-card" aria-label="Final exam card">
+  <header><h3>&#x1F3AF; Final exam card<span class="zh">期末考点卡</span></h3><span class="xc-level"></span></header>
+  <dl class="xc-facts">
+    <div><dt>Slot<span class="zh">题号</span></dt><dd>None: no final has asked Ch.6 (0/3 finals); it sits outside the five slots<div class="zh-line">无：三年期末都没有考第 6 章（0/3），不在五道题的题号之内</div></dd></div>
+    <div><dt>Marks<span class="zh">分值</span></dt><dd>0 / 300 over the three papers<div class="zh-line">三份试卷共 0 分</div></dd></div>
+    <div><dt>Asked as<span class="zh">考法</span></dt><dd>Never in a final; Assignment 1 Q5(b) asked for a pole-placement gain $K$<div class="zh-line">期末从未考过；Assignment 1 第 5(b) 题要求求出极点配置的增益 $K$</div></dd></div>
+    <div><dt>Lecturer<span class="zh">老师</span></dt><dd>Prof. Xie: his Part I exam summary ends with "just take a look" on the pole-placement bullet (Week 7; the caption words are uncertain)<div class="zh-line">谢老师：第一部分考试总结讲到极点配置这一条时只说“看一下就好”（第 7 周，字幕不确定）</div></dd></div>
+  </dl>
+  <div class="xc-cols">
+    <div class="xc-must">
+      <h4>&#x2705; Must know<span class="zh">必会</span></h4>
+      <ul>
+        <li>Test controllability first and write the result: arbitrary placement $\iff(A,B)$ controllable (<a href="#direct">Type 2</a>, step 1)<div class="zh-line">先检查能控性并写出结论：能任意配置极点 $\iff(A,B)$ 能控</div></li>
+        <li>Direct matching $\det(sI-A+BK)=\Delta^*(s)$, solved from the top coefficient down (<a href="#direct">Type 2</a>); Part II Q5 uses the same brute-force matching (Prof. Su, Week 10)<div class="zh-line">直接法：令 $\det(sI-A+BK)=\Delta^*(s)$，从最高次系数往下解；第二部分 Q5 用的是同样的直接比较系数法（苏老师，第 10 周）</div></li>
+        <li>Complex desired poles as $(s+\alpha)^2+\beta^2$: $-1\pm j1$ gives $s^2+2s+2$<div class="zh-line">共轭复数极点写成 $(s+\alpha)^2+\beta^2$：$-1\pm j1$ 对应 $s^2+2s+2$</div></li>
+      </ul>
+    </div>
+    <div class="xc-key">
+      <h4>&#x1F511; Key points and traps<span class="zh">重点与陷阱</span></h4>
+      <ul>
+        <li>0 marks means lower risk, not zero: three papers are a small sample, and Ch.6 was taught in 2026<div class="zh-line">0 分只说明风险较低，不是不考：三份试卷样本很小，且第 6 章今年讲过</div></li>
+        <li>The canonical route and Ackermann's formula need not be memorized; the brute-force route is enough (Prof. Su, Week 10)<div class="zh-line">标准型法和 Ackermann 公式不必背，会直接比较系数就够了（苏老师，第 10 周）</div></li>
+        <li>Sign convention: this page uses $u=-Kx$ and $A-BK$; Part II integral action writes $u=\mathbf{k}x+k_ax_a$, so its gain has the opposite sign<div class="zh-line">符号约定：本页用 $u=-Kx$，闭环矩阵是 $A-BK$；第二部分积分作用写成 $u=\mathbf{k}x+k_ax_a$，增益符号相反</div></li>
+      </ul>
+    </div>
+    <div class="xc-skip">
+      <h4>&#x1F4A4; Low or not tested<span class="zh">低优先或不考</span></h4>
+      <ul>
+        <li>Specs to poles, stabilization and the observer side, <a href="#specs">Types 1</a>, <a href="#stab">4</a>, <a href="#observer">5</a>, <a href="#sep">6</a> and <a href="#ref">7</a>: 0/3 finals; Prof. Xie: "just take a look" (Week 7)<div class="zh-line">性能指标转极点、镇定、观测器、分离原理、参考增益：期末都没考过；谢老师说“看一下就好”（第 7 周）</div></li>
+        <li>Canonical route and Ackermann, <a href="#canon">Type 3</a>: formulas need not be memorized (Week 10)<div class="zh-line">标准型法与 Ackermann 公式：公式不必背（第 10 周）</div></li>
+        <li>Background and source corrections, <a href="#skim">Skim only</a><div class="zh-line">背景知识与勘误只需略读</div></li>
+        <li>Keep warm: the <a href="#direct">direct matching recipe</a> (Assignment 1 Q5(b) asked a gain), the <a href="#review">Part I review map</a> as the Part I scope checklist (Week 7), and the scoring version of pole placement in Part II, <a href="chapter-09-state-feedback-and-state-estimation.html#place">Ch.9 Type 2</a><div class="zh-line">保持熟练：直接比较系数法的步骤（Assignment 1 第 5(b) 题考过求增益）；把第一部分复习地图当作第一部分的考试范围清单（第 7 周）；真正拿分的极点配置在第二部分第 9 章题型 2</div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
+</section>
+
 <!-- ============================ EXAM MAP ============================ -->
-<h2 id="map" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
-<p class="lede">The Quiz 1 topic list stops at controllability and observability, so this chapter belongs to the later assessments. The deck closes with an overview of all of Part I, which this page turns into a <a href="#review">review map</a>. Stars show how likely each type is to carry marks<span class="zh">星级表示该题型的得分概率</span>.</p>
-<p class="zh-line">Quiz 1 的考点只到能控性与能观性，本章属于之后的考核内容。讲义最后一页是第一部分的总复习提纲，本页把它做成了复习地图。</p>
+<h2 id="map" data-exam="none" data-toc="&#x1F9ED; Exam map">&#x1F9ED; Exam map: what you can be asked</h2>
+<p class="lede">No final has asked this chapter (0/3) and it holds none of the five slots; keep the <a href="#direct">direct matching</a> warm, since Part II Q5 uses the same matching, and use the <a href="#review">review map</a> at the end as the Part I scope checklist. Each card shows the final-exam level of its type<span class="zh">每张卡片标出该题型的期末考查等级</span>; the section headings carry the same badge, and a click on a heading badge opens its evidence on the Exam Focus page.</p>
+<p class="zh-line">三年期末都没有考本章（0/3），它不占五道题中的任何一题；直接比较系数法仍要保持熟练，因为第二部分 Q5 用的是同样的方法；最后的复习地图就是第一部分的考试范围清单。卡片上的标签是期末考查等级，各节标题上有同样的标签，点击标题上的标签可查看 Exam Focus 页上的依据。</p>
 
 <div class="map">
-  <a href="#specs"><span class="stars">&#9733;&#9733;</span><span class="t">Type 1: specs to poles</span><span class="d">Overshoot, peak and settling time give $\zeta$, $\omega_n$, the dominant pair and the extra poles</span><span class="d zh-line">性能指标转极点：由超调、峰值时间、调节时间求阻尼比和自然频率，再定主导极点和其余极点</span></a>
-  <a href="#direct"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 2: pole placement, direct</span><span class="d">Match the coefficients of $\det(sI-A+BK)$ with $\Delta^*(s)$</span><span class="d zh-line">极点配置直接法：令闭环特征多项式与期望多项式系数相等</span></a>
-  <a href="#canon"><span class="stars">&#9733;&#9733;</span><span class="t">Type 3: canonical form, Ackermann</span><span class="d">$\bar K=[a_i^*-a_i]$, then $K=\bar KP^{-1}$, or $K=[0\cdots1]\,\mathcal{C}^{-1}\Delta^*(A)$</span><span class="d zh-line">能控标准型法与 Ackermann 公式</span></a>
-  <a href="#stab"><span class="stars">&#9733;&#9733;</span><span class="t">Type 4: stabilization</span><span class="d">Uncontrollable eigenvalues never move; stabilizable iff they are stable</span><span class="d zh-line">镇定：不能控的特征值无法移动；它们都稳定时系统可镇定</span></a>
-  <a href="#observer"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 5: observer design</span><span class="d">Choose $L$ so that $A-LC$ has the wanted poles; duality turns it into Type 2</span><span class="d zh-line">观测器设计：选 $L$ 配置 $A-LC$ 的极点；用对偶性可以化为题型 2</span></a>
-  <a href="#sep"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Type 6: separation principle</span><span class="d">Closed-loop matrix in $(x,e)$ coordinates, its eigenvalues, why $K$ and $L$ decouple</span><span class="d zh-line">分离原理：在 $(x,e)$ 坐标下写闭环矩阵、求特征值，说明 $K$ 和 $L$ 可以分开设计</span></a>
-  <a href="#ref"><span class="stars">&#9733;</span><span class="t">Type 7: reference gain</span><span class="d">$u=-Kx+hr$ with $M(0)=1$ for zero steady-state step error (Reading 3.4)</span><span class="d zh-line">参考输入增益：选 $h$ 使闭环直流增益为 1，阶跃稳态误差为零（阅读材料 3.4）</span></a>
-  <a href="#practice"><span class="stars">&#9733;&#9733;&#9733;</span><span class="t">Exam-style question</span><span class="d">One plant, all steps: test, $K$, $L$, closed-loop poles, $h$</span><span class="d zh-line">综合题：一个系统走完全部步骤</span></a>
+  <a href="#specs"><span class="t">Type 1: specs to poles</span><span class="d">Overshoot, peak and settling time give $\zeta$, $\omega_n$, the dominant pair and the extra poles</span><span class="d zh-line">性能指标转极点：由超调、峰值时间、调节时间求阻尼比和自然频率，再定主导极点和其余极点</span></a>
+  <a href="#direct"><span class="t">Type 2: pole placement, direct</span><span class="d">Match the coefficients of $\det(sI-A+BK)$ with $\Delta^*(s)$</span><span class="d zh-line">极点配置直接法：令闭环特征多项式与期望多项式系数相等</span></a>
+  <a href="#canon"><span class="t">Type 3: canonical form, Ackermann</span><span class="d">$\bar K=[a_i^*-a_i]$, then $K=\bar KP^{-1}$, or $K=[0\cdots1]\,\mathcal{C}^{-1}\Delta^*(A)$</span><span class="d zh-line">能控标准型法与 Ackermann 公式</span></a>
+  <a href="#stab"><span class="t">Type 4: stabilization</span><span class="d">Uncontrollable eigenvalues never move; stabilizable iff they are stable</span><span class="d zh-line">镇定：不能控的特征值无法移动；它们都稳定时系统可镇定</span></a>
+  <a href="#observer"><span class="t">Type 5: observer design</span><span class="d">Choose $L$ so that $A-LC$ has the wanted poles; duality turns it into Type 2</span><span class="d zh-line">观测器设计：选 $L$ 配置 $A-LC$ 的极点；用对偶性可以化为题型 2</span></a>
+  <a href="#sep"><span class="t">Type 6: separation principle</span><span class="d">Closed-loop matrix in $(x,e)$ coordinates, its eigenvalues, why $K$ and $L$ decouple</span><span class="d zh-line">分离原理：在 $(x,e)$ 坐标下写闭环矩阵、求特征值，说明 $K$ 和 $L$ 可以分开设计</span></a>
+  <a href="#ref"><span class="t">Type 7: reference gain</span><span class="d">$u=-Kx+hr$ with $M(0)=1$ for zero steady-state step error (Reading 3.4)</span><span class="d zh-line">参考输入增益：选 $h$ 使闭环直流增益为 1，阶跃稳态误差为零（阅读材料 3.4）</span></a>
+  <a href="#practice"><span class="t">Exam-style question</span><span class="d">One plant, all steps: test, $K$, $L$, closed-loop poles, $h$</span><span class="d zh-line">综合题：一个系统走完全部步骤</span></a>
 </div>
 
 <div class="call tip">
@@ -117,7 +156,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ CONCEPTS ============================ -->
-<h2 id="defs" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
+<h2 id="defs" data-exam="none" data-toc="&#x1F9E9; Concepts, which method">&#x1F9E9; Concepts in one table, and which method to use</h2>
 <p class="lede">Short-answer material first, then the decision table.</p>
 <p class="zh-line">先是简答题素材，然后是方法选择表。</p>
 <ul class="recall">
@@ -147,7 +186,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
   </ul>
 </div>
 
-<h3>Which method when <span class="tag must">must know</span></h3>
+<h3>Which method when</h3>
 <div class="tbl-wrap">
 <table>
   <tr><th>What the question looks like</th><th>Fastest tool</th><th>Go to</th></tr>
@@ -198,7 +237,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="specs" data-toc="&#x1F4D0; Type 1: specs to poles">&#x1F4D0; Type 1: from specifications to desired poles</h2>
+<h2 id="specs" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F4D0; Type 1: specs to poles">&#x1F4D0; Type 1: from specifications to desired poles</h2>
 <p class="lede">A pole placement question needs a target. When the target is given in words (overshoot, response times), translate it through the standard second-order system<span class="zh">标准二阶系统</span> of slide 5.</p>
 <p class="zh-line">极点配置需要目标极点。如果目标是用文字（超调、响应时间）给出的，就借助标准二阶系统把它翻译成极点位置。</p>
 <ul class="recall">
@@ -333,7 +372,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="direct" data-toc="&#x1F3AF; Type 2: direct matching">&#x1F3AF; Type 2: pole placement by direct coefficient matching <span class="tag hot">exam hot</span></h2>
+<h2 id="direct" data-exam="med" data-exam-ev="Part I: &quot;just take a look&quot;; the same matching is the Part II Q5 tool" data-exam-ref="exam-focus.html#h-brute" data-toc="&#x1F3AF; Type 2: direct matching">&#x1F3AF; Type 2: pole placement by direct coefficient matching</h2>
 <p class="lede">The method you will use most by hand: write $A-BK$ with unknown gains, take its characteristic polynomial, and set it equal to $\Delta^*(s)$ coefficient by coefficient (slide 13).</p>
 <p class="zh-line">手算最常用的方法：写出含未知增益的 $A-BK$，求特征多项式，与期望多项式逐项比较系数。</p>
 <ul class="recall">
@@ -487,7 +526,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="canon" data-toc="&#x1F504; Type 3: canonical, Ackermann">&#x1F504; Type 3: canonical-form route and Ackermann's formula</h2>
+<h2 id="canon" data-exam="low" data-exam-ev="0/3 finals; Week 10: formulas need not be memorized" data-exam-ref="exam-focus.html#h-formulas" data-toc="&#x1F504; Type 3: canonical, Ackermann">&#x1F504; Type 3: canonical-form route and Ackermann's formula</h2>
 <p class="lede">Direct matching gets messy for $n=3$ with a full $A$. The slides' systematic route moves to controllable canonical coordinates<span class="zh">能控标准型坐标</span>, where the gain can be read off, and moves back with $P$. Reading 3.4 packs the same idea into Ackermann's formula<span class="zh">Ackermann 公式</span>.</p>
 <p class="zh-line">$A$ 是满矩阵时直接法很繁琐。讲义的系统方法是：先变换到能控标准型坐标，在那里直接读出增益，再用 $P$ 变换回来。阅读材料把同一思路写成了 Ackermann 公式。</p>
 <ul class="recall">
@@ -681,7 +720,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="stab" data-toc="&#x1F6DF; Type 4: stabilization">&#x1F6DF; Type 4: stabilization of an uncontrollable system</h2>
+<h2 id="stab" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F6DF; Type 4: stabilization">&#x1F6DF; Type 4: stabilization of an uncontrollable system</h2>
 <p class="lede">If $(A,B)$ is not controllable, some eigenvalues are glued in place. Feedback can still stabilize the system exactly when those glued eigenvalues are already stable (slides 14 and 15).</p>
 <p class="zh-line">系统不能控时，有些特征值是“钉死”的。只有当这些钉死的特征值本来就稳定时，反馈才能使系统稳定。</p>
 <ul class="recall">
@@ -768,7 +807,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="observer" data-toc="&#x1F52D; Type 5: observer">&#x1F52D; Type 5: state observer (Luenberger) <span class="tag hot">exam hot</span></h2>
+<h2 id="observer" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F52D; Type 5: observer">&#x1F52D; Type 5: state observer (Luenberger)</h2>
 <p class="lede">When $x$ cannot be measured, run a copy of the plant and correct it with the output error $y-C\hat x$. The gain $L$ is chosen so that the estimation error dies out fast (slides 16 to 21).</p>
 <p class="zh-line">状态测不到时，就运行一个系统副本，并用输出误差 $y-C\hat x$ 去修正它。选择增益 $L$，使估计误差快速衰减到零。</p>
 <ul class="recall">
@@ -934,7 +973,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
-<h2 id="sep" data-toc="&#x1F517; Type 6: separation">&#x1F517; Type 6: observer-based feedback and the separation principle <span class="tag hot">exam hot</span></h2>
+<h2 id="sep" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F517; Type 6: separation">&#x1F517; Type 6: observer-based feedback and the separation principle</h2>
 <p class="lede">Feed the estimate instead of the state: $u=-K\hat x+v$. Writing the loop in the coordinates $(x,e)$ makes the closed-loop matrix block triangular, so its eigenvalues split (slides 22 and 23).</p>
 <p class="zh-line">用估计状态代替真实状态做反馈。在 $(x,e)$ 坐标下闭环矩阵是分块上三角的，所以特征值自然分成两组。</p>
 <ul class="recall">
@@ -1020,7 +1059,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 7 ============================ -->
-<h2 id="ref" data-toc="&#x1F3C1; Type 7: reference gain">&#x1F3C1; Type 7: reference gain for zero steady-state error</h2>
+<h2 id="ref" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F3C1; Type 7: reference gain">&#x1F3C1; Type 7: reference gain for zero steady-state error</h2>
 <p class="lede">Pole placement fixes the transient, not the final value. Reading 3.4 adds a scalar gain on the reference, $u=-Kx+hr$, and picks $h$ so that a unit step gives $y(\infty)=1$.</p>
 <p class="zh-line">极点配置只决定动态过程，不决定终值。阅读材料在参考输入前加一个标量增益 $h$，使单位阶跃输入的稳态输出等于 1。</p>
 <ul class="recall">
@@ -1073,7 +1112,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ PRACTICE ============================ -->
-<h2 id="practice" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one plant, every step <span class="tag src">self-made</span></h2>
+<h2 id="practice" data-exam="none" data-toc="&#x1F3CB;&#xFE0F; Exam-style question">&#x1F3CB;&#xFE0F; Exam-style question: one plant, every step <span class="tag src">self-made</span></h2>
 <p class="lede">The slides have no exercise set for this chapter. This question strings the whole chapter together in the order an exam would. Try it on paper with a timer (about 20 minutes), fill in the boxes, then reveal the solution.</p>
 <p class="zh-line">本章讲义没有习题。下面这道综合题按考试的顺序串起整章内容。建议计时约 20 分钟在纸上完成，先填答案，再看解答。</p>
 
@@ -1144,7 +1183,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ REVIEW ============================ -->
-<h2 id="review" data-toc="&#x1F5FA;&#xFE0F; Part I review map">&#x1F5FA;&#xFE0F; Part I review map (slides 24 and 25)</h2>
+<h2 id="review" data-exam="none" data-toc="&#x1F5FA;&#xFE0F; Part I review map">&#x1F5FA;&#xFE0F; Part I review map (slides 24 and 25)</h2>
 <p class="lede">The deck ends with an overview of Part I. Here it is as a checklist with one key formula per line and a link to the guide that drills it.</p>
 <p class="zh-line">讲义最后两页是第一部分总览。这里把它做成复习清单：每行一个关键公式，并链接到对应的练习页面。</p>
 
@@ -1166,7 +1205,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only <span class="tag skim">low priority</span></h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
 <p class="lede">Background and source corrections. Read once, do not memorize.</p>
 <p class="zh-line">背景知识和原始资料的勘误，看一遍即可，不必记忆。</p>
 
@@ -1196,7 +1235,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </details>
 
 <!-- ============================ CHEAT SHEET ============================ -->
-<h2 id="sheet" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
+<h2 id="sheet" data-exam="none" data-toc="&#x1F4CC; Cheat sheet">&#x1F4CC; One-page cheat sheet</h2>
 <p class="lede">What has to be in your head for a closed-book paper.</p>
 <p class="zh-line">闭卷考试必须记住的内容。</p>
 
