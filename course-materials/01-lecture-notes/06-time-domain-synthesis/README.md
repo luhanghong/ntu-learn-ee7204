@@ -24,4 +24,6 @@ Source: [lecture-07-time-domain-synthesis-of-linear-feedback-systems.pdf](lectur
 - Separation principle: the closed-loop eigenvalues are those of `A - BK` and `A - LC`, so K and L are designed independently.
 
 ### Overview of Part I (final slides)
+In the Week 7 lecture (recording 0:54 to 1:02, see [week-07](../../02-lecture-recordings/week-07/README.md)) Prof. Xie read these two slides as the Part I exam scope, and on the last bullet, pole placement, said only to take a look (caption words uncertain).
+
 Descriptions of linear systems, ODE to state space, linearization, solution of state equations, stability (BIBO, Lyapunov, LTI via eigenvalues and the Lyapunov equation, nonlinear via linearization, domain of attraction, global stability), controllability and observability, stabilizability and detectability, Kalman decomposition, pole placement.
