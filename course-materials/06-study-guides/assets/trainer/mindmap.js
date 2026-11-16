@@ -138,13 +138,13 @@
       var fo = svgEl("foreignObject", { x: 0, y: 0, width: CFG.nodeW, height: CFG.nodeH });
       var div = document.createElement("div");
       div.className = "mm-lab";
-      div.innerHTML = (n.num ? "<span class=\"mm-n\">" + n.num + "</span>" : "") + (n.must ? "<span class=\"mm-star\">" + esc(opt.ui("mustIcon")) + "</span>" : "") + "<span class=\"mm-t\">" + n.label + "</span>";
+      div.innerHTML = (n.num ? "<span class=\"mm-n\">" + n.num + "</span>" : "") + (n.must ? "<span class=\"mm-star\">" + esc(opt.ui("mustIcon")) + "</span>" : "") + "<span class=\"mm-t\">" + (opt.tex ? opt.tex(n.label) : n.label) + "</span>";
       fo.appendChild(div);
       g.appendChild(fo);
       gRoot.appendChild(g);
     });
     body.appendChild(svg);
-    opt.renderMath(body);
+    if (!opt.tex) { opt.renderMath(body); }
     fit();
     markFocus();
   }

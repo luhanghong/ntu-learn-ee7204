@@ -224,6 +224,8 @@ ol.steps { list-style: none; margin: 0; padding: 0; }
   transition: border-color .15s, box-shadow .15s;
 }
 .step:hover { border-color: #b4c2d6; }
+/* Off-screen steps skip layout; the size remembered after the first render keeps scrolling steady. */
+.steps > .step { content-visibility: auto; contain-intrinsic-size: auto 170px; }
 .step.on { border-color: var(--mX); box-shadow: 0 0 0 2px #dbe6ff; }
 .step.must { border-left: 4px solid var(--key-line); }
 .step.out { opacity: .75; border-style: dashed; }
@@ -322,6 +324,10 @@ details .dv { padding: 4px 0; }
 .kp { border: 1px solid var(--rule); border-radius: 9px; padding: 6px 10px; margin: 6px 0; background: #fff; }
 .kp.must { background: var(--key-bg); border-color: var(--key-line); }
 .kp-h { font-size: 15px; }
+details.kp.compact > summary { cursor: pointer; list-style: none; }
+details.kp.compact > summary::-webkit-details-marker { display: none; }
+details.kp.compact > summary::after { content: " \25BE"; color: var(--muted); font-size: 12px; }
+details.kp.compact[open] > summary { margin-bottom: 4px; }
 .kp-en { color: var(--muted); font-size: 13px; }
 .kp-tag { font-size: 11.5px; background: var(--ink); color: #ffd666; border-radius: 4px; padding: 0 5px; margin-right: 6px; vertical-align: 1px; }
 .kp-b { font-size: 15px; }

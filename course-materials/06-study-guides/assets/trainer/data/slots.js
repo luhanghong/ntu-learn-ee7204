@@ -1,6 +1,6 @@
 /* EE7204 Exam Trainer: exam slots (Q1 to Q5, Q3 split into its Part I and Part II halves),
-   the method map of each slot (bottom pane, "method" view), and the problem files in load
-   order. A problem step links a method node through step.method. Part and lecturer:
+   the method map of each slot (bottom pane, "method" view), the knowledge-point files
+   (data/kp/<name>.js) and the problem files (data/problems/<id>.js) in load order. A problem step links a method node through step.method. Part and lecturer:
    Q1, Q2, Q3(a) Part I (Prof. Xie Lihua, School of EEE); Q3(b), Q4, Q5 Part II
    (Prof. Su Rong, School of EEE). Evidence: exam-focus.html (slot map and prediction). */
 TRAINER.slots({
@@ -99,6 +99,7 @@ TRAINER.slots({
       ]
     }
   ],
+  kpFiles: ["core", "q1", "q2", "q3a", "q3b", "q4", "q5"],
   files: [
     "ay2526-q1"
   ]

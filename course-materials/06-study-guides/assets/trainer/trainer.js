@@ -17,12 +17,14 @@
   var CFG = {
     storeKey: "ee7204-trainer-v1",
     problemDir: "assets/trainer/data/problems/",
+    kpDir: "assets/trainer/data/kp/",
     narrowQuery: "(max-width: 899px)",
     tocMin: 72, tocMaxFrac: 0.55, tocDefault: 190,
     mapMin: 110, mapMaxFrac: 0.6, mapDefault: 210,
     leftMin: 0.25, leftMax: 0.75, leftDefault: 0.54,
     mainMinFrac: 0.45, splitPx: 7, tocAutoHideBelow: 760,
     fitMin: 0.62,
+    warmGapMs: 60, warmTimeoutMs: 1500, fitMargin: "300px 0px",
     xp: { firstRate: 5, master: 10, solved: 30 },
     xpPerLevel: 120,
     review: { days: [0, 1, 3, 7] },
@@ -46,9 +48,9 @@
   };
 
   /* ---------- registry (filled by the data files) ---------- */
-  var REG = { problems: {}, kps: {}, slots: [], files: [], loadErrors: [] };
+  var REG = { problems: {}, kps: {}, slots: [], files: [], kpFiles: [], loadErrors: [] };
   window.TRAINER = {
-    slots: function (def) { REG.slots = def.slots || []; REG.files = def.files || []; },
+    slots: function (def) { REG.slots = def.slots || []; REG.files = def.files || []; REG.kpFiles = def.kpFiles || []; },
     kp: function (list) { (Array.isArray(list) ? list : [list]).forEach(function (k) { REG.kps[k.id] = k; }); },
     add: function (p) { REG.problems[p.id] = p; },
     reg: REG,
@@ -104,9 +106,53 @@
       ],
       macros: MACROS,
       throwOnError: false,
-      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "input"]
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "input"],
+      ignoredClasses: ["katex", "katex-display"]
     });
     fitMath(node);
+  }
+  /* Rendered HTML of a data string, cached by the string itself: a problem is rendered once
+     (on its first visit, or earlier by the idle warm-up below) and later visits only insert
+     ready HTML, which keeps switching fast. */
+  var TEX_CACHE = new Map();
+  function T$(s) {
+    if (s == null || s === "") { return ""; }
+    var c = TEX_CACHE.get(s);
+    if (c != null) { return c; }
+    if (s.indexOf("$") < 0 || typeof window.renderMathInElement !== "function") { TEX_CACHE.set(s, s); return s; }
+    var d = document.createElement("div");
+    d.innerHTML = s;
+    window.renderMathInElement(d, {
+      delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+      macros: MACROS, throwOnError: false
+    });
+    c = d.innerHTML;
+    TEX_CACHE.set(s, c);
+    return c;
+  }
+  function warm(p) {
+    [p.title, p.titleZh, p.statement, p.idea, p.levelWhy, p.time].forEach(T$);
+    (p.route || []).concat(p.notes || [], (p.badges || []).map(function (b) { return b.text; })).forEach(T$);
+    (p.kps || []).forEach(function (k) { if (REG.kps[k]) { T$(REG.kps[k].title); T$(REG.kps[k].body); } });
+    p.steps.forEach(function (st) {
+      [st.title, st.short, st.math, st.why, st.deep, st.trap, st.check, st.prompt, st.out, st.mustWhy, st.partNote].forEach(T$);
+      (st.kps || []).concat(st.pre || []).forEach(function (k) { if (REG.kps[k]) { T$(REG.kps[k].title); T$(REG.kps[k].body); } });
+    });
+  }
+  /* Warm the other problems one per idle slot, nearest first, after the current one shows. */
+  var warmQueue = [], warmed = {};
+  function scheduleWarm() {
+    var i = ORDER.indexOf(cur.p);
+    warmQueue = ORDER.slice(i + 1).concat(ORDER.slice(0, Math.max(0, i)).reverse()).filter(function (id) { return !warmed[id]; });
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 8; } }); }, CFG.warmGapMs); };
+    function step(deadline) {
+      while (warmQueue.length && deadline.timeRemaining() > 4) {
+        var id = warmQueue.shift();
+        if (!warmed[id]) { warm(REG.problems[id]); warmed[id] = true; }
+      }
+      if (warmQueue.length) { idle(step, { timeout: CFG.warmTimeoutMs }); }
+    }
+    idle(step, { timeout: CFG.warmTimeoutMs });
   }
   /* Shrink display formulas that are wider than their box (read all, then write all). */
   function fitMath(root) {
@@ -125,6 +171,22 @@
         j[1].style.fontSize = Math.max(CFG.fitMin, (w[0] - 2) / w[1]).toFixed(3) + "em";
       }
     });
+  }
+
+  /* Steps use content-visibility: auto (trainer.css), so the browser skips the layout of
+     steps far off screen. Their formulas are fitted when a step comes near the view, which
+     keeps a problem switch from laying out every formula of a long solution at once. */
+  var stepObserver = null;
+  function fitSteps(list) {
+    var steps = $all(".step", list);
+    if (!window.IntersectionObserver) { fitMath(list); return; }
+    if (stepObserver) { stepObserver.disconnect(); }
+    stepObserver = new IntersectionObserver(function (entries) {
+      var hits = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      hits.forEach(function (s) { stepObserver.unobserve(s); });
+      hits.forEach(function (s) { fitMath(s); });
+    }, { root: left, rootMargin: CFG.fitMargin });
+    steps.forEach(function (s) { stepObserver.observe(s); });
   }
 
   /* ---------- persistent state ---------- */
@@ -378,7 +440,13 @@
   var refitT = 0;
   function refitSoon() {
     clearTimeout(refitT);
-    refitT = setTimeout(function () { fitMath(left); fitMath(right); }, 60);
+    refitT = setTimeout(function () {
+      fitMath($(".p-head", left));
+      fitMath($(".qbox", left));
+      var list = $(".steps", left);
+      if (list) { fitSteps(list); }
+      fitMath(right);
+    }, 60);
   }
   function setView(v) {
     app.setAttribute("data-view", v);
@@ -538,16 +606,16 @@
     bd.push(badge("src k-" + esc(src.kind || ""), esc(src.label || "")));
     if (p.part) { bd.push(badge("part", esc(UI("part_" + p.part)))); }
     if (src.marks) { bd.push(badge("marks", esc(src.marks) + " " + esc(UI("marksUnit")))); }
-    (p.badges || []).forEach(function (b) { bd.push(badge("extra k-" + esc(b.kind || ""), b.text)); });
+    (p.badges || []).forEach(function (b) { bd.push(badge("extra k-" + esc(b.kind || ""), T$(b.text))); });
     head.innerHTML =
-      "<div class=\"crumb\">" + esc(s.label || "") + " <span>" + (s.zh || s.title || "") + "</span></div>" +
-      "<h1>" + p.title + "</h1>" +
+      "<div class=\"crumb\">" + esc(s.label || "") + " <span>" + T$(s.zh || s.title || "") + "</span></div>" +
+      "<h1>" + T$(p.title) + "</h1>" +
       "<div class=\"badges\">" + bd.join("") + "</div>";
     head.querySelector(".lvl").setAttribute("data-lvl", p.level);
     left.appendChild(head);
 
     var q = el("section", "qbox");
-    q.innerHTML = "<div class=\"qb-h\">" + esc(UI("statement")) + (src.ref ? " <a class=\"srcl\" href=\"" + esc(src.ref) + "\" target=\"_blank\" rel=\"noopener\">" + esc(UI("openSource")) + "</a>" : "") + "</div>" + p.statement;
+    q.innerHTML = "<div class=\"qb-h\">" + esc(UI("statement")) + (src.ref ? " <a class=\"srcl\" href=\"" + esc(src.ref) + "\" target=\"_blank\" rel=\"noopener\">" + esc(UI("openSource")) + "</a>" : "") + "</div>" + T$(p.statement);
     left.appendChild(q);
 
     var solHead = el("div", "sol-head");
@@ -575,16 +643,17 @@
     var i = ORDER.indexOf(p.id);
     var prev = ORDER[i - 1], next = ORDER[i + 1];
     nav.innerHTML =
-      (prev ? "<button type=\"button\" class=\"pn\" data-go=\"" + esc(prev) + "\">" + esc(UI("prevProblem")) + "<small>" + (REG.problems[prev].titleZh || REG.problems[prev].title) + "</small></button>" : "<span></span>") +
-      (next ? "<button type=\"button\" class=\"pn nx\" data-go=\"" + esc(next) + "\">" + esc(UI("nextProblem")) + "<small>" + (REG.problems[next].titleZh || REG.problems[next].title) + "</small></button>" : "<span></span>");
+      (prev ? "<button type=\"button\" class=\"pn\" data-go=\"" + esc(prev) + "\">" + esc(UI("prevProblem")) + "<small>" + T$(REG.problems[prev].titleZh || REG.problems[prev].title) + "</small></button>" : "<span></span>") +
+      (next ? "<button type=\"button\" class=\"pn nx\" data-go=\"" + esc(next) + "\">" + esc(UI("nextProblem")) + "<small>" + T$(REG.problems[next].titleZh || REG.problems[next].title) + "</small></button>" : "<span></span>");
     nav.addEventListener("click", function (e) {
       var b = e.target.closest("[data-go]");
       if (b) { go(b.getAttribute("data-go"), null, {}); }
     });
     left.appendChild(nav);
-    renderMath(head);
-    renderMath(q);
-    renderMath(nav);
+    fitMath(head);
+    fitMath(q);
+    warmed[p.id] = true;
+    scheduleWarm();
     if (window.TRAINER_MAP) { window.TRAINER_MAP.show(p, SLOT[p.slot], { rating: rating, kps: REG.kps, problems: REG.problems }); }
   }
   function ratingBar(pid, sid) {
@@ -611,7 +680,7 @@
     var lastPart = null;
     p.steps.forEach(function (st, i) {
       if (st.part && st.part !== lastPart) {
-        var ph = el("li", "part-h", esc(st.part) + (st.partNote ? " <span>" + st.partNote + "</span>" : ""));
+        var ph = el("li", "part-h", esc(st.part) + (st.partNote ? " <span>" + T$(st.partNote) + "</span>" : ""));
         list.appendChild(ph);
         lastPart = st.part;
       }
@@ -623,13 +692,13 @@
       li.innerHTML =
         "<div class=\"sh\">" +
         "<span class=\"num\">" + (i + 1) + "</span>" +
-        "<span class=\"stitle\">" + st.title + "</span>" +
+        "<span class=\"stitle\">" + T$(st.title) + "</span>" +
         (st.must ? "<span class=\"mustb\" title=\"" + esc(UI("mustTitle")) + "\">" + esc(UI("mustTag")) + "</span>" : "") +
         (st.anim ? "<span class=\"animb\" title=\"" + esc(UI("animTitle")) + "\">" + esc(UI("animIcon")) + "</span>" : "") +
         "</div>" +
         (hidden
-          ? "<div class=\"cover\" tabindex=\"0\"><span>" + esc(UI("coverText")) + "</span>" + (st.prompt ? "<em>" + st.prompt + "</em>" : "") + "</div>"
-          : "<div class=\"sb\">" + st.math + "</div>") +
+          ? "<div class=\"cover\" tabindex=\"0\"><span>" + esc(UI("coverText")) + "</span>" + (st.prompt ? "<em>" + T$(st.prompt) + "</em>" : "") + "</div>"
+          : "<div class=\"sb\">" + T$(st.math) + "</div>") +
         "<div class=\"sf\">" +
         "<button type=\"button\" class=\"lost\" data-lost=\"1\">" + esc(UI("lostBtn")) + "</button>" +
         ratingBar(p.id, st.id) + flagBar(p.id, st.id) +
@@ -637,7 +706,7 @@
         "</div>";
       list.appendChild(li);
     });
-    renderMath(list);
+    fitSteps(list);
     left.scrollTop = keepScroll;
     markActive();
     renderProgress();
@@ -750,13 +819,16 @@
         return "<a href=\"#p=" + encodeURIComponent(u.p) + (u.s ? "&s=" + encodeURIComponent(u.s) : "") + "\">" + esc(q.source && q.source.short || u.p) + "</a>";
       }).join(" ") + "</div>"
       : "";
-    return "<div class=\"kp" + (k.must ? " must" : "") + "\" data-kp=\"" + esc(id) + "\">" +
-      "<div class=\"kp-h\">" + (k.must ? "<span class=\"kp-tag\">" + esc(UI("mustRemember")) + "</span>" : "") +
-      "<b>" + k.title + "</b>" + (k.en ? " <span class=\"kp-en\">" + k.en + "</span>" : "") + "</div>" +
-      "<div class=\"kp-b\">" + k.body + "</div>" +
+    var headHtml = (k.must ? "<span class=\"kp-tag\">" + esc(UI("mustRemember")) + "</span>" : "") +
+      "<b>" + T$(k.title) + "</b>" + (k.en ? " <span class=\"kp-en\">" + T$(k.en) + "</span>" : "");
+    var bodyHtml = "<div class=\"kp-b\">" + T$(k.body) + "</div>" +
       (k.guide ? "<div class=\"kp-g\"><a href=\"" + esc(k.guide) + "\" target=\"_blank\" rel=\"noopener\">" + esc(UI("openGuide")) + "</a></div>" : "") +
-      (opts.noUse ? "" : useHtml) +
-      "</div>";
+      (opts.noUse ? "" : useHtml);
+    /* compact: the title only, the card opens on click (problem overview lists every point) */
+    if (opts.compact) {
+      return "<details class=\"kp compact" + (k.must ? " must" : "") + "\" data-kp=\"" + esc(id) + "\"><summary class=\"kp-h\">" + headHtml + "</summary>" + bodyHtml + "</details>";
+    }
+    return "<div class=\"kp" + (k.must ? " must" : "") + "\" data-kp=\"" + esc(id) + "\"><div class=\"kp-h\">" + headHtml + "</div>" + bodyHtml + "</div>";
   }
   var animHandle = null;
   function stopAnim() { if (animHandle) { animHandle.destroy(); animHandle = null; } }
@@ -770,13 +842,13 @@
     if (!st) {
       var s = SLOT[p.slot] || {};
       box.innerHTML =
-        "<div class=\"i-h\"><span class=\"i-k\">" + esc(UI("overview")) + "</span><h2>" + (p.titleZh || p.title) + "</h2></div>" +
-        (p.idea ? "<section class=\"i-sec idea\"><h3>" + esc(UI("idea")) + "</h3>" + p.idea + "</section>" : "") +
-        (p.route ? "<section class=\"i-sec\"><h3>" + esc(UI("route")) + "</h3><ol class=\"route\">" + p.route.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol></section>" : "") +
-        (p.levelWhy ? "<section class=\"i-sec ev\"><h3>" + esc(UI("evidence")) + "</h3>" + p.levelWhy + (p.levelRef ? " <a href=\"" + esc(p.levelRef) + "\" target=\"_blank\" rel=\"noopener\">" + esc(UI("openFocus")) + "</a>" : "") + "</section>" : "") +
-        (p.time ? "<section class=\"i-sec\"><h3>" + esc(UI("timeBudget")) + "</h3>" + p.time + "</section>" : "") +
-        (p.notes && p.notes.length ? "<section class=\"i-sec warn\"><h3>" + esc(UI("sourceNotes")) + "</h3><ul>" + p.notes.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></section>" : "") +
-        ((p.kps || []).length ? "<section class=\"i-sec\"><h3>" + esc(UI("kpsAll")) + "</h3>" + p.kps.map(function (k) { return kpCard(k); }).join("") + "</section>" : "") +
+        "<div class=\"i-h\"><span class=\"i-k\">" + esc(UI("overview")) + "</span><h2>" + T$(p.titleZh || p.title) + "</h2></div>" +
+        (p.idea ? "<section class=\"i-sec idea\"><h3>" + esc(UI("idea")) + "</h3>" + T$(p.idea) + "</section>" : "") +
+        (p.route ? "<section class=\"i-sec\"><h3>" + esc(UI("route")) + "</h3><ol class=\"route\">" + p.route.map(function (x) { return "<li>" + T$(x) + "</li>"; }).join("") + "</ol></section>" : "") +
+        (p.levelWhy ? "<section class=\"i-sec ev\"><h3>" + esc(UI("evidence")) + "</h3>" + T$(p.levelWhy) + (p.levelRef ? " <a href=\"" + esc(p.levelRef) + "\" target=\"_blank\" rel=\"noopener\">" + esc(UI("openFocus")) + "</a>" : "") + "</section>" : "") +
+        (p.time ? "<section class=\"i-sec\"><h3>" + esc(UI("timeBudget")) + "</h3>" + T$(p.time) + "</section>" : "") +
+        (p.notes && p.notes.length ? "<section class=\"i-sec warn\"><h3>" + esc(UI("sourceNotes")) + "</h3><ul>" + p.notes.map(function (x) { return "<li>" + T$(x) + "</li>"; }).join("") + "</ul></section>" : "") +
+        ((p.kps || []).length ? "<section class=\"i-sec\"><h3>" + esc(UI("kpsAll")) + "</h3>" + p.kps.map(function (k) { return kpCard(k, { compact: true }); }).join("") + "</section>" : "") +
         (p.anim ? "<section class=\"i-sec anim\"><h3>" + esc(UI("animation")) + "</h3><div class=\"anim-host\"></div></section>" : "") +
         noteBox(p.id, "_") +
         "<p class=\"hint\">" + esc(UI("overviewHint")) + "</p>";
@@ -789,18 +861,18 @@
     var open = !!deepOpen[key(p.id, st.id)];
     box.innerHTML =
       "<div class=\"i-h\"><span class=\"i-k\">" + esc(UI("stepN").replace("{n}", st._i + 1)) + (st.part ? " " + esc(st.part) : "") + "</span>" +
-      "<h2>" + st.title + "</h2>" +
+      "<h2>" + T$(st.title) + "</h2>" +
       "<span class=\"i-flags\">" + ["review", "doubt", "star"].map(function (k) {
         return "<button type=\"button\" class=\"fb" + (flagsOf(p.id, st.id)[k] ? " on" : "") + "\" data-iflag=\"" + k + "\" title=\"" + esc(UI("flag_" + k)) + "\">" + esc(UI("flagIcon_" + k)) + " " + esc(UI("flagShort_" + k)) + "</button>";
       }).join("") + "</span></div>" +
-      (st.must ? "<div class=\"must-line\">" + esc(UI("mustLine")) + (st.mustWhy ? " " + st.mustWhy : "") + "</div>" : "") +
-      (st.out ? "<div class=\"out-line\">" + st.out + "</div>" : "") +
-      "<section class=\"i-sec why\"><h3>" + esc(UI("why")) + "</h3>" + (st.why || "") + "</section>" +
+      (st.must ? "<div class=\"must-line\">" + esc(UI("mustLine")) + (st.mustWhy ? " " + T$(st.mustWhy) : "") + "</div>" : "") +
+      (st.out ? "<div class=\"out-line\">" + T$(st.out) + "</div>" : "") +
+      "<section class=\"i-sec why\"><h3>" + esc(UI("why")) + "</h3>" + T$(st.why) + "</section>" +
       (st.anim ? "<section class=\"i-sec anim\"><h3>" + esc(UI("animation")) + (st.anim.title ? " <span>" + st.anim.title + "</span>" : "") + "</h3><div class=\"anim-host\"></div></section>" : "") +
-      (st.trap ? "<section class=\"i-sec trap\"><h3>" + esc(UI("trap")) + "</h3>" + st.trap + "</section>" : "") +
-      (st.check ? "<section class=\"i-sec check\"><h3>" + esc(UI("selfCheck")) + "</h3>" + st.check + "</section>" : "") +
+      (st.trap ? "<section class=\"i-sec trap\"><h3>" + esc(UI("trap")) + "</h3>" + T$(st.trap) + "</section>" : "") +
+      (st.check ? "<section class=\"i-sec check\"><h3>" + esc(UI("selfCheck")) + "</h3>" + T$(st.check) + "</section>" : "") +
       "<section class=\"i-sec lostbox\"><h3>" + esc(UI("lostHead")) + "</h3>" +
-      (st.deep ? "<details class=\"lv2\"" + (open ? " open" : "") + "><summary>" + esc(UI("deepBtn")) + "</summary><div class=\"dv\">" + st.deep + "</div></details>" : "") +
+      (st.deep ? "<details class=\"lv2\"" + (open ? " open" : "") + "><summary>" + esc(UI("deepBtn")) + "</summary><div class=\"dv\">" + T$(st.deep) + "</div></details>" : "") +
       ((st.pre || []).length ? "<details class=\"lv3\"" + (open ? " open" : "") + "><summary>" + esc(UI("preBtn")) + "</summary><div class=\"dv\">" + st.pre.map(function (k) { return kpCard(k, { noUse: true }); }).join("") + "</div></details>" : "") +
       (!st.deep && !(st.pre || []).length ? "<p class=\"muted\">" + esc(UI("noDeep")) + "</p>" : "") +
       "</section>" +
@@ -1062,16 +1134,21 @@
     document.body.appendChild(toastBox);
     app.setAttribute("data-view", "prob");
   }
+  /* Knowledge-point files first (data/kp/<name>.js), then the problems. For testing an
+     unregistered problem, "?files=id1,id2" in the page URL replaces the problem list. */
   function loadProblems(done) {
-    var files = REG.files.slice();
+    var q = /[?&]files=([^&#]+)/.exec(location.search);
+    if (q) { REG.files = decodeURIComponent(q[1]).split(",").filter(Boolean); }
+    var files = REG.kpFiles.map(function (f) { return CFG.kpDir + f + ".js"; })
+      .concat(REG.files.map(function (f) { return CFG.problemDir + f + ".js"; }));
     if (!files.length) { done(); return; }
     var pending = files.length;
     files.forEach(function (f) {
       var s = document.createElement("script");
-      s.src = CFG.problemDir + f + ".js";
+      s.src = f;
       s.async = false;
       s.onload = s.onerror = function (ev) {
-        if (ev.type === "error") { REG.loadErrors.push("missing problem file " + f); }
+        if (ev.type === "error") { REG.loadErrors.push("missing data file " + f); }
         pending -= 1;
         if (!pending) { done(); }
       };
@@ -1089,7 +1166,7 @@
       applyLayout();
       if (window.TRAINER_MAP) {
         window.TRAINER_MAP.init(map, {
-          ui: UI, renderMath: renderMath,
+          ui: UI, renderMath: renderMath, tex: T$,
           onPick: function (sid) { selectStep(sid, { scroll: true }); if (narrow()) { setView("prob"); } },
           onPickProblem: function (pid, sid) { go(pid, sid, { view: "prob" }); }
         });
@@ -1121,6 +1198,7 @@
       window.TRAINER.ready = true;
       window.TRAINER.go = go;
       window.TRAINER.state = function () { return S; };
+      window.TRAINER.texCache = TEX_CACHE;
     });
   }
   /* Deferred scripts run while readyState is "interactive"; DOMContentLoaded fires after the

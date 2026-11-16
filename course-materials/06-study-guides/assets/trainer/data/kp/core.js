@@ -1,9 +1,8 @@
-/* EE7204 Exam Trainer: knowledge points (data file; Chinese text by the user's request).
+/* EE7204 Exam Trainer: knowledge points, shared basics used by several slots (data file; Chinese text by the user's request).
    { id, title (zh), en, must (must remember), body (HTML with $...$), guide (chapter page link) }.
-   Problems refer to them in step.kps (used in this step) and step.pre (prerequisites, third
-   "not understood" layer). Part I: Prof. Xie Lihua; Part II: Prof. Su Rong (School of EEE). */
+   Problems refer to them in step.kps (used in this step) and step.pre (prerequisites, the third
+   "not understood" layer). Ids added after core.js and q1.js start with their slot id (q2-, q3a-, ...). */
 TRAINER.kp([
-  /* ---------- Part I, Q1: Jordan form, e^{At}, responses ---------- */
   {
     id: "det-expand", title: "行列式按稀疏行展开", en: "cofactor expansion",
     body: String.raw`选零最多的一行（列）展开：$\det M=\sum_j (-1)^{i+j}m_{ij}M_{ij}$，$M_{ij}$ 是删去第 $i$ 行第 $j$ 列的子式。三角块矩阵：$\det\bm{X&Y\\0&Z}=\det X\cdot\det Z$。`,
@@ -18,31 +17,6 @@ TRAINER.kp([
     id: "rank", title: "矩阵的秩", en: "rank",
     body: String.raw`线性无关的行（列）的最大个数。行变换不改变秩；$\dim\ker M=n-\rank M$。`,
     guide: "chapter-02-basics-of-linear-algebra.html#rank"
-  },
-  {
-    id: "geo-mult", title: "几何重数决定 Jordan 块个数", en: "geometric multiplicity", must: true,
-    body: String.raw`$$\#\{\text{Jordan blocks of }\lambda\}=\dim\ker(A-\lambda I)=n-\rank(A-\lambda I)$$ 几何重数 $<$ 代数重数 $\Rightarrow$ 不能对角化，要补广义特征向量。`,
-    guide: "chapter-02-basics-of-linear-algebra.html#jordan"
-  },
-  {
-    id: "jordan-chain", title: "Jordan 链（广义特征向量）", en: "Jordan chain", must: true,
-    body: String.raw`$$(A-\lambda I)v_1=0,\qquad (A-\lambda I)v_2=v_1$$ $Q$ 的列按 $[v_1\ v_2\ \cdots]$ 排（先特征向量），$J$ 的块里 1 在对角线正上方。`,
-    guide: "chapter-02-basics-of-linear-algebra.html#jordan"
-  },
-  {
-    id: "similarity", title: "相似变换", en: "similarity transformation",
-    body: String.raw`$$A=QJQ^{-1}\iff AQ=QJ$$ 自检用 $AQ=QJ$ 逐列核对，不必求 $Q^{-1}$：$Av_1=\lambda v_1$，$Av_2=\lambda v_2+v_1$。`,
-    guide: "chapter-02-basics-of-linear-algebra.html#jordan"
-  },
-  {
-    id: "eJt", title: "Jordan 块的矩阵指数", en: "exponential of a Jordan block", must: true,
-    body: String.raw`$$e^{\bm{\lambda&1\\0&\lambda}t}=e^{\lambda t}\bm{1&t\\0&1},\qquad e^{\bm{\lambda&1&0\\0&\lambda&1\\0&0&\lambda}t}=e^{\lambda t}\bm{1&t&\frac{t^2}{2}\\0&1&t\\0&0&1}$$`,
-    guide: "chapter-02-basics-of-linear-algebra.html#fa"
-  },
-  {
-    id: "eAt", title: "由 Jordan 形求 $e^{At}$", en: "e^{At} from the Jordan form", must: true,
-    body: String.raw`$$e^{At}=Qe^{Jt}Q^{-1}$$ 自检：$t=0$ 时为 $I$；$\frac{d}{dt}e^{At}\big|_{t=0}=A$。另两种方法：$\mathcal L^{-1}\{(sI-A)^{-1}\}$，或多项式法 $e^{At}=\alpha_0(t)I+\alpha_1(t)A+\alpha_2(t)A^2$。`,
-    guide: "chapter-03-solution-of-state-space-equations.html#m-jor"
   },
   {
     id: "response", title: "完整响应公式", en: "zero-input plus zero-state response", must: true,
