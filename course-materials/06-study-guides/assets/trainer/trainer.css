@@ -410,7 +410,8 @@ details.kp.compact[open] > summary { margin-bottom: 4px; }
 .mm-lab { width: 100%; height: 100%; display: flex; align-items: center; gap: 5px; padding: 3px 8px; font-size: 13px; line-height: 1.25; overflow: hidden; }
 .mm-n { font-family: var(--font-head); color: var(--muted); font-size: 12px; flex: none; }
 .mm-star { color: var(--key-line); flex: none; }
-.mm-t { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.mm-t { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; max-height: 44px; }
+.mm-t .katex { font-size: 1em; }
 .mm-empty { color: var(--muted); padding: 12px; }
 .mm-info { position: absolute; right: 10px; bottom: 10px; max-width: 360px; background: #fff; border: 1px solid var(--rule); border-radius: 9px; padding: 8px 12px; font-size: 14px; box-shadow: 0 4px 16px rgba(20, 33, 61, .12); }
 
