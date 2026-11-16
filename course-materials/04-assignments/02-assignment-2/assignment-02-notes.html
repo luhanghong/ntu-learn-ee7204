@@ -126,7 +126,7 @@ submit it within two weeks, by the end of the week" (the captions stop there). W
 <!-- ============================================================ -->
 <h2 id="q1">Question 1: GCRD and row Hermite form</h2>
 
-<h3>Producing a constant in column 2</h3>
+<h3>(2) Row operations</h3>
 <div class="note remark"><span class="tag">The unimodular matrix is not unique</span>
 <p>The row Hermite form is unique; \(U(s)\) is not. Any sequence of elementary row operations that ends in the Hermite
 form is acceptable. Combining \(r_2 + r_3 = -(7s + 1)\) with \(r_4 = -(3s + 14)\) is quick, because
@@ -158,7 +158,7 @@ must be shown.</p>
 <!-- ============================================================ -->
 <h2 id="q2">Question 2: a rank-one transfer matrix</h2>
 
-<h3>Rank of \(G\)</h3>
+<h3>(2) Zeros</h3>
 <div class="note remark"><span class="tag">Why the transmission zeros need care</span>
 <p>All three rows of \(G\) are multiples of \(\begin{bmatrix} \frac{1}{s + 1} & \frac{1}{s + 4} \end{bmatrix}\):
 \[
@@ -175,7 +175,7 @@ frequently appeared in the exam", by \(\det N\) when \(N\) is square and by mino
 \(2\times2\) minor of \(N\) is zero, which is the same observation.</p>
 </div>
 
-<h3>A GCRD by row operations</h3>
+<h3>(1) GCRD (Theorem 7.2)</h3>
 <div class="note remark"><span class="tag">Remark</span>
 <p>Row operations that turn \(n(s)\) into \(\begin{bmatrix} 1 & 0 & 0 \end{bmatrix}^T\)
 exist because the three entries have greatest common divisor 1, and only the resulting Hermite form is needed
@@ -211,14 +211,14 @@ column reducedness: that is the order of the question.</p>
 <!-- ============================================================ -->
 <h2 id="q3">Question 3: realization and Lyapunov design</h2>
 
-<h3>Coprime and column reduced fraction</h3>
+<h3>Coprime, column reduced fraction</h3>
 <div class="note remark"><span class="tag">Remark</span>
 <p>This \(G\) is the first two rows of the Question 2 matrix, so it is square but singular:
 \(\det G(s) = 0\). Its McMillan degree is 3, not 4: dropping row 3, the only entry with \((s + 4)^2\), makes the column-2
 denominator \((s + 1)(s + 4)\) instead of \((s + 1)(s + 4)^2\).</p>
 </div>
 
-<h3>Lyapunov-equation method</h3>
+<h3>Lyapunov method (Procedure 9.3)</h3>
 <div class="note remark"><span class="tag">Why a Jordan block, and why \(T\) can still be singular</span>
 <ul>
   <li>With \(F = -3I\), \(\bar KF^k = (-3)^k\bar K\), so the observability matrix of \((F, \bar K)\) has rank at
