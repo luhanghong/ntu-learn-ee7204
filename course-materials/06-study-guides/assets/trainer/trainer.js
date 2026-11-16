@@ -1211,6 +1211,16 @@
       if (document.fonts) {
         document.fonts.addEventListener("loadingdone", refitSoon);
         document.fonts.ready.then(refitSoon);
+        /* Load every KaTeX font up front (local files, as on the study guides): loaded on
+           demand, the first formula that needs a new face (large delimiters, script letters)
+           would stall that switch while the font loads and the page is fitted again. */
+        if (document.fonts.forEach) {
+          document.fonts.forEach(function (face) {
+            if (face.status === "unloaded" && /^["']?KaTeX_/.test(face.family)) {
+              face.load().catch(function () { /* a missing font only costs a later refit */ });
+            }
+          });
+        }
       }
       if (REG.loadErrors.length && window.console) { console.warn("[trainer] " + REG.loadErrors.join("; ")); }
       var h = parseHash();
