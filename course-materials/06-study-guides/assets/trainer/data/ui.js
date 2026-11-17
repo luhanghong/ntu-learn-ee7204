@@ -2,6 +2,14 @@
    Every key is read by trainer.js, mindmap.js or anim.js through UI(key). */
 window.TRAINER_UI = {
   appName: "Exam Trainer 期末大题训练",
+  homeIcon: "🏠",
+  homeTitle: "返回指南首页（All guides）",
+  slotSum: "已完成 {done}/{total}，掌握 {pct}%",
+  src_final: "往年期末",
+  src_assignment: "作业",
+  src_lecture: "讲义例题",
+  src_class: "课上例题",
+  src_other: "其他",
   slotsAria: "考题题号",
   levelTitle: "等级与经验值",
   levelShort: "Lv",

@@ -16,6 +16,9 @@
   /* ---------- configuration ---------- */
   var CFG = {
     storeKey: "ee7204-trainer-v1",
+    homeHref: "index.html",
+    /* table of contents groups, in this order; any other source kind goes to "other" */
+    sourceKinds: ["final", "assignment", "lecture", "class", "other"],
     problemDir: "assets/trainer/data/problems/",
     kpDir: "assets/trainer/data/kp/",
     narrowQuery: "(max-width: 899px)",
@@ -467,7 +470,9 @@
   }
   function buildHud() {
     hud.innerHTML = "";
-    var brand = el("div", "brand", "<b>EE7204</b> <span>" + esc(UI("appName")) + "</span>");
+    var brand = el("a", "brand", "<i class=\"home\">" + esc(UI("homeIcon")) + "</i> <b>EE7204</b> <span>" + esc(UI("appName")) + "</span>");
+    brand.href = CFG.homeHref;
+    brand.title = UI("homeTitle");
     hud.appendChild(brand);
     var slots = el("nav", "slot-tabs");
     slots.setAttribute("aria-label", UI("slotsAria"));
@@ -476,11 +481,11 @@
       b.type = "button";
       b.setAttribute("data-slot", s.id);
       b.title = plain(s.zh || s.title);
+      /* a tab picks the slot listed in the table of contents; the open problem stays */
       b.addEventListener("click", function () {
-        var list = BY_SLOT[s.id];
-        if (list && list.length) { go(list[0].id, null, { view: "prob" }); }
-        var col = $(".toc-col[data-slot=" + s.id + "]", toc);
-        if (col) { scrollInto(toc, col, false); }
+        showTocSlot(s.id);
+        if (narrow()) { setView("toc"); }
+        else if (!S.layout.showToc) { S.layout.showToc = true; applyLayout(); save(); }
       });
       slots.appendChild(b);
     });
@@ -524,7 +529,9 @@
     $all(".slot-tabs .st", hud).forEach(function (b) {
       var sid = b.getAttribute("data-slot");
       $(".bar b", b).style.width = (slotMastery(sid) * 100).toFixed(1) + "%";
-      b.classList.toggle("on", !!(cur.p && REG.problems[cur.p].slot === sid));
+      b.classList.toggle("on", sid === tocSlot);
+      b.setAttribute("aria-pressed", String(sid === tocSlot));
+      b.classList.toggle("cur", !!(cur.p && REG.problems[cur.p].slot === sid));
     });
     var m = $("[data-act=mode]", hud);
     if (m) {
@@ -539,38 +546,63 @@
   function lvlDot(level) {
     return level ? "<i class=\"ld\" data-lvl=\"" + esc(level) + "\" title=\"" + esc(UI("lvl_" + level)) + "\"></i>" : "";
   }
+  /* The top bar tabs choose the slot; the table of contents lists only that slot's problems,
+     grouped by source kind. It follows the open problem whenever that moves to another slot. */
+  var tocSlot = null;
+  function kindOf(p) {
+    var k = p.source && p.source.kind;
+    return CFG.sourceKinds.indexOf(k) >= 0 ? k : "other";
+  }
   function buildToc() {
     toc.innerHTML = "";
-    var grid = el("div", "toc-grid");
     REG.slots.forEach(function (s) {
-      var col = el("section", "toc-col");
-      col.setAttribute("data-slot", s.id);
-      var head = el("header", "tc-head",
+      var list = BY_SLOT[s.id] || [];
+      var sec = el("section", "toc-slot");
+      sec.setAttribute("data-slot", s.id);
+      sec.hidden = true;
+      sec.appendChild(el("header", "tc-head",
         "<b>" + esc(s.label) + "</b> <span class=\"tc-t\">" + (s.zh || s.title) + "</span>" +
-        "<span class=\"tc-m\">" + esc(s.marks ? s.marks + UI("marksUnit") : "") + "</span>");
-      col.appendChild(head);
-      var ul = el("ul", "tc-list");
-      (BY_SLOT[s.id] || []).forEach(function (p) {
-        var li = el("li", "tc-item");
-        li.setAttribute("data-p", p.id);
-        li.tabIndex = 0;
-        li.innerHTML =
-          lvlDot(p.level) +
-          "<span class=\"tc-src\">" + esc(p.source && p.source.short || "") + "</span>" +
-          "<span class=\"tc-name\">" + (p.titleZh || p.title) + "</span>" +
-          "<span class=\"tc-fl\"></span>" +
-          "<i class=\"tc-bar\"><b></b></i>";
-        li.addEventListener("click", function () { go(p.id, null, { view: "prob" }); });
-        li.addEventListener("keydown", function (e) { if (e.key === "Enter") { go(p.id, null, { view: "prob" }); } });
-        ul.appendChild(li);
+        "<span class=\"tc-m\">" + esc(s.marks ? s.marks + UI("marksUnit") : "") + "</span>" +
+        "<span class=\"tc-sum\"></span>"));
+      if (!list.length) { sec.appendChild(el("p", "tc-empty", esc(UI("slotEmpty")))); }
+      CFG.sourceKinds.forEach(function (k) {
+        var items = list.filter(function (p) { return kindOf(p) === k; });
+        if (!items.length) { return; }
+        var group = el("div", "tc-group");
+        group.setAttribute("data-kind", k);
+        group.appendChild(el("div", "tc-kind", esc(UI("src_" + k))));
+        var ul = el("ul", "tc-list");
+        items.forEach(function (p) {
+          var li = el("li", "tc-item");
+          li.setAttribute("data-p", p.id);
+          li.tabIndex = 0;
+          li.title = plain(p.source && p.source.label || "");
+          li.innerHTML =
+            lvlDot(p.level) +
+            "<span class=\"tc-src\">" + esc(p.source && p.source.short || "") + "</span>" +
+            "<span class=\"tc-name\">" + (p.titleZh || p.title) + "</span>" +
+            "<span class=\"tc-fl\"></span>" +
+            "<i class=\"tc-bar\"><b></b></i>";
+          li.addEventListener("click", function () { go(p.id, null, { view: "prob" }); });
+          li.addEventListener("keydown", function (e) { if (e.key === "Enter") { go(p.id, null, { view: "prob" }); } });
+          ul.appendChild(li);
+        });
+        group.appendChild(ul);
+        sec.appendChild(group);
       });
-      if (!(BY_SLOT[s.id] || []).length) { ul.appendChild(el("li", "tc-empty", esc(UI("slotEmpty")))); }
-      col.appendChild(ul);
-      grid.appendChild(col);
+      toc.appendChild(sec);
     });
-    toc.appendChild(grid);
     renderMath(toc);
     renderTocState();
+  }
+  function showTocSlot(sid) {
+    if (!SLOT[sid]) { return; }
+    tocSlot = sid;
+    $all(".toc-slot", toc).forEach(function (sec) { sec.hidden = sec.getAttribute("data-slot") !== sid; });
+    toc.scrollTop = 0;
+    var on = $(".toc-slot[data-slot=" + sid + "] .tc-item.on", toc);
+    if (on) { scrollInto(toc, on, false); }
+    renderHud();
   }
   function renderTocState() {
     $all(".tc-item", toc).forEach(function (li) {
@@ -579,15 +611,21 @@
       li.classList.toggle("solved", !!S.done[p.id]);
       $(".tc-fl", li).textContent = anyFlag(p.id) ? UI("flagIcon") : "";
     });
+    $all(".toc-slot", toc).forEach(function (sec) {
+      var sid = sec.getAttribute("data-slot"), list = BY_SLOT[sid] || [];
+      var done = list.filter(function (p) { return S.done[p.id]; }).length;
+      $(".tc-sum", sec).textContent = list.length ? UI("slotSum")
+        .split("{done}").join(String(done))
+        .split("{total}").join(String(list.length))
+        .split("{pct}").join(String(Math.round(slotMastery(sid) * 100))) : "";
+    });
   }
   function renderTocActive() {
     $all(".tc-item", toc).forEach(function (li) { li.classList.toggle("on", li.getAttribute("data-p") === cur.p); });
-    var on = $(".tc-item.on", toc);
-    if (on) {
-      var col = on.closest(".toc-col");
-      scrollInto(narrow() ? toc : col, on, false);
-      if (!narrow()) { scrollInto(toc, col, false); }
-    }
+    var p = cur.p && REG.problems[cur.p];
+    if (p && p.slot !== tocSlot) { showTocSlot(p.slot); return; }
+    var on = $(".toc-slot:not([hidden]) .tc-item.on", toc);
+    if (on) { scrollInto(toc, on, false); }
     renderHud();
   }
 
