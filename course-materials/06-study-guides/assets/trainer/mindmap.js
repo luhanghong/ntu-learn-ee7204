@@ -131,6 +131,8 @@
         }));
       });
     });
+    /* when any node is must-master, every node keeps the star slot (hidden when unused) so the labels start at one x */
+    var anyMust = items.some(function (n) { return n.must; });
     items.forEach(function (n) {
       var g = svgEl("g", { "class": "mm-node" + (n.must ? " must" : "") + (n.out ? " out" : "") + (n.here === null && view === "method" ? " absent" : ""), "data-id": n.id, transform: "translate(" + n.x + "," + n.y + ")", tabindex: "0" });
       g.setAttribute("data-r", String(n.r));
@@ -138,7 +140,7 @@
       var fo = svgEl("foreignObject", { x: 0, y: 0, width: CFG.nodeW, height: CFG.nodeH });
       var div = document.createElement("div");
       div.className = "mm-lab";
-      div.innerHTML = (n.num ? "<span class=\"mm-n\">" + n.num + "</span>" : "") + (n.must ? "<span class=\"mm-star\">" + esc(opt.ui("mustIcon")) + "</span>" : "") + "<span class=\"mm-t\">" + (opt.tex ? opt.tex(n.label) : n.label) + "</span>";
+      div.innerHTML = (n.num ? "<span class=\"mm-n\">" + n.num + "</span>" : "") + (anyMust ? "<span class=\"mm-star" + (n.must ? "" : " off") + "\"" + (n.must ? "" : " aria-hidden=\"true\"") + ">" + esc(opt.ui("mustIcon")) + "</span>" : "") + "<span class=\"mm-t\">" + (opt.tex ? opt.tex(n.label) : n.label) + "</span>";
       fo.appendChild(div);
       g.appendChild(fo);
       gRoot.appendChild(g);

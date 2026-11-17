@@ -160,10 +160,13 @@ button:focus-visible, [tabindex]:focus-visible, a:focus-visible, textarea:focus-
 .toc-slot > .tc-head, .toc-slot > .tc-empty { flex: 1 0 100%; }
 .tc-group { flex: 1 1 260px; min-width: 0; padding: 4px 0 2px; }
 .tc-kind { font-family: var(--font-head); font-size: 12.5px; color: var(--muted); padding: 0 2px 3px; }
-.tc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+/* the rows share the list's columns (subgrid), so the source column is as wide as its widest entry and every name starts at one x;
+   the edge columns are auto because a row's padding is added to them */
+.tc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto max-content minmax(0, 1fr) auto; gap: 5px 6px; }
 .tc-item {
   display: grid;
-  grid-template-columns: 10px auto minmax(0, 1fr) auto;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   gap: 2px 6px;
   align-items: center;
   padding: 4px 8px 6px;
@@ -239,7 +242,8 @@ ol.steps { list-style: none; margin: 0; padding: 0; }
 /* Off-screen steps skip layout; the size remembered after the first render keeps scrolling steady. */
 .steps > .step { content-visibility: auto; contain-intrinsic-size: auto 170px; }
 .step.on { border-color: var(--mX); box-shadow: 0 0 0 2px #dbe6ff; }
-.step.must { border-left: 4px solid var(--key-line); }
+/* the thicker must-master edge takes its 3px from the padding, so every step title starts at one x */
+.step.must { border-left: 4px solid var(--key-line); padding-left: 11px; }
 .step.out { opacity: .75; border-style: dashed; }
 .step::before {
   content: "";
@@ -422,8 +426,9 @@ details.kp.compact[open] > summary { margin-bottom: 4px; }
 .mm-node:focus { outline: none; }
 .mm-node:focus-visible .mm-box { stroke: var(--mX); stroke-width: 3; }
 .mm-lab { width: 100%; height: 100%; display: flex; align-items: center; gap: 5px; padding: 3px 8px; font-size: 13px; line-height: 1.25; overflow: hidden; }
-.mm-n { font-family: var(--font-head); color: var(--muted); font-size: 12px; flex: none; }
+.mm-n { font-family: var(--font-head); color: var(--muted); font-size: 12px; flex: none; min-width: 14px; text-align: right; }
 .mm-star { color: var(--key-line); flex: none; }
+.mm-star.off { visibility: hidden; }
 .mm-t { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; max-height: 44px; }
 .mm-t .katex { font-size: 1em; }
 .mm-empty { color: var(--muted); padding: 12px; }
@@ -444,6 +449,11 @@ details.kp.compact[open] > summary { margin-bottom: 4px; }
 .rr { display: inline-block; min-width: 46px; font-size: 12px; border-radius: 5px; padding: 0 6px; margin-right: 6px; background: var(--soft); text-align: center; }
 .rr.r0 { background: var(--r0); } .rr.r1 { background: var(--r1); } .rr.r2 { background: var(--r2); }
 .rs { font-family: var(--font-head); color: var(--muted); font-size: 13px; }
+/* review rows share the list's columns (subgrid): rating, source, step title, flags; a note spans the last three */
+.rv { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr) auto; }
+.rv li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: 8px; align-items: baseline; }
+.rv .rr { margin-right: 0; }
+.rv .rn { grid-column: 2 / -1; }
 .rn { color: var(--muted); font-size: 13px; padding-left: 52px; white-space: pre-wrap; }
 .mrow { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
 .mrow label.lb { display: inline-block; }

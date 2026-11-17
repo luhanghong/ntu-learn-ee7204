@@ -1055,7 +1055,7 @@
     items.forEach(function (it) {
       var fl = ["review", "doubt", "star"].filter(function (k) { return it.f[k]; }).map(function (k) { return UI("flagIcon_" + k); }).join("");
       html += "<li data-p=\"" + esc(it.p.id) + "\" data-s=\"" + esc(it.st.id) + "\"><span class=\"rr r" + it.r + "\">" + esc(it.r >= 0 ? UI("rate" + it.r) : UI("unrated")) + "</span>" +
-        "<span class=\"rs\">" + esc(it.p.source && it.p.source.short || "") + "</span> " + it.st.title + " <span class=\"rf\">" + fl + "</span>" +
+        "<span class=\"rs\">" + esc(it.p.source && it.p.source.short || "") + "</span><span class=\"rt\">" + it.st.title + "</span><span class=\"rf\">" + fl + "</span>" +
         (S.notes[key(it.p.id, it.st.id)] ? "<div class=\"rn\">" + esc(S.notes[key(it.p.id, it.st.id)]) + "</div>" : "") + "</li>";
     });
     b.innerHTML = html + "</ul>";
