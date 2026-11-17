@@ -335,13 +335,15 @@ details summary { cursor: pointer; color: var(--mD); font-weight: 600; font-size
 details .dv { padding: 4px 0; }
 .kp { border: 1px solid var(--rule); border-radius: 9px; padding: 6px 10px; margin: 6px 0; background: #fff; }
 .kp.must { background: var(--key-bg); border-color: var(--key-line); }
-.kp-h { font-size: 15px; }
+.kp-h { font-size: 15px; display: flex; align-items: baseline; gap: 6px; }
 details.kp.compact > summary { cursor: pointer; list-style: none; }
 details.kp.compact > summary::-webkit-details-marker { display: none; }
 details.kp.compact > summary::after { content: " \25BE"; color: var(--muted); font-size: 12px; }
 details.kp.compact[open] > summary { margin-bottom: 4px; }
 .kp-en { color: var(--muted); font-size: 13px; }
-.kp-tag { font-size: 11.5px; background: var(--ink); color: #ffd666; border-radius: 4px; padding: 0 5px; margin-right: 6px; vertical-align: 1px; }
+.kp-t { flex: 1; min-width: 0; }
+.kp-tag { flex: none; font-size: 11.5px; background: var(--ink); color: #ffd666; border-radius: 4px; padding: 0 5px; }
+.kp-tag.off { visibility: hidden; }
 .kp-b { font-size: 15px; }
 .kp-b .katex-display { margin: .3em 0; overflow-x: auto; overflow-y: hidden; }
 .kp-g, .kp-use { font-size: 13px; color: var(--muted); }

@@ -881,8 +881,10 @@
         return "<a href=\"#p=" + encodeURIComponent(u.p) + (u.s ? "&s=" + encodeURIComponent(u.s) : "") + "\">" + esc(q.source && q.source.short || u.p) + "</a>";
       }).join(" ") + "</div>"
       : "";
-    var headHtml = (k.must ? "<span class=\"kp-tag\">" + esc(UI("mustRemember")) + "</span>" : "") +
-      "<b>" + T$(k.title) + "</b>" + (k.en ? " <span class=\"kp-en\">" + T$(k.en) + "</span>" : "");
+    /* every card keeps the tag slot (hidden when not must-remember), so the titles of a list
+       start in one column and a wrapped title hangs under its own first line */
+    var headHtml = "<span class=\"kp-tag" + (k.must ? "" : " off") + "\"" + (k.must ? "" : " aria-hidden=\"true\"") + ">" + esc(UI("mustRemember")) + "</span>" +
+      "<span class=\"kp-t\"><b>" + T$(k.title) + "</b>" + (k.en ? " <span class=\"kp-en\">" + T$(k.en) + "</span>" : "") + "</span>";
     var bodyHtml = "<div class=\"kp-b\">" + T$(k.body) + "</div>" +
       (k.guide ? "<div class=\"kp-g\"><a href=\"" + esc(k.guide) + "\" target=\"_blank\" rel=\"noopener\">" + esc(UI("openGuide")) + "</a></div>" : "") +
       (opts.noUse ? "" : useHtml);
