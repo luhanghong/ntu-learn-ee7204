@@ -656,8 +656,11 @@
     head.querySelector(".lvl").setAttribute("data-lvl", p.level);
     left.appendChild(head);
 
+    /* the statement box works like a step: clicking it shows the problem overview on the right */
     var q = el("section", "qbox");
-    q.innerHTML = "<div class=\"qb-h\">" + esc(UI("statement")) + (src.ref ? " <a class=\"srcl\" href=\"" + esc(src.ref) + "\" target=\"_blank\" rel=\"noopener\">" + esc(UI("openSource")) + "</a>" : "") + "</div>" + T$(p.statement);
+    q.tabIndex = 0;
+    q.title = UI("statementTitle");
+    q.innerHTML = "<div class=\"qb-h\"><span>" + esc(UI("statement")) + " <span class=\"qb-hint\">" + esc(UI("statementHint")) + "</span></span>" + (src.ref ? " <a class=\"srcl\" href=\"" + esc(src.ref) + "\" target=\"_blank\" rel=\"noopener\">" + esc(UI("openSource")) + "</a>" : "") + "</div>" + T$(p.statement);
     left.appendChild(q);
 
     var solHead = el("div", "sol-head");
@@ -666,7 +669,6 @@
       "<span class=\"sol-prog\"></span>" +
       "<span class=\"sol-tools\">" +
       "<button type=\"button\" class=\"lb\" data-sa=\"reveal-all\">" + esc(UI("revealAll")) + "</button>" +
-      "<button type=\"button\" class=\"lb\" data-sa=\"overview\">" + esc(UI("overviewBtn")) + "</button>" +
       "</span>";
     left.appendChild(solHead);
     solHead.addEventListener("click", function (e) {
@@ -674,7 +676,6 @@
       if (!b) { return; }
       var a = b.getAttribute("data-sa");
       if (a === "reveal-all") { p.steps.forEach(function (st) { revealed[st.id] = true; }); renderSteps(); }
-      if (a === "overview") { selectStep(null, {}); }
     });
 
     var list = el("ol", "steps");
@@ -780,8 +781,17 @@
   }
   function markActive() {
     $all(".step", left).forEach(function (li) { li.classList.toggle("on", li.getAttribute("data-s") === cur.s); });
+    var q = $(".qbox", left);
+    if (q) { q.classList.toggle("on", !cur.s); }
   }
   function onLeftClick(e) {
+    var qb = e.target.closest(".qbox");
+    if (qb) {
+      /* a link inside opens the transcription; a drag that selected text is not a click */
+      var sel = window.getSelection && window.getSelection();
+      if (!e.target.closest("a") && !(sel && !sel.isCollapsed && qb.contains(sel.anchorNode))) { selectStep(null, {}); }
+      return;
+    }
     var li = e.target.closest(".step");
     if (!li) { return; }
     var sid = li.getAttribute("data-s");
@@ -1237,7 +1247,7 @@
       }
       left.addEventListener("click", onLeftClick);
       left.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" && e.target.classList.contains("cover")) { e.target.click(); }
+        if (e.key === "Enter" && (e.target.classList.contains("cover") || e.target.classList.contains("qbox"))) { e.target.click(); }
       });
       right.addEventListener("click", onRightClick);
       document.addEventListener("keydown", onKey);

@@ -204,7 +204,16 @@ button:focus-visible, [tabindex]:focus-visible, a:focus-visible, textarea:focus-
 .bd.lvl[data-lvl=med] { background: var(--lv-med); }
 .bd.lvl[data-lvl=out] { background: var(--lv-out); }
 .bd.k-class { background: var(--key-bg); border-color: var(--key-line); color: var(--ink); }
-.qbox { border: 1px solid var(--rule); border-left: 4px solid var(--ink); border-radius: 10px; padding: 10px 16px; background: #fbfcfe; }
+.qbox { border: 1px solid var(--rule); border-left: 4px solid var(--ink); border-radius: 10px; padding: 10px 16px; background: #fbfcfe; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.qbox:hover { border-color: #b4c2d6; border-left-color: var(--ink); }
+/* selected like a step while the right pane shows the problem overview */
+.qbox.on { border-color: var(--mX); border-left-color: var(--ink); box-shadow: 0 0 0 2px #dbe6ff; }
+.qbox:focus { outline: none; }
+.qbox:focus-visible { box-shadow: 0 0 0 2px var(--mX); }
+/* the hint shows while a step is selected, the only time a click on the statement changes anything */
+.qb-hint { font-family: var(--font-body); font-size: 12.5px; color: var(--mX); margin-left: 6px; }
+.qb-hint::before { content: "\21A9\00A0"; }
+.qbox.on .qb-hint { display: none; }
 .qb-h { font-family: var(--font-head); font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; }
 .qbox ol.parts { margin: 6px 0; padding-left: 0; list-style: none; }
 .qbox ol.parts li { margin: 4px 0; }
