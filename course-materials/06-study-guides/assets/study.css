@@ -201,6 +201,8 @@ main {
 .r-tools { display: flex; flex-wrap: wrap; gap: 6px; }
 .r-tools h4 { flex: 1 0 100%; margin-bottom: 2px; }
 .r-tools .btn { font-size: 14.5px; padding: 5px 12px; }
+.r-tools .r-sub { flex: 1 0 100%; margin-top: 6px; font-size: 13px; }
+.r-tools label.btn { display: inline-block; }
 
 /* phone top bar, floating buttons, reading progress, drawer scrim */
 .topbar { display: none; }

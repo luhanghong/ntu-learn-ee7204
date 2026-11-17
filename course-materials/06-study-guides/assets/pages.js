@@ -9,6 +9,11 @@
    final (Final exam); the labels live in study.js (GROUPS). */
 window.STUDY_SITE = {
   course: "EE7204 Linear Systems",
+  /* Whole-site progress backup in the Tools card of every page: the localStorage keys that
+     start with these prefixes (the guide pages' answers and the Exam Trainer's state, whose
+     key is CFG.storeKey in assets/trainer/trainer.js), saved as <file>-<date>.json and
+     tagged with app and version so that a restore accepts only such a file. */
+  backup: { app: "ee7204-progress", version: 1, file: "ee7204-progress", prefixes: ["ee7204-study:", "ee7204-trainer-"] },
   pages: [
     { id: "index", file: "index.html", num: "", title: "All guides" },
     { id: "ch01", group: "p1", file: "chapter-01-introduction-to-dynamical-systems.html", num: "1", title: "Introduction to Dynamical Systems", exam: { level: "high", ev: "steps in Q2 and Q3(a)", ref: "exam-focus.html#w-ch4" } },

@@ -1241,6 +1241,17 @@
       document.addEventListener("keydown", onKey);
       window.addEventListener("popstate", onHash);
       window.addEventListener("hashchange", onHash);
+      /* A guide page in another tab restored or cleared the whole-site backup: take the
+         stored state, or the next save here would write the old progress back. */
+      window.addEventListener("storage", function (e) {
+        if (e.key !== null && e.key !== CFG.storeKey) { return; }
+        clearTimeout(saveTimer);
+        var lay = S.layout;
+        S = blankState();
+        S.layout = lay;
+        loadState();
+        refreshAll();
+      });
       var rz = 0;
       window.addEventListener("resize", function () {
         clearTimeout(rz);

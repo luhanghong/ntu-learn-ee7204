@@ -41,6 +41,8 @@
   };
 
   var SITE = window.STUDY_SITE || { course: "", pages: [] };
+  /* Whole-site progress backup settings, or null to leave the backup buttons out. */
+  var BACKUP = SITE.backup && SITE.backup.prefixes && SITE.backup.prefixes.length ? SITE.backup : null;
   /* Group headings of the guide switcher, keyed by "group" in assets/pages.js. */
   var GROUPS = {
     p1: { en: "Part I", zh: zh(0x7B2C, 0x4E00, 0x90E8, 0x5206) },
@@ -61,7 +63,8 @@
     onPage: zh(0x672C, 0x9875, 0x76EE, 0x5F55),
     guides: zh(0x7AE0, 0x8282),
     prev: zh(0x4E0A, 0x4E00, 0x7BC7),
-    next: zh(0x4E0B, 0x4E00, 0x7BC7)
+    next: zh(0x4E0B, 0x4E00, 0x7BC7),
+    allProgress: zh(0x5168, 0x7AD9, 0x8FDB, 0x5EA6)
   };
 
   function load(key, fallback) {
@@ -542,6 +545,7 @@
       resetBtn.type = "button";
       tools.appendChild(resetBtn);
     }
+    if (BACKUP) { buildBackupTools(tools); }
     rail.appendChild(tools);
 
     document.body.appendChild(rail);
@@ -1119,6 +1123,97 @@
       }
       doomed.forEach(function (k) { localStorage.removeItem(k); });
     } catch (e) { /* storage is a convenience only */ }
+  }
+
+  /* ---------- whole-site progress backup ---------- */
+
+  /* Every guide page and the Exam Trainer keep their progress in one browser store; the Tools
+     card saves all of it to one JSON file, restores such a file, or clears it. The key
+     prefixes, file name and format tag come from STUDY_SITE.backup (assets/pages.js). */
+  function isBackupKey(k) {
+    return typeof k === "string" && BACKUP.prefixes.some(function (p) { return k.indexOf(p) === 0; });
+  }
+
+  function backupKeys() {
+    var out = [], i;
+    try {
+      for (i = 0; i < localStorage.length; i += 1) {
+        if (isBackupKey(localStorage.key(i))) { out.push(localStorage.key(i)); }
+      }
+    } catch (e) { /* storage blocked: nothing to back up */ }
+    return out;
+  }
+
+  function localDate() {
+    var d = new Date();
+    function two(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+  }
+
+  function exportAll() {
+    var items = {};
+    backupKeys().forEach(function (k) { items[k] = localStorage.getItem(k); });
+    var data = { app: BACKUP.app, v: BACKUP.version, saved: new Date().toISOString(), items: items };
+    var url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
+    var a = make("a");
+    a.href = url;
+    a.download = BACKUP.file + "-" + localDate() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 500);
+  }
+
+  function clearAll() {
+    try { backupKeys().forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* ignore */ }
+  }
+
+  function restoreAll(file) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      var data = null;
+      try { data = JSON.parse(rd.result); } catch (e) { data = null; }
+      if (!data || data.app !== BACKUP.app || data.v !== BACKUP.version || !data.items || typeof data.items !== "object") {
+        window.alert("This file is not an EE7204 progress backup.");
+        return;
+      }
+      var keys = Object.keys(data.items).filter(function (k) { return isBackupKey(k) && typeof data.items[k] === "string"; });
+      if (!window.confirm("Replace all saved progress (every guide page and the Exam Trainer) with the backup from " +
+        String(data.saved || "an unknown date").slice(0, 10) + " (" + keys.length + " entries)?")) { return; }
+      clearAll();
+      try { keys.forEach(function (k) { localStorage.setItem(k, data.items[k]); }); } catch (e) { /* ignore */ }
+      location.reload();
+    };
+    rd.readAsText(file);
+  }
+
+  function buildBackupTools(tools) {
+    tools.appendChild(glossed("div", "r-sub", "All progress, every page and the trainer", ZH.allProgress));
+    var exp = make("button", "btn", "Back up");
+    exp.type = "button";
+    exp.title = "Save the progress of every guide page and the Exam Trainer to one JSON file";
+    exp.addEventListener("click", exportAll);
+    tools.appendChild(exp);
+    var imp = make("label", "btn", "Restore");
+    imp.title = "Replace all saved progress with a backup file";
+    var input = make("input");
+    input.type = "file";
+    input.accept = "application/json,.json";
+    input.hidden = true;
+    input.addEventListener("change", function () {
+      if (input.files && input.files[0]) { restoreAll(input.files[0]); }
+      input.value = "";
+    });
+    imp.appendChild(input);
+    tools.appendChild(imp);
+    var clr = make("button", "btn", "Clear all");
+    clr.type = "button";
+    clr.title = "Delete the saved progress of every guide page and the Exam Trainer";
+    clr.addEventListener("click", function () {
+      if (!window.confirm("Delete the saved progress of every guide page and the Exam Trainer? Back it up first if you may need it.")) { return; }
+      clearAll();
+      location.reload();
+    });
+    tools.appendChild(clr);
   }
 
   /* ---------- multiple choice ---------- */
