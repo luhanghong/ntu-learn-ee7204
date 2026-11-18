@@ -324,7 +324,8 @@
 <h2 id="q5" data-toc="&#x35;&#xFE0F;&#x20E3; Q5 Five-pole compensator">Question 5: unity-feedback compensator with five poles at $-1$ (Part II)</h2>
 <div class="qbox">
   <span class="marks">20 marks</span>
-  <p>In the unity-feedback loop of Figure 1 ($r\to e\to C(s)\to$ sum with the disturbance $w\to G(s)\to y$, with $y$ fed back negatively), $G(s)=\dfrac{s-1}{s^2-2}$ is the plant; $w$ and $r$ are the external disturbance and reference.</p>
+  <p>In the unity-feedback loop of Figure 1, $G(s)=\dfrac{s-1}{s^2-2}$ is the plant; $w$ and $r$ are the external disturbance and reference.</p>
+  <figure class="src-fig"><a href="assets/figures/ay2324-q5-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/ay2324-q5-fig1.png" width="580" height="165" decoding="async" alt="Figure 1: unity-feedback loop. r minus y gives e, which drives C(s); the disturbance w is added to the output of C(s); the sum drives G(s), whose output y is fed back."></a><figcaption>Figure 1, cropped from the exam scan (page 3)</figcaption></figure>
   <ol class="parts">
     <li>(a) Assume $w(t)=0$. Design a compensator $C(s)$ such that the closed-loop transfer function has five stable poles at $-1,-1,-1,-1,-1$, and the system can track any step reference signal asymptotically. <span class="m">14 marks</span></li>
     <li>(b) Assume $w(t)$ is an arbitrary step function. Design $C(s)$ such that the closed loop has five stable poles at $-1$ (five times), and the system can robustly track any step reference asymptotically and reject the impact of $w(t)$ asymptotically. <span class="m">6 marks</span></li>

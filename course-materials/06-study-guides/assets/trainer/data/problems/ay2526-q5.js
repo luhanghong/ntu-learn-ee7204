@@ -23,7 +23,7 @@ TRAINER.add({
   statement: String.raw`<p>Given a MIMO system, whose block diagram is shown in Figure 1, where</p>
 $$G(s)=\bm{\dfrac{1}{s-3} & \dfrac{2}{s-2}\\ \dfrac{1}{s-3} & \dfrac{1}{s-2}}$$
 <p>is the transfer function of the plant, and $W(s)$ and $R(s)$ are the Laplace transforms of the vectors of step functions, representing noise and reference signals, respectively.</p>
-<p><small>Figure 1: $R(s)$ enters a first summing junction with sign $+$ and $Y(s)$ is fed back to it with sign $-$; the junction drives the block $\frac{K_2}{s}$; its output enters a second summing junction, where $W(s)$ enters with sign $+$, and the junction output is labelled $V(s)$; $V(s)$ enters a third summing junction with sign $+$, and the output of the block $K_1$ enters it with sign $-$; the third junction drives the block $G(s)$, whose output is $Y(s)$. $Y(s)$ is fed to the input of $K_1$ (inner loop) and back to the first junction (outer loop).</small></p>
+<figure class="src-fig"><a href="assets/figures/ay2526-q5-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/ay2526-q5-fig1.png" width="560" height="240" decoding="async" alt="Figure 1: R(s) minus Y(s) drives K2/s; W(s) is added to its output, giving V(s); V(s) minus K1 Y(s) drives G(s), whose output is Y(s). K1 is the inner loop, the unity feedback of Y(s) the outer loop."></a><figcaption>Figure 1, cropped from the exam scan (page 3)</figcaption></figure>
 <ol class="parts">
 <li>Design feedback gain matrices $K_1$ and $K_2$ such that the transfer function of the closed-loop system has four stable poles at -2, -2, -3, -3 and the system can track any step reference signal and reject the impact of $w(t)$ asymptotically. <span class="m">20 marks</span></li>
 </ol>`,

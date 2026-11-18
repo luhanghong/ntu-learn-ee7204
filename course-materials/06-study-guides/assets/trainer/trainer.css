@@ -218,6 +218,11 @@ button:focus-visible, [tabindex]:focus-visible, a:focus-visible, textarea:focus-
 .qbox ol.parts { margin: 6px 0; padding-left: 0; list-style: none; }
 .qbox ol.parts li { margin: 4px 0; }
 .qbox .m { color: var(--muted); font-size: 13px; white-space: nowrap; }
+/* figure cropped from the source PDF (assets/figures/); the img carries its display size */
+.src-fig { margin: 10px 0; }
+.src-fig a { display: inline-block; max-width: 100%; background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 6px; cursor: zoom-in; }
+.src-fig img { display: block; max-width: 100%; height: auto; }
+.src-fig figcaption { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
 .sol-head { display: flex; align-items: baseline; gap: 12px; margin: 18px 0 6px; flex-wrap: wrap; }
 .sol-head h2 { font-family: var(--font-head); font-size: 19px; margin: 0; }
 .sol-prog { color: var(--muted); font-size: 13.5px; }

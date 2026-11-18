@@ -270,7 +270,8 @@
   <span class="marks">20 marks</span>
   <p>Given a MIMO system whose block diagram is shown in Figure 1, where</p>
   $$G(s)=\bm{\dfrac{1}{s-3} & \dfrac{2}{s-2}\\ \dfrac{1}{s-3} & \dfrac{1}{s-2}}$$
-  <p>is the plant and $W(s)$, $R(s)$ are Laplace transforms of vectors of step functions (noise and reference). Figure 1: $R-Y\to\frac{K_2}{s}\to$ plus $W$ $=V$; $u=V-K_1Y\to G(s)\to Y$.</p>
+  <p>is the plant and $W(s)$, $R(s)$ are Laplace transforms of vectors of step functions (noise and reference).</p>
+  <figure class="src-fig"><a href="assets/figures/ay2526-q5-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/ay2526-q5-fig1.png" width="560" height="240" decoding="async" alt="Figure 1: R(s) minus Y(s) drives K2/s; W(s) is added to its output, giving V(s); V(s) minus K1 Y(s) drives G(s), whose output is Y(s). K1 is the inner loop, the unity feedback of Y(s) the outer loop."></a><figcaption>Figure 1, cropped from the exam scan (page 3)</figcaption></figure>
   <p>Design feedback gain matrices $K_1$ and $K_2$ such that the transfer function of the closed-loop system has four stable poles at $-2,-2,-3,-3$ and the system can track any step reference signal and reject the impact of $w(t)$ asymptotically. <span class="m">20 marks</span></p>
   <p class="zh-line">设计常数增益矩阵 $K_1$（内环）和 $K_2$（积分外环），使闭环四个极点为 $-2,-2,-3,-3$，并渐近跟踪阶跃参考、抑制阶跃扰动。</p>
 </div>
