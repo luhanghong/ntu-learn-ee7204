@@ -338,7 +338,8 @@
     return -1;
   }
 
-  function pageName(p) { return (p.num === "M" || !p.num) ? p.title : "Ch." + p.num + " " + p.title; }
+  /* Chapter pages (numeric num) read "Ch.N Title"; letter pages (M, F, H, T, P) use the title alone. */
+  function pageName(p) { return /^[0-9]+$/.test(p.num || "") ? "Ch." + p.num + " " + p.title : p.title; }
 
   /* Answered count of another guide, from what that page saved on its last visit. */
   function guideProgress(id) {
