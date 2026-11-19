@@ -29,6 +29,7 @@ window.STUDY_SITE = {
     { id: "ch10", group: "p2", file: "chapter-10-pole-placement-and-robust-tracking.html", num: "10", title: "Pole Placement, Robust Tracking", exam: { level: "core", ev: "every Q5", ref: "exam-focus.html#w-ch10" } },
     { id: "mock2", group: "p2", file: "mock-quiz-2.html", num: "M", title: "Mock Quiz 2" },
     { id: "focus", group: "final", file: "exam-focus.html", num: "F", title: "Exam Focus" },
+    { id: "memo", group: "final", file: "memory-handbook.html", num: "H", title: "Memory Handbook" },
     { id: "trainer", group: "final", file: "exam-trainer.html", num: "T", title: "Exam Trainer" },
     { id: "pe2324", group: "final", file: "past-exam-ay2023-2024-sem1.html", num: "P", title: "Past Exam 2023-2024" },
     { id: "pe2425", group: "final", file: "past-exam-ay2024-2025-sem1.html", num: "P", title: "Past Exam 2024-2025" },

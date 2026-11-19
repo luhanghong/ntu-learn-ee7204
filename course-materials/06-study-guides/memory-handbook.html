@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Memory Handbook</title>
+<!-- Course part: Part I (Prof. Xie Lihua, School of EEE) and Part II (Prof. Su Rong, School of EEE). Pre-exam memory handbook by final-exam slot; sources: the chapter pages, the exam trainer knowledge points and exam-focus.html. The mnemonics (.rhyme) are self-made. -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+<style>
+/* Page-only styles: memory cards, mnemonics and the recall drill. */
+.mem-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 14px; margin: 14px 0 22px; }
+.mem { position: relative; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--mX); border-radius: 6px; padding: 10px 14px 8px; min-width: 0; }
+.mem.wide { grid-column: 1 / -1; }
+.mem.known { border-left-color: var(--ok); background: #f4fbf8; }
+.mem-h { font-family: var(--font-head); font-size: 16px; font-weight: 600; padding-right: 40px; margin: 0 0 4px; }
+.mem-h .zh { font-weight: 400; }
+.mem-a { margin: 2px 0; }
+.mem-a .katex-display { margin: .35em 0; }
+.mem-a p { margin: 4px 0; }
+.mem .zh-line { margin: 4px 0 2px; }
+.mem-en { font-size: 14.5px; color: #3d4a61; margin: 6px 0 2px; }
+body.recall-mode .mem-a:not(.shown):focus-visible { outline: 2px solid var(--mX); outline-offset: 2px; }
+#mem-drill .btn .zh { color: inherit; opacity: .8; }
+.mem-k { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--rule); background: #fff; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; }
+.mem-k::before { content: "\2713"; }
+.mem-k:hover { border-color: var(--ok); color: var(--ok); }
+.mem.known .mem-k { background: var(--ok); border-color: var(--ok); color: #fff; }
+.rhyme { font-family: var(--font-zh); font-size: 15.5px; line-height: 1.6; color: #4a2c82; background: #f3effc; border-radius: 4px; padding: 5px 10px 5px 34px; margin: 6px 0; position: relative; }
+.rhyme::before { content: "\1F3B5"; position: absolute; left: 9px; top: 5px; }
+.rhyme.big { font-size: 17px; padding: 10px 14px 10px 40px; }
+.rhyme.big::before { left: 12px; top: 10px; }
+#mem-drill > header .zh { color: #dbe6ff; }
+.src-links { font-size: 14px; color: var(--muted); margin: 4px 0 18px; }
+body.recall-mode .mem-a:not(.shown) { filter: blur(7px); cursor: pointer; user-select: none; }
+body.recall-mode .mem-a:not(.shown) * { pointer-events: none; }
+body.only-unknown .mem.known { display: none; }
+.mem-bar { display: inline-block; vertical-align: middle; width: 140px; height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; margin-left: 8px; }
+.mem-bar i { display: block; height: 100%; width: 0; background: var(--ok); }
+@media print {
+  body.recall-mode .mem-a:not(.shown) { filter: none; }
+  .mem-k, #mem-drill { display: none; }
+  .mem { break-inside: avoid; }
+}
+</style>
+</head>
+<body data-page="memo">
+
+<aside class="side"></aside>
+
+<main>
+
+<section class="hero">
+  <div class="kicker">Final exam, Part I (Prof. Xie Lihua) and Part II (Prof. Su Rong), School of EEE</div>
+  <h1>Memory handbook: what must be in your head on exam day</h1>
+  <p class="sub">Organized by the five exam slots, because every final since 2023-2024 has asked the same kind of question in the same slot. For each slot: the formulas to memorize, a mnemonic, the order of lines to write on paper, and the traps. The cards hold what past finals or lecturer remarks support, plus a few shortcuts that make those questions faster (PBH, reading a Jordan form, duality); what the lecturers ruled out is on the "do not memorize" list at the end.</p>
+  <p class="zh-line">按期末五道题的题号组织：2023-2024 年以来每年同一题号考同一类题。每题列出必背公式、顺口溜、答题时的书写顺序和易错点。卡片收录往年期末或老师提示支持的内容，外加几个能让这些题做得更快的捷径（PBH、直接读 Jordan 形、对偶）；老师说不考的放在文末的"不用背"清单。</p>
+</section>
+
+<!-- ============================ HOW TO USE ============================ -->
+<h2 id="use" data-toc="&#x1F9ED; How to use">&#x1F9ED; How to use this handbook</h2>
+<p class="lede">Three passes before the paper. The rhymes in purple boxes are memory aids written for this handbook, not quotes from the lectures; the formulas and claims next to them come from the chapter pages and Exam Focus.</p>
+<p class="zh-line">考前分三遍用。紫色框里的顺口溜是为本手册自编的记忆辅助，不是老师原话；旁边的公式和结论都来自各章页面和 Exam Focus。</p>
+<ul class="recall">
+  <li>Day before: read every slot once with the formulas hidden; mark a card known only when you can write its formula from the title.<div class="zh-line">考前一天：遮住公式通读每一题，能根据标题默写出公式才标记"已掌握"</div></li>
+  <li>Morning of the exam: rhymes, answer skeletons and traps only.<div class="zh-line">考试当天早上：只看顺口溜、答题骨架和陷阱</div></li>
+  <li>Ten minutes before: the last section, one screen.<div class="zh-line">考前十分钟：只看最后一节，一屏看完</div></li>
+</ul>
+
+<div class="widget" id="mem-drill">
+  <header>&#x1F9E0; Recall drill <span class="zh">自测模式</span></header>
+  <div class="body">
+    <p>Hide the formulas, recall each one from its title, then click the blurred box to check. The &#x2713; button in a card marks it known; known cards can be hidden so only the gaps are left.</p>
+    <p class="zh-line">遮住公式，看标题回忆，再点模糊处核对。卡片右上角的 &#x2713; 标记"已掌握"；可以隐藏已掌握的卡片，只留下还没记牢的。</p>
+    <div class="inputs">
+      <button class="btn pri" type="button" id="mem-recall" data-off="Hide formulas" data-on="Show formulas" data-zh-off="遮住公式" data-zh-on="显示公式"><span class="en">Hide formulas</span><span class="zh">遮住公式</span></button>
+      <button class="btn" type="button" id="mem-unknown" data-off="Hide known cards" data-on="Show all cards" data-zh-off="隐藏已掌握" data-zh-on="显示全部"><span class="en">Hide known cards</span><span class="zh">隐藏已掌握</span></button>
+      <button class="btn" type="button" id="mem-clear">Clear marks<span class="zh">清除标记</span></button>
+      <span class="readout"><b id="mem-known">0</b> / <b id="mem-total">0</b> known <span class="zh">已掌握</span><span class="mem-bar"><i id="mem-bar"></i></span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ FORMAT ============================ -->
+<h2 id="format" data-toc="&#x1F4CB; Format, slot map">&#x1F4CB; Format and the slot map</h2>
+<p class="lede">3 hours, closed book, five compulsory questions of 20 marks, a Laplace-transform table appended, an advanced calculator allowed. Q1, Q2 and Q3(a) are Part I; Q3(b), Q4 and Q5 are Part II, exactly 50 marks each (<a href="exam-focus.html#format">Exam Focus</a>).</p>
+<p class="zh-line">3 小时闭卷，五道必答题各 20 分，附拉氏变换表，可用高级计算器。Q1、Q2、Q3(a) 属于第一部分，Q3(b)、Q4、Q5 属于第二部分，各 50 分。</p>
+<p class="rhyme big">五题一百三小时，每题三十六分钟；<br>一题 Jordan 求 $e^{At}$，二题能控又能观；<br>三上稳定三下矩，四题分式找极零；<br>五题内模配极点，前后两半各五十。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Slot</th><th>What it asks every year</th><th>Chapters</th><th>Evidence</th></tr>
+  <tr><td><strong>Q1</strong> (20)</td><td>Jordan form, $e^{At}$, then a response or a stability verdict<div class="zh-line">Jordan 形、$e^{At}$，再求响应或判稳定</div></td><td>2, 3</td><td><a href="exam-focus.html#s-q1">slot map</a></td></tr>
+  <tr><td><strong>Q2</strong> (20)</td><td>Controllability and observability, a decomposition, stabilizable or detectable<div class="zh-line">能控能观、结构分解、可镇定或可检测</div></td><td>5 (with 1)</td><td><a href="exam-focus.html#s-q2">slot map</a></td></tr>
+  <tr><td><strong>Q3(a)</strong> (10)</td><td>Stability: nonlinear with a given $V$, or BIBO versus internal<div class="zh-line">稳定性：给定 $V$ 的非线性系统，或 BIBO 与内部稳定</div></td><td>4 (with 1)</td><td><a href="exam-focus.html#s-q3a">slot map</a></td></tr>
+  <tr><td><strong>Q3(b)</strong> (10)</td><td>One polynomial-matrix property: rank drops, unimodular reduction, Bezout<div class="zh-line">多项式矩阵的一个性质：降秩点、幺模化简、Bezout</div></td><td>7</td><td><a href="exam-focus.html#s-q3b">slot map</a></td></tr>
+  <tr><td><strong>Q4</strong> (20)</td><td>Fraction, coprimeness, column reduced, McMillan degree, poles and zeros<div class="zh-line">分式、互质、列既约、McMillan 阶、极点零点</div></td><td>7, 8</td><td><a href="exam-focus.html#s-q4">slot map</a></td></tr>
+  <tr><td><strong>Q5</strong> (20)</td><td>Compensator or gains by coefficient matching, internal model, tracking<div class="zh-line">比较系数求补偿器或增益、内模、跟踪</div></td><td>10, 9</td><td><a href="exam-focus.html#s-q5">slot map</a></td></tr>
+</table>
+</div>
+<div class="call tip"><h4>&#x1F3AF; How marks are earned</h4><p>Write the method line first, then compute: Prof. Su gives most of the marks for a correct method written down (Week 11) and partial marks for clear steps (Week 13). The Laplace table is given, so memorize methods, not transform pairs.</p><p class="zh-line">先写方法再计算：苏老师说写出正确方法就能拿到大部分分数（第 11 周），步骤清楚有步骤分（第 13 周）。拉氏变换表随卷提供，要背的是方法，不是变换对。</p></div>
+<p class="src-links">Evidence: <a href="exam-focus.html#h-w11">Week 11</a>, <a href="exam-focus.html#h-w13">Week 13</a>, <a href="exam-focus.html#h-laplace">Laplace table</a>, <a href="exam-focus.html#h-calc">calculator</a>.</p>
+
+<!-- ============================ Q1 ============================ -->
+<h2 id="q1" data-toc="&#x31;&#xFE0F;&#x20E3; Q1 Jordan, $e^{At}$">&#x31;&#xFE0F;&#x20E3; Q1: Jordan form, $e^{At}$, response</h2>
+<p class="lede">Every Q1 so far: a $3\times3$ matrix with a repeated eigenvalue and only one eigenvector for it, so a $2\times2$ Jordan block; then $e^{At}$ and a response or a stability verdict.</p>
+<p class="zh-line">历年 Q1：$3\times3$ 矩阵有一个重特征值但只有一个特征向量，于是有 $2\times2$ 的 Jordan 块；再求 $e^{At}$ 和响应或稳定性。</p>
+<ul class="recall">
+  <li>Blocks of $\lambda$ $=n-\operatorname{rank}(A-\lambda I)$; chain $(A-\lambda I)v_2=v_1$, eigenvector first in $Q$.<div class="zh-line">块数等于 $n$ 减秩；链方程 $(A-\lambda I)v_2=v_1$；$Q$ 里特征向量在前</div></li>
+  <li>$e^{At}=Qe^{Jt}Q^{-1}$; with no transformation asked, the Laplace route is allowed (Week 7).<div class="zh-line">题目没指定变换时，也可以用拉氏变换法（第 7 周）</div></li>
+</ul>
+
+<h3>Must-know formulas<span class="zh">必背公式</span></h3>
+<div class="mem-grid">
+  <div class="mem" id="m-q1-eig">
+    <div class="mem-h">Eigenvalues and their checks<span class="zh">特征值与自检</span></div>
+    <div class="mem-a">$$\det(\lambda I-\cA{A})=0,\qquad \sum_i\lambda_i=\operatorname{tr}\cA{A},\quad \prod_i\lambda_i=\det\cA{A}$$</div>
+    <p class="rhyme">特征值：和是迹，积是行列式，算完先对账。</p>
+    <p class="mem-en">Expand a $3\times3$ determinant along the row with the most zeros; the off-diagonal entries of $\lambda I-A$ change sign.</p>
+    <p class="zh-line">三阶行列式按零最多的一行展开；$\lambda I-A$ 的非对角元要变号。</p>
+  </div>
+  <div class="mem" id="m-q1-blocks">
+    <div class="mem-h">Number of Jordan blocks<span class="zh">Jordan 块的个数</span></div>
+    <div class="mem-a">$$\#\{\text{blocks of }\lambda\}=n-\operatorname{rank}(\cA{A}-\lambda I)$$</div>
+    <p class="rhyme">块数等于 $n$ 减秩；块比重数少，就要补链。</p>
+    <p class="mem-en">The number of blocks is the geometric multiplicity $\dim\ker(A-\lambda I)$; when it is below the algebraic multiplicity, $A$ is not diagonalizable and needs generalized eigenvectors.</p>
+    <p class="zh-line">块数就是几何重数 $\dim\ker(A-\lambda I)$。几何重数小于代数重数时不能对角化，需要广义特征向量。</p>
+  </div>
+  <div class="mem" id="m-q1-chain">
+    <div class="mem-h">Jordan chain and $Q$<span class="zh">Jordan 链与变换矩阵</span></div>
+    <div class="mem-a">$$\begin{gathered}(\cA{A}-\lambda I)v_1=0,\qquad (\cA{A}-\lambda I)v_2=v_1\\ Q=\bm{v_1 & v_2 & v_3}\end{gathered}$$</div>
+    <p class="rhyme">特征向量排第一，上级减 $\lambda$ 落下级。</p>
+    <p class="mem-en">Check $AQ=QJ$ column by column ($Av_1=\lambda v_1$, $Av_2=\lambda v_2+v_1$) before computing $Q^{-1}$.</p>
+    <p class="zh-line">$v_2$ 乘 $(A-\lambda I)$ 正好回到 $v_1$。自检用 $AQ=QJ$ 逐列核对：$Av_1=\lambda v_1$，$Av_2=\lambda v_2+v_1$，不必先求 $Q^{-1}$。</p>
+  </div>
+  <div class="mem" id="m-q1-eJt">
+    <div class="mem-h">Exponential of a Jordan block<span class="zh">Jordan 块的矩阵指数</span></div>
+    <div class="mem-a">$$e^{\bm{\lambda & 1\\ 0 & \lambda}t}=e^{\lambda t}\bm{1 & t\\ 0 & 1},\qquad e^{J_3t}=e^{\lambda t}\bm{1 & t & \frac{t^2}{2}\\ 0 & 1 & t\\ 0 & 0 & 1}$$</div>
+    <p class="rhyme">对角放 $e^{\lambda t}$，往右一格乘 $t$，再右一格 $\tfrac{t^2}{2}$。</p>
+    <p class="mem-en">$J_3$ is a $3\times3$ Jordan block; terms such as $te^{\lambda t}$ appear only when there is a Jordan block.</p>
+    <p class="zh-line">$J_3$ 是 $3\times3$ 的 Jordan 块。只有存在 Jordan 块时答案里才会出现 $te^{\lambda t}$。</p>
+  </div>
+  <div class="mem" id="m-q1-eAt">
+    <div class="mem-h">Two routes to $e^{At}$<span class="zh">求 $e^{At}$ 的两条路</span></div>
+    <div class="mem-a">$$e^{\cA{A}t}=Qe^{Jt}Q^{-1},\qquad e^{\cA{A}t}=\mathcal L^{-1}\big[(sI-\cA{A})^{-1}\big]$$</div>
+    <p class="rhyme">指定变换走 Jordan，没指定时拉氏也行；$t=0$ 得 $I$，求导得 $A$。</p>
+    <p class="mem-en">Prof. Xie (Week 7): if the question asks for a transformation, use eigenvectors and generalized eigenvectors; otherwise any method. Checks: $e^{A\cdot0}=I$ and $\frac{d}{dt}e^{At}\big|_{t=0}=A$.</p>
+    <p class="zh-line">谢老师（第 7 周）：题目要求线性变换时用特征向量和广义特征向量，未指定时方法不限。自检：$e^{A\cdot0}=I$，$\frac{d}{dt}e^{At}\big|_{t=0}=A$。</p>
+  </div>
+  <div class="mem" id="m-q1-inv">
+    <div class="mem-h">Inverse by hand<span class="zh">手算逆矩阵</span></div>
+    <div class="mem-a">$$\bm{a & b\\ c & d}^{-1}=\frac{1}{ad-bc}\bm{d & -b\\ -c & a},\qquad Q^{-1}=\frac{\operatorname{adj}Q}{\det Q}$$</div>
+    <p class="rhyme">二阶：主对调，副变号，除以行列式；三阶：代数余子式，转置后，再除行列式。</p>
+    <p class="mem-en">The adjugate is the transposed cofactor matrix; for a sparse $Q$, solving $Qx=e_i$ column by column is faster. Week 1: inverses up to $3\times3$ by hand.</p>
+    <p class="zh-line">伴随矩阵是代数余子式矩阵的转置。$Q$ 稀疏时逐列解 $Qx=e_i$ 更快。第 1 周：考试要会手算最多 $3\times3$ 的逆。</p>
+  </div>
+  <div class="mem wide" id="m-q1-resp">
+    <div class="mem-h">Full response<span class="zh">完整响应</span></div>
+    <div class="mem-a">$$\begin{aligned}y(t)&=\cC{C}e^{\cA{A}t}x(0)+\int_0^t\cC{C}e^{\cA{A}(t-\tau)}\cB{B}u(\tau)\,d\tau+\cD{D}u(t)\\ Y(s)&=\cC{C}(sI-\cA{A})^{-1}x(0)+G(s)U(s)\\ G(s)&=\cC{C}(sI-\cA{A})^{-1}\cB{B}+\cD{D}\end{aligned}$$</div>
+    <p class="rhyme">零输入加零状态，拉氏域里相加最省事。</p>
+    <p class="mem-en">Compute a response in the $s$-domain, then partial fractions and the table. For invertible $A$ the zero-state unit-step state is $x_{zs}(t)=A^{-1}(e^{At}-I)B$.</p>
+    <p class="zh-line">求具体响应时在 $s$ 域算，部分分式后查表（拉氏表随卷提供）。$A$ 可逆时单位阶跃的零状态解为 $x_{zs}(t)=A^{-1}(e^{At}-I)B$。</p>
+  </div>
+  <div class="mem" id="m-q1-pf">
+    <div class="mem-h">Partial fractions with a repeated pole<span class="zh">含重极点的部分分式</span></div>
+    <div class="mem-a">$$\frac{1}{s(s+a)^2}=\frac{k_1}{s}+\frac{k_2}{s+a}+\frac{k_3}{(s+a)^2}$$</div>
+    <p class="rhyme">重极点要分齐：一次方、二次方，一个都不能少。</p>
+    <p class="mem-en">Cover-up gives $k_1$ and $k_3$; the $s^2$ coefficient gives $k_2=-k_1$. An input pole equal to a system pole adds a $te^{-at}$ term.</p>
+    <p class="zh-line">覆盖法求 $k_1$、$k_3$，再比较 $s^2$ 系数得 $k_2=-k_1$。输入的极点与系统极点重合时，时域会多出 $te^{-at}$。</p>
+  </div>
+  <div class="mem" id="m-q1-stab">
+    <div class="mem-h">Stability of $\dot x=Ax$ from the modes<span class="zh">由模态判稳定</span></div>
+    <div class="mem-a">
+      <p>Asymptotically stable $\iff$ every $\operatorname{Re}\lambda_i\lt0$.</p>
+      <p>Lyapunov (marginally) stable $\iff$ every $\operatorname{Re}\lambda_i\le0$ and each eigenvalue on the axis has only $1\times1$ blocks.</p>
+    </div>
+    <p class="rhyme">全在左半渐近稳；虚轴单块是临界，虚轴大块必发散。</p>
+    <p class="mem-en">A $1\times1$ block on the axis gives a bounded mode that does not decay; a $2\times2$ block gives $t$ or $t\cos\omega t$, which is unstable.</p>
+    <p class="zh-line">虚轴上 $1\times1$ 块给出有界不衰减的模态；$2\times2$ 块给出 $t$ 或 $t\cos\omega t$，不稳定。</p>
+  </div>
+  <div class="mem" id="m-q1-lyap">
+    <div class="mem-h">Lyapunov equation, a second route<span class="zh">Lyapunov 方程（第二条路）</span></div>
+    <div class="mem-a">$$\begin{gathered}\cA{A}^TP+P\cA{A}=-M,\qquad M=M^T\gt0\\ \text{unique }P\gt0\iff \cA{A}\ \text{Hurwitz}\end{gathered}$$</div>
+    <p class="rhyme">$A$ 转置打头阵；$P$ 正定看顺序主子式。</p>
+    <p class="mem-en">2024-2025 Q1 asked Lyapunov and asymptotic stability, answered by the eigenvalues. The equation proves asymptotic stability only; it has no solution when $A$ has an eigenvalue 0.</p>
+    <p class="zh-line">2024-2025 Q1 问 Lyapunov 意义下稳定和渐近稳定，用特征值就能答；这个方程是备用路线。它只能证明渐近稳定：$A$ 有特征值 0 时方程无解，临界稳定要回到特征值和 Jordan 块去判断。</p>
+  </div>
+</div>
+
+<h3>Answer skeleton<span class="zh">答题骨架</span></h3>
+<p class="rhyme">求根、数块、找链子，求逆、相乘、算响应，最后判稳定。</p>
+<ol class="recipe">
+  <li>Characteristic polynomial and eigenvalues; check the sum against the trace.<div class="zh-line">特征多项式与特征值；用迹核对</div></li>
+  <li>For the repeated $\lambda$: $\operatorname{rank}(A-\lambda I)$, the number of blocks, and $J$.<div class="zh-line">对重特征值求 $\operatorname{rank}(A-\lambda I)$，得块数，写出 $J$</div></li>
+  <li>Eigenvectors, then $(A-\lambda I)v_2=v_1$; $Q=[v_1\ v_2\ v_3]$; check $AQ=QJ$.<div class="zh-line">特征向量、广义特征向量、$Q$，再验 $AQ=QJ$</div></li>
+  <li>$Q^{-1}$ by the adjugate; spot-check one entry of $QQ^{-1}$.<div class="zh-line">伴随矩阵法求 $Q^{-1}$，抽查一个元素</div></li>
+  <li>$e^{At}=Qe^{Jt}Q^{-1}$; check $t=0$.<div class="zh-line">相乘得 $e^{At}$，代 $t=0$ 检查</div></li>
+  <li>Response in the $s$-domain; name every mode that cancels in the output and say why.<div class="zh-line">在 $s$ 域求响应；输出中被抵消的模态要指出并说明原因</div></li>
+  <li>Stability verdict from the eigenvalues (and the blocks on the imaginary axis).<div class="zh-line">由特征值（以及虚轴上的块）下结论</div></li>
+</ol>
+
+<h3>Traps<span class="zh">易错点</span></h3>
+<div class="call trap"><h4>&#x26A0;&#xFE0F; Where Q1 marks are lost</h4>
+<ul>
+  <li>Assuming three eigenvectors: every past Q1 has a repeated eigenvalue with only one.<div class="zh-line">默认有三个特征向量：往年 Q1 的重特征值都只有一个</div></li>
+  <li>Writing $(\lambda I-A)v_2=v_1$: the sign of $v_2$ flips and $AQ=QJ$ fails.<div class="zh-line">链方程写成 $(\lambda I-A)v_2=v_1$ 会让 $v_2$ 变号，$AQ=QJ$ 不成立</div></li>
+  <li>Modes that cancel in the output (all three years): the response is simpler than $e^{At}$; state why.<div class="zh-line">输出中被抵消的模态（三年都有）：响应比 $e^{At}$ 简单，要写出原因</div></li>
+  <li>Polynomial method: differentiate with respect to $\lambda$, so $\frac{d}{d\lambda}e^{\lambda t}=te^{\lambda t}$.<div class="zh-line">多项式法是对 $\lambda$ 求导，会多出一个 $t$</div></li>
+</ul></div>
+<p class="src-links">Study: <a href="chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Jordan form</a>, <a href="chapter-03-solution-of-state-space-equations.html#m-jor">Ch.3 Jordan route</a>, <a href="chapter-03-solution-of-state-space-equations.html#sol">Ch.3 response</a>, <a href="chapter-04-stability.html#lyap">Ch.4 Lyapunov equation</a>. Evidence: <a href="exam-focus.html#s-q1">slot map</a>, <a href="exam-focus.html#p-q1">2026 prediction</a>, <a href="exam-focus.html#h-inverse">inverse up to 3&times;3</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q1.</p>
+
+<!-- ============================ Q2 ============================ -->
+<h2 id="q2" data-toc="&#x32;&#xFE0F;&#x20E3; Q2 Controllability">&#x32;&#xFE0F;&#x20E3; Q2: controllability, observability, decompositions</h2>
+<p class="lede">Rank tests (possibly with a parameter), a controllable, observable or Kalman decomposition written out, and stabilizable or detectable with reasons; the 2025-2026 paper started from a transfer function, so the controllable canonical form comes first.</p>
+<p class="zh-line">秩判据（可能含参数）、写出能控、能观或 Kalman 分解、判断可镇定或可检测并给出理由；2025-2026 年从传递函数出发，所以要先会能控标准形。</p>
+<ul class="recall">
+  <li>$\mathcal C=[B\ AB\cdots]$ and $\mathcal O=[C;\,CA;\cdots]$ need rank $n$.<div class="zh-line">能控性矩阵和能观性矩阵的秩都要等于 $n$</div></li>
+  <li>Stabilizable or detectable: name the eigenvalues of the hidden block, not just "yes".<div class="zh-line">可镇定、可检测：要写出隐藏块的特征值，不能只答"是"</div></li>
+</ul>
+
+<h3>Must-know formulas<span class="zh">必背公式</span></h3>
+<div class="mem-grid">
+  <div class="mem" id="m-q2-rank">
+    <div class="mem-h">Rank tests<span class="zh">秩判据</span></div>
+    <div class="mem-a">$$\mathcal C=\bm{\cB{B} & \cA{A}\cB{B} & \cdots & \cA{A}^{n-1}\cB{B}},\qquad \mathcal O=\bm{\cC{C}\\ \cC{C}\cA{A}\\ \vdots\\ \cC{C}\cA{A}^{n-1}}$$</div>
+    <p class="rhyme">能控横排 $B$、$AB$、$A^2B$；能观竖排 $C$、$CA$、$CA^2$；秩满 $n$ 才算数。</p>
+    <p class="mem-en">Build $A^kB=A(A^{k-1}B)$ and $CA^k=(CA^{k-1})A$ step by step, never $A^2$ on its own; with one input, compute $\det\mathcal C$.</p>
+    <p class="zh-line">逐块递推 $A^kB=A(A^{k-1}B)$、$CA^k=(CA^{k-1})A$，不要单独算 $A^2$；单输入时直接算 $\det\mathcal C$。</p>
+  </div>
+  <div class="mem wide" id="m-q2-ccf">
+    <div class="mem-h">Controllable canonical form (2025-2026 Q2)<span class="zh">能控标准形</span></div>
+    <div class="mem-a">$$\begin{gathered}G(s)=\frac{b_2s^2+b_1s+b_0}{s^3+a_2s^2+a_1s+a_0}\\ \cA{A}=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ -a_0 & -a_1 & -a_2},\quad \cB{B}=\bm{0\\ 0\\ 1},\quad \cC{C}=\bm{b_0 & b_1 & b_2}\end{gathered}$$</div>
+    <p class="rhyme">末行升幂抄分母，只有这里要变号；$C$ 行升幂抄分子，$B$ 是末位一个 1。</p>
+    <p class="mem-en">If numerator and denominator have the same degree, take out $D=b_3$ first and use $b_i-b_3a_i$. This form is always controllable, so a cancelled mode is unobservable.</p>
+    <p class="zh-line">分子分母同次时先提出 $D=b_3$，新分子系数为 $b_i-b_3a_i$。能控标准形一定能控，所以被约掉的模态一定是不能观的。</p>
+  </div>
+  <div class="mem" id="m-q2-cancel">
+    <div class="mem-h">Common factor means a hidden mode<span class="zh">公因式与隐藏模态</span></div>
+    <div class="mem-a">$$G(s)=\frac{\cC{C}\operatorname{adj}(sI-\cA{A})\cB{B}}{\det(sI-\cA{A})}+\cD{D}$$</div>
+    <p class="rhyme">分子分母有公因，必有模态被藏起。</p>
+    <p class="mem-en">SISO: no common factor $\iff$ controllable and observable (minimal). A common factor $s-\lambda$ means the mode $\lambda$ is uncontrollable or unobservable.</p>
+    <p class="zh-line">单输入单输出：分子分母没有公因式 $\iff$ 既能控又能观（最小实现）。有公因式 $(s-\lambda)$ 时，模态 $\lambda$ 不能控或不能观。</p>
+  </div>
+  <div class="mem" id="m-q2-pbh">
+    <div class="mem-h">PBH test: which mode<span class="zh">PBH 判据：是哪个模态</span></div>
+    <div class="mem-a">$$\operatorname{rank}\bm{\cA{A}-\lambda I & \cB{B}}=n,\qquad \operatorname{rank}\bm{\cA{A}-\lambda I\\ \cC{C}}=n$$</div>
+    <p class="rhyme">PBH 只查特征值，哪里降秩哪里坏。</p>
+    <p class="mem-en">Test only at the eigenvalues of $A$; the $\lambda$ where the rank drops is the uncontrollable (unobservable) mode, the fastest route to stabilizable and detectable.</p>
+    <p class="zh-line">只需在 $A$ 的特征值处检验；降秩的 $\lambda$ 就是不能控（不能观）的模态，判断可镇定、可检测最快。</p>
+  </div>
+  <div class="mem" id="m-q2-jordan">
+    <div class="mem-h">Jordan form: read by inspection<span class="zh">Jordan 形直接看</span></div>
+    <div class="mem-a">
+      <p>Controllable: the rows of $\cB{B}$ at the <em>last</em> row of each block are nonzero.</p>
+      <p>Observable: the columns of $\cC{C}$ at the <em>first</em> column of each block are nonzero.</p>
+    </div>
+    <p class="rhyme">能控看 $B$：每块末行；能观看 $C$：每块首列。</p>
+    <p class="mem-en">Blocks with the same eigenvalue need linearly independent rows (columns), so a single-input system with two blocks of one eigenvalue is never controllable.</p>
+    <p class="zh-line">同一特征值有多个块时，这些行（列）还要线性无关；所以单输入时同一特征值有两个块，一定不能控。</p>
+  </div>
+  <div class="mem" id="m-q2-cdec">
+    <div class="mem-h">Controllable decomposition<span class="zh">能控性分解</span></div>
+    <div class="mem-a">$$\begin{gathered}x=Q\bar x,\qquad Q=\bm{q_1 & \cdots & q_k & \ast}\\ \bar A=\bm{\bar A_c & \bar A_{12}\\ 0 & \bar A_{\bar c}},\qquad \bar B=\bm{\bar B_c\\ 0}\end{gathered}$$</div>
+    <p class="rhyme">能控取列零在下，能观取行零在右。</p>
+    <p class="mem-en">The first $k=\operatorname{rank}\mathcal C$ columns are independent columns of $\mathcal C$, the rest complete $Q$. Column $j$ of $\bar A$ is the coordinate vector of $Aq_j$ ($AQ=Q\bar A$), no inverse needed.</p>
+    <p class="zh-line">前 $k=\operatorname{rank}\mathcal C$ 列取 $\mathcal C$ 的无关列，其余列任意补全使 $Q$ 可逆。$AQ=Q\bar A$：$\bar A$ 的第 $j$ 列是 $Aq_j$ 在基 $q_1,\dots,q_n$ 下的坐标，不必求逆。</p>
+  </div>
+  <div class="mem" id="m-q2-odec">
+    <div class="mem-h">Observable decomposition<span class="zh">能观性分解</span></div>
+    <div class="mem-a">$$\begin{gathered}\bar x=Tx,\qquad T=\bm{t_1\\ \vdots\\ t_k\\ \ast}\\ \bar A=\bm{\bar A_o & 0\\ \bar A_{21} & \bar A_{\bar o}},\qquad \bar C=\bm{\bar C_o & 0}\end{gathered}$$</div>
+    <p class="rhyme">能观取行零在右：$T$ 的前几行抄 $\mathcal O$ 的无关行。</p>
+    <p class="mem-en">The first $k=\operatorname{rank}\mathcal O$ rows are independent rows of $\mathcal O$, the rest complete $T$; the unobservable modes are $\lambda(\bar A_{\bar o})$.</p>
+    <p class="zh-line">前 $k=\operatorname{rank}\mathcal O$ 行取 $\mathcal O$ 的无关行，其余行任意补全；不能观模态是 $\lambda(\bar A_{\bar o})$。</p>
+  </div>
+  <div class="mem" id="m-q2-kalman">
+    <div class="mem-h">Kalman decomposition<span class="zh">Kalman 分解</span></div>
+    <div class="mem-a">$$G(s)=\bar{\cC{C}}_{co}(sI-\bar{\cA{A}}_{co})^{-1}\bar{\cB{B}}_{co}+\cD{D}$$</div>
+    <p class="rhyme">四块里面只一块，能控能观进传函。</p>
+    <p class="mem-en">The four parts are $co$, $c\bar o$, $\bar co$ and $\bar c\bar o$; only $co$ reaches the transfer function, while internal stability needs all eigenvalues.</p>
+    <p class="zh-line">状态分成 $co$、$c\bar o$、$\bar co$、$\bar c\bar o$ 四块，传递函数只含 $co$ 块；内部稳定性要看全部特征值。</p>
+  </div>
+  <div class="mem" id="m-q2-stab">
+    <div class="mem-h">Stabilizable and detectable<span class="zh">可镇定与可检测</span></div>
+    <div class="mem-a">
+      <p>Stabilizable $\iff$ every uncontrollable eigenvalue has $\operatorname{Re}\lambda\lt0$.</p>
+      <p>Detectable $\iff$ every unobservable eigenvalue has $\operatorname{Re}\lambda\lt0$.</p>
+    </div>
+    <p class="rhyme">管不到的要自稳，叫可镇定；看不见的要自稳，叫可检测；虚轴上的不算稳。</p>
+    <p class="mem-en">$\operatorname{Re}\lambda=0$ counts as unstable. Name the hidden eigenvalue and its real part.</p>
+    <p class="zh-line">$\operatorname{Re}\lambda=0$ 算不稳定。答题写出隐藏块是哪个特征值、实部是多少。</p>
+  </div>
+  <div class="mem" id="m-q2-param">
+    <div class="mem-h">A parameter in $A$ or $B$ (2023-2024 Q2)<span class="zh">含参数的能控性</span></div>
+    <div class="mem-a">$$\det\mathcal C(\alpha)=0\ \Rightarrow\ \text{the bad values of }\alpha$$</div>
+    <p class="rhyme">含参数，令行列式为零；解出坏值，再代回求秩。</p>
+    <p class="mem-en">Answer as "controllable if and only if $\alpha\ne\dots$"; substitute each bad value and find the rank, which fixes the block sizes of the decomposition.</p>
+    <p class="zh-line">结论写成"当且仅当 $\alpha\ne\dots$ 时能控"；坏值代回后求秩，决定分解的块大小。</p>
+  </div>
+  <div class="mem" id="m-q2-dual">
+    <div class="mem-h">Duality<span class="zh">对偶</span></div>
+    <div class="mem-a">$$(\cA{A},\cC{C})\ \text{observable}\iff(\cA{A}^T,\cC{C}^T)\ \text{controllable}$$</div>
+    <p class="rhyme">能观问题转置做，只学一边就够了。</p>
+    <p class="mem-en">Treat $A^T$ as the system matrix and $C^T$ as the input matrix.</p>
+    <p class="zh-line">把 $A^T$ 当作系统矩阵、$C^T$ 当作输入矩阵，能观性问题就变成能控性问题。</p>
+  </div>
+</div>
+
+<h3>Answer skeleton<span class="zh">答题骨架</span></h3>
+<p class="rhyme">先实现、再判秩、搭基底、写分块、读隐藏、下结论。</p>
+<ol class="recipe">
+  <li>If a transfer function or ODE is given: factor numerator and denominator, then write the controllable canonical form.<div class="zh-line">给传递函数或微分方程时：先因式分解，再写能控标准形</div></li>
+  <li>Build $\mathcal C$ and $\mathcal O$, give their ranks and the verdicts in words.<div class="zh-line">构造 $\mathcal C$、$\mathcal O$，写出秩和文字结论</div></li>
+  <li>Rank $k\lt n$: choose $Q$ (columns from $\mathcal C$) or $T$ (rows from $\mathcal O$) and complete it.<div class="zh-line">秩小于 $n$：取 $Q$ 的列或 $T$ 的行并补全</div></li>
+  <li>Compute $\bar A,\bar B,\bar C$; check the zero blocks are where they must be.<div class="zh-line">算出 $\bar A$、$\bar B$、$\bar C$，检查零块位置</div></li>
+  <li>Read the eigenvalues of the hidden block; give the stabilizable or detectable verdict with them.<div class="zh-line">读出隐藏块的特征值，据此判断可镇定、可检测</div></li>
+  <li>If asked, the transfer function from the $co$ block; it must agree with the cancellation.<div class="zh-line">需要时由 $co$ 块求传递函数，应与对消结果一致</div></li>
+</ol>
+
+<h3>Traps<span class="zh">易错点</span></h3>
+<div class="call trap"><h4>&#x26A0;&#xFE0F; Where Q2 marks are lost</h4>
+<ul>
+  <li>A transfer function with a hidden common factor: factor before you realize, and say which mode is lost.<div class="zh-line">传递函数藏着公因式：实现前先分解，并指出丢掉的模态</div></li>
+  <li>An eigenvalue on the imaginary axis counts as unstable for stabilizable and detectable.<div class="zh-line">虚轴上的特征值在判断可镇定、可检测时算不稳定</div></li>
+  <li>Multi-input: $n-\operatorname{rank}B+1$ blocks of $\mathcal C$ are enough; do not stop at a square sub-matrix.<div class="zh-line">多输入只需 $n-\operatorname{rank}B+1$ 块；不要只看一个方阵子块</div></li>
+</ul></div>
+<p class="src-links">Study: <a href="chapter-05-controllability-and-observability.html#rank">Ch.5 rank test</a>, <a href="chapter-05-controllability-and-observability.html#kalman">Ch.5 Kalman</a>, <a href="chapter-05-controllability-and-observability.html#stab">Ch.5 stabilizable</a>, <a href="chapter-01-introduction-to-dynamical-systems.html#ccf">Ch.1 canonical form</a>. Evidence: <a href="exam-focus.html#s-q2">slot map</a>, <a href="exam-focus.html#p-q2">2026 prediction</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q2.</p>
+
+<!-- ============================ Q3(a) ============================ -->
+<h2 id="q3a" data-toc="&#x33;&#xFE0F;&#x20E3; Q3(a) Stability">&#x33;&#xFE0F;&#x20E3; Q3(a): stability</h2>
+<p class="lede">Two years running: a nonlinear system, its equilibria and linearization, and a given Lyapunov function whose $\dot V$ is only semidefinite. The alternative (2023-2024): BIBO versus internal stability with an unstable pole-zero cancellation.</p>
+<p class="zh-line">连续两年：非线性系统求平衡点和线性化，再用给定的 Lyapunov 函数判断，而且 $\dot V$ 只是半负定。另一种考法（2023-2024）：BIBO 稳定与内部稳定的区别，含不稳定的零极点对消。</p>
+<ul class="recall">
+  <li>Linearization: Hurwitz Jacobian means locally exponentially stable; an eigenvalue on the axis is inconclusive.<div class="zh-line">线性化：雅可比矩阵 Hurwitz 则局部指数稳定；有特征值在虚轴上则无法判断</div></li>
+  <li>Semidefinite $\dot V$: show that $\dot V\equiv0$ forces $x\equiv0$ (condition (ii)').<div class="zh-line">$\dot V$ 半负定：证明 $\dot V\equiv0$ 只在零解上成立</div></li>
+</ul>
+
+<h3>Must-know formulas<span class="zh">必背公式</span></h3>
+<div class="mem-grid">
+  <div class="mem" id="m-q3-eq">
+    <div class="mem-h">Equilibria<span class="zh">平衡点</span></div>
+    <div class="mem-a">$$\dot x=f(x):\qquad x_e\ \text{is an equilibrium}\iff f(x_e)=0$$</div>
+    <p class="rhyme">右端全为零，因式分情况，每支解到底。</p>
+    <p class="mem-en">Split a factored equation such as $x_2(1-x_1x_2)=0$ into cases and solve each fully; with an input, use a constant $\bar u$.</p>
+    <p class="zh-line">例如 $x_2(1-x_1x_2)=0$ 拆成两种情况，每种都解到底或说明无实数解；有输入时取常数输入 $\bar u$。</p>
+  </div>
+  <div class="mem" id="m-q3-jac">
+    <div class="mem-h">Linearization<span class="zh">线性化</span></div>
+    <div class="mem-a">$$\delta\dot x=A\,\delta x,\qquad A=\frac{\partial f}{\partial x}\Big|_{x_e},\quad A_{ij}=\frac{\partial f_i}{\partial x_j}$$</div>
+    <p class="rhyme">先求偏导后代点；行是方程，列是变量。</p>
+    <p class="mem-en">Substitute each equilibrium separately; $\delta x=x-x_e$ is the small deviation.</p>
+    <p class="zh-line">每个平衡点各代一次；$\delta x=x-x_e$ 是偏离平衡点的小量。</p>
+  </div>
+  <div class="mem" id="m-q3-ind">
+    <div class="mem-h">Stability from the linearization (Theorem 5.14)<span class="zh">由线性化判稳定</span></div>
+    <div class="mem-a">
+      <p>All $\operatorname{Re}\lambda_i\lt0$: locally exponentially stable.</p>
+      <p>Some $\operatorname{Re}\lambda_i\gt0$: unstable. &nbsp;Some $\operatorname{Re}\lambda_i=0$, rest negative: inconclusive.</p>
+    </div>
+    <p class="rhyme">左半局部指数稳，右半有一就不稳，虚轴上面说不准。</p>
+    <p class="mem-en">The result holds only near the equilibrium, never globally; when it is inconclusive, use a Lyapunov function.</p>
+    <p class="zh-line">结论只在平衡点附近成立，不能写"全局"；无法判断时改用 Lyapunov 函数。</p>
+  </div>
+  <div class="mem" id="m-q3-direct">
+    <div class="mem-h">Direct method, global (Corollary 5.1)<span class="zh">直接法与全局渐近稳定</span></div>
+    <div class="mem-a">$$\begin{gathered}V\gt0,\qquad \dot V=\nabla V\cdot f(x)\lt0\ \ (x\ne0)\\ V\to\infty\ \text{as}\ \|x\|\to\infty\ \Rightarrow\ x=0\ \text{GAS}\end{gathered}$$</div>
+    <p class="rhyme">$V$ 正定，$\dot V$ 负定，径向无界全局稳。</p>
+    <p class="mem-en">All three conditions are needed, and a global claim needs radial unboundedness stated. The method is only sufficient: a $V$ that fails proves nothing.</p>
+    <p class="zh-line">三个条件缺一不可；要"全局"结论，径向无界必须写出来。直接法只是充分条件：给定的 $V$ 不满足，推不出不稳定。</p>
+  </div>
+  <div class="mem" id="m-q3-semi">
+    <div class="mem-h">Only semidefinite $\dot V$: condition (ii)'<span class="zh">$\dot V$ 只是半负定</span></div>
+    <div class="mem-a"><p>$\dot V\le0$, and $\dot V$ is not identically zero along any nonzero solution.</p></div>
+    <p class="rhyme">$\dot V$ 半负别慌张：设它恒零推下去，只剩零解就收场。</p>
+    <p class="mem-en">Assume $\dot V\equiv0$ on a solution, for example $x_2\equiv0$; then $\dot x_2\equiv0$, and the state equation forces $x_1\equiv0$.</p>
+    <p class="zh-line">做法：设某解上 $\dot V\equiv0$，例如推出 $x_2\equiv0$，于是 $\dot x_2\equiv0$，代入状态方程得 $x_1\equiv0$。</p>
+  </div>
+  <div class="mem" id="m-q3-vdot">
+    <div class="mem-h">Derivative along trajectories<span class="zh">沿轨线求导</span></div>
+    <div class="mem-a">$$\dot V(x)=\frac{\partial V}{\partial x_1}\dot x_1+\frac{\partial V}{\partial x_2}\dot x_2$$</div>
+    <p class="rhyme">代入方程先看交叉项，抵消之后提公因。</p>
+    <p class="mem-en">Substitute the state equations, check whether the cross terms cancel, then factor to a form whose sign is obvious, such as $-x_2^2(\cdots)$.</p>
+    <p class="zh-line">把 $\dot x_i$ 换成状态方程右端，展开后先找交叉项是否抵消，再写成 $-x_2^2(\cdots)$ 这类一眼看出符号的形式。</p>
+  </div>
+  <div class="mem" id="m-q3-bibo">
+    <div class="mem-h">BIBO versus internal (2023-2024 Q3(a))<span class="zh">BIBO 与内部稳定</span></div>
+    <div class="mem-a">$$\{\text{poles of the reduced }G\}\subseteq\{\text{eigenvalues of }\cA{A}\}$$</div>
+    <p class="rhyme">内部稳定看 $A$，BIBO 看约后极点；渐近可推 BIBO，反推须无对消。</p>
+    <p class="mem-en">Internal stability uses the eigenvalues of $A$ only, never the reduced transfer function; BIBO uses the poles after cancelling common factors.</p>
+    <p class="zh-line">内部稳定只看 $A$ 的特征值，绝不用约分后的传递函数；BIBO 看约去公因式后的极点。</p>
+  </div>
+  <div class="mem" id="m-q3-2x2">
+    <div class="mem-h">$2\times2$ shortcut<span class="zh">二阶速判</span></div>
+    <div class="mem-a">$$\begin{gathered}\lambda^2-(\operatorname{tr}A)\lambda+\det A=0\\ A\ \text{Hurwitz}\iff\operatorname{tr}A\lt0,\ \det A\gt0\end{gathered}$$</div>
+    <p class="rhyme">二阶判稳：迹为负，行列式为正。</p>
+    <p class="mem-en">$\det A\lt0$ means one positive and one negative eigenvalue; $\operatorname{tr}A=0$ with $\det A\gt0$ gives imaginary eigenvalues, so the linearization is inconclusive.</p>
+    <p class="zh-line">$\det A\lt0$ 说明一正一负；$\operatorname{tr}A=0$ 且 $\det A\gt0$ 是一对纯虚根，线性化无法判断。</p>
+  </div>
+  <div class="mem" id="m-q3-doa">
+    <div class="mem-h">Domain of attraction estimate<span class="zh">吸引域的估计</span></div>
+    <div class="mem-a"><p>$\Omega_c=\{x: V(x)\lt c\}$ bounded and $\dot V\lt0$ in $\Omega_c$ except at 0 $\Rightarrow$ $\Omega_c$ lies in the domain of attraction; take the largest such $c$.</p></div>
+    <p class="rhyme">水平集里 $\dot V$ 负，$c$ 取到最大不越界。</p>
+    <p class="mem-en">Prof. Xie listed the domain of attraction in the Week 7 scope and pointed to the example; other equilibria are never inside the estimate.</p>
+    <p class="zh-line">谢老师第 7 周把吸引域列入范围，并让大家看一下例题；其他平衡点一定不在估计里面。</p>
+  </div>
+</div>
+
+<h3>Answer skeleton<span class="zh">答题骨架</span></h3>
+<p class="rhyme">找平衡、求雅可比、代点看特征；验 $V$ 正、算 $\dot V$、半负再补 (ii)'。</p>
+<ol class="recipe">
+  <li>Solve $f(x)=0$ case by case; list every equilibrium.<div class="zh-line">分情况解 $f(x)=0$，列出所有平衡点</div></li>
+  <li>Jacobian in symbols, then substitute each equilibrium.<div class="zh-line">先求符号形式的雅可比矩阵，再代入每个平衡点</div></li>
+  <li>Eigenvalues and the Theorem 5.14 verdict for each (local only).<div class="zh-line">每个平衡点的特征值与结论（只是局部的）</div></li>
+  <li>Given $V$: show $V\gt0$ and radially unbounded.<div class="zh-line">给定 $V$：证明正定且径向无界</div></li>
+  <li>$\dot V$ along trajectories, simplified to a sign you can read.<div class="zh-line">沿轨线求 $\dot V$，化简到能看出符号</div></li>
+  <li>If $\dot V$ is only semidefinite, the (ii)' argument; then state GAS or the local result.<div class="zh-line">半负定时补 (ii)' 论证，再写全局或局部结论</div></li>
+</ol>
+<p>For the BIBO version: eigenvalues of $A$ first; then $G(s)$, cancel common factors, read the poles; give both verdicts and name the cancelled mode.</p>
+<p class="zh-line">BIBO 版本：先求 $A$ 的特征值，再求 $G(s)$ 并约分看极点，两个结论都写出，并指出被约掉的模态。</p>
+
+<h3>Traps<span class="zh">易错点</span></h3>
+<div class="call trap"><h4>&#x26A0;&#xFE0F; Where Q3(a) marks are lost</h4>
+<ul>
+  <li>Writing "globally stable" from a linearization.<div class="zh-line">由线性化写出"全局稳定"</div></li>
+  <li>Stopping at "$\dot V\le0$, so asymptotically stable": the semidefinite case needs (ii)'.<div class="zh-line">只写"$\dot V\le0$ 所以渐近稳定"：半负定必须补 (ii)'</div></li>
+  <li>Declaring "not BIBO stable" before factoring the numerator.<div class="zh-line">没分解分子就下"不是 BIBO 稳定"的结论</div></li>
+</ul></div>
+<p class="src-links">Study: <a href="chapter-04-stability.html#nl">Ch.4 nonlinear</a>, <a href="chapter-04-stability.html#versus">Ch.4 BIBO vs internal</a>, <a href="chapter-01-introduction-to-dynamical-systems.html#lin">Ch.1 linearization</a>. Evidence: <a href="exam-focus.html#s-q3a">slot map</a>, <a href="exam-focus.html#p-q3a">2026 prediction</a>, <a href="exam-focus.html#h-nl">Week 6</a>, <a href="exam-focus.html#h-w07">Week 7</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q3(a).</p>
+
+<!-- ============================ Q3(b) ============================ -->
+<h2 id="q3b" data-toc="&#x1F9EE; Q3(b) Polynomial matrix">&#x1F9EE; Q3(b): one polynomial-matrix property</h2>
+<p class="lede">Ten marks, one property: where the rank of $P(s)$ drops (2023-2024), a unimodular $U$ with $UP$ diagonal (2024-2025), or whether $XP+YQ=I$ has a solution (2025-2026).</p>
+<p class="zh-line">10 分，考一个性质：$P(s)$ 在哪些点降秩（2023-2024）、求幺模 $U$ 使 $UP$ 为对角阵（2024-2025）、$XP+YQ=I$ 是否有解（2025-2026）。</p>
+<ul class="recall">
+  <li>Factor every entry first; common factors point at the rank drops.<div class="zh-line">先把每个元素因式分解；公因式指向降秩点</div></li>
+  <li>Right coprime $\iff$ Bezout solvable $\iff$ $[D;N]$ full rank at every root of $\det D$.<div class="zh-line">右互质、Bezout 有解、在 $\det D$ 的根处满秩，三者等价</div></li>
+</ul>
+
+<h3>Must-know formulas<span class="zh">必背公式</span></h3>
+<div class="mem-grid">
+  <div class="mem" id="m-q3b-elem">
+    <div class="mem-h">Elementary row operations<span class="zh">三种初等行变换</span></div>
+    <div class="mem-a"><p>$r_i\leftrightarrow r_j$; &nbsp; $c\,r_i$ with a constant $c\ne0$; &nbsp; $r_i+a(s)\,r_j$ with any polynomial $a(s)$.</p></div>
+    <p class="rhyme">换两行、乘常数、加多项式倍；乘多项式不算数。</p>
+    <p class="mem-en">Multiplying or dividing a row by a polynomial such as $s+1$ is not an elementary operation.</p>
+    <p class="zh-line">只能用非零常数乘一行；用 $s+1$ 这类多项式去乘或除一行都不是初等变换。</p>
+  </div>
+  <div class="mem" id="m-q3b-uni">
+    <div class="mem-h">Unimodular<span class="zh">幺模矩阵</span></div>
+    <div class="mem-a">$$\begin{aligned}U(s)\ \text{unimodular}&\iff\det U(s)=c\ne0\\ &\iff U^{-1}(s)\ \text{polynomial}\end{aligned}$$</div>
+    <p class="rhyme">行列式是非零常数，逆阵还是多项式。</p>
+    <p class="mem-en">A sequence of elementary row operations is a left multiplication by $U=E_k\cdots E_2E_1$, the later operation on the left.</p>
+    <p class="zh-line">一串初等行变换就是左乘一个幺模矩阵：$U=E_k\cdots E_2E_1$，后做的写在左边。</p>
+  </div>
+  <div class="mem" id="m-q3b-rank">
+    <div class="mem-h">Rank and rank drops<span class="zh">秩与降秩点</span></div>
+    <div class="mem-a"><p>$\operatorname{rank}P(s)$ = the largest order of a minor that is not identically zero. For full column rank $r$, $\operatorname{rank}P(s_0)\lt r$ $\iff$ every $r\times r$ minor vanishes at $s_0$.</p></div>
+    <p class="rhyme">降秩点：所有最高阶子式的公共根，复根也要算。</p>
+    <p class="mem-en">One vanishing minor is not enough; all of them must vanish together.</p>
+    <p class="zh-line">某一个子式为零不够，必须全部同时为零。</p>
+  </div>
+  <div class="mem wide" id="m-q3b-coprime">
+    <div class="mem-h">Right coprime, Theorem 7.3<span class="zh">右互质的三个等价条件</span></div>
+    <div class="mem-a">$$\begin{aligned}&\text{(i)}\ \ \text{GCRD of }N,D\ \text{unimodular}\\ \iff&\text{(ii)}\ \ \exists\,X,Y:\ X(s)N(s)+Y(s)D(s)=I\\ \iff&\text{(iii)}\ \operatorname{rank}\bm{D(s_0)\\ N(s_0)}=m\ \ \forall s_0\in\mathbb C\end{aligned}$$</div>
+    <p class="rhyme">右互质三说法：公因子是幺模、Bezout 有解、上下叠起处处满秩；只查 $\det D$ 的根。</p>
+    <p class="mem-en">Elsewhere $D(s_0)$ is nonsingular, so only the roots of $\det D$ need testing. "Do $X$ and $Y$ exist?" asks for (ii): answer by the rank test with the reason (Week 11); computing $X$ and $Y$ is usually not asked.</p>
+    <p class="zh-line">$D(s_0)$ 非奇异时自然满秩，所以只查 $\det D$ 的根。问"是否存在 $X$、$Y$"就是问中间那条，用秩检验回答并写出理由（第 11 周）；一般不要求求出 $X$、$Y$。</p>
+  </div>
+  <div class="mem" id="m-q3b-hermite">
+    <div class="mem-h">Row Hermite form<span class="zh">行 Hermite 形</span></div>
+    <div class="mem-a"><p>Upper triangular, monic diagonal entries, each entry above the diagonal of lower degree than the diagonal entry in its column, zero rows at the bottom.</p></div>
+    <p class="rhyme">上三角、对角首一、上方次数低。</p>
+    <p class="mem-en">Prof. Su (Week 8): when asked for $R(s)$ or $U(s)$, finish at the row Hermite form, so the answer is unique and easy to mark.</p>
+    <p class="zh-line">苏老师（第 8 周）：要求求 $R(s)$ 或 $U(s)$ 时化到行 Hermite 形，答案唯一，便于评分。</p>
+  </div>
+  <div class="mem" id="m-q3b-factor">
+    <div class="mem-h">Factor first<span class="zh">先因式分解</span></div>
+    <div class="mem-a">$$\begin{gathered}s^2+5s+6=(s+2)(s+3)\\ s^3+8=(s+2)(s^2-2s+4)\end{gathered}$$</div>
+    <p class="rhyme">多项式矩阵先分解，公因式里藏答案。</p>
+    <p class="mem-en">Common factors show which row to factor first, which $s_0$ may drop the rank, and what the GCRD may contain.</p>
+    <p class="zh-line">公因式告诉你哪一行可以先提因子、哪个 $s_0$ 可能降秩、最大公右因子里可能有什么。</p>
+  </div>
+</div>
+
+<h3>Answer skeleton<span class="zh">答题骨架</span></h3>
+<ol class="recipe">
+  <li>Factor every entry.<div class="zh-line">把每个元素因式分解</div></li>
+  <li>Rank questions: the maximal minors, their common roots; state the rank there.<div class="zh-line">秩的问题：求最高阶子式和公共根，写出这些点的秩</div></li>
+  <li>Unimodular $U$: row operations one by one, each written down; $U=E_k\cdots E_1$; check $\det U$ is a nonzero constant.<div class="zh-line">求幺模 $U$：逐步写出每次行变换，相乘得 $U$，检查行列式为非零常数</div></li>
+  <li>Bezout: rank test at the roots of $\det D$ (or of $\det P$), then the conclusion with Theorem 7.3.<div class="zh-line">Bezout：在行列式的根处做秩检验，再引用定理 7.3 下结论</div></li>
+</ol>
+<div class="call trap"><h4>&#x26A0;&#xFE0F; Traps</h4>
+<ul>
+  <li>The calculator may check arithmetic but cannot give the row Hermite form: show the row operations (Week 8).<div class="zh-line">计算器可以核对运算，但不能直接给出行 Hermite 形：行变换步骤要写出（第 8 周）</div></li>
+  <li>In 2025-2026 Q3(b) the letters are $XP+YQ=I$ with $P$ in the role of $D$: read which matrix is square before testing.<div class="zh-line">2025-2026 Q3(b) 写成 $XP+YQ=I$，$P$ 相当于 $D$：先看清哪个是方阵</div></li>
+</ul></div>
+<p class="src-links">Study: <a href="chapter-07-polynomial-fraction-description.html#basics">Ch.7 unimodular, rank</a>, <a href="chapter-07-polynomial-fraction-description.html#coprime">Ch.7 coprimeness</a>. Evidence: <a href="exam-focus.html#s-q3b">slot map</a>, <a href="exam-focus.html#h-order">Week 8 method order</a>, <a href="exam-focus.html#h-hermite">Hermite form</a>, <a href="exam-focus.html#h-bezout">Bezout</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q3(b).</p>
+
+<!-- ============================ Q4 ============================ -->
+<h2 id="q4" data-toc="&#x34;&#xFE0F;&#x20E3; Q4 Fractions">&#x34;&#xFE0F;&#x20E3; Q4: fractions, coprimeness, poles and zeros</h2>
+<p class="lede">A $2\times2$ or $2\times3$ $G(s)$: a right fraction with one factor given, coprimeness, column reduced, McMillan degree; or poles and transmission zeros from the minors, which Prof. Su called very typical (Week 13).</p>
+<p class="zh-line">$2\times2$ 或 $2\times3$ 的 $G(s)$：给定一个因子求右分式、判互质、判列既约、求 McMillan 阶；或由子式求极点与传输零点（苏老师第 13 周称其非常典型）。</p>
+<ul class="recall">
+  <li>Poles from $\det D$, zeros from $N$, both from a coprime fraction.<div class="zh-line">极点看 $\det D$，零点看 $N$，都要用互质分式</div></li>
+  <li>McMillan degree uses all minors, and equals the dimension of a minimal realization.<div class="zh-line">McMillan 阶要看全部子式，它等于最小实现的维数</div></li>
+</ul>
+
+<h3>Must-know formulas<span class="zh">必背公式</span></h3>
+<div class="mem-grid">
+  <div class="mem" id="m-q4-rpfd">
+    <div class="mem-h">Right fraction by columns<span class="zh">右分式按列取分母</span></div>
+    <div class="mem-a">$$G=ND^{-1},\quad D=\operatorname{diag}(d_1,\dots,d_m),\quad N=GD$$</div>
+    <p class="rhyme">右分式按列取分母，$N=GD$ 必是多项式。</p>
+    <p class="mem-en">$d_j$ is the lcm of the denominators in column $j$. Given $D$: $N=GD$. Given $N$ with $G$ square and invertible: $D=G^{-1}N$, or solve $G\,d_j=n_j$ column by column. Check $GD=N$ and that $D$ is polynomial.</p>
+    <p class="zh-line">$d_j$ 取第 $j$ 列所有分母的最小公倍式。给定 $D$ 时 $N=GD$；给定 $N$ 且 $G$ 为可逆方阵时 $D=G^{-1}N$，或逐列解 $G\,d_j=n_j$；做完代回检查 $GD=N$，且 $D$ 是多项式矩阵。</p>
+  </div>
+  <div class="mem" id="m-q4-gcrd">
+    <div class="mem-h">GCRD by row operations<span class="zh">行变换求最大公右因子</span></div>
+    <div class="mem-a">$$U\bm{D\\ N}=\bm{R\\ 0},\qquad \bar D=DR^{-1},\quad \bar N=NR^{-1}$$</div>
+    <p class="rhyme">右因子用行变换：$D$ 上 $N$ 下压成 $R$，右边除掉就互质。</p>
+    <p class="mem-en">Prof. Su (Week 8): this question appears often in the final. The roots of $\det R$ are where the rank test fails; $R$ unimodular means coprime.</p>
+    <p class="zh-line">苏老师（第 8 周）：这类题期末经常出现。$\det R$ 的根正是秩检验失败的点；$R$ 幺模就是互质。</p>
+  </div>
+  <div class="mem" id="m-q4-test">
+    <div class="mem-h">Coprimeness, test order<span class="zh">互质判断的顺序</span></div>
+    <div class="mem-a">$$\operatorname{rank}\bm{D(s_0)\\ N(s_0)}=m\quad\text{at every root }s_0\text{ of }\det D$$</div>
+    <p class="rhyme">先猜分式再查秩，不互质才提 $R$。</p>
+    <p class="mem-en">Week 8 order: write an easy fraction and test the rank at the roots of $\det D$; if all pass it is coprime, otherwise row reduce.</p>
+    <p class="zh-line">第 8 周的顺序：先写一个容易的分式，在 $\det D$ 的根处查秩；全部通过就互质，有点失败再做行变换。</p>
+  </div>
+  <div class="mem" id="m-q4-colred">
+    <div class="mem-h">Column reduced<span class="zh">列既约</span></div>
+    <div class="mem-a">$$\begin{aligned}D(s)&=D_{hc}\operatorname{diag}(s^{c_j})+\text{lower terms}\\ \text{column reduced}&\iff\det D_{hc}\ne0\\ &\iff\deg\det D=\textstyle\sum_j c_j\end{aligned}$$</div>
+    <p class="rhyme">按整列最高次取系数，$D_{hc}$ 可逆就列既约。</p>
+    <p class="mem-en">Column $j$ of $D_{hc}$ holds the coefficients of $s^{c_j}$ in column $j$: use the degree of the whole column, not each entry's own leading term.</p>
+    <p class="zh-line">$D_{hc}$ 的第 $j$ 列取第 $j$ 列中 $s^{c_j}$ 的系数：按整列的次数取，不是各元素自己的首项。</p>
+  </div>
+  <div class="mem" id="m-q4-711">
+    <div class="mem-h">Theorem 7.11<span class="zh">列次数与严格真</span></div>
+    <div class="mem-a">$$ND^{-1}\ \text{strictly proper}\ \Rightarrow\ c_j[N]\lt c_j[D]\ \ \forall j$$</div>
+    <p class="rhyme">列次严格小，只是必要；$D$ 列既约，才算充分。</p>
+    <p class="mem-en">Prof. Su stressed this theorem in Week 8; it is why two Q4s asked whether $D$ is column reduced.</p>
+    <p class="zh-line">苏老师（第 8 周）强调这条定理非常重要；这就是两年的 Q4 都问列既约的原因。</p>
+  </div>
+  <div class="mem" id="m-q4-mcm">
+    <div class="mem-h">McMillan degree<span class="zh">McMillan 阶</span></div>
+    <div class="mem-a">$$\begin{aligned}\delta G&=\deg\Delta_G=\deg\det D\ \ (\text{coprime})\\ &=\dim(\text{minimal realization})\end{aligned}$$</div>
+    <p class="rhyme">McMillan 看全部子式，只看元素会少算；它就是最小实现的维数。</p>
+    <p class="mem-en">$\Delta_G$ is the lcm of the denominators of all minors after reduction; $\deg\det D$ of a non-coprime fraction is only an upper bound. The final asks the dimension, not the construction (Week 11).</p>
+    <p class="zh-line">$\Delta_G$ 是所有阶子式（约分后）分母的最小公倍式。非互质分式的 $\deg\det D$ 只是上界。期末只问维数，不考构造（第 11 周）。</p>
+  </div>
+  <div class="mem wide" id="m-q4-zero">
+    <div class="mem-h">Poles and transmission zeros (2025-2026 Q4)<span class="zh">极点与传输零点</span></div>
+    <div class="mem-a">$$\begin{gathered}\text{poles: roots of }\Delta_G\ \ (=\det D\ \text{for a coprime fraction})\\ \text{maximal minor}_i=\frac{n_i(s)}{\Delta_G(s)},\qquad z(s)=\gcd_i\,n_i(s)\\ \text{coprime }ND^{-1}:\ \ s_0\ \text{is a zero}\iff\operatorname{rank}N(s_0)\lt\min(m,p)\\ \text{square }N:\ \ \det N(s_0)=0\end{gathered}$$</div>
+    <p class="rhyme">极点看 $D$，零点看 $N$；零点要所有最高阶子式一起为零。</p>
+    <p class="mem-en">Write every maximal minor over the same $\Delta_G$ before taking the gcd of the numerators; one vanishing minor is not enough. In a MIMO system one point can be both a pole and a zero.</p>
+    <p class="zh-line">每个最高阶子式都要写在同一个分母 $\Delta_G$ 上再取分子的最大公因式；某一个子式为零不够。多变量系统里同一点可以既是极点又是零点。</p>
+  </div>
+  <div class="mem" id="m-q4-colop">
+    <div class="mem-h">Making $D$ column reduced<span class="zh">化为列既约</span></div>
+    <div class="mem-a"><p>Take $v\ne0$ with $D_{hc}v=0$; replace the column of highest degree among those with $v_j\ne0$ by $\frac{1}{v_j}\sum_i v_i\,s^{c_j-c_i}\,\text{col}_i$; apply the same $U(s)$ to $N$.</p></div>
+    <p class="rhyme">$D_{hc}$ 奇异找零向量，列变换消掉最高次，$N$ 跟着一起变。</p>
+    <p class="mem-en">Repeat until $\det D_{hc}\ne0$; Prof. Su (Week 13) said column reduction is asked only occasionally.</p>
+    <p class="zh-line">反复做到 $\det D_{hc}\ne0$；苏老师第 13 周说列既约只是偶尔考。</p>
+  </div>
+</div>
+
+<h3>Answer skeleton<span class="zh">答题骨架</span></h3>
+<p class="rhyme">分解、写分式、查根秩、提 $R$、对阶数、查列既约、读极零。</p>
+<ol class="recipe">
+  <li>Factor every entry of $G$.<div class="zh-line">把 $G$ 的每个元素因式分解</div></li>
+  <li>Write the fraction, or complete the given factor ($N=GD$; $D=G^{-1}N$ only for a square invertible $G$); verify $GD=N$ at one value of $s$.<div class="zh-line">写出分式，或补出另一个因子（$D=G^{-1}N$ 只适用于可逆方阵 $G$），在一个数值点上验证</div></li>
+  <li>Roots of $\det D$; rank of $[D;N]$ at each.<div class="zh-line">求 $\det D$ 的根，逐个做秩检验</div></li>
+  <li>A root fails: row reduce to $R$, divide it out.<div class="zh-line">有根不通过：行变换求 $R$ 并除掉</div></li>
+  <li>Check $\deg\det\bar D=\delta G$.<div class="zh-line">检查阶数等于 McMillan 阶</div></li>
+  <li>Column degrees, $D_{hc}$, $\det D_{hc}$; Theorem 7.11 if properness is asked.<div class="zh-line">列次数、$D_{hc}$ 及其行列式；问真性时引用定理 7.11</div></li>
+  <li>Poles, zeros, McMillan degree, minimal dimension.<div class="zh-line">极点、零点、McMillan 阶、最小实现维数</div></li>
+</ol>
+<div class="call trap"><h4>&#x26A0;&#xFE0F; Traps that recur in Q4</h4>
+<ul>
+  <li>All three Q4s hide common factors in expanded polynomials: factor first.<div class="zh-line">三年的 Q4 都把公因式藏在展开式里：先分解</div></li>
+  <li>The lcm of the entries understates the McMillan degree: use all minors.<div class="zh-line">只看元素的最小公倍式会低估 McMillan 阶</div></li>
+  <li>2025-2026 Q4: $s=0$ is not a zero, because not every maximal minor vanishes there over the pole polynomial.<div class="zh-line">2025-2026 Q4：$s=0$ 不是零点，因为不是所有最高阶子式的分子都在那里为零</div></li>
+</ul></div>
+<p class="src-links">Study: <a href="chapter-07-polynomial-fraction-description.html#gcrd">Ch.7 GCRD</a>, <a href="chapter-07-polynomial-fraction-description.html#colred">Ch.7 column reduced</a>, <a href="chapter-07-polynomial-fraction-description.html#mcmillan">Ch.7 McMillan</a>, <a href="chapter-08-polynomial-fraction-applications.html#poles">Ch.8 poles</a>, <a href="chapter-08-polynomial-fraction-applications.html#zeros">Ch.8 zeros</a>. Evidence: <a href="exam-focus.html#s-q4">slot map</a>, <a href="exam-focus.html#p-q4">2026 prediction</a>, <a href="exam-focus.html#h-gcrd">Week 8</a>, <a href="exam-focus.html#h-colred">Theorem 7.11</a>, <a href="exam-focus.html#h-mcmillan">Week 9</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q4.</p>
+
+<!-- ============================ Q5 ============================ -->
+<h2 id="q5" data-toc="&#x35;&#xFE0F;&#x20E3; Q5 Compensator">&#x35;&#xFE0F;&#x20E3; Q5: compensator design, internal model, tracking</h2>
+<p class="lede">Unity feedback with a step reference and a step disturbance: internal model plus a Diophantine equation for given poles, then a follow-up on degree or robustness (2023-2024, 2024-2025); or a MIMO design with gains $K_1$ and $K_2/s$ (2025-2026). Prof. Su said robust tracking appears in almost every final (Week 10) and that the reference need not be a step (Week 13).</p>
+<p class="zh-line">单位反馈、阶跃参考加阶跃扰动：内模加丢番图方程配置给定极点，再追问阶数或鲁棒性（2023-2024、2024-2025）；或多变量设计求 $K_1$ 和 $K_2/s$（2025-2026）。苏老师：鲁棒跟踪几乎每次期末都考（第 10 周），参考信号不一定是阶跃（第 13 周）。</p>
+<ul class="recall">
+  <li>Closed-loop poles are the roots of $F=AD+BN$; with the internal model, $AD\phi+BN=F$ and $C=B/(A\phi)$.<div class="zh-line">闭环极点是 $F$ 的根；加内模后解 $AD\phi+BN=F$，补偿器 $C=B/(A\phi)$</div></li>
+  <li>Check first: $D,N$ coprime, and no root of $\phi$ is a plant zero.<div class="zh-line">先检查 $D$、$N$ 互质，且 $\phi$ 的根不是对象零点</div></li>
+</ul>
+
+<h3>Must-know formulas<span class="zh">必背公式</span></h3>
+<div class="mem-grid">
+  <div class="mem" id="m-q5-ufb">
+    <div class="mem-h">Unity feedback<span class="zh">单位反馈</span></div>
+    <div class="mem-a">$$\begin{gathered}C=\frac{B}{A},\qquad G=\frac{N}{D}\\ \hat g_o=\frac{pBN}{AD+BN},\qquad F=AD+BN\end{gathered}$$</div>
+    <p class="rhyme">闭环极点看 $F$：$AD$ 加 $BN$；$D$、$N$ 互质才能任意配。</p>
+    <p class="mem-en">Solvable for every $F$ if and only if $D$ and $N$ are coprime (Theorem 10.1); the closed-loop zeros are the roots of $BN$.</p>
+    <p class="zh-line">对任意 $F$ 可解当且仅当 $D$、$N$ 互质（定理 10.1）；闭环零点是 $BN$ 的根。</p>
+  </div>
+  <div class="mem" id="m-q5-deg">
+    <div class="mem-h">Degrees in the Diophantine equation<span class="zh">丢番图方程的次数</span></div>
+    <div class="mem-a">$$\begin{gathered}\deg D=n,\qquad \deg A=\deg B=m=n-1\\ \Rightarrow\ \deg F=2n-1,\ \text{unique solution}\end{gathered}$$</div>
+    <p class="rhyme">$m$ 取 $n-1$，$F$ 有 $2n-1$ 个极点，解唯一。</p>
+    <p class="mem-en">With an internal model, use $D\phi$ as the denominator and $n+\deg\phi$ as $n$; $m\ge n$ leaves free parameters. The number of desired poles is $\deg F$.</p>
+    <p class="zh-line">加内模时把 $D\phi$ 当作新分母、$n+\deg\phi$ 当作新的 $n$。$m\ge n$ 时有自由参数。期望极点个数等于 $\deg F$。</p>
+  </div>
+  <div class="mem" id="m-q5-phi">
+    <div class="mem-h">Choosing $\phi(s)$<span class="zh">内模 $\phi(s)$ 怎么取</span></div>
+    <div class="mem-a">$$\begin{gathered}\text{step}\to s,\qquad \text{ramp}\to s^2\\ \sin(\omega_0t+d)\to s^2+\omega_0^2\end{gathered}$$</div>
+    <p class="rhyme">阶跃配 $s$，斜坡配 $s^2$，正弦配 $s^2+\omega_0^2$；$\phi$ 的根不能是对象零点。</p>
+    <p class="mem-en">$\phi$ is the least common denominator of the unstable poles (imaginary axis included) of $\hat r$ and $\hat w$; if a root of $\phi$ is a plant zero, $D\phi$ and $N$ are no longer coprime (Theorem 10.3).</p>
+    <p class="zh-line">$\phi$ 取参考和扰动的不稳定极点（含虚轴）的最小公分母；条件不满足时 $D\phi$ 与 $N$ 不再互质（定理 10.3）。</p>
+  </div>
+  <div class="mem wide" id="m-q5-imp">
+    <div class="mem-h">Robust tracking and disturbance rejection<span class="zh">鲁棒跟踪与扰动抑制</span></div>
+    <div class="mem-a">$$\begin{gathered}AD\phi+BN=F,\qquad C=\frac{B}{A\phi}\\ \hat e=\frac{AD\phi}{F}\,\hat r,\qquad \hat y_w=\frac{NA\phi}{F}\,\hat w\end{gathered}$$</div>
+    <p class="rhyme">$\phi$ 进分子消不稳，$F$ 稳定误差归零，参数变了也不怕。</p>
+    <p class="mem-en">The $\phi$ in the numerators cancels the unstable poles of $\hat r$ and $\hat w$; with $F$ stable, $e(t)\to0$ and $y_w(t)\to0$ whatever the exact plant parameters, which is what robust means here.</p>
+    <p class="zh-line">分子里的 $\phi$ 消去 $\hat r$、$\hat w$ 的不稳定极点；只要 $F$ 稳定，$e(t)\to0$、$y_w(t)\to0$，与对象参数的精确值无关，这就是"鲁棒"。</p>
+  </div>
+  <div class="mem" id="m-q5-embed">
+    <div class="mem-h">Embedding the model in $A(s)$ (lower degree)<span class="zh">内模并入 $A(s)$</span></div>
+    <div class="mem-a">$$A=\tilde A\,\phi_c;\qquad \phi_c=s:\ \deg A=n,\ A_0=0$$</div>
+    <p class="rhyme">内模并入 $A$：$A_0=0$ 少一阶，但只剩真有理。</p>
+    <p class="mem-en">This answers "can $\deg A$ be lower?" (2024-2025 Q5(b)); the price is a compensator that is no longer strictly proper.</p>
+    <p class="zh-line">这是"能否降低 $\deg A$"一问的答案（2024-2025 Q5(b)）；代价是补偿器不再严格真。</p>
+  </div>
+  <div class="mem" id="m-q5-p">
+    <div class="mem-h">Step tracking with a gain $p$<span class="zh">用增益 $p$ 跟踪阶跃</span></div>
+    <div class="mem-a">$$p=\frac{F_0}{B_0N_0}$$</div>
+    <p class="rhyme">加增益 $p$ 能跟踪，参数一变就失灵。</p>
+    <p class="mem-en">Valid only for an exactly known plant, so not robust; without a pre-gain, tracking needs $A(0)=0$, an integrator in the loop.</p>
+    <p class="zh-line">只在对象精确已知时成立，不鲁棒；没有前置增益时跟踪要求 $A(0)=0$，即回路里有积分。</p>
+  </div>
+  <div class="mem" id="m-q5-match">
+    <div class="mem-h">Coefficient matching<span class="zh">比较系数</span></div>
+    <div class="mem-a"><p>Expand the left side in powers of $s$ and equate with $F(s)$; start from the highest power and the constant term, which usually hold one unknown each.</p></div>
+    <p class="rhyme">比系数：先看最高、再看常数，中间一条条往里解。</p>
+    <p class="mem-en">Prof. Su (Week 10): the direct method is enough and the formulas need not be memorized; choose any desired poles the question leaves open.</p>
+    <p class="zh-line">苏老师（第 10 周）：考试用直接法即可，公式不必背；题目没给的期望极点可以自己选。</p>
+  </div>
+  <div class="mem wide" id="m-q5-int">
+    <div class="mem-h">State feedback with integral action (Ch.9)<span class="zh">带积分作用的状态反馈</span></div>
+    <div class="mem-a">$$\begin{gathered}\dot x_a=r-y,\qquad u=\mathbf{k}x+k_ax_a\\ \bm{\dot x\\ \dot x_a}=\bm{\cA{A}+\cB{b}\mathbf{k} & \cB{b}k_a\\ -\cC{c} & 0}\bm{x\\ x_a}+\bm{0\\ 1}r\\ \Delta_f(s)=s\bar D(s)+k_aN(s),\qquad \bar D(s)=\det(sI-\cA{A}-\cB{b}\mathbf{k})\end{gathered}$$</div>
+    <p class="rhyme">积分作用加一阶，配 $n+1$ 个极点；原点不能有零点。</p>
+    <p class="mem-en">The augmented pair is controllable $\iff$ $(A,b)$ is controllable and $N(0)\ne0$ (Theorem 9.5); write this check first. Prof. Su (Week 10): this design appears in almost every final; match coefficients directly.</p>
+    <p class="zh-line">增广系统能控 $\iff$ $(A,b)$ 能控且 $N(0)\ne0$（定理 9.5），考卷上先写这一检查。苏老师（第 10 周）：这类题几乎每次期末都出现，可用直接法比较系数。</p>
+  </div>
+  <div class="mem wide" id="m-q5-mimo">
+    <div class="mem-h">MIMO with a constant numerator (2025-2026 Q5)<span class="zh">多变量：常数 $N$</span></div>
+    <div class="mem-a">$$\begin{gathered}G=ND^{-1},\quad N\ \text{constant and invertible}\\ \big[s(D+K_1N)+K_2N\big]\xi=K_2R+sW\end{gathered}$$</div>
+    <p class="rhyme">$K_1N$、$K_2N$ 取对角，每个对角元单独配，最后右乘 $N^{-1}$。</p>
+    <p class="mem-en">Inner loop $u=V-K_1y$, outer integrator $K_2/s$; after diagonalizing, each channel is a low-order polynomial, and the design is not unique (Week 13).</p>
+    <p class="zh-line">内环 $u=V-K_1y$，外环积分 $K_2/s$；对角化后每个通道是一个低阶多项式，设计不唯一（第 13 周）。</p>
+  </div>
+  <div class="mem wide" id="m-q5-sign">
+    <div class="mem-h">Sign conventions, kept apart<span class="zh">四种符号约定，分开记</span></div>
+    <div class="mem-a">
+      <div class="tbl-wrap"><table>
+        <tr><th>Where</th><th>Control law</th><th>Closed-loop matrix</th></tr>
+        <tr><td>Ch.6</td><td>$u=-Kx+v$</td><td>$A-BK$</td></tr>
+        <tr><td>Ch.9, Section 9.1</td><td>$u=r-kx$</td><td>$A-bk$</td></tr>
+        <tr><td>Ch.9, Section 9.2.1</td><td>$u=\mathbf{k}x+k_ax_a$</td><td>$A+b\mathbf{k}$</td></tr>
+        <tr><td>Ch.8</td><td>$u=Kx+Mr$</td><td>$A+BK$</td></tr>
+      </table></div>
+    </div>
+    <p class="rhyme">符号看图来决定：减号配 $A-bk$，加号配 $A+b\mathbf{k}$。</p>
+    <p class="mem-en">The same design has gains of opposite sign under the two conventions; read the sign from the block diagram, then write the closed-loop matrix.</p>
+    <p class="zh-line">同一个设计在两种约定下增益符号相反；按题目的方框图确定符号，再写闭环矩阵。</p>
+  </div>
+</div>
+
+<h3>Answer skeleton<span class="zh">答题骨架</span></h3>
+<p class="rhyme">查互质、定内模、算阶数、写 $F$、比系数、写补偿、讲鲁棒。</p>
+<ol class="recipe">
+  <li>Write both checks: $D,N$ coprime; the roots of $\phi$ are not plant zeros.<div class="zh-line">写出两项检查：$D$、$N$ 互质；$\phi$ 的根不是对象零点</div></li>
+  <li>$\phi(s)$ from the unstable poles of $\hat r$ and $\hat w$.<div class="zh-line">由参考和扰动的不稳定极点定 $\phi(s)$</div></li>
+  <li>Degrees: $\bar n=n+\deg\phi$, $m=\bar n-1$, $\deg F=2\bar n-1$ (or the count the question gives).<div class="zh-line">定次数：新分母次数、$m$、$\deg F$（或按题目给定的极点个数）</div></li>
+  <li>$F(s)$ from the desired poles, expanded.<div class="zh-line">由期望极点写出并展开 $F(s)$</div></li>
+  <li>Expand $AD\phi+BN$, match coefficients from the top and the constant term.<div class="zh-line">展开左边，从最高次和常数项开始比较系数</div></li>
+  <li>The compensator $C=B/(A\phi)$; say whether it is proper or strictly proper.<div class="zh-line">写出补偿器并说明真或严格真</div></li>
+  <li>Why it tracks and rejects: the $\hat e$ and $\hat y_w$ formulas with $F$ stable; then the follow-up (lower degree: embed $\phi$ in $A$).<div class="zh-line">说明跟踪和抑制的原因；再答追问（降阶：把内模并入 $A$）</div></li>
+</ol>
+
+<h3>The two other Q5 shapes<span class="zh">Q5 的另外两种题型</span></h3>
+<p>MIMO plant with a constant numerator and gains $K_1$, $K_2/s$ (2025-2026 Q5, worked in Week 13):</p>
+<p class="zh-line">常数分子的多变量对象，求增益 $K_1$ 和 $K_2/s$（2025-2026 Q5，第 13 周课上讲过）：</p>
+<ol class="recipe">
+  <li>Write $G=ND^{-1}$ with $N$ constant and invertible, $D$ diagonal (one denominator per column).<div class="zh-line">写成 $G=ND^{-1}$：$N$ 为可逆常数阵，$D$ 为对角阵（每列一个分母）</div></li>
+  <li>Inner loop $u=V-K_1y$ with $y=N\xi$: $(D+K_1N)\xi=V$.<div class="zh-line">内环 $u=V-K_1y$，$y=N\xi$，得 $(D+K_1N)\xi=V$</div></li>
+  <li>Outer loop $V=\frac{K_2}{s}(r-y)+w$: $\big[s(D+K_1N)+K_2N\big]\xi=K_2R+sW$.<div class="zh-line">积分外环 $V=\frac{K_2}{s}(r-y)+w$，得到上面的闭环方程</div></li>
+  <li>Choose $K_1N$ and $K_2N$ diagonal; match each diagonal entry to its desired poles.<div class="zh-line">取 $K_1N$、$K_2N$ 为对角阵，每个对角元单独配极点</div></li>
+  <li>$K_1=(K_1N)N^{-1}$, $K_2=(K_2N)N^{-1}$.<div class="zh-line">右乘 $N^{-1}$ 得到 $K_1$、$K_2$</div></li>
+  <li>Explain: $y(\infty)=N(K_2N)^{-1}K_2r_0=r_0$, and the $W$ term carries the factor $s$, so a step disturbance is rejected.<div class="zh-line">说明：稳态输出等于参考值；扰动项带因子 $s$，阶跃扰动被抑制</div></li>
+</ol>
+<p>State feedback with integral action (Chapter 9, named by Prof. Su in Week 10):</p>
+<p class="zh-line">带积分作用的状态反馈（第 9 章，苏老师第 10 周点名）：</p>
+<ol class="recipe">
+  <li>Check $(A,b)$ controllable and $N(0)\ne0$, so the augmented pair is controllable (Theorem 9.5).<div class="zh-line">检查 $(A,b)$ 能控且 $N(0)\ne0$，于是增广系统能控（定理 9.5）</div></li>
+  <li>Augment $\dot x_a=r-y$ and write $u=\mathbf{k}x+k_ax_a$ (plus sign, as on the slides).<div class="zh-line">增广积分状态，控制律用加号约定</div></li>
+  <li>$\Delta_f(s)=s\bar D(s)+k_aN(s)$, with $n+1$ unknown gains.<div class="zh-line">写出闭环特征多项式，共 $n+1$ 个未知增益</div></li>
+  <li>Pick $n+1$ desired poles (any stable ones if none are given), expand, match coefficients.<div class="zh-line">取 $n+1$ 个期望极点（题目没给可以自选），展开后比较系数</div></li>
+  <li>State $\hat g_{yr}(0)=1$ and $T_{yw}(0)=0$: a step $r$ is tracked and a step $w$ is rejected, robustly.<div class="zh-line">写出直流增益为 1、扰动直流增益为 0：鲁棒地跟踪阶跃并抑制阶跃扰动</div></li>
+</ol>
+<div class="call trap"><h4>&#x26A0;&#xFE0F; Traps</h4>
+<ul>
+  <li>No pre-gain in the loop: tracking needs $A(0)=0$; the internal model $\phi=s$ must not be a plant zero.<div class="zh-line">环路无前置增益时跟踪需要 $A(0)=0$；内模的根不能是对象零点</div></li>
+  <li>A zero or negative coefficient in $F$ or $\Delta_f$ means unstable: recheck the matching.<div class="zh-line">闭环多项式出现零或负系数就不稳定，要重新检查</div></li>
+  <li>Mixing the sign conventions of Ch.9 inside one answer.<div class="zh-line">在同一道题里混用第 9 章的两种符号约定</div></li>
+</ul></div>
+<p class="src-links">Study: <a href="chapter-10-pole-placement-and-robust-tracking.html#dioph">Ch.10 Diophantine</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#imp">Ch.10 internal model</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#embed">Ch.10 embedded model</a>, <a href="chapter-09-state-feedback-and-state-estimation.html#track">Ch.9 integral action</a>, <a href="chapter-09-state-feedback-and-state-estimation.html#place">Ch.9 pole placement</a>. Evidence: <a href="exam-focus.html#s-q5">slot map</a>, <a href="exam-focus.html#p-q5">2026 prediction</a>, <a href="exam-focus.html#h-robust">Week 10</a>, <a href="exam-focus.html#h-brute">brute force</a>, <a href="exam-focus.html#h-w13">Week 13</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q5.</p>
+
+<!-- ============================ TOOLS ============================ -->
+<h2 id="tools" data-toc="&#x1F9F0; Shared tools">&#x1F9F0; Shared tools used in several slots</h2>
+<p class="lede">Small facts that appear inside many answers and save a recomputation when used as checks.</p>
+<p class="zh-line">在多道题里反复用到的小结论，拿来自检能省掉重算。</p>
+<div class="mem-grid">
+  <div class="mem" id="m-t-pd">
+    <div class="mem-h">Positive definite matrix<span class="zh">正定矩阵</span></div>
+    <div class="mem-a">$$P=P^T\gt0\iff\text{all leading principal minors}\gt0$$</div>
+    <p class="rhyme">正定看顺序主子式，个个为正；负定从负开始正负交替。</p>
+    <p class="mem-en">Positive entries are not enough: $\bm{1 & 2\\ 2 & 1}$ has determinant $-3$. A cross term's coefficient is split in half between the two off-diagonal entries.</p>
+    <p class="zh-line">只看元素正负不够：$\bm{1 & 2\\ 2 & 1}$ 元素全正，但行列式为 $-3$。二次型的交叉项系数在矩阵里取一半。</p>
+  </div>
+  <div class="mem" id="m-t-poly">
+    <div class="mem-h">Stable low-order polynomials<span class="zh">二阶、三阶多项式稳定条件</span></div>
+    <div class="mem-a">$$\begin{gathered}s^2+a_1s+a_0:\ a_1,a_0\gt0\\ s^3+a_2s^2+a_1s+a_0:\ a_2,a_1,a_0\gt0,\ a_2a_1\gt a_0\end{gathered}$$</div>
+    <p class="rhyme">二阶系数全正；三阶全正，还要中间两个相乘大过常数。</p>
+    <p class="mem-en">A negative or missing coefficient means unstable: a quick check of a Q5 result.</p>
+    <p class="zh-line">有负系数或缺项一定不稳定，用来快速检查 Q5 的结果。</p>
+  </div>
+  <div class="mem" id="m-t-fvt">
+    <div class="mem-h">Final value theorem<span class="zh">终值定理</span></div>
+    <div class="mem-a">$$\begin{gathered}\lim_{t\to\infty}y(t)=\lim_{s\to0}s\hat y(s)\\ \text{if every pole of }s\hat y(s)\text{ has }\operatorname{Re}\lt0\end{gathered}$$</div>
+    <p class="rhyme">先说稳定，再用终值。</p>
+    <p class="mem-en">For a step input the final value is the DC gain times the step size; write that the closed loop is stable first.</p>
+    <p class="zh-line">阶跃输入时终值就是直流增益乘幅值；用之前先写"闭环稳定"。</p>
+  </div>
+  <div class="mem" id="m-t-trace">
+    <div class="mem-h">Trace check after pole placement<span class="zh">配置极点后的迹检查</span></div>
+    <div class="mem-a">$$\operatorname{tr}(A-bk)=\textstyle\sum\text{desired poles}$$</div>
+    <p class="rhyme">闭环矩阵的迹，等于期望极点之和。</p>
+    <p class="mem-en">The same holds for an observer $A-lc$ and for an augmented matrix; a mismatch means a sign or ordering slip.</p>
+    <p class="zh-line">对观测器 $A-lc$ 和增广矩阵同样成立；不一致说明有符号或顺序错误。</p>
+  </div>
+  <div class="mem" id="m-t-block">
+    <div class="mem-h">Block triangular determinant<span class="zh">分块三角矩阵的行列式</span></div>
+    <div class="mem-a">$$\det\bm{X & Y\\ 0 & Z}=\det X\cdot\det Z$$</div>
+    <p class="rhyme">分块三角，行列式只乘对角块。</p>
+    <p class="mem-en">The eigenvalues of a decomposed $\bar A$ are those of its two diagonal blocks, so the hidden modes can be read off.</p>
+    <p class="zh-line">分解后的 $\bar A$ 的特征值就是两个对角块的特征值之并，可直接读出隐藏模态。</p>
+  </div>
+  <div class="mem" id="m-t-cofactor">
+    <div class="mem-h">One entry of $(sI-A)^{-1}$<span class="zh">只求一个元素</span></div>
+    <div class="mem-a">$$\big[(sI-A)^{-1}\big]_{ij}=\frac{C_{ji}}{\det(sI-A)}$$</div>
+    <p class="rhyme">要第 $i$ 行第 $j$ 列，取 $(j,i)$ 的代数余子式，符号别丢。</p>
+    <p class="mem-en">$C_{ji}$ is the cofactor at $(j,i)$, sign $(-1)^{i+j}$ included; note the swapped indices (a transpose).</p>
+    <p class="zh-line">$C_{ji}$ 是 $(j,i)$ 位置的代数余子式，注意下标对调（转置）。</p>
+  </div>
+</div>
+
+<!-- ============================ PHRASES ============================ -->
+<h2 id="phrases" data-toc="&#x270D;&#xFE0F; Answer sentences">&#x270D;&#xFE0F; Answer sentences to write in English</h2>
+<p class="lede">The paper is in English and marks go to stated reasons. These sentence shapes carry the reason in one line; replace the numbers.</p>
+<p class="zh-line">试卷是英文的，理由写清才给分。下面的句式一句话就带上理由，换上自己的数字即可。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Slot</th><th>Sentence</th></tr>
+  <tr><td>Q1</td><td>Since $\operatorname{rank}(A-\lambda I)=2$, $\lambda$ has only one eigenvector, so $A$ has one $2\times2$ Jordan block for $\lambda$ and is not diagonalizable.<div class="zh-line">秩为 2，只有一个特征向量，所以有一个 $2\times2$ 的 Jordan 块，不能对角化</div></td></tr>
+  <tr><td>Q1</td><td>The mode $e^{\lambda t}$ does not appear in $y(t)$: the factor $s-\lambda$ cancels in $Y(s)$, because this initial state and input do not excite the mode, or the output cannot see it.<div class="zh-line">因子 $s-\lambda$ 在 $Y(s)$ 中被约掉：这个初始状态和输入没有激发该模态，或者输出看不到它；按题目说明是哪一种</div></td></tr>
+  <tr><td>Q2</td><td>Since $\operatorname{rank}\mathcal C=2\lt3$, $(A,B)$ is not controllable; the uncontrollable mode is $\lambda=-1$, which is stable, hence the system is stabilizable.<div class="zh-line">秩小于 3，不能控；不能控模态为 $-1$，稳定，所以可镇定</div></td></tr>
+  <tr><td>Q3(a)</td><td>The Jacobian at $x_e$ has eigenvalues with negative real parts, so $x_e$ is locally exponentially stable (Theorem 5.14).<div class="zh-line">平衡点处雅可比矩阵的特征值实部为负，故局部指数稳定</div></td></tr>
+  <tr><td>Q3(a)</td><td>$V$ is positive definite and radially unbounded, $\dot V\le0$, and $\dot V\equiv0$ only on the zero solution; hence $x=0$ is globally asymptotically stable.<div class="zh-line">$V$ 正定且径向无界，$\dot V\le0$，且只有零解使 $\dot V\equiv0$，故全局渐近稳定</div></td></tr>
+  <tr><td>Q3(b)</td><td>$\operatorname{rank}[D(s_0);N(s_0)]=2$ at every root $s_0$ of $\det D$, so $N$ and $D$ are right coprime and $X$, $Y$ exist by Theorem 7.3.<div class="zh-line">在 $\det D$ 的每个根处满秩，所以右互质，由定理 7.3 存在 $X$、$Y$</div></td></tr>
+  <tr><td>Q4</td><td>$\det D_{hc}\ne0$, so $D$ is column reduced and $\deg\det D=\sum_jc_j$; with $c_j[N]\lt c_j[D]$ for every $j$, $ND^{-1}$ is strictly proper (Theorem 7.11).<div class="zh-line">$D_{hc}$ 可逆所以列既约；逐列次数更低，故严格真</div></td></tr>
+  <tr><td>Q4</td><td>The fraction is coprime, so the McMillan degree is $\deg\det D=3$, which is the dimension of a minimal realization.<div class="zh-line">分式互质，McMillan 阶等于 $\deg\det D$，即最小实现的维数</div></td></tr>
+  <tr><td>Q5</td><td>Since $\phi(s)=s$ is not a zero of the plant and $F(s)$ is stable, $e(t)\to0$ and $y_w(t)\to0$ for any step $r$ and $w$, even when the plant parameters change.<div class="zh-line">$\phi$ 的根不是对象零点且 $F$ 稳定，所以对任意阶跃参考和扰动，误差和扰动响应都趋于零，参数变化也成立</div></td></tr>
+</table>
+</div>
+
+<!-- ============================ SKIP ============================ -->
+<h2 id="skip" data-toc="&#x1F6AB; Do not memorize">&#x1F6AB; Do not memorize</h2>
+<p class="lede">No past final asked these, and for most of them a lecturer said so. Know where they are in the notes; do not spend memory on their formulas.</p>
+<p class="zh-line">往年期末没考过，其中大部分老师明确说过不考。知道在讲义哪里即可，不必背公式。</p>
+<p class="rhyme">离散时变不用背，左分式、伺服机构说不考；Ackermann 公式不必记，比较系数走天下。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Item</th><th>Why</th><th>Evidence</th></tr>
+  <tr><td>Laplace transform pairs<div class="zh-line">拉氏变换对</div></td><td>The table is appended to the paper<div class="zh-line">随卷提供</div></td><td><a href="exam-focus.html#h-laplace">Week 3</a></td></tr>
+  <tr><td>Discrete time, discretization<div class="zh-line">离散时间、离散化</div></td><td>Not required in the exam<div class="zh-line">考试不要求</div></td><td><a href="exam-focus.html#h-dt">Week 4</a></td></tr>
+  <tr><td>Linear time-varying systems<div class="zh-line">线性时变系统</div></td><td>Not required in the exam or quiz<div class="zh-line">考试和小测都不要求</div></td><td><a href="exam-focus.html#h-ltv">Weeks 3 and 4</a></td></tr>
+  <tr><td>Norms, SVD, Gramians<div class="zh-line">范数、奇异值分解、格拉姆矩阵</div></td><td>0 of 3 finals; not in the Week 7 scope list<div class="zh-line">三年都没考，不在第 7 周的范围清单里</div></td><td><a href="exam-focus.html#w-skim">marks by chapter</a></td></tr>
+  <tr><td>Chapter 6 pole placement, specs formulas<div class="zh-line">第 6 章极点配置、性能指标公式</div></td><td>0 of 3 finals; Prof. Xie asked only for a look at it; keep direct coefficient matching warm, it is the Q5 tool<div class="zh-line">三年都没考，谢老师只让大家看一下；直接比较系数要保持熟练，Q5 也用它</div></td><td><a href="exam-focus.html#w-ch6">Week 7</a></td></tr>
+  <tr><td>Ackermann and canonical-form gain formulas<div class="zh-line">Ackermann 与标准形增益公式</div></td><td>Prof. Su said the exam will probably not ask for these formulas from memory<div class="zh-line">苏老师说考试大概不会要求背这类公式</div></td><td><a href="exam-focus.html#h-formulas">Week 10</a></td></tr>
+  <tr><td>Left fractions (Theorem 8.2)<div class="zh-line">左分式</div></td><td>Prof. Su said only the right fraction is examined<div class="zh-line">苏老师说只考右分式，左分式不考</div></td><td><a href="exam-focus.html#h-left">Week 8</a></td></tr>
+  <tr><td>Constructing a minimal realization<div class="zh-line">构造最小实现</div></td><td>Never tested; know its dimension only<div class="zh-line">不考构造，只需知道维数</div></td><td><a href="exam-focus.html#h-w11">Week 11</a></td></tr>
+  <tr><td>Lyapunov-type equation for $K$, large Sylvester systems<div class="zh-line">用方程求 $K$、大型线性方程组</div></td><td>Stated as not tested<div class="zh-line">明确不考</div></td><td><a href="exam-focus.html#h-w13">Week 13</a></td></tr>
+  <tr><td>State-space servomechanism (Ch.10 slides 21 to 28)<div class="zh-line">状态空间伺服机构</div></td><td>Prof. Su said this part is not tested<div class="zh-line">苏老师明确说不考</div></td><td><a href="exam-focus.html#h-servo">Week 12</a></td></tr>
+</table>
+</div>
+
+<!-- ============================ LAST ============================ -->
+<h2 id="last" data-toc="&#x23F0; Last ten minutes">&#x23F0; Last ten minutes</h2>
+<p class="lede">One line per slot, then the habits that keep marks.</p>
+<p class="zh-line">每题一行，再加上保分的答题习惯。</p>
+<ul class="recall">
+  <li>Write the method line before computing; state every verdict as a sentence with its reason.<div class="zh-line">先写方法再算；每个结论都写成带理由的完整句子</div></li>
+  <li>Factor first, check with a ten-second test last.<div class="zh-line">开头先因式分解，结尾做十秒钟自检</div></li>
+</ul>
+<ol class="recipe">
+  <li><strong>Q1</strong> Blocks $=n-\operatorname{rank}(A-\lambda I)$; $(A-\lambda I)v_2=v_1$; $e^{At}=Qe^{Jt}Q^{-1}$; check $t=0$.<div class="zh-line">块数、链方程、相乘、代 $t=0$</div></li>
+  <li><strong>Q2</strong> $\mathcal C$, $\mathcal O$ ranks; columns of $Q$ or rows of $T$; name the hidden eigenvalues.<div class="zh-line">两个秩；取列或取行；写出隐藏模态的特征值</div></li>
+  <li><strong>Q3(a)</strong> $f=0$ by cases; Jacobian; local verdict; $V$, $\dot V$, then (ii)' if semidefinite.<div class="zh-line">分情况求平衡点；雅可比；局部结论；$V$、$\dot V$、半负定补 (ii)'</div></li>
+  <li><strong>Q3(b)</strong> Factor; maximal minors and common roots; coprime $\iff$ full rank at the roots of $\det D$.<div class="zh-line">分解；最高阶子式与公共根；在 $\det D$ 的根处满秩即互质</div></li>
+  <li><strong>Q4</strong> $N=GD$; rank at the roots of $\det D$; $U[D;N]=[R;0]$; $\det D_{hc}\ne0$; poles from $D$, zeros from all maximal minors.<div class="zh-line">写分式；查根秩；提 $R$；查列既约；极点看 $D$，零点看全部最高阶子式</div></li>
+  <li><strong>Q5</strong> Coprime and $\phi$ checks; $AD\phi+BN=F$; match from the top and the constant; $C=B/(A\phi)$; explain robustness. MIMO: $K_1N$, $K_2N$ diagonal. State space: check $N(0)\ne0$, $n+1$ poles.<div class="zh-line">两项检查；解方程；从两头比系数；写补偿器；解释鲁棒性。多变量：$K_1N$、$K_2N$ 取对角；状态空间：查 $N(0)\ne0$，配 $n+1$ 个极点</div></li>
+</ol>
+<p class="rhyme big">先写方法再计算，结论带上理由写；<br>先分解来后自检，不会也要写骨架。</p>
+
+</main>
+
+<script>
+/* Recall drill: hide formulas, reveal one on click or Enter/Space, mark cards known. State
+   goes through Study.save and Study.load, so the whole-site backup, restore and clear cover
+   it; the page has no checks, so the shared reset button is absent and "Clear marks" clears
+   the known marks. */
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  var S = window.Study;
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".mem[id]"));
+  var answers = Array.prototype.slice.call(document.querySelectorAll(".mem-a"));
+  var known = {};
+  var saved = S ? S.load("known", []) : [];
+  if (Array.isArray(saved)) {
+    saved.forEach(function (id) { if (typeof id === "string") { known[id] = true; } });
+  }
+  var recallBtn = document.getElementById("mem-recall");
+  var unknownBtn = document.getElementById("mem-unknown");
+
+  function saveKnown() {
+    if (S) { S.save("known", Object.keys(known).filter(function (k) { return known[k]; })); }
+  }
+
+  function count() {
+    var n = cards.filter(function (c) { return known[c.id]; }).length;
+    document.getElementById("mem-known").textContent = String(n);
+    document.getElementById("mem-total").textContent = String(cards.length);
+    document.getElementById("mem-bar").style.width = (cards.length ? 100 * n / cards.length : 0) + "%";
+  }
+
+  /* English label plus its .zh gloss, so the Chinese-notes toggle hides the gloss. */
+  function label(btn, on) {
+    btn.querySelector(".en").textContent = btn.getAttribute(on ? "data-on" : "data-off");
+    btn.querySelector(".zh").textContent = btn.getAttribute(on ? "data-zh-on" : "data-zh-off");
+  }
+
+  function setRecall(on) {
+    document.body.classList.toggle("recall-mode", on);
+    label(recallBtn, on);
+    answers.forEach(function (a) {
+      if (on) {
+        a.setAttribute("tabindex", "0");
+        a.setAttribute("role", "button");
+        a.setAttribute("aria-pressed", "false");
+      } else {
+        a.classList.remove("shown");
+        a.removeAttribute("tabindex");
+        a.removeAttribute("role");
+        a.removeAttribute("aria-pressed");
+      }
+    });
+  }
+
+  function reveal(a) {
+    if (!document.body.classList.contains("recall-mode")) { return; }
+    a.classList.toggle("shown");
+    a.setAttribute("aria-pressed", a.classList.contains("shown") ? "true" : "false");
+  }
+
+  function setUnknown(on) {
+    document.body.classList.toggle("only-unknown", on);
+    label(unknownBtn, on);
+    if (S && !on) { S.refit(); }
+  }
+
+  cards.forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "mem-k";
+    b.title = "Mark as known";
+    b.setAttribute("aria-label", "Mark as known");
+    b.setAttribute("aria-pressed", known[c.id] ? "true" : "false");
+    c.classList.toggle("known", !!known[c.id]);
+    b.addEventListener("click", function () {
+      known[c.id] = !known[c.id];
+      c.classList.toggle("known", known[c.id]);
+      b.setAttribute("aria-pressed", known[c.id] ? "true" : "false");
+      saveKnown();
+      count();
+    });
+    c.appendChild(b);
+  });
+
+  answers.forEach(function (a) {
+    a.addEventListener("click", function () { reveal(a); });
+    a.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        if (!document.body.classList.contains("recall-mode")) { return; }
+        ev.preventDefault();
+        reveal(a);
+      }
+    });
+  });
+
+  document.getElementById("mem-clear").addEventListener("click", function () {
+    if (!window.confirm("Clear every known mark on this page?")) { return; }
+    known = {};
+    cards.forEach(function (c) {
+      c.classList.remove("known");
+      var b = c.querySelector(".mem-k");
+      if (b) { b.setAttribute("aria-pressed", "false"); }
+    });
+    saveKnown();
+    count();
+  });
+
+  recallBtn.addEventListener("click", function () {
+    var on = !document.body.classList.contains("recall-mode");
+    if (S) { S.save("recall", on); }
+    setRecall(on);
+  });
+  unknownBtn.addEventListener("click", function () {
+    var on = !document.body.classList.contains("only-unknown");
+    if (S) { S.save("only-unknown", on); }
+    setUnknown(on);
+  });
+
+  setRecall(S ? S.load("recall", false) : false);
+  setUnknown(S ? S.load("only-unknown", false) : false);
+  count();
+});
+</script>
+</body>
+</html>

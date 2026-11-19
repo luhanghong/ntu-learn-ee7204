@@ -67,7 +67,7 @@ Collected 2026-11-16 from scans supplied by the NTU Library; each final covers b
 
 ## Study guides
 
-Interactive HTML speed guides live in `../06-study-guides/` (scope: all of Part I, lecture numbers 1 to 7, and all of Part II, Chapters 7 to 10; Mock Quiz 1 covers the Quiz 1 syllabus, lectures 1 to 6; Mock Quiz 2 covers Chapters 7 to 9 and includes the recalled past Quiz 2 paper; for the final exam, one timed page with worked solutions per past paper and an exam focus page that compares the papers slot by slot). Page status is tracked in `../06-study-guides/README.md`.
+Interactive HTML speed guides live in `../06-study-guides/` (scope: all of Part I, lecture numbers 1 to 7, and all of Part II, Chapters 7 to 10; Mock Quiz 1 covers the Quiz 1 syllabus, lectures 1 to 6; Mock Quiz 2 covers Chapters 7 to 9 and includes the recalled past Quiz 2 paper; for the final exam, one timed page with worked solutions per past paper, an exam focus page that compares the papers slot by slot, a memory handbook of must-memorize formulas, mnemonics and answer skeletons by slot, and a big-question trainer). Page status is tracked in `../06-study-guides/README.md`.
 
 ## Not collected yet
 

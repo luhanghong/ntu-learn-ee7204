@@ -2,7 +2,7 @@
 
 Exam-oriented speed guides for Part I (Chapters 1 to 6, Prof. Xie Lihua, School of EEE) and Part II (Chapters 7 to 10, Prof. Su Rong, School of EEE), one self-contained page per chapter. Open `index.html` in a browser; everything works offline.
 
-Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part II (Chapters 7 to 10). Chapters 1 to 5 match the Quiz 1 syllabus; Chapter 6 (Lecture 7) follows it and ends with a review map of Part I. Mock Quiz 1 covers the Quiz 1 syllabus only; Mock Quiz 2 covers Chapters 7 to 9, the Part II chapters taught before Quiz 2, and opens with the recalled past Quiz 2 paper. For the final exam there is one timed page per archived past paper (2023-2024, 2024-2025 and 2025-2026) and an exam focus page that compares them slot by slot. Where a Part II slide example has an arithmetic slip (flagged `sic` in the transcription), the page teaches the corrected result and says what the slide prints.
+Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part II (Chapters 7 to 10). Chapters 1 to 5 match the Quiz 1 syllabus; Chapter 6 (Lecture 7) follows it and ends with a review map of Part I. Mock Quiz 1 covers the Quiz 1 syllabus only; Mock Quiz 2 covers Chapters 7 to 9, the Part II chapters taught before Quiz 2, and opens with the recalled past Quiz 2 paper. For the final exam there is one timed page per archived past paper (2023-2024, 2024-2025 and 2025-2026), an exam focus page that compares them slot by slot, and a memory handbook that condenses what to memorize for each slot (see [Memory handbook](#memory-handbook)). Where a Part II slide example has an arithmetic slip (flagged `sic` in the transcription), the page teaches the corrected result and says what the slide prints.
 
 | Page | Status |
 | --- | --- |
@@ -20,6 +20,7 @@ Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part 
 | `chapter-10-pole-placement-and-robust-tracking.html` | ready (Part II; corrects Example 10.1) |
 | `mock-quiz-2.html` | ready (recalled past Quiz 2 paper with a marked solution, then three self-made papers on Chapters 7 to 9, 30 minute timer) |
 | `exam-focus.html` | ready (slot map of the three archived finals, marks by chapter, 2026 prediction, recurring traps; the lecture-hint section grows as recording weeks are processed) |
+| `memory-handbook.html` | ready (pre-exam memory cards by slot, Q1 to Q5: formulas, mnemonics, answer skeletons, traps, English answer sentences, a do-not-memorize list, a last-ten-minutes page and a recall drill; see [Memory handbook](#memory-handbook)) |
 | `past-exam-ay2023-2024-sem1.html` | ready (the 2023-2024 final with full worked solutions and quick checks, 180 minute timer) |
 | `past-exam-ay2024-2025-sem1.html` | ready (the 2024-2025 final with full worked solutions and quick checks, 180 minute timer) |
 | `past-exam-ay2025-2026-sem1.html` | ready (the 2025-2026 final with full worked solutions and quick checks, 180 minute timer) |
@@ -90,6 +91,16 @@ Every page uses the page shell described below. The chapter pages and the mock q
 - The page is readable at 1920px, around 1300px and 390px wide, and with the Chinese notes hidden.
 - No formula or table scrolls sideways at window widths of 900px and up, and none would shrink below 85% at 1340px (the narrowest width with the rail docked).
 - Chapter pages: every `h2` has a `data-exam` value, every `data-exam-ref` and exam-card link resolves to an existing id, and the exam-only view folds and reopens the low and not-tested sections.
+
+## Memory handbook
+
+`memory-handbook.html` (page id `memo`) is the pre-exam memory page, ordered by the exam slots Q1, Q2, Q3(a), Q3(b), Q4 and Q5, then shared tools, English answer sentences, a do-not-memorize list and a last-ten-minutes section. It adds no new mathematics: every formula and claim comes from the chapter pages (with their corrected Part II results), the trainer knowledge points or `exam-focus.html`. Content is filtered by exam level: core and high items get a memory card, medium items only when they are a shortcut for a core question (PBH, reading a Jordan form, duality, the Lyapunov equation as a second route, positive definiteness), and low or not-tested items (with the lecturer remark that says so) go to the do-not-memorize list. Every exam claim links its `exam-focus.html` row, names the week only and paraphrases the lecturer (quotes stay on `exam-focus.html`), never saying more than that row. The four feedback sign conventions (Chapter 6, Sections 9.1 and 9.2.1, Chapter 8) stay in one labeled table and are never merged into one rule.
+
+Blocks (styles inline in the page, ASCII only):
+
+- `.mem-grid` of `.mem` cards, each with a unique `id` (`m-<slot>-<name>`): `.mem-h` (English title with a `.zh` gloss), `.mem-a` (the formula or fact; blurred in the recall drill until revealed), one `.rhyme`, one `.mem-en` (the conditions, checks and lecturer remarks in English) and one `zh-line` that paraphrases it. `.mem.wide` spans the whole row. The grid minimum is 430px so that wide screens get two columns; keep each formula in a normal card within about 420px at full size (stack it with `gathered` or `aligned` otherwise) and a wide-card formula within about 650px.
+- `.rhyme`: a mnemonic. The mnemonics are self-made (the page says so once), written in Chinese as primary content, so they stay visible when the Chinese notes are hidden; this is the one exception to the English-first language rule. Each must agree with its source line in direction and order (for example the last row of $B$ and the first column of $C$ in the Jordan-form test).
+- Recall drill (`#mem-drill`, inline script): hides every `.mem-a`, reveals one on click or with Enter or Space (each hidden `.mem-a` is focusable while the drill is on), marks cards known with the corner button, can hide the known cards, and clears the marks with its own button (the page has no checks, so the shared Reset my answers button does not appear). It keeps `known`, `recall` and `only-unknown` through `Study.save` and `Study.load`, so the whole-site backup, restore and clear cover it; a saved `known` value that is not a list is ignored. The button labels are English with a `.zh` gloss, so the Chinese-notes toggle hides the gloss. Printing shows every formula, even with the drill on.
 
 ## Exam trainer
 
