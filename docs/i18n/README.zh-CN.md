@@ -14,7 +14,6 @@
   <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Proprietary-red"></a>
   <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
-  <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-open%20format-8250df"></a>
 </p>
 
 <p>🌐 <a href="../../README.md">English</a> | <b>简体中文</b></p>
@@ -104,7 +103,6 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 ## 🔗 资源
 
 - [AGENTS.md](https://agents.md)：本仓库采用的代理指令开放格式。
-- [Agent Skills](https://agentskills.io)：`.agents/skills/` 中技能所用的开放格式。
 - [Conventional Commits](https://www.conventionalcommits.org)：`.gitmessage` 提交格式的基础。
 
 ## ⚖️ 法律信息

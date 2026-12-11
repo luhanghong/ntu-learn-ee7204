@@ -29,6 +29,6 @@ Include what you can of:
 
 ## Scope
 
-In scope: the extractor script in `scripts/`, the study-guide pages and their scripts, the agent skills in `.agents/skills/`, and any secret or personal data committed by mistake.
+In scope: the extractor script in `scripts/`, the study-guide pages and their scripts, and any secret or personal data committed by mistake.
 
 Out of scope: vulnerabilities in third-party software (poppler, pypdf, conda, the vendored KaTeX, agent tools); report those upstream.

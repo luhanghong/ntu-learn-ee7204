@@ -24,7 +24,7 @@
 2. 按 `AGENTS.md`（Content layout）把每一项归入 `course-materials/`。
 3. 按 [docs/pdf-transcription.md](../../docs/pdf-transcription.md) 添加结构化转录；讲义章节还要添加学习摘要。
 4. 更新该课程的 `00-index/` 文件。
-5. 在 `main` 上提交：本仓库采用 `trunk-solo` 工作流，分支可选；使用分支时，按 `.gitmessage` 中的分支命名方案 B（`<type>/<scope>/<short-desc>`）命名。提交信息使用 `.gitmessage` 的格式 `<type>(<scope>): <subject>`，每次提交只含一个逻辑改动；`git-*` 技能可以起草并执行这些步骤。
+5. 在 `main` 上提交：本仓库采用 `trunk-solo` 工作流，分支可选；使用分支时，按 `.gitmessage` 中的分支命名方案 B（`<type>/<scope>/<short-desc>`）命名。提交信息使用 `.gitmessage` 的格式 `<type>(<scope>): <subject>`，每次提交只含一个逻辑改动。
 
 ## 改动规则
 

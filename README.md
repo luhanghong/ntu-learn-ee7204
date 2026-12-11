@@ -14,7 +14,6 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Proprietary-red"></a>
   <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
-  <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-open%20format-8250df"></a>
 </p>
 
 <p>🌐 <b>English</b> | <a href="docs/i18n/README.zh-CN.md">简体中文</a></p>
@@ -104,7 +103,6 @@ This is a private, single-maintainer archive, and outside contributions are not 
 ## 🔗 Resources
 
 - [AGENTS.md](https://agents.md): the open format for agent instructions used here.
-- [Agent Skills](https://agentskills.io): the open format of the skills in `.agents/skills/`.
 - [Conventional Commits](https://www.conventionalcommits.org): the basis of the commit format in `.gitmessage`.
 
 ## ⚖️ Legal

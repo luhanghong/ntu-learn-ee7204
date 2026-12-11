@@ -40,4 +40,4 @@ conversion: manual transcription from rendered page images, verified page by pag
 3. Verify every page again against its image and fix discrepancies.
 4. Mechanical checks: page sections match `pdfinfo`; ASCII only; `$$` and inline `$` paired; `\begin`/`\end` counts match; no matrix row separator collapsed to a single backslash.
 
-Write the Markdown with an editor or file-writing tool, not through shell heredocs, `echo`, or `printf`: on this Windows Git Bash setup they collapse `\\` to `\` and silently break LaTeX matrix rows.
+Write the Markdown with an editor or file-writing tool, not through shell heredocs, `echo`, or `printf`: some shells (Git Bash on Windows, for example) collapse `\\` to `\` and silently break LaTeX matrix rows.
