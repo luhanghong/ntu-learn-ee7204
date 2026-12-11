@@ -14,6 +14,7 @@
   <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Proprietary-red"></a>
   <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
+  <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
 </p>
 
 <p>🌐 <a href="../../README.md">English</a> | <b>简体中文</b></p>
@@ -100,7 +101,7 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 
 这是一个私有的单人维护归档，不接受外部贡献。维护者的工作流程见 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)。
 
-## 🔗 资源
+## 🙏 致谢
 
 - [AGENTS.md](https://agents.md)：本仓库采用的代理指令开放格式。
 - [Conventional Commits](https://www.conventionalcommits.org)：`.gitmessage` 提交格式的基础。

@@ -41,3 +41,7 @@
 - [ ] 允许范围之外没有非 ASCII 文本：`LC_ALL=C git grep -nI '[^[:print:][:space:]]' -- . ':!README.md' ':!CONTRIBUTING.md' ':!docs/i18n' ':!course-materials'` 没有输出。
 - [ ] README 和 CONTRIBUTING 文件与其译文一致。
 - [ ] 提交信息符合 `.gitmessage`。
+
+## 许可
+
+本仓库的所有内容均适用其[保留所有权利](../../LICENSE)条款；课程资料仅供已注册学生本人学习使用。

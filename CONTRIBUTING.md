@@ -43,3 +43,7 @@ The commands for rendering pages and dumping a PDF's text layer are in `AGENTS.m
       prints nothing.
 - [ ] README and CONTRIBUTING files agree with their translations.
 - [ ] Commit messages follow `.gitmessage`.
+
+## License
+
+All content in this repository stays under its [All rights reserved](LICENSE) terms; course materials are for the enrolled student's own study only.

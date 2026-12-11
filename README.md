@@ -14,6 +14,7 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Proprietary-red"></a>
   <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
+  <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
 </p>
 
 <p>🌐 <b>English</b> | <a href="docs/i18n/README.zh-CN.md">简体中文</a></p>
@@ -100,7 +101,7 @@ The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
 
 This is a private, single-maintainer archive, and outside contributions are not accepted. The maintainer's workflow is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## 🔗 Resources
+## 🙏 Acknowledgements
 
 - [AGENTS.md](https://agents.md): the open format for agent instructions used here.
 - [Conventional Commits](https://www.conventionalcommits.org): the basis of the commit format in `.gitmessage`.
