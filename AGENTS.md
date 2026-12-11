@@ -61,12 +61,9 @@ No build or test suite. The tooling is poppler (for rendering pages), the text-l
   translation (`docs/i18n/<NAME>.<locale>.md`) changes in the same change
   set. README files may use emoji; README and CONTRIBUTING files and their
   translations may use non-English text.
-- `.github/settings.yml` (the GitHub About panel) and
-  `.github/rulesets/protect-main.json` (the GitHub ruleset that blocks
-  deleting and force-pushing `main`) are records GitHub does not read:
-  change the file first, then apply it on GitHub by hand; copy a change
-  made on GitHub back into the file. The ruleset is imported only when
-  the user asks for it.
+- `.github/settings.yml` records the GitHub About panel. GitHub does not
+  read it: change the file first, then apply it on GitHub by hand; copy a
+  change made on GitHub back into the file.
 - When a change makes a doc inaccurate, fix the doc in the same change set.
 
 ## Layout
