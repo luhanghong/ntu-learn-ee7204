@@ -95,7 +95,7 @@ The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
 | [docs/pdf-transcription.md](docs/pdf-transcription.md) | Transcription format and procedure |
 | [Study guides README](course-materials/06-study-guides/README.md) | Study-guide status and conventions |
 | [AGENTS.md](AGENTS.md) | Commands and layout rules for AI agents |
-| [.gitmessage](.gitmessage) | Commit and branch conventions |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Commit and branch conventions |
 
 ## 🤝 Contributing
 
@@ -104,7 +104,7 @@ This is a private, single-maintainer archive, and outside contributions are not 
 ## 🙏 Acknowledgements
 
 - [AGENTS.md](https://agents.md): the open format for agent instructions used here.
-- [Conventional Commits](https://www.conventionalcommits.org): the basis of the commit format in `.gitmessage`.
+- [Conventional Commits](https://www.conventionalcommits.org): the commit message format.
 
 ## ⚖️ Legal
 

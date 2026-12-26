@@ -95,7 +95,7 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 | [docs/pdf-transcription.md](../../docs/pdf-transcription.md) | 转录格式和流程 |
 | [学习指南 README](../../course-materials/06-study-guides/README.md) | 学习指南的进度和约定 |
 | [AGENTS.md](../../AGENTS.md) | 面向 AI 代理的命令和目录规则 |
-| [.gitmessage](../../.gitmessage) | 提交和分支约定 |
+| [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md) | 提交和分支约定 |
 
 ## 🤝 参与贡献
 
@@ -104,7 +104,7 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 ## 🙏 致谢
 
 - [AGENTS.md](https://agents.md)：本仓库采用的代理指令开放格式。
-- [Conventional Commits](https://www.conventionalcommits.org)：`.gitmessage` 提交格式的基础。
+- [Conventional Commits](https://www.conventionalcommits.org)：提交信息采用的格式。
 
 ## ⚖️ 法律信息
 

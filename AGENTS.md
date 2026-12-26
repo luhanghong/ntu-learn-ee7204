@@ -55,8 +55,11 @@ No build or test suite. The tooling is poppler (for rendering pages), the text-l
 ## Conventions
 
 - Course materials are for the enrolled student's own study only (see `LICENSE`); never redistribute or publish them.
-- Commits and branches follow `.gitmessage` (see its `Workflow:` and
-  `Adopted:` lines).
+- Trunk-based: commit directly to `main`; short-lived branches are optional.
+  Never force-push or rewrite `main`.
+- Commit messages follow
+  [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and
+  branch names follow [Conventional Branch](https://conventionalbranch.org/).
 - `README.md` and `CONTRIBUTING.md` are canonical English; each
   translation (`docs/i18n/<NAME>.<locale>.md`) changes in the same change
   set. README files may use emoji; README and CONTRIBUTING files and their

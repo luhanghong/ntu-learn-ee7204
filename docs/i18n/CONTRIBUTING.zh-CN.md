@@ -13,8 +13,7 @@
 
 ## 开发环境
 
-1. 创建并激活环境：`conda env create -f environment.yml`，然后 `conda activate ntu-learn-ee7204_env_py312`。
-2. 启用提交模板：`git config commit.template .gitmessage`。
+创建并激活环境：`conda env create -f environment.yml`，然后 `conda activate ntu-learn-ee7204_env_py312`。
 
 渲染页面和导出 PDF 文本层的命令见 `AGENTS.md`（Commands）。
 
@@ -24,7 +23,7 @@
 2. 按 `AGENTS.md`（Content layout）把每一项归入 `course-materials/`。
 3. 按 [docs/pdf-transcription.md](../../docs/pdf-transcription.md) 添加结构化转录；讲义章节还要添加学习摘要。
 4. 更新该课程的 `00-index/` 文件。
-5. 在 `main` 上提交：本仓库采用 `trunk-solo` 工作流，分支可选；使用分支时，按 `.gitmessage` 中的分支命名方案 B（`<type>/<scope>/<short-desc>`）命名。提交信息使用 `.gitmessage` 的格式 `<type>(<scope>): <subject>`，每次提交只含一个逻辑改动。
+5. 在 `main` 上提交：本仓库采用主干开发，分支可选；使用分支时，按 [Conventional Branch](https://conventionalbranch.org/) 命名。提交信息采用 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) 格式 `<type>(<scope>): <subject>`，每次提交只含一个逻辑改动。
 
 ## 改动规则
 
@@ -40,7 +39,7 @@
 - [ ] `00-index/course-content.md` 反映了新的状态。
 - [ ] 允许范围之外没有非 ASCII 文本：`LC_ALL=C git grep -nI '[^[:print:][:space:]]' -- . ':!README.md' ':!CONTRIBUTING.md' ':!docs/i18n' ':!course-materials'` 没有输出。
 - [ ] README 和 CONTRIBUTING 文件与其译文一致。
-- [ ] 提交信息符合 `.gitmessage`。
+- [ ] 提交信息符合 Conventional Commits。
 
 ## 许可
 

@@ -13,8 +13,7 @@ Everyone with access follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report s
 
 ## Development Setup
 
-1. Create and activate the environment: `conda env create -f environment.yml`, then `conda activate ntu-learn-ee7204_env_py312`.
-2. Wire up the commit template: `git config commit.template .gitmessage`.
+Create and activate the environment: `conda env create -f environment.yml`, then `conda activate ntu-learn-ee7204_env_py312`.
 
 The commands for rendering pages and dumping a PDF's text layer are in `AGENTS.md` (Commands).
 
@@ -24,7 +23,7 @@ The commands for rendering pages and dumping a PDF's text layer are in `AGENTS.m
 2. Sort each item into `course-materials/`, following `AGENTS.md` (Content layout).
 3. Add its structured transcription per [docs/pdf-transcription.md](docs/pdf-transcription.md), and a study summary for a lecture chapter.
 4. Update the course's `00-index/` files.
-5. Commit on `main`: the repository uses the `trunk-solo` workflow, so branches are optional; when used, they follow Branch Naming Variant B (`<type>/<scope>/<short-desc>`) in `.gitmessage`. Commits use the `.gitmessage` format, `<type>(<scope>): <subject>`, one logical change per commit.
+5. Commit on `main`: development is trunk-based, so branches are optional; when used, they are named per [Conventional Branch](https://conventionalbranch.org/). Commit one logical change at a time, in the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format, `<type>(<scope>): <subject>`.
 
 ## Change Rules
 
@@ -42,7 +41,7 @@ The commands for rendering pages and dumping a PDF's text layer are in `AGENTS.m
       `LC_ALL=C git grep -nI '[^[:print:][:space:]]' -- . ':!README.md' ':!CONTRIBUTING.md' ':!docs/i18n' ':!course-materials'`
       prints nothing.
 - [ ] README and CONTRIBUTING files agree with their translations.
-- [ ] Commit messages follow `.gitmessage`.
+- [ ] Commit messages follow Conventional Commits.
 
 ## License
 
