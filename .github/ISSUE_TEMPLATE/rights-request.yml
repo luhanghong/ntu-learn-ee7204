@@ -1,0 +1,35 @@
+name: Raise a rights concern
+description: You hold rights in something here and want it corrected, credited, or removed.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public, so leave out private contact details and documents. `NOTICE.md` lists which rights apply to which part. You may write in English or Chinese.
+  - type: textarea
+    id: material
+    attributes:
+      label: Material
+      description: The file paths, and the pages or figures if only a part is concerned.
+    validations:
+      required: true
+  - type: input
+    id: holder
+    attributes:
+      label: Rights holder
+      description: Who holds the rights, and how you are related to them.
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: Request
+      options:
+        - Remove it
+        - Correct the credit or the rights statement
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details

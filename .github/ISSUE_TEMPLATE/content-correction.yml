@@ -1,0 +1,36 @@
+name: Correct the content
+description: A transcription, summary, solution, or answer is wrong, or a link is broken.
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. You may write in English or Chinese. Please do not post solutions to assignments that are still open.
+  - type: input
+    id: location
+    attributes:
+      label: File or page
+      description: The file path, or the title of the study guide.
+      placeholder: Ch.5 Controllability and Observability
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Where in it
+      description: The PDF page, section, question, or step.
+      placeholder: Page 12, equation (3.8)
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: What it says now, and why that is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should say
+      description: If you know. A source or a short derivation helps.
