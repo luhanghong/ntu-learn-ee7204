@@ -1,0 +1,30 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The ruleset on main requires this job by its name. It has no path filter, because a
+  # skipped workflow would leave the required check pending and block the merge.
+  checks:
+    name: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Links, ASCII, source hashes, Python syntax
+        run: python3 scripts/check_repo.py
+      - name: Formulas and page scripts
+        if: ${{ !cancelled() }}
+        run: node scripts/check_math.js
