@@ -11,9 +11,9 @@ This repository has no versioned releases. Fixes land on `main` only.
 
 ## Reporting a Vulnerability
 
-Please do not put details of a security problem in issues, discussions, or pull requests.
+Please do not report security problems in public issues, discussions, or pull requests.
 
-To report one, [open an issue](https://github.com/luhanghong/ntu-learn-ee7204/issues/new) titled "Security contact request" that contains no details of the problem; the maintainer will reply there to agree on a private channel.
+Report them privately: [Report a vulnerability](https://github.com/luhanghong/ntu-learn-ee7204/security/advisories/new) (the **Security** tab, then **Report a vulnerability**).
 
 Include what you can of:
 
@@ -24,11 +24,11 @@ Include what you can of:
 ## What to Expect
 
 - An acknowledgement within 7 days. This is a single-maintainer repository, so responses are best effort.
-- Updates as the report is triaged and fixed.
+- Updates as the report is triaged and fixed, through the private report.
 - Coordinated handling: the fix lands on `main`, with credit to you unless you prefer otherwise.
 
 ## Scope
 
 In scope: the extractor script in `scripts/`, the study-guide pages and their scripts, and any secret or personal data committed by mistake.
 
-Out of scope: vulnerabilities in third-party software (poppler, pypdf, conda, the vendored KaTeX, agent tools); report those upstream.
+Out of scope: vulnerabilities in third-party software (poppler, pypdf, conda, the vendored KaTeX and three.js, agent tools); report those upstream.

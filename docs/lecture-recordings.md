@@ -96,5 +96,5 @@ A frame identical to the previous one is written as `- same as Fyyy`.
   technical terms often misheard. The cleaned transcript is a reading aid; the timestamps let any
   line be checked against the recording.
 - The screen record samples the video; ink written and erased between two frames can be missed.
-- All files are ASCII; math in LaTeX. Like every file here, they are for the enrolled student's
-  own study only.
+- All files are ASCII; math in LaTeX. NTU and the lecturers keep all rights in the recorded
+  lectures and the text taken from them (see `NOTICE.md`).
