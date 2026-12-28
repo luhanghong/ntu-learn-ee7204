@@ -31,3 +31,6 @@ jobs:
       - name: Exam trainer data
         if: ${{ !cancelled() }}
         run: node scripts/check_trainer.js
+      - name: README cards
+        if: ${{ !cancelled() }}
+        run: python3 scripts/build_readme_cards.py --check

@@ -11,11 +11,12 @@ The course has two parts: Part I (Chapters 1 to 6), taught by Prof. Xie Lihua (S
 
 ## Commands
 
-No build. Run all three checks before every pull request; CI runs them too:
+No build. Run all four checks before every pull request; CI runs them too:
 
 - `python scripts/check_repo.py`: links with exact letter case, ASCII, source hashes against the manifest, Python syntax.
 - `node scripts/check_math.js`: every study-guide formula parses in KaTeX, and page scripts have valid syntax.
 - `node scripts/check_trainer.js`: the exam trainer data is complete, its references resolve, and its statements match the transcriptions.
+- `python scripts/build_readme_cards.py --check`: the README entrance cards show the current numbers of chapters, problems and past papers. Without `--check` it writes them again.
 
 After a change to a study-guide page, also build the website and open every page in headless Chrome (Node.js 22 or later):
 
@@ -26,7 +27,7 @@ node scripts/check_site.js <that folder>
 
 `.github/workflows/site.yml` does the same on every pull request, and on `main` it then deploys to <https://luhanghong.github.io/ntu-learn-ee7204/>. The site holds only `06-study-guides/`; the build points links that leave it to the files on GitHub.
 
-The README pictures in `.github/assets/` (`demo-*.gif`, `shot-*.png`) are recorded from the study guides. After a change to a pictured figure, record them again and look at each one; no picture may show the statement of an NTU problem. The entrance cards (`guides-card*.svg`) are written by hand; keep their counts of chapters, problems and papers current. Needs Chrome, and Pillow from the conda env:
+The README pictures in `.github/assets/` (`demo-*.gif`, `shot-*.png`) are recorded from the study guides. After a change to a pictured figure, record them again and look at each one; no picture may show the statement of an NTU problem. The entrance cards (`guides-card*.svg`) come from `scripts/build_readme_cards.py`; change that script, not the files. Needs Chrome, and Pillow from the conda env:
 
 ```
 node scripts/capture_readme_media.js [--only <name,name>] [--python <python>]

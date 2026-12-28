@@ -24,6 +24,7 @@ The checks need only Python 3 and Node.js, not the conda environment:
 python scripts/check_repo.py
 node scripts/check_math.js
 node scripts/check_trainer.js
+python scripts/build_readme_cards.py --check
 ```
 
 CI also builds the website from the study guides and opens every page in Chrome. To do that yourself, see `AGENTS.md` (Commands).
@@ -62,7 +63,7 @@ A release marks a milestone and is tagged `vX.Y.Z`. The first is v1.0.0, once th
 
 - [ ] Each new PDF has its transcription, and its hash is in `00-index/source-manifest.md`.
 - [ ] `00-index/course-content.md` reflects the new status.
-- [ ] `python scripts/check_repo.py`, `node scripts/check_math.js` and `node scripts/check_trainer.js` print `PASS`.
+- [ ] The four checks under [Development Setup](#development-setup) print `PASS`.
 - [ ] README and CONTRIBUTING files agree with their translations.
 - [ ] The pull request title and every commit message follow Conventional Commits.
 
