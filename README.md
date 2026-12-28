@@ -12,6 +12,8 @@
 
 <p>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue"></a>
+  <a href="https://github.com/luhanghong/ntu-learn-ee7204/releases"><img alt="Release" src="https://img.shields.io/github/v/release/luhanghong/ntu-learn-ee7204"></a>
+  <a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="Study guides" src="https://img.shields.io/website?url=https%3A%2F%2Fluhanghong.github.io%2Fntu-learn-ee7204%2F&label=study%20guides"></a>
   <a href="https://github.com/luhanghong/ntu-learn-ee7204/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/luhanghong/ntu-learn-ee7204/actions/workflows/checks.yml/badge.svg?branch=main"></a>
   <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
