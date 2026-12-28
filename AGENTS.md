@@ -68,10 +68,10 @@ The other tooling is poppler (for rendering pages), the text-layer extractor, th
 
 ## Conventions
 
-- NTU and the respective authors keep all rights in the course materials, which
-  are published here with permission; code is MIT and original text CC BY 4.0
-  (see `NOTICE.md`). Everything pushed is public: ask the user before adding a
-  kind of material that `NOTICE.md` does not list, and keep `NOTICE.md` in sync.
+- NTU and the respective authors keep all rights in the course materials; code
+  is MIT and original text CC BY 4.0 (see `NOTICE.md`). Everything pushed is
+  public: ask the user before adding a kind of material that `NOTICE.md` does
+  not list, and keep `NOTICE.md` in sync.
 - GitHub flow: every change to `main`, the maintainer's included, goes through
   a pull request from a short-lived branch, with the `checks` job passing, and
   is merged with a merge commit. Its title becomes that commit's subject, and

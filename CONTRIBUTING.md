@@ -10,7 +10,7 @@ Everyone who takes part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Repor
 
 - **Report a problem**: open an issue for a wrong transcription, a broken link, or a study-guide bug; name the file and the page or section.
 - **Send a pull request**: fixes to transcriptions, study guides, scripts and docs are welcome. Open an issue first for anything larger.
-- **Course materials**: do not submit new course materials, or solutions to assignments that are still open. Only the maintainer adds course materials, within the permission described in [NOTICE.md](NOTICE.md).
+- **Course materials**: do not submit new course materials, or solutions to assignments that are still open. Only the maintainer adds course materials; [NOTICE.md](NOTICE.md) lists the kinds included.
 
 ## Development Setup
 
@@ -51,7 +51,7 @@ A release marks a milestone and is tagged `vX.Y.Z`. The first is v1.0.0, once th
 
 ## Change Rules
 
-- **Rights**: NTU and the respective authors keep all rights in the course materials. Everything on `main` is public, so commit a new kind of material only when the permission covers it, and keep [NOTICE.md](NOTICE.md) accurate.
+- **Rights**: NTU and the respective authors keep all rights in the course materials. Everything on `main` is public, so ask the maintainer before committing a kind of material that [NOTICE.md](NOTICE.md) does not list, and keep that file accurate.
 - **Artifacts**: code, comments, and in-repo docs are English and ASCII only. The exceptions are the README and CONTRIBUTING files and their translations, and the study-guide pages, which may hold Chinese text and emoji.
 - **Names**: file and folder names are lowercase ASCII kebab-case; record each PDF's original filename and SHA-256 in `00-index/source-manifest.md`.
 - **Transcriptions**: every PDF sits next to a same-name `.md` transcription, verified page by page against the rendered pages.

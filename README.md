@@ -27,7 +27,7 @@
 A student's study archive for EE7204 Linear Systems at Nanyang Technological University (NTU): the course materials, structured Markdown transcriptions of them, and self-written study guides. Every course PDF sits next to a searchable page-by-page transcription, and the PDF stays the authoritative source for layout and diagrams.
 
 > [!IMPORTANT]
-> NTU and the respective authors keep all rights in the course materials, which are included with permission and are **not** open source. Only the code and the original text are openly licensed; [NOTICE.md](NOTICE.md) says which part is which. This is an unofficial project, not affiliated with or endorsed by NTU.
+> NTU and the respective authors keep all rights in the course materials, which are **not** open source. Only the code and the original text are openly licensed; [NOTICE.md](NOTICE.md) says which part is which. This is an unofficial project, not affiliated with or endorsed by NTU.
 
 ## ✨ Highlights
 
