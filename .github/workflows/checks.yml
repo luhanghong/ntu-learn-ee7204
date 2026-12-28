@@ -28,3 +28,6 @@ jobs:
       - name: Formulas and page scripts
         if: ${{ !cancelled() }}
         run: node scripts/check_math.js
+      - name: Exam trainer data
+        if: ${{ !cancelled() }}
+        run: node scripts/check_trainer.js

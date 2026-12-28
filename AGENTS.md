@@ -11,10 +11,11 @@ The course has two parts: Part I (Chapters 1 to 6), taught by Prof. Xie Lihua (S
 
 ## Commands
 
-No build. Run both checks before every pull request; CI runs them too:
+No build. Run all three checks before every pull request; CI runs them too:
 
 - `python scripts/check_repo.py`: links with exact letter case, ASCII, source hashes against the manifest, Python syntax.
 - `node scripts/check_math.js`: every study-guide formula parses in KaTeX, and page scripts have valid syntax.
+- `node scripts/check_trainer.js`: the exam trainer data is complete, its references resolve, and its statements match the transcriptions.
 
 After a change to a study-guide page, also build the website and open every page in headless Chrome (Node.js 22 or later):
 

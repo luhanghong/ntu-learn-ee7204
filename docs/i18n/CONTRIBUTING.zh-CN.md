@@ -23,6 +23,7 @@
 ```sh
 python scripts/check_repo.py
 node scripts/check_math.js
+node scripts/check_trainer.js
 ```
 
 CI 还会用学习指南构建网站，并在 Chrome 中打开每个页面。如需自己运行，见 `AGENTS.md`（Commands）。
@@ -61,7 +62,7 @@ CI 还会用学习指南构建网站，并在 Chrome 中打开每个页面。如
 
 - [ ] 每份新 PDF 都有转录，其哈希已记入 `00-index/source-manifest.md`。
 - [ ] `00-index/course-content.md` 反映了新的状态。
-- [ ] `python scripts/check_repo.py` 和 `node scripts/check_math.js` 都输出 `PASS`。
+- [ ] `python scripts/check_repo.py`、`node scripts/check_math.js` 和 `node scripts/check_trainer.js` 都输出 `PASS`。
 - [ ] README 和 CONTRIBUTING 文件与其译文一致。
 - [ ] 拉取请求的标题和每条提交信息都符合 Conventional Commits。
 
