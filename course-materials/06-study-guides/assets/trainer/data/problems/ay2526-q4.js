@@ -1,7 +1,6 @@
 /* EE7204 Exam Trainer problem: Final 2025-2026 Q4 (Part II, Prof. Su Rong, School of EEE).
    Source: ../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md (question text);
-   solution as on past-exam-ay2025-2026-sem1.html#q4, re-verified with exact arithmetic
-   (tmp/exam-trainer/verify/ay2526-q4.js). Worked in class in Week 11, 1:16 to 1:40. */
+   solution as on past-exam-ay2025-2026-sem1.html#q4, re-verified with exact arithmetic. Worked in class in Week 11, 1:16 to 1:40. */
 TRAINER.add({
   id: "ay2526-q4",
   slot: "q4",

@@ -1,7 +1,7 @@
 /* EE7204 Exam Trainer problem: the Week 9 opening review example (Part II, Prof. Su Rong, School of EEE).
    Source: ../02-lecture-recordings/week-09/week-09-transcript.md, 0:06 to 0:26 (spoken only; the
    handwriting is not legible in the recording, see week-09/README.md). Row operations rebuilt from
-   the speech and re-verified with exact arithmetic (tmp/exam-trainer/verify/w09-review.js). */
+   the speech and re-verified with exact arithmetic. */
 TRAINER.add({
   id: "w09-review",
   slot: "q4",

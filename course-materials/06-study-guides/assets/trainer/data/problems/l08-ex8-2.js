@@ -1,7 +1,7 @@
 /* EE7204 Exam Trainer problem: Lecture 8, Examples 8.2 and 8.3 (Part II, Prof. Su Rong, School of EEE).
    Source: ../01-lecture-notes/08-polynomial-fraction-applications/lecture-08-polynomial-fraction-applications.md
    (slides 14 and 15); worked as on chapter-08-polynomial-fraction-applications.html#zeros (which
-   corrects the Example 8.3 misprint), re-verified with exact arithmetic (tmp/exam-trainer/verify/l08-ex8-2.js). */
+   corrects the Example 8.3 misprint), re-verified with exact arithmetic. */
 TRAINER.add({
   id: "l08-ex8-2",
   slot: "q4",

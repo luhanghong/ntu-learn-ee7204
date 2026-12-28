@@ -1,7 +1,7 @@
 /* EE7204 Exam Trainer problem: Lecture 7 Example 7.7 (Part II, Prof. Su Rong, School of EEE).
    Source: ../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md
    (slides 17 to 20); solution as on chapter-07-polynomial-fraction-description.html (Example 7.7, which
-   corrects two slide-19 entries), re-verified with exact arithmetic (tmp/exam-trainer/verify/l07-ex7-7.js). */
+   corrects two slide-19 entries), re-verified with exact arithmetic. */
 TRAINER.add({
   id: "l07-ex7-7",
   slot: "q3b",

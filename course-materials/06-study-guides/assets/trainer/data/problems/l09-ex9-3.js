@@ -2,7 +2,7 @@
    of slides 30 to 32 (Part II, Prof. Su Rong, School of EEE).
    Source: ../01-lecture-notes/09-state-feedback-and-state-estimation/lecture-09-state-feedback-and-state-estimation.md;
    solution as on chapter-09-state-feedback-and-state-estimation.html#track (corrected), re-verified with
-   exact arithmetic (tmp/exam-trainer/verify/l09-ex9-3.js). */
+   exact arithmetic. */
 TRAINER.add({
   id: "l09-ex9-3",
   slot: "q5",
