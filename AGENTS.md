@@ -26,6 +26,12 @@ node scripts/check_site.js <that folder>
 
 `.github/workflows/site.yml` does the same on every pull request, and on `main` it then deploys to <https://luhanghong.github.io/ntu-learn-ee7204/>. The site holds only `06-study-guides/`; the build points links that leave it to the files on GitHub.
 
+The README pictures in `.github/assets/` (`demo-*.gif`, `shot-*.png`) are recorded from the study guides. After a change to a pictured figure, record them again and look at each one; no picture may show the statement of an NTU problem. Needs Chrome, and Pillow from the conda env:
+
+```
+node scripts/capture_readme_media.js [--only <name,name>] [--python <python>]
+```
+
 The other tooling is poppler (for rendering pages), the text-layer extractor, the caption segmenter and scanner, and their conda env.
 
 - Create the env from the root spec: `conda env create -f environment.yml`, then activate it by the `name:` in that file (currently `conda activate ntu-learn-ee7204_env_py312`).

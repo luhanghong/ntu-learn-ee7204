@@ -24,6 +24,19 @@
 
 <p>🌐 <b>English</b> | <a href="docs/i18n/README.zh-CN.md">简体中文</a></p>
 
+<table>
+  <tr>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-04-stability.html#pole-widget"><img alt="A pole pair moves right across the imaginary axis; the response decays, then oscillates, then grows" src=".github/assets/demo-poles.gif"></a></td>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11&s=s6"><img alt="Trajectories on a bowl: inside the unit circle they slide to the equilibrium, outside they escape" src=".github/assets/demo-attraction.gif"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Move a pole</b>, watch stability change</td>
+    <td align="center"><b>Turn the bowl</b>, see the region of attraction</td>
+  </tr>
+</table>
+
+<p><sub>Both figures are interactive on the website: click one to try it.</sub></p>
+
 </div>
 
 A student's study archive for EE7204 Linear Systems at Nanyang Technological University (NTU): the course materials, structured Markdown transcriptions of them, and self-written study guides. Every course PDF sits next to a searchable page-by-page transcription, and the PDF stays the authoritative source for layout and diagrams.
@@ -37,6 +50,19 @@ A student's study archive for EE7204 Linear Systems at Nanyang Technological Uni
 - 🗂️ **Chapter folders**: lecture notes are grouped by chapter under `01-lecture-notes/`, each with a study summary.
 - ⚡ **Study guides**: interactive HTML speed guides for exam preparation under `06-study-guides/`.
 - 🧭 **Course indexes**: each course's `00-index/` holds the course map, key course facts, and source hashes.
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-05-controllability-and-observability.html#pbh"><img alt="Five numbered steps of the PBH test for controllability and observability" src=".github/assets/shot-chapter.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="Map of the methods for a stability question, with the steps to master outlined in yellow" src=".github/assets/shot-map.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="Cards of Chapters 1 to 6, each with its final-exam level" src=".github/assets/shot-home.png"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Recipes</b> for each question type</td>
+    <td align="center"><b>Method maps</b> in the exam trainer</td>
+    <td align="center"><b>Chapter pages</b> with exam levels</td>
+  </tr>
+</table>
 
 ## 🎓 Courses
 
@@ -99,7 +125,7 @@ The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
 | `course-materials/05-past-exam-papers/` | Past final exam papers and their transcriptions |
 | `course-materials/06-study-guides/` | Interactive HTML speed guides |
 | `docs/` | Transcription and lecture-recording procedures (course PDFs never go here) |
-| `scripts/` | PDF text-layer extractor, caption tools, the website build, and the checks that CI runs |
+| `scripts/` | PDF text-layer extractor, caption tools, the website build, the README pictures, and the checks that CI runs |
 
 ## 📖 Documentation
 

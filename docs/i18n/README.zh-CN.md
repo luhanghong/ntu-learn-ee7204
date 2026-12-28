@@ -24,6 +24,19 @@
 
 <p>🌐 <a href="../../README.md">English</a> | <b>简体中文</b></p>
 
+<table>
+  <tr>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-04-stability.html#pole-widget"><img alt="极点对向右越过虚轴，响应从衰减变为等幅振荡，再变为发散" src="../../.github/assets/demo-poles.gif"></a></td>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11&s=s6"><img alt="碗面上的轨迹：单位圆内的滑向平衡点，圆外的逃逸" src="../../.github/assets/demo-attraction.gif"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>移动极点</b>，看稳定性如何变化</td>
+    <td align="center"><b>转动碗面</b>，看清吸引域</td>
+  </tr>
+</table>
+
+<p><sub>两张图在网站上都可以操作，点击即可试试。</sub></p>
+
 </div>
 
 南洋理工大学（NTU）EE7204 Linear Systems 课程的学生学习归档，包含课程资料、其结构化 Markdown 转录，以及自行编写的学习指南。每份课程 PDF 旁都有一份可搜索的逐页转录，版式和图示仍以 PDF 为准。
@@ -37,6 +50,19 @@
 - 🗂️ **按章节整理**：讲义按章节放在 `01-lecture-notes/` 下，每章附一份学习摘要。
 - ⚡ **学习指南**：`06-study-guides/` 下有用于备考的交互式 HTML 速览指南。
 - 🧭 **课程索引**：每门课程的 `00-index/` 存放课程地图、关键课程信息和源文件哈希。
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-05-controllability-and-observability.html#pbh"><img alt="PBH 能控性与能观性判据的五个步骤" src="../../.github/assets/shot-chapter.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="稳定性题目的方法图，必须掌握的步骤用黄框标出" src="../../.github/assets/shot-map.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="第 1 到 6 章的卡片，每张标有期末考查等级" src="../../.github/assets/shot-home.png"></a></td>
+  </tr>
+  <tr>
+    <td align="center">每类题型的<b>解题套路</b></td>
+    <td align="center">训练页里的<b>方法图</b></td>
+    <td align="center"><b>每章一页</b>，标明考查等级</td>
+  </tr>
+</table>
 
 ## 🎓 课程
 
@@ -99,7 +125,7 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 | `course-materials/05-past-exam-papers/` | 往年期末试卷及其转录 |
 | `course-materials/06-study-guides/` | 交互式 HTML 速览指南 |
 | `docs/` | 转录与课堂录像处理流程文档（课程 PDF 从不放在这里） |
-| `scripts/` | PDF 文本层提取脚本、字幕工具、网站构建脚本，以及 CI 运行的检查 |
+| `scripts/` | PDF 文本层提取脚本、字幕工具、网站构建脚本、README 配图录制脚本，以及 CI 运行的检查 |
 
 ## 📖 文档
 

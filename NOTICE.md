@@ -5,7 +5,7 @@ This repository mixes the maintainer's own work with course material of Nanyang 
 | Part | Rights |
 |---|---|
 | Code: `scripts/`, `environment.yml`, the scripts and styles in `course-materials/06-study-guides/assets/` outside `third-party/`, and the markup and inline scripts of the study-guide pages | [MIT](LICENSE), Copyright (c) 2026 Luhang Hong (Rohan) |
-| Original text: explanations, worked solutions, self-made questions and mnemonics in the study guides (trainer data files included), the study summaries, the indexes, and the documentation | [CC BY 4.0](LICENSES/CC-BY-4.0.txt), Copyright (c) 2026 Luhang Hong (Rohan) |
+| Original text: explanations, worked solutions, self-made questions and mnemonics in the study guides (trainer data files included), the study summaries, the indexes, the documentation, and the pictures of the study guides in `.github/assets/` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt), Copyright (c) 2026 Luhang Hong (Rohan) |
 | NTU course material (listed below) | All rights reserved by NTU and the respective authors; not covered by either license |
 | Vendored libraries in `course-materials/06-study-guides/assets/third-party/` | Their own licenses, kept next to each library |
 
