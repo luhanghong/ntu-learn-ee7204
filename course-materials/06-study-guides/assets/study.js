@@ -40,6 +40,7 @@
     "\\bm": "\\begin{bmatrix}#1\\end{bmatrix}"
   };
 
+  var NOTICE_URL = "https://github.com/luhanghong/ntu-learn-ee7204/blob/main/NOTICE.md";
   var SITE = window.STUDY_SITE || { course: "", pages: [] };
   /* Path from this page to the folder of index.html, read from this script's own src
      ("../assets/study.js" gives "../"); the manifest paths are relative to that folder. */
@@ -622,6 +623,22 @@
         });
         main.appendChild(nav);
       }
+    }
+
+    /* rights note, on every page because the pages are also a public website */
+    if (main) {
+      var note = make("footer", "site-note");
+      note.innerHTML = "<p>Unofficial study archive, not affiliated with or endorsed by NTU. " +
+        "The course materials are included with permission; NTU and the respective authors keep all rights in them. " +
+        "Original text is CC BY 4.0, code is MIT: <a href=\"" + NOTICE_URL + "\">rights and licenses</a>.</p>" +
+        "<p class=\"zh-line\">" +
+        "&#x975E;&#x5B98;&#x65B9;&#x5B66;&#x4E60;&#x5F52;&#x6863;&#xFF0C;&#x4E0E; NTU &#x65E0;" +
+        "&#x96B6;&#x5C5E;&#x5173;&#x7CFB;&#xFF0C;&#x4E5F;&#x672A;&#x83B7;&#x5176;&#x80CC;&#x4E66;" +
+        "&#x3002;&#x8BFE;&#x7A0B;&#x8D44;&#x6599;&#x7ECF;&#x8BB8;&#x53EF;&#x6536;&#x5F55;&#xFF0C;" +
+        "NTU &#x53CA;&#x5404;&#x4F5C;&#x8005;&#x4FDD;&#x7559;&#x5168;&#x90E8;&#x6743;&#x5229;" +
+        "&#xFF1B;&#x539F;&#x521B;&#x6587;&#x5B57;&#x91C7;&#x7528; CC BY 4.0&#xFF0C;&#x4EE3;" +
+        "&#x7801;&#x91C7;&#x7528; MIT&#x3002;" + "</p>";
+      main.appendChild(note);
     }
   }
 
