@@ -14,14 +14,16 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 MAX_SECONDS = 5
+BACKGROUND_TOLERANCE = 4
 MAX_BYTES = {".gif": 2_000_000, ".png": 400_000}
 
 
 def index_colors(images):
     """Give every frame the same palette, taken from a contact sheet of sample frames.
 
-    The background, read from the first pixel, keeps its exact color: the animations sit side
-    by side, where a small shift would show.
+    The background, read from the first pixel, keeps its exact color, and pixels that differ
+    from it by rounding only get it too: the animations sit side by side, where a small shift
+    would show.
     """
     samples = images[:: max(1, len(images) // 8)] + [images[-1]]
     width, height = samples[0].size
@@ -38,7 +40,7 @@ def index_colors(images):
         frame = image.quantize(palette=palette, dither=Image.Dither.NONE)
         difference = ImageChops.difference(image, Image.new("RGB", image.size, background)).split()
         changed = ImageChops.lighter(ImageChops.lighter(difference[0], difference[1]), difference[2])
-        frame.paste(255, mask=changed.point(lambda value: 0 if value else 255))
+        frame.paste(255, mask=changed.point(lambda value: 255 if value <= BACKGROUND_TOLERANCE else 0))
         indexed.append(frame)
     return indexed
 

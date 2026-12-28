@@ -40,11 +40,11 @@ async function connect(chrome) {
 }
 
 // Start Chrome with an empty profile, run the task with the connection, and stop Chrome.
-async function withChrome(chromePath, task) {
+async function withChrome(chromePath, task, flags = []) {
   const executable = chromePath || CHROME.find((p) => fs.existsSync(p));
   if (!executable) { throw new Error("Chrome not found; pass its path as the last argument"); }
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "headless-chrome-"));
-  const chrome = spawn(executable, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + profile, "--no-first-run", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  const chrome = spawn(executable, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + profile, "--no-first-run", ...flags, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
     const browser = await connect(chrome);
     const result = await task(browser);

@@ -2,7 +2,8 @@
 // changes: two short animations and three screenshots, written to .github/assets/.
 //
 // The animations run on virtual time: the page's animation clock moves only when a frame is
-// taken, so a slow computer gives the same motion. Only self-made figures are framed; keep
+// taken, so a slow computer gives the same motion. With the same Chrome, Pillow and fonts, a
+// second run gives the same files byte for byte. Only self-made figures are framed; keep
 // statements of NTU problems out of every picture.
 //
 // Usage: node scripts/capture_readme_media.js [--only name,name] [--python python] [Chrome executable]
@@ -20,6 +21,8 @@ const GUIDES = path.join(ROOT, "course-materials/06-study-guides");
 const OUT = path.join(ROOT, ".github/assets");
 const PAGE_TIMEOUT = 20000;
 const TICK_MS = 1000 / 60;
+// Software rendering: a graphics card gives slightly different pixels from run to run.
+const FLAGS = ["--disable-gpu", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
 
 // Animations share one canvas and screenshots another, so they line up in a row.
 const CLIP = { width: 480, height: 270, scale: 5 / 3 };
@@ -33,7 +36,7 @@ const CLOCK = `(() => {
     if (clock.on) { clock.queue.push(f); return 0; }
     return native((t) => { if (clock.on) { clock.queue.push(f); } else { f(t); } });
   };
-  clock.start = () => { clock.now = performance.now(); clock.on = true; };
+  clock.start = () => { clock.now = 1000; clock.on = true; };
   clock.tick = (ms) => { clock.now += ms; const due = clock.queue; clock.queue = []; due.forEach((f) => f(clock.now)); };
 })()`;
 
@@ -99,12 +102,13 @@ const PICTURES = {
       const params = Object.assign({}, step.anim.params, { cam: [0.55, -3.05, 2.5], target: [0, 0, 0.98] });
       params.trajs = { inside: Object.assign({}, params.trajs.inside, { color: "#ffffff" }), outside: params.trajs.outside };
       params.curves = { ring: Object.assign({}, params.curves.ring, { color: "#f5c518" }) };
+      await TRAINER_ANIM.loadThree();
+      __clock.start();
       TRAINER_ANIM.mount(shot.firstChild, { type: "surface3d", params }, {
         ui: () => "",
         renderMath: (e) => { e.innerHTML = e.textContent.replace(/\\$([^$]+)\\$/g, (_, tex) => katex.renderToString(tex)); }
       });
       while (!shot.querySelector(".t3 canvas")) { await new Promise((r) => setTimeout(r, 50)); }
-      __clock.start();
       window.__show = (i) => shot.querySelector("[data-f='" + i + "']").click();
     })()`,
     frames: [
@@ -207,7 +211,7 @@ async function main() {
     const plan = {};
     await withChrome(args[0], async (browser) => {
       for (const name of names) { plan[path.join(OUT, name + (PICTURES[name].frames ? ".gif" : ".png"))] = await capture(browser, name, folder); }
-    });
+    }, FLAGS);
     fs.writeFileSync(path.join(folder, "plan.json"), JSON.stringify(plan));
     execFileSync(python, [path.join(__dirname, "encode_readme_media.py"), path.join(folder, "plan.json")], { stdio: "inherit" });
   } finally {
