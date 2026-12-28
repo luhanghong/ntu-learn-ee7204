@@ -10,7 +10,7 @@ const fs = require("fs");
 const http = require("http");
 const os = require("os");
 const path = require("path");
-const { spawn } = require("child_process");
+const { withChrome } = require("./chrome.js");
 
 const PREFIX = "/ntu-learn-ee7204/";
 const WIDTHS = [1340, 390];
@@ -23,10 +23,6 @@ const TYPES = {
 };
 
 const site = path.resolve(process.argv[2] || ".");
-const chromePath = process.argv[3] || [
-  "/usr/bin/google-chrome", "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-].find((p) => fs.existsSync(p));
 const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 function listFiles(dir, base = "") {
@@ -43,34 +39,6 @@ const server = http.createServer((request, response) => {
   response.writeHead(200, { "content-type": TYPES[path.extname(name)] || "application/octet-stream" });
   fs.createReadStream(path.join(site, name)).pipe(response);
 });
-
-async function connect(chrome) {
-  const address = await new Promise((resolve, reject) => {
-    let log = "";
-    chrome.stderr.on("data", (d) => { log += d; const m = log.match(/ws:\/\/\S+/); if (m) { resolve(m[0]); } });
-    chrome.on("exit", () => reject(new Error("Chrome did not start:\n" + log)));
-  });
-  const socket = new WebSocket(address);
-  await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
-  const waiting = new Map();
-  const listeners = new Map();
-  let last = 0;
-  socket.onmessage = (event) => {
-    const m = JSON.parse(event.data);
-    if (!m.id) { const f = listeners.get(m.sessionId); if (f) { f(m); } return; }
-    const w = waiting.get(m.id);
-    waiting.delete(m.id);
-    if (m.error) { w.reject(new Error(m.error.message)); } else { w.resolve(m.result); }
-  };
-  return {
-    listeners,
-    send: (method, params = {}, sessionId) => new Promise((resolve, reject) => {
-      last += 1;
-      waiting.set(last, { resolve, reject });
-      socket.send(JSON.stringify({ id: last, method, params, sessionId }));
-    })
-  };
-}
 
 const PROBE = `({
   complete: document.readyState === "complete",
@@ -124,29 +92,23 @@ async function visit(browser, origin, page, width) {
 }
 
 async function main() {
-  if (!chromePath) { throw new Error("Chrome not found; pass its path as the second argument"); }
   await new Promise((resolve) => { server.listen(0, "127.0.0.1", resolve); });
   const origin = "http://127.0.0.1:" + server.address().port;
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "check-site-"));
-  const chrome = spawn(chromePath, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + profile, "--no-first-run", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   let failed = 0;
   let count = 0;
+  const pages = [...files].filter((f) => f.endsWith(".html")).sort();
+  if (!pages.includes("index.html") || !pages.includes(TRAINER)) { throw new Error("index.html or " + TRAINER + " is missing"); }
+  const queue = [...pages, TRAINER + "#p=ay2425-q4"].flatMap((page) => WIDTHS.map((width) => [page, width]));
   try {
-    const browser = await connect(chrome);
-    const pages = [...files].filter((f) => f.endsWith(".html")).sort();
-    if (!pages.includes("index.html") || !pages.includes(TRAINER)) { throw new Error("index.html or " + TRAINER + " is missing"); }
-    const queue = [...pages, TRAINER + "#p=ay2425-q4"].flatMap((page) => WIDTHS.map((width) => [page, width]));
-    await Promise.all(Array.from({ length: TABS }, async () => {
+    await withChrome(process.argv[3], (browser) => Promise.all(Array.from({ length: TABS }, async () => {
       while (queue.length) {
         const [page, width] = queue.shift();
         const problems = await visit(browser, origin, page, width);
         count += 1;
         for (const problem of new Set(problems)) { failed += 1; console.log("ERROR " + page + " at " + width + " px: " + problem); }
       }
-    }));
-    await browser.send("Browser.close").catch(() => {});
+    })));
   } finally {
-    chrome.kill();
     server.closeAllConnections();
     server.close();
   }
