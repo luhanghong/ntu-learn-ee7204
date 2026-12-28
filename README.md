@@ -54,12 +54,12 @@ A student's study archive for EE7204 Linear Systems at Nanyang Technological Uni
 <table>
   <tr>
     <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-05-controllability-and-observability.html#pbh"><img alt="Five numbered steps of the PBH test for controllability and observability" src=".github/assets/shot-chapter.png"></a></td>
-    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="Map of the methods for a stability question, with the steps to master outlined in yellow" src=".github/assets/shot-map.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="Six linked steps that solve a stability question, with the ones to master outlined in yellow" src=".github/assets/shot-map.png"></a></td>
     <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="Cards of Chapters 1 to 6, each with its final-exam level" src=".github/assets/shot-home.png"></a></td>
   </tr>
   <tr>
     <td align="center"><b>Recipes</b> for each question type</td>
-    <td align="center"><b>Method maps</b> in the exam trainer</td>
+    <td align="center"><b>Solution maps</b> in the exam trainer</td>
     <td align="center"><b>Chapter pages</b> with exam levels</td>
   </tr>
 </table>

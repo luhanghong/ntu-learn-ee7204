@@ -20,7 +20,9 @@ const ROOT = path.resolve(__dirname, "..");
 const GUIDES = path.join(ROOT, "course-materials/06-study-guides");
 const OUT = path.join(ROOT, ".github/assets");
 const PAGE_TIMEOUT = 20000;
-const TICK_MS = 1000 / 60;
+// One recorded frame (GIF delays are multiples of 10 ms) and the animation steps inside it.
+const FRAME_MS = 70;
+const STEPS = 4;
 // Software rendering: a graphics card gives slightly different pixels from run to run.
 const FLAGS = ["--disable-gpu", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
 
@@ -55,18 +57,24 @@ const frameScript = (size) => `window.__frame = (css, html = "") => {
 }`;
 
 // ---------- pictures ----------
-const POLE_PATH = [];
-for (let tenth = -10; tenth <= 3; tenth += 1) { POLE_PATH.push(tenth / 10); }
+const ease = (u) => u * u * (3 - 2 * u);
+function glide(from, to, frames) {
+  return Array.from({ length: frames }, (_, k) => ({ run: "__pole(" + (from + (to - from) * ease((k + 1) / frames)).toFixed(4) + ")", ms: FRAME_MS }));
+}
+function play(frames) {
+  return Array.from({ length: frames }, () => ({ run: "__clock.tick(" + FRAME_MS / STEPS + ")", repeat: STEPS, ms: FRAME_MS }));
+}
 
 const PICTURES = {
-  // Drag the pole pair across the imaginary axis: decay, constant oscillation, growth.
+  // Drag the pole pair across the imaginary axis: decay, constant oscillation, growth. The page
+  // rescales the response to fit; here its axis stays fixed, so that growth leaves the plot.
   "demo-poles": {
     page: "chapters/chapter-04-stability.html",
     ready: "!!document.querySelector('#pm-read .badge') && !!document.querySelector('#pm-read .katex')",
     setup: `(() => {
       const shot = __frame(
         "#shot { font-family: 'Segoe UI', system-ui, sans-serif; } #shot svg { position: absolute; left: 14px; top: 10px; width: 452px; height: auto; } #shot svg text { font-size: 15px; } " +
-        "#shot #pm-poles text { font-size: 32px; } #shot #pm-ymax { display: none; } " +
+        "#shot #pm-poles text { font-size: 32px; } #shot #pm-ymax { display: none; } #shot #pm-resp, #shot #pm-env1, #shot #pm-env2 { vector-effect: non-scaling-stroke; } " +
         "#shot .row { position: absolute; left: 32px; right: 27px; bottom: 16px; height: 28px; display: flex; align-items: center; justify-content: space-between; } " +
         "#shot .row label { display: flex; align-items: center; gap: 10px; font-size: 17px; } #shot .row input { width: 150px; accent-color: #1d5fd0; } " +
         "#shot .verdict { font-size: 16px; font-weight: 600; } #shot .verdict .badge { margin: 0; font-size: 16px; }",
@@ -76,16 +84,19 @@ const PICTURES = {
       const label = shot.querySelector("label");
       label.textContent = "\\u03c3";
       label.append(slider);
+      slider.step = "any";
+      const range = () => parseFloat(document.getElementById("pm-ymax").textContent.split("+/-")[1]);
+      const fixed = 2;
       window.__pole = (sigma) => {
         slider.value = sigma;
         slider.dispatchEvent(new Event("input"));
+        for (const id of ["pm-resp", "pm-env1", "pm-env2"]) {
+          document.getElementById(id).setAttribute("transform", "translate(0 155) scale(1 " + range() / fixed + ") translate(0 -155)");
+        }
         shot.querySelector(".verdict").replaceChildren(document.querySelector("#pm-read .badge").cloneNode(true));
       };
     })()`,
-    frames: POLE_PATH.map((sigma) => ({
-      run: "__pole(" + sigma + ")",
-      ms: sigma === POLE_PATH[0] ? 700 : sigma === 0 ? 900 : 200
-    }))
+    frames: [{ run: "__pole(-1)", ms: 500 }, ...glide(-1, 0, 25), { run: "__pole(0)", ms: 800 }, ...glide(0, 0.15, 16)]
   },
   // Inside the unit circle every trajectory slides to the equilibrium; outside, it escapes.
   // The scene is the page's own (lecture Example 5.11). Only the look is set for a small
@@ -97,11 +108,11 @@ const PICTURES = {
       Object.defineProperty(window, "devicePixelRatio", { get: () => 1 });
       const shot = __frame(
         "#shot .an { border: 0; margin: 0; } #shot .an-stage { height: ${CLIP.height}px; background: none; } " +
-        "#shot .t3 canvas { filter: saturate(1.25) brightness(1.18); } #shot .an-cap, #shot .an-ctl { display: none; } #shot .t3-lab { font-size: 16px; } #shot .t3-lab.vec { background: rgba(251, 252, 254, .85); }", "<div></div>");
+        "#shot .t3 canvas { filter: saturate(1.25) brightness(1.18); } #shot .an-cap, #shot .an-ctl { display: none; } #shot .t3-lab { font-size: 16px; } #shot .t3-lab.vec { background: none; margin-left: -44px; } #shot .t3-lab.ax:nth-child(2) { visibility: hidden; }", "<div></div>");
       const step = TRAINER.reg.problems["l05-ex5-11"].steps.find((s) => s.anim && s.anim.type === "surface3d");
       const params = Object.assign({}, step.anim.params, { cam: [0.55, -3.05, 2.5], target: [0, 0, 0.98] });
       params.trajs = { inside: Object.assign({}, params.trajs.inside, { color: "#ffffff" }), outside: params.trajs.outside };
-      params.curves = { ring: Object.assign({}, params.curves.ring, { color: "#f5c518" }) };
+      params.curves = { ring: Object.assign({}, params.curves.ring, { color: "#f5c518", s: [0, 2 * Math.PI] }) };
       await TRAINER_ANIM.loadThree();
       __clock.start();
       TRAINER_ANIM.mount(shot.firstChild, { type: "surface3d", params }, {
@@ -111,11 +122,7 @@ const PICTURES = {
       while (!shot.querySelector(".t3 canvas")) { await new Promise((r) => setTimeout(r, 50)); }
       window.__show = (i) => shot.querySelector("[data-f='" + i + "']").click();
     })()`,
-    frames: [
-      ...Array.from({ length: 8 }, () => ({ run: "__clock.tick(" + TICK_MS + ")", repeat: 6, ms: 100 })),
-      { run: "__show(2)", ms: 0 },
-      ...Array.from({ length: 31 }, () => ({ run: "__clock.tick(" + TICK_MS + ")", repeat: 6, ms: 100 }))
-    ]
+    frames: [...play(8), { run: "__show(2)", ms: 0 }, ...play(45)]
   },
   // The recipe of one question type: the way every chapter page is built.
   "shot-chapter": {
@@ -130,15 +137,17 @@ const PICTURES = {
       shot.append(recipe);
     })()`
   },
-  // The method map alone: the pane beside it on the page shows the problem statement.
+  // The solution map alone: the pane beside it on the page shows the problem statement.
   "shot-map": {
     page: "exam-prep/exam-trainer.html#p=l05-ex5-11",
     ready: "document.querySelectorAll('.mm-node').length > 3",
+    size: { width: 480, height: 300, scale: 2.5 },
     setup: `(async () => {
       const shot = __frame("#shot .map { height: 100%; visibility: visible; display: flex; background: #f2f5f9; } #shot .mm-bar { position: absolute; visibility: hidden; } #shot .mm-info { display: none; }");
       shot.append(document.querySelector(".map"));
-      const [, method, fit] = shot.querySelectorAll(".mm-bar button");
-      for (const button of [method, fit]) { button.click(); await new Promise((r) => setTimeout(r, 300)); }
+      await new Promise((r) => setTimeout(r, 300));
+      shot.querySelectorAll(".mm-bar button")[0].click();
+      await new Promise((r) => setTimeout(r, 300));
     })()`
   },
   "shot-home": {
@@ -159,7 +168,7 @@ const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 async function capture(browser, name, folder) {
   const picture = PICTURES[name];
-  const size = picture.frames ? CLIP : STILL;
+  const size = picture.size || (picture.frames ? CLIP : STILL);
   const view = picture.view || (picture.frames ? { width: 1340, height: 900 } : size);
   const { targetId } = await browser.send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await browser.send("Target.attachToTarget", { targetId, flatten: true });

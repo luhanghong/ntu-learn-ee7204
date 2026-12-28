@@ -15,6 +15,7 @@ from PIL import Image, ImageChops
 
 MAX_SECONDS = 5
 BACKGROUND_TOLERANCE = 4
+ACCENTS = 32
 MAX_BYTES = {".gif": 2_000_000, ".png": 400_000}
 
 
@@ -30,11 +31,15 @@ def index_colors(images):
     sheet = Image.new("RGB", (width, height * len(samples)))
     for row, image in enumerate(samples):
         sheet.paste(image, (0, row * height))
-    palette = sheet.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    # A median cut gives smooth shading but dulls small accents, such as a red dot; maximum
+    # coverage does the opposite. The palette takes most colors from the first.
     background = images[0].getpixel((0, 0))
-    colors = palette.getpalette()[: 255 * 3]
-    colors += [0] * (255 * 3 - len(colors)) + list(background)
-    palette.putpalette(colors)
+    colors = []
+    for count, method in ((255 - ACCENTS, Image.Quantize.MEDIANCUT), (ACCENTS, Image.Quantize.MAXCOVERAGE)):
+        part = sheet.quantize(colors=count, method=method, dither=Image.Dither.NONE).getpalette()[: count * 3]
+        colors += part + [0] * (count * 3 - len(part))
+    palette = Image.new("P", (1, 1))
+    palette.putpalette(colors + list(background))
     indexed = []
     for image in images:
         frame = image.quantize(palette=palette, dither=Image.Dither.NONE)

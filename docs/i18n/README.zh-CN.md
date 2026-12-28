@@ -54,12 +54,12 @@
 <table>
   <tr>
     <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-05-controllability-and-observability.html#pbh"><img alt="PBH 能控性与能观性判据的五个步骤" src="../../.github/assets/shot-chapter.png"></a></td>
-    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="稳定性题目的方法图，必须掌握的步骤用黄框标出" src="../../.github/assets/shot-map.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="一道稳定性题目的六步解题逻辑，必须掌握的步骤用黄框标出" src="../../.github/assets/shot-map.png"></a></td>
     <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="第 1 到 6 章的卡片，每张标有期末考查等级" src="../../.github/assets/shot-home.png"></a></td>
   </tr>
   <tr>
     <td align="center">每类题型的<b>解题套路</b></td>
-    <td align="center">训练页里的<b>方法图</b></td>
+    <td align="center">训练页里的<b>解题逻辑图</b></td>
     <td align="center"><b>每章一页</b>，标明考查等级</td>
   </tr>
 </table>
