@@ -20,9 +20,13 @@
   <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
 </p>
 
-<p>🚀 <a href="https://luhanghong.github.io/ntu-learn-ee7204/"><b>打开学习指南</b></a></p>
-
 <p>🌐 <a href="../../README.md">English</a> | <b>简体中文</b></p>
+
+<p><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../.github/assets/guides-card-zh-cn-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/guides-card-zh-cn-light.svg">
+  <img alt="打开学习指南：10 章指南、54 道大题训练、3 份计时往年试卷" src="../../.github/assets/guides-card-zh-cn-light.svg" width="600">
+</picture></a></p>
 
 <table>
   <tr>
