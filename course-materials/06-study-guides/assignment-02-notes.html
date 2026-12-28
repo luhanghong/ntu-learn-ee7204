@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Assignment 2 Notes</title>
+<!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE); source: ../04-assignments/02-assignment-2/. -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<link rel="stylesheet" href="assets/mock.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+</head>
+<body data-page="as2">
+
+<aside class="side"></aside>
+
+<main>
+
+<section class="hero">
+  <div class="kicker">Part II (Prof. Su Rong, School of EEE): take-home Assignment 2, four questions on Chapters 7 to 9</div>
+  <h1>Assignment 2 notes: common factors, a rank-one $G(s)$, and an integrator in the loop</h1>
+  <p class="sub">Study notes on the four questions, self-written. The matrices on this sheet have a hidden structure (a common factor, equal rows up to a multiple) that shortens every calculation; the notes use it and then check the result with the standard tests of the chapter pages. Every result was verified with exact symbolic arithmetic. Question text: <a href="../04-assignments/02-assignment-2/assignment-02.md">transcription</a> of the <a href="../04-assignments/02-assignment-2/assignment-02.pdf">sheet</a>.</p>
+  <p class="zh-line">第二次作业四道题的学习笔记，解答为自写。这份题的矩阵都有隐藏结构（公因子、成比例的行），利用它可以大大缩短计算，再用章节页的标准判据核对；所有结果都用精确符号运算验证过。</p>
+</section>
+
+<!-- ============================ MAP ============================ -->
+<h2 id="map" data-toc="&#x1F9ED; Question map">&#x1F9ED; Question map</h2>
+<p class="lede">What each question trains, the idea used here, and the chapter page that teaches the standard recipe.</p>
+<p class="zh-line">每题考什么、本页用的思路，以及讲授标准步骤的章节页。</p>
+<ul class="recall">
+  <li>If $\deg\det D$ equals the McMillan degree, the fraction is coprime; no rank test is needed.<div class="zh-line">$\deg\det D$ 等于 McMillan 阶时分式必互质，不用再做秩检验</div></li>
+  <li>Hermite form and GCRD answers are checked by $U\bm{D\\ N}$ and $\det U$, never by comparing $U$ itself: $U$ is not unique.<div class="zh-line">核对 Hermite 形和 GCRD 看 $U\bm{D\\ N}$ 与 $\det U$，不要逐元比较 $U$，因为它不唯一</div></li>
+  <li>An integrator on $r-y$ can only come to rest when $y=r$.<div class="zh-line">接在 $r-y$ 后的积分器只有在 $y=r$ 时才会停下来</div></li>
+</ul>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Question</th><th>Task</th><th>Idea used here</th><th>Standard recipe</th></tr>
+  <tr><td><a href="#q1">Q1</a></td><td>Coprimeness, row Hermite form, GCRD, column reducedness<div class="zh-line">互质、行 Hermite 形、最大公右因子、列既约</div></td><td>A common divisor by inspection; combine rows until two of degree one appear</td><td><a href="chapter-07-polynomial-fraction-description.html">Ch.7</a></td></tr>
+  <tr><td><a href="#q2">Q2</a></td><td>Coprime fraction, poles, zeros and minimal realization of a $3\times2$ $G(s)$<div class="zh-line">互质分式、极点零点、最小实现</div></td><td>Column times row: put the blocked input direction into $D$; poles from minors</td><td><a href="chapter-07-polynomial-fraction-description.html">Ch.7</a>, <a href="chapter-08-polynomial-fraction-applications.html">Ch.8</a></td></tr>
+  <tr><td><a href="#q3">Q3</a></td><td>Minimal realization and a Lyapunov-method gain<div class="zh-line">最小实现与 Lyapunov 法求增益</div></td><td>The same trick, then a target $F$ with two blocks</td><td><a href="chapter-08-polynomial-fraction-applications.html">Ch.8</a>, <a href="chapter-09-state-feedback-and-state-estimation.html">Ch.9</a></td></tr>
+  <tr><td><a href="#q4">Q4</a></td><td>Step tracking with rejection of a constant disturbance<div class="zh-line">阶跃跟踪与常值扰动抑制</div></td><td>One gain vector for the augmented pair by Ackermann; an equilibrium argument</td><td><a href="chapter-09-state-feedback-and-state-estimation.html">Ch.9</a></td></tr>
+</table>
+</div>
+<div class="call trap"><h4>&#x26A0;&#xFE0F; About the sheet</h4><p>It prints no title, instructions or deadline. The file name says "2526S1" and the PDF was last modified on 27 October 2025, so it may be the previous run's sheet; what the lectures said about the deadline is recorded in <a href="../00-index/key-information.md">key information</a>. Misprints read as intended: "metrices" is "matrices" and "$u=r-kx$" has a matrix gain (Q3); "$k=[k\ \ k_a]$" uses $k$ twice, and the text writes $B$ where the figure writes $\mathbf b$ (Q4).</p><p class="zh-line">这份题没有标题、说明和截止日期；文件名为“2526S1”，可能是上一年的题。印刷错误按本意理解：Q3 的 metrices 即 matrices，增益是矩阵；Q4 的 $k$ 重复使用，正文的 $B$ 与图中的 $\mathbf b$ 是同一个量。</p></div>
+
+<!-- ============================ Q1 ============================ -->
+<h2 id="q1" data-toc="&#x31;&#xFE0F;&#x20E3; Q1 GCRD, Hermite form">Question 1: coprimeness, row Hermite form and GCRD</h2>
+<div class="qbox">
+  <p>Given the polynomial matrices</p>
+  $$N(s)=\bm{s+2 & (s+2)^2\\ (s+2)(s+3) & (s+4)(s^2-4)},\qquad D(s)=\bm{(s+2)^2 & s+2\\ s+2 & s^3+8}$$
+  <ol class="parts" style="list-style:decimal">
+    <li>Are $N(s)$ and $D(s)$ coprime?</li>
+    <li>Find a unimodular $U(s)$ that reduces $\bm{D\\ N}$ to row Hermite form, and the greatest common right divisor (GCRD).</li>
+    <li>For the coprime $\hat N,\hat D$ from (2), is $\hat D$ column reduced? If not, make it so.</li>
+  </ol>
+  <p class="zh-line">(1) 判断互质；(2) 求化为行 Hermite 形的幺模矩阵和最大公右因子；(3) 判断约简后的 $\hat D$ 是否列既约。</p>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 1 <span class="tag src">self-written</span></header>
+  <div class="given"><p>Factor before anything else: $s^3+8=(s+2)(s^2-2s+4)$ and $s^2-4=(s+2)(s-2)$, so $s+2$ divides all eight entries.</p><p class="zh-line">先因式分解：八个元素全部含因子 $s+2$。</p></div>
+  <div class="step pivot">
+    <h5>(1) A common divisor that is not unimodular</h5>
+    $$D=\hat D\,R,\quad N=\hat N\,R,\qquad R=(s+2)I_2,\quad \det R=(s+2)^2$$
+    $$\hat D=\bm{s+2 & 1\\ 1 & s^2-2s+4},\qquad \hat N=\bm{1 & s+2\\ s+3 & s^2+2s-8}$$
+    <p class="think">Coprime means that every common divisor is unimodular. $R$ is a common divisor and its determinant is not a constant.</p>
+    <p class="zh-line">互质要求所有公因子都是幺模的；$R$ 是公因子，但行列式不是常数。</p>
+    <div class="result"><p>Not coprime. $R$ commutes with every matrix, so it divides from the left as well, and the pair is neither right nor left coprime.</p><p class="zh-line">不互质；$R$ 与任何矩阵可交换，所以左右两种意义下都不互质。</p></div>
+  </div>
+  <div class="step pivot">
+    <h5>(2) Two combinations of degree one</h5>
+    <p class="think">Let $r_1,\dots,r_4$ be the rows of $\bm{\hat D\\ \hat N}$. Their first entries are $s+2,\ 1,\ 1,\ s+3$, and the first two add up to the fourth.</p>
+    <p class="zh-line">记 $\bm{\hat D\\ \hat N}$ 的四行为 $r_1$ 到 $r_4$。第一列的前两个元素之和正好等于第四个。</p>
+    $$\begin{aligned}\alpha&=r_4-r_1-r_2=\bm{0 & 4s-13}\\ \beta&=r_1+r_2-(s+3)r_3=\bm{0 & -7s-1}\end{aligned}$$
+    <p>Both have a zero first entry, and the squares of $s$ have cancelled in the second. Two polynomials of degree one always combine to a constant:</p>
+    $$7\alpha+4\beta=\bm{0 & -95}$$
+    <p class="zh-line">第一个元素都是零，第二个元素里的 $s^2$ 也抵消了；两个一次式总能组合出常数，这里是 $-95$。</p>
+  </div>
+  <div class="step">
+    <h5>(2) The two unit rows and two zero rows</h5>
+    $$\begin{aligned}g_2&=-\tfrac1{95}(7\alpha+4\beta)=\bm{0 & 1}\\ g_1&=r_3-(s+2)\,g_2=\bm{1 & 0}\\ g_3&=(7s+1)\,\alpha+(4s-13)\,\beta=\bm{0 & 0}\\ g_4&=r_1-(s+2)r_3+(s^2+4s+3)\,g_2+\tfrac{s}{95}\,g_3=\bm{0 & 0}\end{aligned}$$
+    <p class="think">$g_3$ cancels $\alpha$ against $\beta$; $g_4$ uses up $r_1$, without which the four combinations could not be undone. The last term of $g_4$ only lowers the degree.</p>
+    <p class="zh-line">$g_3$ 让 $\alpha$、$\beta$ 互相抵消；$g_4$ 用掉 $r_1$，否则变换不可逆；$g_4$ 的最后一项只是为了降低次数。</p>
+  </div>
+  <div class="step">
+    <h5>(2) $U(s)$, row by row</h5>
+    <p>Write $g_1,\dots,g_4$ in terms of $r_1,\dots,r_4$; the coefficients are the rows of $U$:</p>
+    <p class="zh-line">把四个组合写成 $r_1$ 到 $r_4$ 的线性组合，系数就是 $U$ 的四行。</p>
+    $$U(s)=\bm{-\frac{3(s+2)}{95} & -\frac{3(s+2)}{95} & 1-\frac{4(s+2)(s+3)}{95} & \frac{7(s+2)}{95}\\[4pt] \frac{3}{95} & \frac{3}{95} & \frac{4(s+3)}{95} & -\frac{7}{95}\\[4pt] -(3s+14) & -(3s+14) & -4s^2+s+39 & 7s+1\\[4pt] \frac{104-2s}{95} & \frac{9-2s}{95} & \frac{29s^2+4s-154}{95} & -\frac{27s+21}{95}}$$
+    <p>Its determinant is $-1$, a nonzero constant, so $U$ is unimodular. The same $U$ works for $\bm{D\\ N}=\bm{\hat D\\ \hat N}(s+2)$:</p>
+    <div class="result">$$U\bm{D\\ N}=\bm{s+2 & 0\\ 0 & s+2\\ 0 & 0\\ 0 & 0},\qquad \text{GCRD}\ R(s)=(s+2)I_2$$</div>
+    <p>Prof. Su asked for the row Hermite form because it is unique; $U$ is not. Adding polynomial multiples of rows 3 and 4 to any other row changes $U$ and leaves $U\bm{D\\ N}$ alone, so two correct answers can look very different.</p>
+    <p class="zh-line">行 Hermite 形唯一，$U$ 不唯一：把第 3、4 行的多项式倍数加到其他行，$U$ 变了而结果不变，所以两个正确答案可能看起来完全不同。</p>
+  </div>
+  <div class="step">
+    <h5>(3) Column reduced?</h5>
+    <p class="think">Divide each column by its own highest power and let $s\to\infty$. What remains is the matrix of leading column coefficients.</p>
+    <p class="zh-line">每列除以自己的最高次幂，再令 $s\to\infty$，剩下的就是列首项系数矩阵。</p>
+    $$\hat D(s)\bm{s^{-1} & 0\\ 0 & s^{-2}}=\bm{1+\frac2s & \frac1{s^2}\\[3pt] \frac1s & 1-\frac2s+\frac4{s^2}}\ \longrightarrow\ I_2$$
+    <div class="result"><p>The limit is invertible, so $\hat D$ is column reduced already. Check: $\det\hat D=s^3+7$ has degree $3=1+2$.</p><p class="zh-line">极限矩阵可逆，所以 $\hat D$ 已经列既约；核对：行列式次数 $3=1+2$。</p></div>
+  </div>
+</div>
+
+<div class="fill" data-qid="as2-q1">
+  <div class="q-head">Q1, check the third row of $U$ yourself</div>
+  <div class="row">$-(3s+14)(s+2)-(3s+14)+(-4s^2+s+39)+(7s+1)(s+3)=$ <input data-ans="0" aria-label="value"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Row 3 of $U$ times the first column of $\bm{\hat D\\ \hat N}$ must vanish.</p><p class="zh-line">$U$ 的第 3 行乘 $\bm{\hat D\\ \hat N}$ 的第一列应为零。</p></div>
+    <ol class="sol-steps"><li>$$\begin{aligned}s^2:&\ -3-4+7=0\\ s:&\ -20-3+1+22=0\\ 1:&\ -28-14+39+3=0\end{aligned}$$</li></ol>
+    <div class="sol-ans"><p>$0$, for every $s$.</p><p class="zh-line">对所有 $s$ 恒为零。</p></div>
+  </div>
+</div>
+
+<!-- ============================ Q2 ============================ -->
+<h2 id="q2" data-toc="&#x32;&#xFE0F;&#x20E3; Q2 Rank-one $G(s)$">Question 2: a $3\times2$ transfer matrix of rank one</h2>
+<div class="qbox">
+  $$G(s)=\bm{\frac{2}{s+1} & \frac{2}{s+4}\\[4pt] \frac{s+2}{(s+1)^2} & \frac{s+2}{(s+4)(s+1)}\\[4pt] \frac{s+2}{(s+1)(s+4)} & \frac{s+2}{(s+4)^2}}$$
+  <ol class="parts" style="list-style:decimal">
+    <li>Find a coprime right fraction $G=ND^{-1}$.</li>
+    <li>Find all poles and transmission zeros.</li>
+    <li>Is $D(s)$ column reduced? If not, make it so.</li>
+    <li>Find a minimal realization with integrator coefficient matrices.</li>
+  </ol>
+  <p class="zh-line">(1) 求互质右分式；(2) 求极点和传输零点；(3) 判断 $D$ 是否列既约；(4) 用积分器系数矩阵求最小实现。</p>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 2 <span class="tag src">self-written</span></header>
+  <div class="given"><p>Every row of $G$ is a multiple of the same row, so $G$ is a column times a row. One input direction produces no output at all, and that direction belongs in $D$.</p><p class="zh-line">$G$ 的每一行都是同一行的倍数，即“一列乘一行”。有一个输入方向完全不产生输出，把它放进 $D$ 就行。</p></div>
+  <div class="step pivot">
+    <h5>(1) Factor $G$ and find the blocked direction</h5>
+    $$G=\bm{2\\[2pt] \frac{s+2}{s+1}\\[4pt] \frac{s+2}{s+4}}\bm{\frac{1}{s+1} & \frac{1}{s+4}},\qquad G\bm{s+1\\ -(s+4)}=0$$
+    <p class="think">With this vector as the second column of $D$, the second column of $N=GD$ is zero.</p>
+    <p class="zh-line">把这个向量作为 $D$ 的第二列，$N=GD$ 的第二列就是零。</p>
+  </div>
+  <div class="step">
+    <h5>(1) Complete the fraction</h5>
+    <p class="think">For the first column take an input on channel 2 only, scaled so that every denominator disappears: $(s+1)(s+4)^2$.</p>
+    <p class="zh-line">第一列只用第 2 个输入通道，并乘上足够的因子 $(s+1)(s+4)^2$，使所有分母消失。</p>
+    <div class="result">$$\begin{gathered}D(s)=\bm{0 & s+1\\ (s+1)(s+4)^2 & -(s+4)}\\[4pt] N(s)=\bm{2(s+1)(s+4) & 0\\ (s+2)(s+4) & 0\\ (s+1)(s+2) & 0}\end{gathered}$$</div>
+    <p>$GD=N$ can be checked by one multiplication, and $\det D=-(s+1)^2(s+4)^2$ is not identically zero, so $G=ND^{-1}$. Coprimeness follows from (2).</p>
+    <p class="zh-line">乘一次就能核对 $GD=N$；$\det D$ 不恒为零，所以 $G=ND^{-1}$。互质性由 (2) 得到。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(2) Poles, straight from the minors of $G$</h5>
+    <p class="think">All $2\times2$ minors vanish because the rank is one, so only the entries contribute.</p>
+    <p class="zh-line">秩为 1，所有二阶子式恒为零，只有元素本身起作用。</p>
+    $$\begin{aligned}p(s)&=\mathrm{lcm}\{s+1,\ s+4,\ (s+1)^2,\ (s+1)(s+4),\ (s+4)^2\}\\ &=(s+1)^2(s+4)^2\end{aligned}$$
+    <div class="result"><p>Poles: $-1,-1,-4,-4$; McMillan degree 4.</p></div>
+    <p>Since $\deg\det D=4$ as well, $N$ and $D$ have no common right divisor left to cancel: cancelling one would bring $\deg\det D$ below the McMillan degree, which is impossible. This proves the fraction in (1) coprime.</p>
+    <p class="zh-line">$\deg\det D$ 也等于 4：若还有公因子可约，次数会低于 McMillan 阶，这不可能，所以 (1) 的分式互质。</p>
+  </div>
+  <div class="step">
+    <h5>(2) Transmission zeros: none</h5>
+    <p class="think">Zeros come from the largest minors that are not identically zero, here the entries. Put them over $p(s)$ and look for a common root of the numerators.</p>
+    <p class="zh-line">零点看最高阶的非零子式，这里就是元素本身；全部通分到 $p(s)$，找分子的公共根。</p>
+    $$2(s+1)(s+4)^2,\quad (s+2)(s+4)^2,\quad (s+2)(s+1)^2,\quad\dots$$
+    <p>At $s=-1$ the second is $9$, at $s=-4$ the third is $-18$, and at $s=-2$ the first is $-8$. No common root is left.</p>
+    <div class="result"><p>No transmission zeros.</p></div>
+    <p>State the assumption when you write this down. Definition 8.3 is made for a $G$ of normal rank $\min(m,p)=2$; here the normal rank is 1, and the literal test "rank $N(s_0)<2$" would call every complex number a zero. The answer above uses the general reading, where a zero makes the rank drop below its normal value. If the sheet meant a full-rank $G$, one entry is misprinted.</p>
+    <p class="zh-line">写答案时要说明前提：定义 8.3 针对正常秩为 2 的情形，而这里正常秩为 1，照字面套用会把每个复数都当成零点。上面采用一般读法：秩低于正常秩的点才是零点。若题目本意是满秩，则有一个元素印错。</p>
+  </div>
+  <div class="step">
+    <h5>(3) Column reduced: yes</h5>
+    $$c_1=3,\quad c_2=1,\qquad D_{hc}=\bm{0 & 1\\ 1 & -1},\qquad \det D_{hc}=-1\neq0$$
+    <p class="zh-line">第 1 列最高次项只在第 2 行，第 2 列两行都有一次项；$D_{hc}$ 可逆，已经列既约。</p>
+  </div>
+  <div class="step">
+    <h5>(4) Minimal realization</h5>
+    <p class="think">Coprime and column reduced: $c_1+c_2=4$ integrators, in chains of length 3 and 1. Expand $(s+1)(s+4)^2=s^3+9s^2+24s+16$ and read off the lower-order coefficients.</p>
+    <p class="zh-line">互质且列既约，需要 $3+1=4$ 个积分器；展开 $(s+1)(s+4)^2$，读出低次项系数。</p>
+    $$D_l=\bm{0 & 0 & 0 & 1\\ 16 & 24 & 9 & -4},\qquad D_{hc}^{-1}=\bm{1 & 1\\ 1 & 0},\qquad D_{hc}^{-1}D_l=\bm{16 & 24 & 9 & -3\\ 0 & 0 & 0 & 1}$$
+    <p>The last row of each chain (rows 3 and 4) receives the feedback $-D_{hc}^{-1}D_l$ and the input matrix $D_{hc}^{-1}$; $C$ holds the coefficients of $N$.</p>
+    <p class="zh-line">每条链的末行（第 3、4 行）填反馈项和输入矩阵，$C$ 就是 $N$ 的系数。</p>
+    <div class="result">$$\begin{gathered}\dot x=\bm{0 & 1 & 0 & 0\\ 0 & 0 & 1 & 0\\ -16 & -24 & -9 & 3\\ 0 & 0 & 0 & -1}x+\bm{0 & 0\\ 0 & 0\\ 1 & 1\\ 1 & 0}u\\[4pt] y=\bm{8 & 10 & 2 & 0\\ 8 & 6 & 1 & 0\\ 2 & 3 & 1 & 0}x\end{gathered}$$</div>
+    <p>Check: $\det(sI-A)=(s^3+9s^2+24s+16)(s+1)=(s+1)^2(s+4)^2$. The controllability and observability matrices both have rank 4.</p>
+    <p class="zh-line">核对：特征多项式等于 $(s+1)^2(s+4)^2$，能控、能观矩阵的秩都是 4。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="as2-q2">
+  <div class="q-head">Q2, why coprimeness comes first</div>
+  <div class="row">Clearing denominators column by column gives $D_0=\mathrm{diag}\big((s+1)^2(s+4),\ (s+1)(s+4)^2\big)$. Number of integrators it would need: <input data-ans="6" aria-label="states"> &nbsp; needed at least: <input data-ans="4" aria-label="minimal"></div>
+  <div class="why">
+    <div class="sol-idea"><p>$D_0$ is column reduced but not coprime with its numerator; the degree of its determinant counts two poles that are not there.</p><p class="zh-line">$D_0$ 列既约但不互质，行列式次数多算了两个并不存在的极点。</p></div>
+    <div class="sol-ans"><p>6 against 4: the extra two states are unobservable.</p><p class="zh-line">6 对 4，多出的两个状态不可观。</p></div>
+  </div>
+</div>
+
+<!-- ============================ Q3 ============================ -->
+<h2 id="q3" data-toc="&#x33;&#xFE0F;&#x20E3; Q3 Lyapunov design">Question 3: minimal realization and a gain by the Lyapunov method</h2>
+<div class="qbox">
+  $$G(s)=\bm{\frac{2}{s+1} & \frac{2}{s+4}\\[4pt] \frac{s+2}{(s+1)^2} & \frac{s+2}{(s+4)(s+1)}}$$
+  <p>Find a minimal realization with integrator coefficient matrices, then $u=r-Kx$ that puts all poles at $s=-3$ by the Lyapunov method.</p>
+  <p class="zh-line">用积分器系数矩阵求最小实现，再用 Lyapunov 法设计 $u=r-Kx$，使所有极点在 $-3$。</p>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 3 <span class="tag src">self-written</span> <span class="tag">construction not examined</span></header>
+  <div class="given"><p>This is the matrix of Question 2 without its last row, so the same blocked direction works. Dropping the row also drops the only entry with $(s+4)^2$, and the degree falls from 4 to 3.</p><p class="zh-line">这是 Q2 的矩阵去掉最后一行，同一个被阻断的方向仍然适用；唯一含 $(s+4)^2$ 的元素没有了，阶数从 4 降到 3。</p></div>
+  <div class="step">
+    <h5>Fraction and realization</h5>
+    $$D=\bm{0 & s+1\\ (s+1)(s+4) & -(s+4)},\qquad N=\bm{2(s+1) & 0\\ s+2 & 0}$$
+    <p class="think">$\deg\det D=3$ equals the McMillan degree (lcm of the denominators $(s+1)^2(s+4)$, and $\det G=0$), so the fraction is coprime; $D_{hc}$ is the same invertible matrix as in Question 2.</p>
+    <p class="zh-line">$\deg\det D=3$ 等于 McMillan 阶，所以互质；$D_{hc}$ 与 Q2 相同，可逆。</p>
+    $$D_{hc}^{-1}D_l=\bm{1 & 1\\ 1 & 0}\bm{0 & 0 & 1\\ 4 & 5 & -4}=\bm{4 & 5 & -3\\ 0 & 0 & 1}$$
+    <div class="result">$$A=\bm{0 & 1 & 0\\ -4 & -5 & 3\\ 0 & 0 & -1},\qquad B=\bm{0 & 0\\ 1 & 1\\ 1 & 0},\qquad C=\bm{2 & 2 & 0\\ 2 & 1 & 0}$$</div>
+  </div>
+  <div class="step pivot">
+    <h5>Choose the target $F$ with two blocks</h5>
+    <p class="think">$AT-TF=B\bar K$ makes $A-BK$ similar to $F$ when $K=\bar KT^{-1}$. $F$ must be observable from $\bar K$, and with two inputs it may consist of up to two Jordan blocks for the eigenvalue $-3$.</p>
+    <p class="zh-line">$K=\bar KT^{-1}$ 使 $A-BK$ 与 $F$ 相似。$(F,\bar K)$ 必须能观；有两个输入时，$F$ 对 $-3$ 最多可以有两个 Jordan 块。</p>
+    $$F=\left[\begin{array}{cc|c}-3 & 1 & 0\\ 0 & -3 & 0\\ \hline 0 & 0 & -3\end{array}\right],\qquad \bar K=\bm{1 & 0 & 0\\ 0 & 0 & 1}$$
+    <p>$F=-3I$ would need three outputs in $\bar K$ and is ruled out. The eigenvalues of $A$ are $-1,-1,-4$, none equal to $-3$, so $T$ is unique.</p>
+    <p class="zh-line">$F=-3I$ 需要三个输出，不可行；$A$ 的特征值都不是 $-3$，所以 $T$ 唯一。</p>
+  </div>
+  <div class="step">
+    <h5>Solve one column at a time</h5>
+    <p class="think">Each block gives its own chain. Start every column from the third entry, since the third row of $A+3I$ is $[\,0\;\;0\;\;2\,]$.</p>
+    <p class="zh-line">每个块对应一条独立的链；$A+3I$ 的第三行是 $[\,0\;\;0\;\;2\,]$，每列先求第三个分量。</p>
+    $$(A+3I)t_1=b_1,\qquad (A+3I)t_2=t_1,\qquad (A+3I)t_3=b_2$$
+    $$T=\bm{-\frac14 & -\frac14 & \frac12\\[2pt] \frac34 & \frac12 & -\frac32\\[2pt] \frac12 & \frac14 & 0},\qquad \det T=\tfrac1{16}\neq0$$
+    <div class="result">$$K=\bar KT^{-1}=\bm{6 & 2 & 2\\ -1 & -1 & 1}$$</div>
+  </div>
+  <div class="step">
+    <h5>Check</h5>
+    $$\begin{gathered}A-BK=\left[\begin{array}{cc|c}0 & 1 & 0\\ -9 & -6 & 0\\ \hline -6 & -2 & -3\end{array}\right]\\[4pt] \det(sI-A+BK)=(s^2+6s+9)(s+3)=(s+3)^3\end{gathered}$$
+    <p>With several inputs the gain is not unique: another $\bar K$, another $F$ or another realization gives another $K$. Even an observable $(F,\bar K)$ can produce a singular $T$ (Procedure 9.3 warns of it); then change $\bar K$ and solve again. Always finish with the characteristic polynomial.</p>
+    <p class="zh-line">多输入时增益不唯一，换 $\bar K$、$F$ 或实现都会得到不同的 $K$；即使 $(F,\bar K)$ 能观，$T$ 也可能奇异，此时换 $\bar K$ 重解。最后一定用特征多项式验算。</p>
+  </div>
+</div>
+
+<!-- ============================ Q4 ============================ -->
+<h2 id="q4" data-toc="&#x34;&#xFE0F;&#x20E3; Q4 Integral action">Question 4: robust tracking with integral action</h2>
+<div class="qbox">
+  <p>For $A=\bm{-2 & 3\\ 2 & 4}$, $B=\bm{1\\ 1}$, $c=\bm{1 & 1}$, design $\bm{\mathbf k & k_a}$ so that $y$ tracks a step reference $r$ and a constant disturbance $w$ is rejected.</p>
+  <figure class="src-fig"><a href="assets/figures/a2-q4-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/a2-q4-fig1.png" width="500" height="170" decoding="async" alt="Block diagram: r minus y is integrated to x_a, which drives the gain k_a, giving v; v plus the output of k gives u; u plus the disturbance w drives b, the integrator with feedback A gives the state x, and c gives y; x also feeds back through k."></a><figcaption>Block diagram, cropped from the assignment sheet (page 1)</figcaption></figure>
+  <p class="zh-line">设计增益，使输出跟踪阶跃参考 $r$ 并抑制常值扰动 $w$。</p>
+</div>
+
+<div class="fill" data-qid="as2-q4">
+  <div class="q-head">Q4, what the integrator does</div>
+  <div class="row">Closed loop stable, $r=1$, $w=5$: $y(\infty)=$ <input data-ans="1" aria-label="y infinity"></div>
+  <div class="why">
+    <div class="sol-idea"><p>In steady state $\dot x_a=r-y$ must be zero, whatever $w$ is.</p><p class="zh-line">稳态时 $\dot x_a=r-y$ 必须为零，与 $w$ 的大小无关。</p></div>
+    <div class="sol-ans"><p>$y(\infty)=1$.</p><p class="zh-line">输出仍等于参考值。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 4 <span class="tag src">self-written</span></header>
+  <div class="given"><p>Read the diagram as equations: $\dot x_a=r-y$, $u=\mathbf kx+k_ax_a$ (plus signs), and $u+w$ drives the plant. With $x_a$ as a third state this is ordinary single-input state feedback.</p><p class="zh-line">把方框图读成方程：$\dot x_a=r-y$，$u=\mathbf kx+k_ax_a$（加号），$u+w$ 进入对象。把 $x_a$ 当作第三个状态，就是普通的单输入状态反馈。</p></div>
+  <div class="step pivot">
+    <h5>Augmented pair</h5>
+    $$\bm{\dot x\\ \dot x_a}=\underbrace{\bm{-2 & 3 & 0\\ 2 & 4 & 0\\ -1 & -1 & 0}}_{\bar A}\bm{x\\ x_a}+\underbrace{\bm{1\\ 1\\ 0}}_{\bar b}(u+w)+\bm{0\\ 0\\ 1}r$$
+    $$\bar{\mathcal C}=\bm{1 & 1 & 16\\ 1 & 6 & 26\\ 0 & -2 & -7},\qquad \det\bar{\mathcal C}=-15\neq0$$
+    <p class="think">Controllable, so all three closed-loop poles are free. This is Theorem 9.5 in numbers: $(A,b)$ is controllable, and the plant zero $-\frac32$ is not at the origin, where it would cancel the integrator.</p>
+    <p class="zh-line">增广对能控，三个闭环极点可任意配置。这与定理 9.5 一致：$(A,b)$ 能控，且对象零点 $-\frac32$ 不在原点，不会与积分器对消。</p>
+  </div>
+  <div class="step">
+    <h5>Choose the poles</h5>
+    <p>The sheet gives none. Take $-3$ and $-1\pm j$ (say in the answer that they are chosen):</p>
+    <p class="zh-line">题目没有给极点，自选 $-3$ 和 $-1\pm j$，答案里要写明是自选的。</p>
+    $$\phi(s)=(s+3)(s^2+2s+2)=s^3+5s^2+8s+6$$
+  </div>
+  <div class="step pivot">
+    <h5>Ackermann's formula with row vectors only</h5>
+    <p class="think">The formula needs the last row $q$ of $\bar{\mathcal C}^{-1}$, not the whole inverse. It solves $q\bar b=0$, $q\bar A\bar b=0$, $q\bar A^2\bar b=1$.</p>
+    <p class="zh-line">Ackermann 公式只需要 $\bar{\mathcal C}^{-1}$ 的最后一行 $q$，由三个方程解出，不必求整个逆矩阵。</p>
+    $$q=\bm{\tfrac2{15} & -\tfrac2{15} & -\tfrac13}$$
+    $$\begin{aligned}q\bar A&=\bm{-\tfrac15 & \tfrac15 & 0}\\ q\bar A^2&=\bm{\tfrac45 & \tfrac15 & 0}\\ q\bar A^3&=\bm{-\tfrac65 & \tfrac{16}5 & 0}\end{aligned}$$
+    <p>The loop is $\bar A+\bar b\,[\,\mathbf k\;\;k_a\,]$ with a plus sign, so the formula gets a minus:</p>
+    $$\bm{\mathbf k & k_a}=-\big(q\bar A^3+5q\bar A^2+8q\bar A+6q\big)$$
+    <div class="result">$$\begin{gathered}\mathbf k=\bm{-2 & -5},\qquad k_a=2\\ u=-2x_1-5x_2+2x_a,\qquad \dot x_a=r-y\end{gathered}$$</div>
+    <p class="zh-line">闭环是加号约定 $\bar A+\bar b\,[\,\mathbf k\;\;k_a\,]$，所以公式前多一个负号。</p>
+    $$\bar A+\bar b\bm{-2 & -5 & 2}=\bm{-4 & -2 & 2\\ 0 & -1 & 2\\ -1 & -1 & 0}$$
+    <p>Check: its trace is $-5$ and its characteristic polynomial is $s^3+5s^2+8s+6$.</p>
+  </div>
+  <div class="step">
+    <h5>Why tracking and rejection follow</h5>
+    <p class="think">A stable linear system with constant inputs settles at an equilibrium, and an integrator can only rest when its input is zero.</p>
+    <p class="zh-line">稳定的线性系统在常值输入下趋于平衡点，而积分器只有输入为零时才能停下。</p>
+    $$0=\dot x_a=r-y(\infty)\quad\Rightarrow\quad y(\infty)=r\quad\text{for every constant } w$$
+    <p>Solving for the equilibrium shows how the disturbance is absorbed:</p>
+    $$x_1=-\tfrac r3,\qquad x_2=\tfrac{4r}3,\qquad x_a=\tfrac{2r}3-\tfrac w2,\qquad u=-\tfrac{14}3r-w$$
+    <p>Only the integrator state and the input react to $w$; the term $-w$ in $u$ cancels the disturbance exactly. The argument uses stability, not the numerical values of $A$, $b$, $c$, so it survives small parameter errors. That is what "robust" means here.</p>
+    <p class="zh-line">只有积分器状态和控制量随 $w$ 改变，$u$ 里的 $-w$ 恰好抵消扰动。论证只用到闭环稳定，没有用到参数的精确值，所以参数有小误差时结论仍成立，这就是“鲁棒”。</p>
+    <p>Transfer-function check: $T_{yr}(s)=\dfrac{2(2s+3)}{(s+3)(s^2+2s+2)}$ with $T_{yr}(0)=1$, and $T_{yw}(s)=\dfrac{s(2s+3)}{(s+3)(s^2+2s+2)}$ with $T_{yw}(0)=0$.</p>
+    <p class="zh-line">传递函数核对：$T_{yr}(0)=1$，$T_{yw}(0)=0$。</p>
+  </div>
+</div>
+<div class="call key"><h4>&#x1F511; Exam relevance</h4><p>Robust tracking is a recurring final-exam topic, and coprime fractions with poles and zeros are the Part II staple; the evidence, with week and timestamp, is on <a href="exam-focus.html#hints">Exam Focus</a>. Constructing a minimal realization and the Lyapunov-method gain (Q2(4), Q3) are not tested; the dimension and the check $\det(sI-A+BK)$ are.</p><p class="zh-line">鲁棒跟踪是期末常考内容，互质分式与极点零点是第二部分的主干，依据见考点总览页。构造最小实现和 Lyapunov 法求增益（Q2(4)、Q3）不考，但维数和用特征多项式验算要会。</p></div>
+
+<!-- ============================ SOURCES ============================ -->
+<h2 id="sources" data-toc="&#x1F4DA; Results used">&#x1F4DA; Results used, and where the course covers them</h2>
+<p class="lede">Page numbers refer to the lecture decks.</p>
+<p class="zh-line">页码指讲义 PDF 的页码。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Result</th><th>Used in</th><th>Course source</th></tr>
+  <tr><td>Common divisors, coprimeness<span class="zh">公因子与互质</span></td><td>1(1), 2(1)</td><td>Chapter 7, Theorem 7.3 (p. 21); left version Theorem 7.7 (p. 32)</td></tr>
+  <tr><td>Row operations, row Hermite form, GCRD<span class="zh">行变换、行 Hermite 形、最大公右因子</span></td><td>1(2)</td><td>Chapter 7, p. 12 to 15, Theorem 7.2</td></tr>
+  <tr><td>Column degrees and column reducedness<span class="zh">列次数与列既约</span></td><td>1(3), 2(3), 3</td><td>Chapter 7, Theorem 7.10 (p. 43) and Theorem 7.11 (p. 47)</td></tr>
+  <tr><td>McMillan degree, poles, transmission zeros<span class="zh">McMillan 阶、极点、传输零点</span></td><td>2(2)</td><td>Chapter 8, Definitions 8.1 to 8.3, Example 8.2</td></tr>
+  <tr><td>Integrator coefficient matrices<span class="zh">积分器系数矩阵</span></td><td>2(4), 3</td><td>Chapter 8, Theorem 8.1, Example 8.1</td></tr>
+  <tr><td>Lyapunov-equation method, several inputs<span class="zh">多输入 Lyapunov 法</span></td><td>3</td><td>Chapter 9, Procedure 9.3 (p. 40)</td></tr>
+  <tr><td>Robust tracking and disturbance rejection<span class="zh">鲁棒跟踪与扰动抑制</span></td><td>4</td><td>Chapter 9, section 9.2.1 (p. 24 to 30), Theorem 9.5</td></tr>
+</table>
+</div>
+</main>
+</body>
+</html>

@@ -14,11 +14,13 @@ Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part 
 | `chapter-05-controllability-and-observability.html` | ready |
 | `chapter-06-time-domain-synthesis.html` | ready (includes an exam-style question and the Part I review map) |
 | `mock-quiz-1.html` | ready (three self-made papers, two short questions each, 30 minute timer) |
+| `assignment-01-notes.html` | ready (the five Part I assignment questions with worked solutions and quick checks; see [Assignment notes](#assignment-notes)) |
 | `chapter-07-polynomial-fraction-description.html` | ready (Part II) |
 | `chapter-08-polynomial-fraction-applications.html` | ready (Part II) |
 | `chapter-09-state-feedback-and-state-estimation.html` | ready (Part II) |
 | `chapter-10-pole-placement-and-robust-tracking.html` | ready (Part II; corrects Example 10.1) |
 | `mock-quiz-2.html` | ready (recalled past Quiz 2 paper with a marked solution, then three self-made papers on Chapters 7 to 9, 30 minute timer) |
+| `assignment-02-notes.html` | ready (the four Part II assignment questions with worked solutions and quick checks; see [Assignment notes](#assignment-notes)) |
 | `exam-focus.html` | ready (slot map of the three archived finals, marks by chapter, 2026 prediction, recurring traps; the lecture-hint section grows as recording weeks are processed) |
 | `memory-handbook.html` | ready (pre-exam memory cards by slot, Q1 to Q5: formulas, mnemonics, answer skeletons, traps, English answer sentences, a do-not-memorize list, a last-ten-minutes page and a recall drill; see [Memory handbook](#memory-handbook)) |
 | `past-exam-ay2023-2024-sem1.html` | ready (the 2023-2024 final with full worked solutions and quick checks, 180 minute timer) |
@@ -50,8 +52,8 @@ Every page uses the page shell described below. The chapter pages and the mock q
   | `ay2324-q5-fig1.png` | `exam-ay2023-2024-sem1.pdf` | 3 | 280, 1560, 1160, 330 | trainer `ay2324-q5`, past-exam page Q5 |
   | `ay2425-q5-fig1.png` | `exam-ay2024-2025-sem1.pdf` | 4 | 290, 900, 1140, 370 | trainer `ay2425-q5`, past-exam page Q5 |
   | `ay2526-q5-fig1.png` | `exam-ay2025-2026-sem1.pdf` | 3 | 290, 1330, 1120, 480 | trainer `ay2526-q5`, past-exam page Q5 |
-  | `a1-q1-fig1.png` | `assignment-01.pdf` | 2 | 240, 830, 930, 520 | trainer `a1-q1` |
-  | `a2-q4-fig1.png` | `assignment-02.pdf` | 1 | 205, 1645, 1000, 340 | trainer `a2-q4` |
+  | `a1-q1-fig1.png` | `assignment-01.pdf` | 2 | 240, 830, 930, 520 | trainer `a1-q1`, Assignment 1 notes Q1 |
+  | `a2-q4-fig1.png` | `assignment-02.pdf` | 1 | 205, 1645, 1000, 340 | trainer `a2-q4`, Assignment 2 notes Q4 |
   | `l10-ex10-3-fig9-2.png` | `lecture-10-pole-placement-and-robust-tracking.pdf` | 10 | 100, 754, 1444, 370 | trainer `l10-ex10-3` |
 - `assets/mock.css`, `assets/mock-timer.js`: shared by the mock quiz pages (`mock-quiz-N.html`), loaded after `study.css` and `study.js`. They hold the sticky countdown timer, paper headers, question boxes and the print layout. The paper length is set once per page by `data-minutes` on `#timer`; the clock, the "Start" buttons and the confirmation text are all derived from it. A mock quiz page holds only its markup and any page-only styles.
 - Page-specific widgets live in an inline `<script>` at the end of the page.
@@ -92,6 +94,14 @@ Every page uses the page shell described below. The chapter pages and the mock q
 - No formula or table scrolls sideways at window widths of 900px and up, and none would shrink below 85% at 1340px (the narrowest width with the rail docked).
 - Chapter pages: every `h2` has a `data-exam` value, every `data-exam-ref` and exam-card link resolves to an existing id, and the exam-only view folds and reopens the low and not-tested sections.
 
+## Assignment notes
+
+`assignment-NN-notes.html` (page ids `as1`, `as2`; the last page of its course part in `assets/pages.js` and `index.html`) works through one take-home assignment. Each page has a question map (task, idea, chapter page with the standard recipe), one `h2` per question with the question in a `.qbox`, the solution in `.worked` steps, a few `.fill` checks, and a table that maps the results used to the lecture notes. They load `assets/mock.css` for the question box but have no timer.
+
+- Solutions are self-written and take the route that shows the structure of the problem, with the reasoning spelled out in words; the standard recipe serves as the cross-check. The trainer problems `a1-*` and `a2-*` follow the same routes and must give the same matrices, gains and poles.
+- The question text is condensed from the transcription in `../04-assignments/`; misprints are read as intended and named once.
+- A choice the sheet leaves open (an equilibrium, closed-loop poles, a target matrix) is stated as chosen.
+
 ## Memory handbook
 
 `memory-handbook.html` (page id `memo`) is the pre-exam memory page, ordered by the exam slots Q1, Q2, Q3(a), Q3(b), Q4 and Q5, then shared tools, English answer sentences, a do-not-memorize list and a last-ten-minutes section. It adds no new mathematics: every formula and claim comes from the chapter pages (with their corrected Part II results), the trainer knowledge points or `exam-focus.html`. Content is filtered by exam level: core and high items get a memory card, medium items only when they are a shortcut for a core question (PBH, reading a Jordan form, duality, the Lyapunov equation as a second route, positive definiteness), and low or not-tested items (with the lecturer remark that says so) go to the do-not-memorize list. Every exam claim links its `exam-focus.html` row, names the week only and paraphrases the lecturer (quotes stay on `exam-focus.html`), never saying more than that row. The four feedback sign conventions (Chapter 6, Sections 9.1 and 9.2.1, Chapter 8) stay in one labeled table and are never merged into one rule.
@@ -104,7 +114,7 @@ Blocks (styles inline in the page, ASCII only):
 
 ## Exam trainer
 
-`exam-trainer.html` is a single-page trainer for the final exam's big questions, ordered by exam slot: Q1, Q2 and Q3(a) (Part I, Prof. Xie Lihua, School of EEE), then Q3(b), Q4 and Q5 (Part II, Prof. Su Rong, School of EEE). It holds only official problems: past finals, the two assignments, lecture-deck examples and the problems the lecturers worked in class. The recalled Quiz 2 paper and the self-made mock papers are left out. Problem statements and solutions are in English, as in the exam; the analysis is in Chinese with the English terms. Solutions are self-written: past-final solutions agree with the past exam pages, lecture examples with the chapter pages (which correct the slide slips), and every number is checked with exact arithmetic. Each slot was written by one author and then reviewed by a second one who solved every problem from its source before reading the file.
+`exam-trainer.html` is a single-page trainer for the final exam's big questions, ordered by exam slot: Q1, Q2 and Q3(a) (Part I, Prof. Xie Lihua, School of EEE), then Q3(b), Q4 and Q5 (Part II, Prof. Su Rong, School of EEE). It holds only official problems: past finals, the two assignments, lecture-deck examples and the problems the lecturers worked in class. The recalled Quiz 2 paper and the self-made mock papers are left out. Problem statements and solutions are in English, as in the exam; the analysis is in Chinese with the English terms. Solutions are self-written: past-final solutions agree with the past exam pages, assignment solutions with the assignment notes pages, lecture examples with the chapter pages (which correct the slide slips), and every number is checked with exact arithmetic. Each slot was written by one author and then reviewed by a second one who solved every problem from its source before reading the file.
 
 Contents (54 problems, 341 steps): each slot starts with its three past-final items (newest first), then the assignment problems, then lecture and in-class examples as warm-ups; a problem whose method a lecturer said is not tested stays in its slot at the `out` level, at the end.
 
@@ -131,6 +141,6 @@ Animations, `anim: { type, title, params }` with `params.frames` (each frame a `
 - `phase3d`: three.js state space with eigenvector arrows, invariant planes, a mapping arrow such as $(A+I)v_2=v_1$, and trajectories of $\dot x=Ax+Bu$.
 - `surface3d`: a three.js surface $z=f(x,y)$ with height colors, such as a Lyapunov function with flow lines of the system drawn on it, level curves and marked points, or $\log|G(s)|$ over the s-plane with poles as peaks and zeros as pits.
 
-The data files (`assets/trainer/data/`) are page content and hold Chinese text and emoji by the user's request; the engine files stay ASCII. They hold TeX in `String.raw` template literals, so never write `${` in them, and write them with an editor tool rather than shell heredocs. To render a problem file that `slots.js` does not list yet, open `exam-trainer.html?files=<id>,<id>`: the query replaces the problem list for that visit. Checks before a problem counts as done: every formula parses in KaTeX with the trainer macros; every number is re-verified with exact arithmetic; the answers match the past exam page; and a headless render at 1920, 1300 and 390px shows no page error, KaTeX error, leftover TeX, page overflow or page scroll, and every statement image loads. No display formula may scroll sideways from 900px up, every animation frame must mount, and switching problems takes well under 100 ms.
+The data files (`assets/trainer/data/`) are page content and hold Chinese text and emoji by the user's request; the engine files stay ASCII. They hold TeX in `String.raw` template literals, so never write `${` in them, and write them with an editor tool rather than shell heredocs. To render a problem file that `slots.js` does not list yet, open `exam-trainer.html?files=<id>,<id>`: the query replaces the problem list for that visit. Checks before a problem counts as done: every formula parses in KaTeX with the trainer macros; every number is re-verified with exact arithmetic; the answers match the past exam page or the assignment notes page; and a headless render at 1920, 1300 and 390px shows no page error, KaTeX error, leftover TeX, page overflow or page scroll, and every statement image loads. No display formula may scroll sideways from 900px up, every animation frame must mount, and switching problems takes well under 100 ms.
 
 Speed: rendered formulas are cached per data string (`T$` in `trainer.js`), the other problems are rendered into that cache in idle time after the first one shows, a first visit renders the first steps at once and the rest one frame later (`CFG.eagerSteps`), and steps use `content-visibility: auto` with their formulas fitted when they come near the view (`CFG.fitMargin`). All KaTeX fonts are loaded up front, as on the other guides. With all problems loaded, headless Chrome measures about 35 ms of script and about 60 ms until the second frame for a switch to a cached problem, 60 ms median for one rendered from scratch, and under 85 ms when leaving a running 3D scene. The first problem shown after the page opens takes about 250 to 350 ms, and the automated full-page run (which also steps through every animation frame) records an occasional single switch near 300 ms that a direct measurement does not reproduce.

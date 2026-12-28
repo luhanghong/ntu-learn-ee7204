@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE7204 Assignment 1 Notes</title>
+<!-- Course part: Part I, lecturer Prof. Xie Lihua (School of EEE); source: ../04-assignments/01-assignment-1/. -->
+<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="assets/study.css">
+<link rel="stylesheet" href="assets/mock.css">
+<script defer src="assets/third-party/katex/katex.min.js"></script>
+<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/study.js"></script>
+</head>
+<body data-page="as1">
+
+<aside class="side"></aside>
+
+<main>
+
+<section class="hero">
+  <div class="kicker">Part I (Prof. Xie Lihua, School of EEE): take-home Assignment 1, five questions on Chapters 1 to 6</div>
+  <h1>Assignment 1 notes: find the structure first, then compute</h1>
+  <p class="sub">Study notes on the five questions, self-written. Each question is worked by the route that shows its structure (a projection, an invariant direction, a closed form, a decoupled coordinate), then cross-checked against the standard recipe of the chapter pages. Every result was verified with exact symbolic arithmetic. Question text: <a href="../04-assignments/01-assignment-1/assignment-01.md">transcription</a> of the <a href="../04-assignments/01-assignment-1/assignment-01.pdf">sheet</a>.</p>
+  <p class="zh-line">第一次作业五道题的学习笔记，解答为自写。每题先找结构（投影、不变方向、显式解、解耦坐标），再用章节页的标准步骤交叉核对；所有结果都用精确符号运算验证过。</p>
+</section>
+
+<!-- ============================ MAP ============================ -->
+<h2 id="map" data-toc="&#x1F9ED; Question map">&#x1F9ED; Question map</h2>
+<p class="lede">What each question trains, the idea used here, and the chapter page that teaches the standard recipe.</p>
+<p class="zh-line">每题考什么、本页用的思路，以及讲授标准步骤的章节页。</p>
+<ul class="recall">
+  <li>Before computing a rank or an inverse, look for a row or column of $A$ whose only nonzero entry sits on the diagonal: the matching unit vector is an eigenvector.<div class="zh-line">算秩或求逆之前，先看 $A$ 有没有只剩对角元非零的行或列：对应的单位向量就是特征向量</div></li>
+  <li>A state combination whose equation contains neither $u$ nor other states is an uncontrollable mode, and feedback cannot move it.<div class="zh-line">某个状态组合的方程里既没有 $u$ 也没有其他状态，它就是不能控模态，反馈移不动</div></li>
+</ul>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Question</th><th>Task</th><th>Idea used here</th><th>Standard recipe</th></tr>
+  <tr><td><a href="#q1">Q1</a></td><td>Model of a rotating actuator, equilibria, linearization<div class="zh-line">旋转执行器建模、平衡点、线性化</div></td><td>Rotating unit vectors; perturb the equations before inverting</td><td><a href="chapter-01-introduction-to-dynamical-systems.html">Ch.1</a></td></tr>
+  <tr><td><a href="#q2">Q2</a></td><td>(a) diagonal form and $e^{At}$; (b) response to $x(0)$ and a step<div class="zh-line">对角形与矩阵指数；初值加阶跃的响应</div></td><td>(a) $A^2=I$ and two projections; (b) one eigenvector carries everything</td><td><a href="chapter-02-basics-of-linear-algebra.html">Ch.2</a>, <a href="chapter-03-solution-of-state-space-equations.html">Ch.3</a></td></tr>
+  <tr><td><a href="#q3">Q3</a></td><td>(a) uniform stability of a time-varying system; (b) nonlinear stability and domain of attraction<div class="zh-line">时变系统一致稳定；非线性系统稳定性与吸引域</div></td><td>(a) scaled states and a differential inequality; (b) closed-form solution</td><td><a href="chapter-04-stability.html">Ch.4</a></td></tr>
+  <tr><td><a href="#q4">Q4</a></td><td>(a) parameters for controllability and observability; (b) Kalman decomposition of order 4<div class="zh-line">含参数能控能观；四阶 Kalman 分解</div></td><td>Eigenvector (PBH) tests; coordinates from left eigenvectors</td><td><a href="chapter-05-controllability-and-observability.html">Ch.5</a></td></tr>
+  <tr><td><a href="#q5">Q5</a></td><td>(a) internal and BIBO stability; (b) pole placement<div class="zh-line">内部与 BIBO 稳定；极点配置</div></td><td>(a) use the output as a coordinate; (b) find what $u$ cannot touch</td><td><a href="chapter-04-stability.html">Ch.4</a>, <a href="chapter-06-time-domain-synthesis.html">Ch.6</a></td></tr>
+</table>
+</div>
+<div class="call tip"><h4>&#x1F3AF; Misprints on the sheet</h4><p>"Fine" means "Find" (1c), "stale" means "stable" (5a), and Q2(a) says "the matrices ... respectively" although one matrix is printed.</p><p class="zh-line">题目印刷错误：1(c) 的 Fine 应为 Find，5(a) 的 stale 应为 stable，2(a) 说“matrices … respectively”但只印了一个矩阵。</p></div>
+
+<!-- ============================ Q1 ============================ -->
+<h2 id="q1" data-toc="&#x31;&#xFE0F;&#x20E3; Q1 Rotating actuator">Question 1: translational oscillator with a rotating actuator</h2>
+<div class="qbox">
+  <p>A platform (mass $M$, spring $k$, position $x_c$) carries a rotating proof mass (mass $m$, inertia $I$, arm $L$, angle $\theta$) driven by a torque $u$:</p>
+  $$\begin{gathered}m\frac{d^2}{dt^2}(x_c+L\sin\theta)=F_x,\qquad m\frac{d^2}{dt^2}(L\cos\theta)=F_y\\ I\ddot\theta=u+F_yL\sin\theta-F_xL\cos\theta,\qquad M\ddot x_c=-F_x-kx_c\end{gathered}$$
+  <figure class="src-fig"><a href="assets/figures/a1-q1-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/a1-q1-fig1.png" width="465" height="260" decoding="async" alt="Figure 1: platform M between rollers, tied to a wall by the spring k, with the rotating proof mass arm inside. Figure 1a: pivot on the x_c axis with F_x to the right, F_y down, the arm of length L to the mass m at angle theta from the downward vertical, and the torque u counter-clockwise."></a><figcaption>Figure 1 and Figure 1a, cropped from the assignment sheet (page 2)</figcaption></figure>
+  <ol class="parts">
+    <li>Eliminate $F_x$, $F_y$ and solve for the two accelerations; show that the determinant $\Delta(\theta)$ is positive.</li>
+    <li>Write the state equation for $x=(\theta,\dot\theta,x_c,\dot x_c)$.</li>
+    <li>Find all equilibria and linearize at one of them.</li>
+  </ol>
+  <p class="zh-line">(a) 消去受力并解出两个加速度，证明行列式为正；(b) 写状态方程；(c) 求全部平衡点并在其中一个处线性化。</p>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 1 <span class="tag src">self-written</span></header>
+  <div class="given"><p>The idea: describe the proof mass with unit vectors that turn with the arm. The tangential force then appears by itself, and nothing has to be differentiated component by component.</p><p class="zh-line">思路：用随臂转动的单位向量描述质量块，切向力自动分离出来，不必逐个分量求二阶导数。</p></div>
+  <div class="step pivot">
+    <h5>(a) Acceleration in rotating axes</h5>
+    <p class="think">The arm has fixed length, so its end only has a tangential and a centripetal acceleration relative to the pivot.</p>
+    <p class="zh-line">臂长不变，质量块相对转轴只有切向加速度和向心加速度。</p>
+    $$e_r=\bm{\sin\theta\\ \cos\theta},\quad e_t=\bm{\cos\theta\\ -\sin\theta},\qquad \dot e_r=\dot\theta e_t,\quad \dot e_t=-\dot\theta e_r$$
+    $$\begin{aligned}p&=x_ce_x+Le_r\\ \ddot p&=\ddot x_ce_x+L\ddot\theta\,e_t-L\dot\theta^2e_r\end{aligned}$$
+    <p>The first two equations of the sheet are the components of $F=m\ddot p$ (the second axis points down).</p>
+    <p class="zh-line">题目的前两个方程就是 $F=m\ddot p$ 的两个分量，第二个坐标轴朝下。</p>
+  </div>
+  <div class="step">
+    <h5>(a) Project twice</h5>
+    <p class="think">The force combination in the torque equation is $-L$ times the tangential force, and $e_t\perp e_r$ removes the centripetal term.</p>
+    <p class="zh-line">力矩方程里的组合恰好是 $-L$ 乘切向力；$e_t$ 与 $e_r$ 垂直，所以 $\dot\theta^2$ 项不出现。</p>
+    $$F_yL\sin\theta-F_xL\cos\theta=-L\,e_t^TF=-mL\,(\ddot x_c\cos\theta+L\ddot\theta)$$
+    $$F_x=e_x^TF=m\,(\ddot x_c+L\ddot\theta\cos\theta-L\dot\theta^2\sin\theta)$$
+    <p>Put these into the torque equation and the platform equation, and collect the accelerations on the left:</p>
+    $$\begin{aligned}(I+mL^2)\,\ddot\theta+mL\cos\theta\,\ddot x_c&=u\\ mL\cos\theta\,\ddot\theta+(M+m)\,\ddot x_c&=h,\qquad h:=mL\dot\theta^2\sin\theta-kx_c\end{aligned}$$
+    <p class="zh-line">分别代入力矩方程和平台方程，把加速度移到左边，就是题目要求的矩阵方程。</p>
+  </div>
+  <div class="step">
+    <h5>(a) Determinant and Cramer's rule</h5>
+    <p class="think">Only $\cos^2\theta\le1$ is needed for the bound.</p>
+    <p class="zh-line">下界只用到 $\cos^2\theta\le1$。</p>
+    $$\begin{aligned}\Delta(\theta)&=(I+mL^2)(m+M)-m^2L^2\cos^2\theta\\ &\ge(I+mL^2)(m+M)-m^2L^2=(I+mL^2)M+mI>0\end{aligned}$$
+    <div class="result">$$\begin{aligned}\ddot\theta&=\frac{(m+M)\,u-mL\cos\theta\;h}{\Delta(\theta)}\\[4pt] \ddot x_c&=\frac{(I+mL^2)\,h-mL\cos\theta\;u}{\Delta(\theta)}\end{aligned}$$</div>
+    <p>The coefficient matrix is the inertia matrix of the kinetic energy, so a positive determinant is no accident: kinetic energy is positive for every nonzero velocity.</p>
+    <p class="zh-line">系数矩阵就是动能里的惯性矩阵；速度不为零时动能为正，所以行列式必然为正。</p>
+  </div>
+  <div class="step">
+    <h5>(b) State equation, split into drift and input</h5>
+    <p class="think">$u$ enters linearly, so write $\dot x=f(x)+g(x)u$.</p>
+    <p class="zh-line">$u$ 只以一次方出现，可以把漂移项和输入项分开写。</p>
+    <div class="result">$$\dot x=\bm{x_2\\ -\frac{mL\cos x_1}{\Delta(x_1)}\,h(x)\\ x_4\\ \frac{I+mL^2}{\Delta(x_1)}\,h(x)}+\bm{0\\ \frac{m+M}{\Delta(x_1)}\\ 0\\ -\frac{mL\cos x_1}{\Delta(x_1)}}u$$
+    $$h(x)=mLx_2^2\sin x_1-kx_3$$</div>
+  </div>
+  <div class="step">
+    <h5>(c) Equilibria: everything at rest</h5>
+    <p class="think">Go back to the two equations before they were solved. At rest the whole left side is zero.</p>
+    <p class="zh-line">回到求逆之前的两个方程：静止时左边全为零，右边立即给出答案。</p>
+    $$\dot\theta=\dot x_c=\ddot\theta=\ddot x_c=0\quad\Rightarrow\quad 0=\bar u,\qquad 0=-k\bar x_c$$
+    <div class="result">$$\bar x=(\bar\theta,\,0,\,0,\,0)^T\ \text{for every angle}\ \bar\theta,\qquad \bar u=0$$</div>
+    <p>The motion is horizontal, so gravity does not favor any angle; the spring must be relaxed; and a constant nonzero torque would keep the arm accelerating.</p>
+    <p class="zh-line">运动在水平面内，重力不偏向任何角度；弹簧必须处于原长；常值非零力矩会让臂一直加速，所以没有 $\bar u\neq0$ 的平衡点。</p>
+  </div>
+  <div class="step pivot">
+    <h5>(c) Linearize before inverting</h5>
+    <p class="think">Perturb the unsolved equations: a change of the coefficient matrix multiplies an acceleration, and both are small, so the matrix can be frozen at $\bar\theta$.</p>
+    <p class="zh-line">直接对未求逆的方程做小扰动：系数矩阵的变化乘的是加速度，两者都是小量，乘积可以忽略，所以矩阵冻结在 $\bar\theta$。</p>
+    $$\bm{I+mL^2 & mL\cos\bar\theta\\ mL\cos\bar\theta & M+m}\bm{\delta\ddot\theta\\ \delta\ddot x_c}=\bm{\delta u\\ -k\,\delta x_c}$$
+    <p>The term $\dot\theta^2\sin\theta$ is of second order as well. Solve the $2\times2$ system once more, with $\bar\Delta=\Delta(\bar\theta)$:</p>
+    <div class="result">$$\delta\dot x=\bm{0 & 1 & 0 & 0\\ 0 & 0 & \frac{mLk\cos\bar\theta}{\bar\Delta} & 0\\ 0 & 0 & 0 & 1\\ 0 & 0 & -\frac{(I+mL^2)k}{\bar\Delta} & 0}\delta x+\bm{0\\ \frac{m+M}{\bar\Delta}\\ 0\\ -\frac{mL\cos\bar\theta}{\bar\Delta}}\delta u$$</div>
+    <p>One equilibrium is enough for the question: at $\bar\theta=0$ set $\cos\bar\theta=1$ and $\bar\Delta=(I+mL^2)M+mI$.</p>
+    <p class="zh-line">题目只要一个平衡点：取 $\bar\theta=0$，代入 $\cos\bar\theta=1$、$\bar\Delta=(I+mL^2)M+mI$ 即可。</p>
+  </div>
+  <div class="step">
+    <h5>What the model says</h5>
+    <ul>
+      <li>With $\delta u=0$ the platform is an undamped oscillator with $\omega^2=(I+mL^2)k/\bar\Delta$, and the angle adds a double eigenvalue at 0 (it can rest anywhere).<div class="zh-line">不加控制时平台是无阻尼振子；转角贡献二重零特征值，因为它可以停在任何位置</div></li>
+      <li>$\det[B\ AB\ A^2B\ A^3B]=m^2L^2k^2\cos^2\bar\theta/\bar\Delta^4$: controllable unless $\cos\bar\theta=0$. With the arm at $\bar\theta=\pm\pi/2$ a small torque pushes the platform sideways only to second order.<div class="zh-line">只要 $\cos\bar\theta\neq0$ 就能控；$\bar\theta=\pm\pi/2$ 时力矩在一阶近似下推不动平台</div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================ Q2 ============================ -->
+<h2 id="q2" data-toc="&#x32;&#xFE0F;&#x20E3; Q2 Diagonal form, response">Question 2: diagonal form, $e^{At}$ and an output response</h2>
+<div class="qbox">
+  <ol class="parts">
+    <li>Transform $A$ to diagonal or Jordan form and compute $e^{At}$: $$A=\bm{1 & 0 & 2\\ 0 & 1 & 0\\ 0 & 0 & -1}$$</li>
+    <li>Find the output for $x(0)=\bm{1 & 0 & 0}^T$ and a unit step:
+    $$\dot x=\bm{-2 & 1 & 0\\ 0 & 0 & -1\\ 0 & 1 & -2}x+\bm{1\\ 0\\ 0}u,\qquad y=\bm{1 & 0 & 0}x$$</li>
+  </ol>
+  <p class="zh-line">(a) 化为对角或 Jordan 形并求 $e^{At}$；(b) 求给定初值和单位阶跃下的输出。</p>
+</div>
+
+<div class="fill" data-qid="as1-q2">
+  <div class="q-head">Q2, two quick observations</div>
+  <div class="row">(a) $A^2=cI$: $c=$ <input data-ans="1" aria-label="c"> &nbsp; (b) $Ae_1=\lambda e_1$: $\lambda=$ <input data-ans="-2" aria-label="lambda"> &nbsp; $y(\infty)=$ <input data-ans="0.5" aria-label="y infinity"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Multiply $A$ by itself; read the first column of the second matrix; set $\dot x=0$ along $e_1$.</p><p class="zh-line">把 $A$ 自乘一次；看第二个矩阵的第一列；沿 $e_1$ 方向令导数为零。</p></div>
+    <div class="sol-ans"><p>$c=1$, $\lambda=-2$, $y(\infty)=\frac12$.</p><p class="zh-line">$A^2=I$；$e_1$ 是特征值 $-2$ 的特征向量；稳态为 $\frac12$。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 2(a) <span class="tag src">self-written</span></header>
+  <div class="given"><p>$A$ squares to the identity. That single fact gives the eigenvalues, rules out Jordan blocks and splits the exponential series.</p><p class="zh-line">$A$ 的平方是单位阵：这一个事实就给出特征值、排除 Jordan 块，并把指数级数分成两部分。</p></div>
+  <div class="step pivot">
+    <h5>$A^2=I$: diagonalizable with eigenvalues $\pm1$</h5>
+    $$A^2=\bm{1 & 0 & 2-2\\ 0 & 1 & 0\\ 0 & 0 & 1}=I\quad\Rightarrow\quad (A-I)(A+I)=0$$
+    <p class="think">The minimal polynomial has simple roots, so every Jordan block has size 1. The trace is 1, so the eigenvalues are $1,1,-1$.</p>
+    <p class="zh-line">最小多项式没有重根，所以每个 Jordan 块都是一阶；迹为 1，特征值只能是 $1,1,-1$。</p>
+  </div>
+  <div class="step">
+    <h5>Eigenvectors from two projections</h5>
+    <p class="think">$AP_+=P_+$ and $AP_-=-P_-$, so the nonzero columns of the projections are eigenvectors. No homogeneous system has to be solved.</p>
+    <p class="zh-line">投影的非零列就是特征向量，不用解齐次方程组。</p>
+    $$P_+=\tfrac12(I+A)=\bm{1 & 0 & 1\\ 0 & 1 & 0\\ 0 & 0 & 0},\qquad P_-=\tfrac12(I-A)=\bm{0 & 0 & -1\\ 0 & 0 & 0\\ 0 & 0 & 1}$$
+    <p>Take the first two columns of $P_+$ and the third column of $P_-$:</p>
+    <div class="result">$$\begin{gathered}x=Q\hat x,\quad Q=\bm{1 & 0 & -1\\ 0 & 1 & 0\\ 0 & 0 & 1},\quad Q^{-1}=\bm{1 & 0 & 1\\ 0 & 1 & 0\\ 0 & 0 & 1}\\[4pt] Q^{-1}AQ=\bm{1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & -1}\end{gathered}$$</div>
+  </div>
+  <div class="step">
+    <h5>The exponential, without a triple product</h5>
+    <p class="think">Even powers of $A$ are $I$ and odd powers are $A$, so the series splits into $\cosh$ and $\sinh$.</p>
+    <p class="zh-line">偶次幂是 $I$，奇次幂是 $A$，级数正好分成 $\cosh t$ 和 $\sinh t$ 两部分。</p>
+    $$e^{At}=\cosh t\;I+\sinh t\;A=e^{t}P_++e^{-t}P_-$$
+    <div class="result">$$e^{At}=\bm{e^{t} & 0 & e^{t}-e^{-t}\\ 0 & e^{t} & 0\\ 0 & 0 & e^{-t}}$$</div>
+    <p>Check: $t=0$ gives $I$, and the derivative at $t=0$ is $A$.</p>
+    <p class="zh-line">自检：$t=0$ 时为 $I$，在 $t=0$ 处的导数为 $A$。</p>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 2(b) <span class="tag src">self-written</span></header>
+  <div class="given"><p>$B$ and $x(0)$ are both $e_1$, and $e_1$ is an eigenvector. The state can never leave that line, so the third-order problem is a first-order one.</p><p class="zh-line">$B$ 和 $x(0)$ 都等于 $e_1$，而 $e_1$ 是特征向量：状态永远在这条直线上，三阶问题其实是一阶问题。</p></div>
+  <div class="step pivot">
+    <h5>Reduce to one scalar equation</h5>
+    $$\begin{gathered}Ae_1=-2e_1,\qquad x(t)=\xi(t)\,e_1\\ \Rightarrow\quad \dot\xi=-2\xi+1,\quad \xi(0)=1,\quad y=\xi\end{gathered}$$
+    <p class="think">The guess satisfies the state equation and the initial state, and the solution is unique, so it is the solution.</p>
+    <p class="zh-line">这个形式满足状态方程和初值，由解的唯一性，它就是真正的解。</p>
+  </div>
+  <div class="step">
+    <h5>Steady state plus a decaying deviation</h5>
+    $$\xi_\infty=\tfrac12,\qquad \frac{d}{dt}(\xi-\tfrac12)=-2(\xi-\tfrac12),\qquad \xi(0)-\tfrac12=\tfrac12$$
+    <div class="result">$$y(t)=\tfrac12+\tfrac12e^{-2t},\qquad t\ge0$$</div>
+    <p>The modes $e^{-t}$ and $te^{-t}$ of the lower $2\times2$ block are absent: neither the input nor this initial state reaches $x_2$ and $x_3$. With another $x(0)$ the full exponential is needed; it is worked out on the <a href="past-exam-ay2023-2024-sem1.html#q1">2023-2024 final, Q1</a>, which uses the same system.</p>
+    <p class="zh-line">右下 $2\times2$ 块的模态 $e^{-t}$、$te^{-t}$ 没有出现，因为输入和初值都到不了 $x_2,x_3$。换一个初值就需要完整的 $e^{At}$，见 2023-2024 期末 Q1（同一个系统）。</p>
+  </div>
+</div>
+
+<!-- ============================ Q3 ============================ -->
+<h2 id="q3" data-toc="&#x33;&#xFE0F;&#x20E3; Q3 Lyapunov stability">Question 3: Lyapunov stability</h2>
+<div class="qbox">
+  <ol class="parts">
+    <li>With constants $\alpha,\beta,\omega>0$, show uniform asymptotic stability if $2\alpha\beta>\sqrt{\alpha^2+\beta^2}$ (hint: $V=\alpha x_1^2+\beta x_2^2$):
+    $$\dot x_1=-\alpha x_1+x_2\cos\omega t,\qquad \dot x_2=x_1\sin\omega t-\beta x_2$$</li>
+    <li>Find the equilibria, show that the origin is exponentially stable, and estimate its domain of attraction:
+    $$\dot x_1=-2x_1+x_1(x_1^2+x_2^2),\qquad \dot x_2=-x_2+x_2(x_1^2+x_2^2)$$</li>
+  </ol>
+  <p class="zh-line">(a) 证明时变系统在给定条件下一致渐近稳定；(b) 求平衡点，证明原点指数稳定，并估计吸引域。</p>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 3(a) <span class="tag src">self-written</span> <span class="tag">time-varying: not examined</span></header>
+  <div class="given"><p>Scale the states so that both square terms get the same coefficient. The given condition then reads "the amplitude of the cross term is below 2".</p><p class="zh-line">把状态缩放一下，使两个平方项系数相同；题目条件就变成“交叉项的幅值小于 2”。</p></div>
+  <div class="step pivot">
+    <h5>$\dot V$ in scaled states</h5>
+    $$z_1=\alpha x_1,\quad z_2=\beta x_2,\qquad V=\frac{z_1^2}{\alpha}+\frac{z_2^2}{\beta}$$
+    $$\begin{aligned}\dot V&=2z_1\dot x_1+2z_2\dot x_2=-2(z_1^2+z_2^2)+2\psi(t)\,z_1z_2\\ \psi(t)&=\frac{\alpha\cos\omega t+\beta\sin\omega t}{\alpha\beta}\end{aligned}$$
+    <p class="zh-line">$V$ 的梯度正好是 $2z_1$、$2z_2$，时变部分全部集中在一个系数 $\psi(t)$ 里。</p>
+  </div>
+  <div class="step">
+    <h5>The condition is a bound on one amplitude</h5>
+    <p class="think">A cosine and a sine of the same frequency add up to one sinusoid of amplitude $\sqrt{\alpha^2+\beta^2}$.</p>
+    <p class="zh-line">同频的正弦与余弦合成一个正弦，幅值为 $\sqrt{\alpha^2+\beta^2}$，与 $\omega$ 无关。</p>
+    $$|\psi(t)|\le\kappa:=\frac{\sqrt{\alpha^2+\beta^2}}{\alpha\beta},\qquad 2\alpha\beta>\sqrt{\alpha^2+\beta^2}\iff\kappa<2$$
+  </div>
+  <div class="step">
+    <h5>A differential inequality for $V$ alone</h5>
+    <p class="think">Use $2|z_1z_2|\le z_1^2+z_2^2$, then trade $z_1^2+z_2^2$ back for $V$.</p>
+    <p class="zh-line">先用均值不等式去掉交叉项，再把平方和换回 $V$。</p>
+    $$\dot V\le-(2-\kappa)(z_1^2+z_2^2)\le-cV,\qquad c=(2-\kappa)\min(\alpha,\beta)>0$$
+    <p>The constant $c$ depends on neither $t$ nor the starting time $t_0$. Integrating, and using $\eta\|x\|^2\le V\le\rho\|x\|^2$ with $\eta=\min(\alpha,\beta)$ and $\rho=\max(\alpha,\beta)$:</p>
+    <div class="result">$$\|x(t)\|\le\sqrt{\rho/\eta}\;e^{-\frac c2(t-t_0)}\,\|x(t_0)\|\qquad\text{for all } t\ge t_0$$</div>
+    <p>Given $\epsilon$, the choice $\delta=\epsilon\sqrt{\eta/\rho}$ works for every $t_0$, and the settling time depends only on $t-t_0$. The origin is therefore uniformly (even exponentially) asymptotically stable, for all initial states.</p>
+    <p class="zh-line">右边只依赖 $t-t_0$：给定 $\epsilon$，同一个 $\delta$ 对所有 $t_0$ 都有效，所以稳定和收敛都是一致的，而且对所有初值成立。</p>
+  </div>
+  <div class="step">
+    <h5>Two remarks</h5>
+    <ul>
+      <li>"$\dot V<0$ at every instant" would not be enough: a decay rate that fades with time can stall. The uniform rate $c$ is the point of the proof.<div class="zh-line">只说每个时刻 $\dot V<0$ 不够，衰减率可能随时间消失；关键是得到与时间无关的 $c$</div></li>
+      <li>The condition is sufficient only, since it comes from one choice of $V$ and the worst case of $\psi$. For $\alpha=\beta=1$: $\kappa=\sqrt2$ and $c=2-\sqrt2$.<div class="zh-line">条件只是充分的，来自一种 $V$ 的选择和 $\psi$ 的最坏情况</div></li>
+    </ul>
+  </div>
+</div>
+
+<div class="fill" data-qid="as1-q3b">
+  <div class="q-head">Q3(b), equilibria and the boundary</div>
+  <div class="row">number of equilibria: <input data-ans="5" aria-label="number of equilibria"> &nbsp; the boundary $ax_1^2+x_2^2=1$ has $a=$ <input data-ans="0.5" aria-label="a"></div>
+  <div class="why">
+    <div class="sol-idea"><p>All equilibria lie on the axes; the four nonzero ones lie on the boundary of the domain of attraction.</p><p class="zh-line">平衡点都在坐标轴上；四个非零平衡点都在吸引域的边界上。</p></div>
+    <div class="sol-ans"><p>5 equilibria; $a=\frac12$, from $(\pm\sqrt2,0)$.</p><p class="zh-line">共 5 个平衡点；由 $(\pm\sqrt2,0)$ 在边界上得 $a=\frac12$。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 3(b) <span class="tag src">self-written</span></header>
+  <div class="given"><p>Write $r^2=x_1^2+x_2^2$. Both equations share the same nonlinear factor $r^2$, so the system can be solved in closed form and the domain of attraction comes out exactly.</p><p class="zh-line">记 $r^2=x_1^2+x_2^2$。两个方程共用同一个非线性因子 $r^2$，所以可以显式求解，吸引域也能精确得到。</p></div>
+  <div class="step">
+    <h5>Equilibria</h5>
+    <p class="think">Multiply the first condition by $x_2$, the second by $x_1$, and subtract: $r^2$ cancels.</p>
+    <p class="zh-line">第一式乘 $x_2$、第二式乘 $x_1$ 后相减，$r^2$ 消掉，只剩 $x_1x_2=0$。</p>
+    $$x_1(r^2-2)=0,\quad x_2(r^2-1)=0\quad\Rightarrow\quad x_1x_2=0$$
+    <p>On $x_1=0$: $x_2(x_2^2-1)=0$. On $x_2=0$: $x_1(x_1^2-2)=0$.</p>
+    <div class="result">$$(0,0),\qquad (0,\pm1),\qquad (\pm\sqrt2,0)$$</div>
+  </div>
+  <div class="step">
+    <h5>Exponential stability straight from the definition</h5>
+    <p class="think">Follow $r^2$ itself.</p>
+    <p class="zh-line">直接看 $r^2$ 怎么变化，不需要先线性化。</p>
+    $$\frac{d}{dt}r^2=-2(2x_1^2+x_2^2)+2r^4\le-2r^2(1-r^2)$$
+    <p>If $r(0)\le\rho<1$, then $r$ decreases, stays below $\rho$, and</p>
+    <div class="result">$$r(t)\le e^{-(1-\rho^2)t}\,r(0)$$</div>
+    <p>This is exponential stability, and it already gives a first estimate of the domain of attraction: the open unit disk. The linearization agrees: the linear part is diagonal with entries $-2$ and $-1$, and the rest is of third order.</p>
+    <p class="zh-line">这就是指数稳定，同时得到第一个吸引域估计：单位圆内部。线性化结论一致：线性部分的特征值为 $-2$、$-1$，其余是三阶小量。</p>
+  </div>
+  <div class="step pivot">
+    <h5>Closed-form solution</h5>
+    <p class="think">Let one scalar $\sigma$ absorb the common nonlinear factor (the substitution used for Bernoulli equations).</p>
+    <p class="zh-line">用一个标量 $\sigma$ 吸收公共的非线性因子，这是解 Bernoulli 方程的套路。</p>
+    $$x_1=\sigma x_{10}e^{-2t},\quad x_2=\sigma x_{20}e^{-t},\qquad \dot\sigma=r^2\sigma,\quad\sigma(0)=1$$
+    $$\frac{d}{dt}\sigma^{-2}=-2\,\frac{r^2}{\sigma^2}=-2\big(x_{10}^2e^{-4t}+x_{20}^2e^{-2t}\big)$$
+    $$\sigma^{-2}(t)=1-\tfrac12x_{10}^2\big(1-e^{-4t}\big)-x_{20}^2\big(1-e^{-2t}\big)$$
+  </div>
+  <div class="step">
+    <h5>Read off the domain of attraction</h5>
+    <p class="think">$\sigma^{-2}$ falls from 1 towards $1-E_0$ with $E_0=\frac12x_{10}^2+x_{20}^2$. Everything depends on whether it reaches zero.</p>
+    <p class="zh-line">$\sigma^{-2}$ 从 1 单调降到 $1-E_0$；一切取决于它会不会降到零。</p>
+    <ul>
+      <li>$E_0<1$: $\sigma$ stays bounded, so $x(t)\to0$.<div class="zh-line">$\sigma$ 有界，状态趋于原点</div></li>
+      <li>$E_0=1$: the state stays on the ellipse and tends to one of the other equilibria.<div class="zh-line">状态留在椭圆上，趋于另外四个平衡点之一</div></li>
+      <li>$E_0>1$: $\sigma^{-2}$ reaches zero in finite time and the state escapes to infinity.<div class="zh-line">$\sigma^{-2}$ 在有限时间内到零，状态发散</div></li>
+    </ul>
+    <div class="result">$$\Omega=\big\{x:\ \tfrac12x_1^2+x_2^2<1\big\}\quad\text{is the whole domain of attraction}$$</div>
+  </div>
+</div>
+
+<div class="card">
+<figure>
+<svg viewBox="0 0 520 300" role="img" aria-label="The ellipse through the four nonzero equilibria is the boundary of the domain of attraction; the unit circle inside it is the simple estimate" style="width:100%;max-width:520px;height:auto">
+  <ellipse cx="260" cy="150" rx="169.7" ry="120" fill="#e3efe9" stroke="#1f8a70" stroke-width="2"/>
+  <circle cx="260" cy="150" r="120" fill="none" stroke="#1d5fd0" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <line x1="20" y1="150" x2="500" y2="150" stroke="#5b6b84"/>
+  <line x1="260" y1="285" x2="260" y2="15" stroke="#5b6b84"/>
+  <circle cx="260" cy="150" r="4" fill="#1b2a41"/>
+  <g fill="#ffffff" stroke="#c8324b" stroke-width="2"><circle cx="429.7" cy="150" r="5"/><circle cx="90.3" cy="150" r="5"/><circle cx="260" cy="30" r="5"/><circle cx="260" cy="270" r="5"/></g>
+  <g font-size="14" fill="#1b2a41"><text x="484" y="170">x1</text><text x="268" y="22">x2</text><text x="436" y="140">(&#8730;2, 0)</text><text x="300" y="24">(0, 1)</text></g>
+</svg>
+<figcaption>Shaded: the exact domain of attraction. Dashed: the unit disk from the simple estimate. Open dots: the four unstable equilibria, all on the boundary.<span class="zh">绿色为精确吸引域，虚线为单位圆估计，空心点为四个不稳定平衡点</span></figcaption>
+</figure>
+</div>
+<div class="call tip"><h4>&#x1F3AF; In the exam</h4><p>A closed form is a luxury. The routine answer takes a quadratic $V$, finds where $\dot V<0$ for the full nonlinear system, and reports a level set of $V$ inside that region; see <a href="chapter-04-stability.html">Chapter 4</a>. The unit disk above is such an answer ($V=r^2$).</p><p class="zh-line">考试中不必求显式解：取二次型 $V$，找出非线性系统 $\dot V<0$ 的区域，再取其中的一个水平集作为估计。上面的单位圆就是这种答案。</p></div>
+
+<!-- ============================ Q4 ============================ -->
+<h2 id="q4" data-toc="&#x34;&#xFE0F;&#x20E3; Q4 Controllability, Kalman form">Question 4: controllability, observability and a Kalman decomposition</h2>
+<div class="qbox">
+  <ol class="parts">
+    <li>Find the ranges of $a$ and $b$, if they exist, for which the system is controllable and observable:
+    $$\dot x=\bm{1 & 2 & -1\\ 0 & 1 & 0\\ 1 & -4 & 3}x+\bm{0\\ 0\\ a}u,\qquad y=\bm{1 & -1 & b}x$$</li>
+    <li>Verify the controllability and find the Kalman canonical decomposition:
+    $$\dot x=\bm{5 & 1 & 1 & 1\\ 1 & 2 & 1 & 1\\ -2 & 0 & 2 & -2\\ -1 & -1 & -1 & 3}x+\bm{0\\ 1\\ -1\\ 1}u$$</li>
+  </ol>
+  <p class="zh-line">(a) 求使系统能控且能观的 $a$、$b$ 范围（若存在）；(b) 判断能控性并求 Kalman 规范分解。</p>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 4(a) <span class="tag src">self-written</span></header>
+  <div class="given"><p>Ask each mode instead of building rank matrices: a left eigenvector orthogonal to $B$ marks an uncontrollable mode, a right eigenvector orthogonal to $C$ an unobservable one (PBH test).</p><p class="zh-line">不列秩矩阵，直接逐个模态检查：左特征向量与 $B$ 正交则不能控，右特征向量与 $C$ 正交则不能观（PBH 判据）。</p></div>
+  <div class="step">
+    <h5>The modes</h5>
+    <p class="think">Row 2 of $sI-A$ has a single nonzero entry, so expand along it.</p>
+    <p class="zh-line">$sI-A$ 的第 2 行只有一个非零元，按它展开。</p>
+    $$\det(sI-A)=(s-1)\big[(s-1)(s-3)+1\big]=(s-1)(s-2)^2$$
+  </div>
+  <div class="step pivot">
+    <h5>Controllability fails for every $a$</h5>
+    <p class="think">The second equation reads $\dot x_2=x_2$. No input and no other state enters it.</p>
+    <p class="zh-line">第二个方程是 $\dot x_2=x_2$，既没有输入也没有其他状态。</p>
+    $$\bm{0 & 1 & 0}A=\bm{0 & 1 & 0},\qquad \bm{0 & 1 & 0}B=0\quad\text{for every } a$$
+    <p>The mode $\lambda=1$ is uncontrollable, and it is unstable, so no choice of $a$ makes the system even stabilizable.</p>
+    <p class="zh-line">模态 $1$ 不能控且不稳定，所以无论 $a$ 取何值，系统连可镇定都不是。</p>
+  </div>
+  <div class="step">
+    <h5>Observability</h5>
+    <p class="think">$\mathrm{rank}(A-2I)=2$, so the double eigenvalue 2 has only one eigenvector and there are two directions to test in total.</p>
+    <p class="zh-line">$A-2I$ 的秩为 2，二重特征值 $2$ 只有一个特征向量，所以一共只需检查两个方向。</p>
+    $$\begin{aligned}\lambda=1:&\quad v=\bm{0 & 1 & 2}^T,& Cv&=2b-1\\ \lambda=2:&\quad v=\bm{1 & 0 & -1}^T,& Cv&=1-b\end{aligned}$$
+    <p>The system is observable exactly when neither product is zero: $b\neq\frac12$ (else mode 1 is hidden) and $b\neq1$ (else mode 2 is hidden).</p>
+    <p class="zh-line">两个乘积都不为零才能观：$b=\frac12$ 时看不到模态 1，$b=1$ 时看不到模态 2。</p>
+    <div class="result"><p>No pair $(a,b)$ exists. Observability alone needs $b\neq\frac12$ and $b\neq1$; controllability fails for every $a$.</p><p class="zh-line">不存在满足要求的 $(a,b)$：单看能观性需要 $b\neq\frac12,1$，但能控性对所有 $a$ 都不成立。</p></div>
+    <p>Rank-test check: $\det\mathcal O=(b-1)^2(2b-1)$ has the same two roots, and row 2 of $\mathcal C$ is zero.</p>
+    <p class="zh-line">秩判据核对：能观矩阵行列式的根相同，能控矩阵第 2 行全为零。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="as1-q4b">
+  <div class="q-head">Q4(b), size of the hidden part</div>
+  <div class="row">$\mathrm{rank}\,\mathcal C=$ <input data-ans="2" aria-label="rank C"> &nbsp; uncontrollable eigenvalues, smaller first: <input data-ans="2" aria-label="smaller eigenvalue"> <input data-ans="4" aria-label="larger eigenvalue"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Find the row vectors orthogonal to $B$ and $AB$; if $A$ maps that space into itself, nothing in it can ever be reached.</p><p class="zh-line">找与 $B$、$AB$ 都正交的行向量；如果这个空间被 $A$ 映回自身，输入就永远碰不到它。</p></div>
+    <div class="sol-ans"><p>Rank 2; uncontrollable eigenvalues $2$ and $4$.</p><p class="zh-line">秩为 2；不能控的特征值为 $2$ 和 $4$。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 4(b) <span class="tag src">self-written</span></header>
+  <div class="given"><p>Start from what the input cannot reach. The row vectors that annihilate $B$ and $AB$ give both the verdict and the coordinates of the uncontrollable block.</p><p class="zh-line">从输入碰不到的部分入手：与 $B$、$AB$ 正交的行向量既给出结论，也给出不能控块的坐标。</p></div>
+  <div class="step pivot">
+    <h5>An invariant space of row vectors</h5>
+    $$AB=\bm{1 & 2 & -4 & 3}^T,\qquad wB=0,\ wAB=0:\quad \begin{aligned}p&=\bm{2 & 1 & 1 & 0}\\ q&=\bm{-1 & -1 & 0 & 1}\end{aligned}$$
+    $$pA=5p+q,\qquad qA=-3p+q$$
+    <p class="think">$A$ maps the span of $p,q$ into itself, so $pA^kB=qA^kB=0$ for every $k$: the columns $A^2B$, $A^3B$ cannot add anything.</p>
+    <p class="zh-line">$p$、$q$ 张成的空间被 $A$ 映回自身，所以对任何 $k$ 都有 $pA^kB=qA^kB=0$，后面的列不会增加秩。</p>
+    <div class="result"><p>$\mathrm{rank}\,\mathcal C=4-2=2$: not controllable.</p></div>
+  </div>
+  <div class="step">
+    <h5>Left eigenvectors inside that space</h5>
+    <p class="think">On the pair $(p,q)$ the matrix $A$ acts as a $2\times2$ matrix with $s^2-6s+8=(s-2)(s-4)$.</p>
+    <p class="zh-line">$A$ 在这个二维空间上的作用是一个 $2\times2$ 矩阵，特征值为 $2$ 和 $4$。</p>
+    $$\begin{gathered}w_4=3p+q=\bm{5 & 2 & 3 & 1},\quad w_4A=4w_4\\ w_2=p+q=\bm{1 & 0 & 1 & 1},\quad w_2A=2w_2\end{gathered}$$
+  </div>
+  <div class="step">
+    <h5>Coordinates and the decomposition</h5>
+    <p class="think">Let the last two coordinates be $w_4x$ and $w_2x$; for the first two take the original states $x_1$ and $x_4$.</p>
+    <p class="zh-line">后两个坐标取 $w_4x$、$w_2x$，前两个直接取原来的 $x_1$、$x_4$。</p>
+    $$z=\bm{x_1\\ x_4\\ 5x_1+2x_2+3x_3+x_4\\ x_1+x_3+x_4},\qquad \begin{aligned}x_3&=-z_1-z_2+z_4\\ x_2&=-z_1+z_2+\tfrac12z_3-\tfrac32z_4\end{aligned}$$
+    <p>Substitute into $\dot x_1$ and $\dot x_4$; the other two rows are $\dot z_3=4z_3$ and $\dot z_4=2z_4$ by construction.</p>
+    <p class="zh-line">把 $x_2,x_3$ 代入 $\dot x_1$、$\dot x_4$；后两行由特征向量直接得到。</p>
+    <div class="result">$$\dot z=\left[\begin{array}{cc|cc}3 & 1 & \tfrac12 & -\tfrac12\\ 1 & 3 & -\tfrac12 & \tfrac12\\ \hline 0 & 0 & 4 & 0\\ 0 & 0 & 0 & 2\end{array}\right]z+\left[\begin{array}{c}0\\ 1\\ \hline 0\\ 0\end{array}\right]u$$</div>
+  </div>
+  <div class="step">
+    <h5>What it means</h5>
+    <ul>
+      <li>The controllable block is symmetric with eigenvalues $3\pm1$; the uncontrollable block holds the other copies of $4$ and $2$. Both are unstable, so the system is not stabilizable.<div class="zh-line">能控块对称，特征值为 $2$ 和 $4$；不能控块含另一份 $4$ 和 $2$，都不稳定，所以不可镇定</div></li>
+      <li>The decomposition is not unique. Other coordinates change the entries, never the zero blocks or the eigenvalues of the two diagonal blocks.<div class="zh-line">分解不唯一：换坐标会改变元素，但零块和两个对角块的特征值不变</div></li>
+      <li>There is no output matrix, so the four-block Kalman form reduces to these two blocks.<div class="zh-line">题目没有给输出矩阵，所以四块形式退化为这两块</div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================ Q5 ============================ -->
+<h2 id="q5" data-toc="&#x35;&#xFE0F;&#x20E3; Q5 Stability, pole placement">Question 5: two kinds of stability, and pole placement</h2>
+<div class="qbox">
+  <ol class="parts">
+    <li>Is the system internally stable? Is it BIBO stable?
+    $$\dot x=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ 250 & 0 & -5}x+\bm{0\\ 0\\ 10}u,\qquad y=\bm{-25 & 5 & 0}x$$</li>
+    <li>Can $u=-Kx+r$ place the closed-loop poles anywhere? If possible, design $K$ for the poles $-2,\ -1\pm j1$:
+    $$\dot x=\bm{-1 & 1 & 0\\ 0 & -1 & 1\\ 0 & 1 & -1}x+\bm{0\\ 1\\ 0}u,\qquad y=\bm{1 & 0 & 1}x$$</li>
+  </ol>
+  <p class="zh-line">(a) 判断内部稳定与 BIBO 稳定；(b) 能否任意配置闭环极点？若可能，设计 $K$ 使极点为 $-2,\ -1\pm j1$。</p>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 5(a) <span class="tag src">self-written</span></header>
+  <div class="given"><p>Make the output a coordinate. The system then falls apart into a stable second-order part that produces $y$ and an unstable state that $y$ never shows.</p><p class="zh-line">把输出当作坐标：系统立刻分成产生 $y$ 的稳定二阶部分，和 $y$ 里看不到的不稳定状态。</p></div>
+  <div class="step pivot">
+    <h5>Differentiate the output until $u$ appears</h5>
+    $$\begin{gathered}\xi:=x_2-5x_1,\qquad y=5\xi\\ \dot\xi=x_3-5x_2,\qquad \ddot\xi=250x_1-10x_3+10u\end{gathered}$$
+    <p class="think">Add $10\dot\xi+50\xi=10x_3-250x_1$: all states cancel.</p>
+    <p class="zh-line">加上 $10\dot\xi+50\xi=10x_3-250x_1$，所有状态都消掉。</p>
+    $$\ddot\xi+10\dot\xi+50\xi=10u,\qquad \dot x_1=5x_1+\xi$$
+  </div>
+  <div class="step">
+    <h5>Internal stability: no</h5>
+    <p class="think">In the coordinates $(x_1,\xi,\dot\xi)$ the system matrix is block triangular.</p>
+    <p class="zh-line">在坐标 $(x_1,\xi,\dot\xi)$ 下矩阵是块三角的，特征值直接读出。</p>
+    $$\bar A=\left[\begin{array}{c|cc}5 & 1 & 0\\ \hline 0 & 0 & 1\\ 0 & -50 & -10\end{array}\right],\qquad \lambda=5,\ \ -5\pm j5$$
+    <p>From $\xi(0)=\dot\xi(0)=0$ and any $x_1(0)\neq0$, however small, $x_1(t)=e^{5t}x_1(0)$ grows without bound. A quick warning sign was available before any calculation: $\det(sI-A)=s^3+5s^2-250$ has a missing and a negative coefficient, so it cannot be Hurwitz.</p>
+    <p class="zh-line">只要 $x_1(0)\neq0$，状态就按 $e^{5t}$ 发散。其实一开始就有信号：特征多项式缺一次项且常数项为负，不可能是 Hurwitz 多项式。</p>
+  </div>
+  <div class="step">
+    <h5>BIBO stability: yes</h5>
+    <p class="think">The output obeys its own second-order equation; $x_1$ is not in it.</p>
+    <p class="zh-line">输出满足自己的二阶方程，里面没有 $x_1$。</p>
+    $$\begin{gathered}\ddot y+10\dot y+50y=50u\\ G(s)=\frac{50}{(s+5)^2+25},\qquad g(t)=10e^{-5t}\sin5t\end{gathered}$$
+    $$\int_0^\infty|g(t)|\,dt\le\int_0^\infty10e^{-5t}\,dt=2<\infty$$
+    <div class="result"><p>Not internally stable (eigenvalue 5), but BIBO stable (poles $-5\pm j5$).</p><p class="zh-line">不内部稳定（特征值 $5$），但 BIBO 稳定（极点 $-5\pm j5$）。</p></div>
+    <p>The two answers differ because $x_1$ drives neither $\xi$ nor $y$: the unstable mode is unobservable. From outside everything looks fine while a state inside diverges.</p>
+    <p class="zh-line">两个结论不同，是因为不稳定模态不可观：外面看一切正常，内部状态却在发散。</p>
+  </div>
+</div>
+
+<div class="fill" data-qid="as1-q5b">
+  <div class="q-head">Q5(b), the pole that never moves</div>
+  <div class="row">$x_1-x_3$ satisfies $\dot\sigma=p\,\sigma$ for every input: $p=$ <input data-ans="-1" aria-label="p"></div>
+  <div class="why">
+    <div class="sol-idea"><p>Subtract the first and third state equations: $x_2$ cancels.</p><p class="zh-line">第一、三个状态方程相减，$x_2$ 消掉。</p></div>
+    <div class="sol-ans"><p>$p=-1$, whatever $K$ is.</p><p class="zh-line">无论 $K$ 取什么，$-1$ 都是闭环极点。</p></div>
+  </div>
+</div>
+
+<div class="worked">
+  <header>&#x270D;&#xFE0F; Solution to Question 5(b) <span class="tag src">self-written</span></header>
+  <div class="given"><p>Look for a combination of states that the input cannot influence; it fixes one closed-loop pole. Then design on what is left.</p><p class="zh-line">先找输入影响不到的状态组合，它固定了一个闭环极点；然后在剩下的部分上设计。</p></div>
+  <div class="step pivot">
+    <h5>A fixed pole</h5>
+    <p class="think">$u$ enters only through $\dot x_2$, and $x_2$ enters $\dot x_1$ and $\dot x_3$ with the same coefficient.</p>
+    <p class="zh-line">$u$ 只进入 $\dot x_2$，而 $x_2$ 以相同系数进入 $\dot x_1$ 和 $\dot x_3$，相减即消掉。</p>
+    $$\sigma=x_1-x_3,\qquad \dot\sigma=(-x_1+x_2)-(x_2-x_3)=-\sigma$$
+    <div class="result"><p>$s=-1$ is a closed-loop pole for every $K$. The poles cannot be placed arbitrarily, and $\{-2,\ -1\pm j1\}$, which does not contain $-1$, is not attainable.</p><p class="zh-line">$-1$ 是任何 $K$ 下的闭环极点，所以不能任意配置；所要求的集合不含 $-1$，无法实现。</p></div>
+  </div>
+  <div class="step">
+    <h5>Design on the controllable part</h5>
+    <p class="think">With $\sigma$ in place of $x_1$, the states $(x_2,x_3)$ form a controllable second-order system. Two numbers decide its poles: trace and determinant.</p>
+    <p class="zh-line">用 $\sigma$ 代替 $x_1$ 后，$(x_2,x_3)$ 是二阶能控系统；迹和行列式两个数就决定极点。</p>
+    $$u=-\kappa_2x_2-\kappa_3x_3:\qquad \bm{-1-\kappa_2 & 1-\kappa_3\\ 1 & -1}$$
+    $$\begin{aligned}\text{sum of poles }-2:&\quad -2-\kappa_2=-2\ \Rightarrow\ \kappa_2=0\\ \text{product }2:&\quad \kappa_2+\kappa_3=2\ \Rightarrow\ \kappa_3=2\end{aligned}$$
+  </div>
+  <div class="step">
+    <h5>The best that can be done</h5>
+    <p class="think">Any multiple of $\sigma$ may be added to $u$ without moving a pole.</p>
+    <p class="zh-line">在 $u$ 上加任意倍数的 $\sigma$ 都不改变极点，所以增益有一个自由参数。</p>
+    <div class="result">$$K=\bm{\kappa & 0 & 2-\kappa},\qquad\text{for example } K=\bm{0 & 0 & 2}$$
+    <p>Closed-loop poles: $-1$ and $-1\pm j1$.</p></div>
+    <p>The gain $K=[\,0\;\;0\;\;2\,]$ needs only $x_3$. The fixed pole is stable, so the system is stabilizable although it is not controllable. The sheet may contain a misprint here; the answer is for the system as printed.</p>
+    <p class="zh-line">取 $K=[\,0\;\;0\;\;2\,]$ 只需测量 $x_3$。固定极点稳定，所以系统虽不能控但可镇定。题目此处可能有印刷错误，这里按印刷的系统作答。</p>
+  </div>
+</div>
+
+<!-- ============================ SOURCES ============================ -->
+<h2 id="sources" data-toc="&#x1F4DA; Results used">&#x1F4DA; Results used, and where the course covers them</h2>
+<p class="lede">Lecture theorem numbers follow the slides, whose chapter labels differ from the course chapters.</p>
+<p class="zh-line">定理编号按讲义原文，讲义上的章号与课程章号不同。</p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Result</th><th>Used in</th><th>Course source</th></tr>
+  <tr><td>Diagonal form, minimal polynomial<span class="zh">对角形、最小多项式</span></td><td>2(a)</td><td>Chapter 2 (Lecture 3); $e^{At}$ in Chapter 3 (Lectures 4 and 4a)</td></tr>
+  <tr><td>Full response of a linear system<span class="zh">完整响应</span></td><td>2(b)</td><td>Chapter 3 (Lectures 4 and 4a)</td></tr>
+  <tr><td>Uniform exponential stability<span class="zh">一致指数稳定</span></td><td>3(a)</td><td>Lecture 5, Theorem 5.13. In its proof the last line of the slide prints the exponent $\rho/\eta$; the line before it has the correct $\mu/\rho$.<div class="zh-line">讲义证明最后一行的指数印成 $\rho/\eta$，应为前一行的 $\mu/\rho$</div></td></tr>
+  <tr><td>Stability from the linearization<span class="zh">由线性化判稳定</span></td><td>3(b)</td><td>Lecture 5, Theorem 5.14</td></tr>
+  <tr><td>Eigenvector (PBH) tests, rank tests<span class="zh">PBH 判据与秩判据</span></td><td>4, 5(b)</td><td>Lecture 6, Theorem 6.2 and Theorem 6.6</td></tr>
+  <tr><td>Controllable and uncontrollable parts<span class="zh">能控性分解</span></td><td>4(b)</td><td>Lecture 6, "Kalman Canonical Decomposition", Example 6.10; Theorem 6.12 is the four-block form</td></tr>
+  <tr><td>BIBO stability<span class="zh">BIBO 稳定</span></td><td>5(a)</td><td>Lecture 5, Theorem 5.1 (impulse response) and Theorem 5.3 (poles)</td></tr>
+  <tr><td>Pole assignment needs controllability<span class="zh">极点配置要求能控</span></td><td>5(b)</td><td>Lecture 6, Theorem 6.2 (vi); Lecture 7</td></tr>
+</table>
+</div>
+</main>
+</body>
+</html>
