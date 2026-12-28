@@ -15,7 +15,7 @@ TRAINER.add({
   titleZh: String.raw`积分作用跟踪设计（例 9.3，讲义已改正）`,
   source: {
     kind: "lecture", label: "Lecture 9, Example 9.3", short: "Ex 9.3",
-    ref: "../01-lecture-notes/09-state-feedback-and-state-estimation/lecture-09-state-feedback-and-state-estimation.md"
+    ref: "../../01-lecture-notes/09-state-feedback-and-state-estimation/lecture-09-state-feedback-and-state-estimation.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 10, 2:16 to 2:33" }],
   statement: String.raw`<p>Consider a system described by $\hat y(s)=G(s)\hat u(s)+\hat w(s)$, where $\hat u(s)$ is the control input and $\hat w(s)$ is the disturbance input,</p>

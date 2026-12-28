@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Past Exam 2025-2026</title>
 <!-- Course part: Part I and Part II (final examination covering both parts); source: ../05-past-exam-papers/ay2025-2026-sem1/. -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<link rel="stylesheet" href="assets/mock.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
-<script defer src="assets/mock-timer.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<link rel="stylesheet" href="../assets/mock.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
+<script defer src="../assets/mock-timer.js"></script>
 </head>
 <body data-page="pe2526">
 
@@ -23,7 +23,7 @@
 <section class="hero">
   <div class="kicker">Final exam, Semester 1 2025-2026 (November / December 2025): both parts, 5 questions of 20 marks, 3 hours, closed book</div>
   <h1>Past paper 2025-2026: Jordan form, CCF and Kalman decomposition, Lyapunov, Bezout, MIMO poles and zeros, a MIMO servo</h1>
-  <p class="sub">The most recent paper, question by question, with full worked solutions. Every number on this page was checked with exact symbolic arithmetic. The marks per part are the paper's own. Source: <a href="../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md">transcription</a> of the <a href="../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.pdf">scan</a>.</p>
+  <p class="sub">The most recent paper, question by question, with full worked solutions. Every number on this page was checked with exact symbolic arithmetic. The marks per part are the paper's own. Source: <a href="../../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md">transcription</a> of the <a href="../../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.pdf">scan</a>.</p>
   <p class="zh-line">最近一年的期末试卷，逐题给出完整解答；所有数值都用精确符号运算验证过，分值为原卷分值。</p>
 </section>
 
@@ -271,7 +271,7 @@
   <p>Given a MIMO system whose block diagram is shown in Figure 1, where</p>
   $$G(s)=\bm{\dfrac{1}{s-3} & \dfrac{2}{s-2}\\ \dfrac{1}{s-3} & \dfrac{1}{s-2}}$$
   <p>is the plant and $W(s)$, $R(s)$ are Laplace transforms of vectors of step functions (noise and reference).</p>
-  <figure class="src-fig"><a href="assets/figures/ay2526-q5-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/ay2526-q5-fig1.png" width="560" height="240" decoding="async" alt="Figure 1: R(s) minus Y(s) drives K2/s; W(s) is added to its output, giving V(s); V(s) minus K1 Y(s) drives G(s), whose output is Y(s). K1 is the inner loop, the unity feedback of Y(s) the outer loop."></a><figcaption>Figure 1, cropped from the exam scan (page 3)</figcaption></figure>
+  <figure class="src-fig"><a href="../assets/figures/ay2526-q5-fig1.png" target="_blank" rel="noopener"><img src="../assets/figures/ay2526-q5-fig1.png" width="560" height="240" decoding="async" alt="Figure 1: R(s) minus Y(s) drives K2/s; W(s) is added to its output, giving V(s); V(s) minus K1 Y(s) drives G(s), whose output is Y(s). K1 is the inner loop, the unity feedback of Y(s) the outer loop."></a><figcaption>Figure 1, cropped from the exam scan (page 3)</figcaption></figure>
   <p>Design feedback gain matrices $K_1$ and $K_2$ such that the transfer function of the closed-loop system has four stable poles at $-2,-2,-3,-3$ and the system can track any step reference signal and reject the impact of $w(t)$ asymptotically. <span class="m">20 marks</span></p>
   <p class="zh-line">设计常数增益矩阵 $K_1$（内环）和 $K_2$（积分外环），使闭环四个极点为 $-2,-2,-3,-3$，并渐近跟踪阶跃参考、抑制阶跃扰动。</p>
 </div>
@@ -319,21 +319,21 @@
   </div>
 </div>
 
-<div class="call key"><h4>&#x1F3A4; Worked in class</h4><p>Prof. Su worked this exact question as in-class exercise 4 in the last lecture (<a href="../02-lecture-recordings/week-13/README.md">Week 13</a>, 0:21 to 0:38) with the same method, matching the matrix-coefficient polynomial instead of expanding the determinant, and the same gains $K_1N=\mathrm{diag}(7,8)$, $K_2N=\mathrm{diag}(4,9)$. Left as homework: replace $K_1$ and $K_2$ by a compensator $C(s)$ and check whether four poles are enough.</p><p class="zh-line">苏老师在最后一课把这道题作为课堂练习 4 讲过（第 13 周 0:21 到 0:38），方法和增益都与本页相同；课后练习：把 $K_1$、$K_2$ 换成补偿器 $C(s)$，并判断四个极点是否足够。</p></div>
+<div class="call key"><h4>&#x1F3A4; Worked in class</h4><p>Prof. Su worked this exact question as in-class exercise 4 in the last lecture (<a href="../../02-lecture-recordings/week-13/README.md">Week 13</a>, 0:21 to 0:38) with the same method, matching the matrix-coefficient polynomial instead of expanding the determinant, and the same gains $K_1N=\mathrm{diag}(7,8)$, $K_2N=\mathrm{diag}(4,9)$. Left as homework: replace $K_1$ and $K_2$ by a compensator $C(s)$ and check whether four poles are enough.</p><p class="zh-line">苏老师在最后一课把这道题作为课堂练习 4 讲过（第 13 周 0:21 到 0:38），方法和增益都与本页相同；课后练习：把 $K_1$、$K_2$ 换成补偿器 $C(s)$，并判断四个极点是否足够。</p></div>
 
 <!-- ============================ AFTER ============================ -->
 <h2 id="review" data-toc="&#x1F4CC; After the paper">&#x1F4CC; After the paper: where each question comes from</h2>
-<p class="lede">Route each lost mark to its chapter page. Cross-year patterns and the lecturers' in-class hints are on the <a href="exam-focus.html">exam focus</a> page.</p>
+<p class="lede">Route each lost mark to its chapter page. Cross-year patterns and the lecturers' in-class hints are on the <a href="../exam-prep/exam-focus.html">exam focus</a> page.</p>
 <p class="zh-line">把每个丢分点对应到章节页面复习；跨年份规律和老师提示见考点总览页。</p>
 <div class="tbl-wrap">
 <table>
   <tr><th>Question</th><th>Topic</th><th>Go back to</th></tr>
-  <tr><td>Q1</td><td>Jordan form, $e^{At}$, zero-state step response<div class="zh-line">Jordan 形、$e^{At}$、零状态阶跃响应</div></td><td><a href="chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Tool 4</a>, <a href="chapter-03-solution-of-state-space-equations.html#m-jor">Ch.3 Jordan method</a></td></tr>
-  <tr><td>Q2</td><td>CCF realization, rank tests, Kalman decomposition<div class="zh-line">能控标准型实现、秩判据、Kalman 分解</div></td><td><a href="chapter-01-introduction-to-dynamical-systems.html#ccf">Ch.1 Type 1</a>, <a href="chapter-05-controllability-and-observability.html#kalman">Ch.5 Type 6</a>, <a href="chapter-05-controllability-and-observability.html#stab">Type 5</a></td></tr>
-  <tr><td>Q3(a)</td><td>Linearization, exponential stability, Lyapunov with semidefinite $\dot V$<div class="zh-line">线性化、指数稳定、半负定 $\dot V$ 的 Lyapunov 论证</div></td><td><a href="chapter-01-introduction-to-dynamical-systems.html#lin">Ch.1 Type 5</a>, <a href="chapter-04-stability.html#nl">Ch.4 Type 7</a></td></tr>
-  <tr><td>Q3(b)</td><td>Coprimeness and the Bezout identity<div class="zh-line">互质与 Bezout 恒等式</div></td><td><a href="chapter-07-polynomial-fraction-description.html#coprime">Ch.7 Type 4</a></td></tr>
-  <tr><td>Q4</td><td>Poles, transmission zeros, McMillan degree<div class="zh-line">极点、传输零点、McMillan 阶</div></td><td><a href="chapter-08-polynomial-fraction-applications.html#poles">Ch.8 Type 3</a>, <a href="chapter-08-polynomial-fraction-applications.html#zeros">Type 4</a></td></tr>
-  <tr><td>Q5</td><td>MIMO servo with integral action<div class="zh-line">带积分作用的多变量伺服设计</div></td><td><a href="chapter-09-state-feedback-and-state-estimation.html#track">Ch.9 Type 5</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#imp">Ch.10 Type 4</a></td></tr>
+  <tr><td>Q1</td><td>Jordan form, $e^{At}$, zero-state step response<div class="zh-line">Jordan 形、$e^{At}$、零状态阶跃响应</div></td><td><a href="../chapters/chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Tool 4</a>, <a href="../chapters/chapter-03-solution-of-state-space-equations.html#m-jor">Ch.3 Jordan method</a></td></tr>
+  <tr><td>Q2</td><td>CCF realization, rank tests, Kalman decomposition<div class="zh-line">能控标准型实现、秩判据、Kalman 分解</div></td><td><a href="../chapters/chapter-01-introduction-to-dynamical-systems.html#ccf">Ch.1 Type 1</a>, <a href="../chapters/chapter-05-controllability-and-observability.html#kalman">Ch.5 Type 6</a>, <a href="../chapters/chapter-05-controllability-and-observability.html#stab">Type 5</a></td></tr>
+  <tr><td>Q3(a)</td><td>Linearization, exponential stability, Lyapunov with semidefinite $\dot V$<div class="zh-line">线性化、指数稳定、半负定 $\dot V$ 的 Lyapunov 论证</div></td><td><a href="../chapters/chapter-01-introduction-to-dynamical-systems.html#lin">Ch.1 Type 5</a>, <a href="../chapters/chapter-04-stability.html#nl">Ch.4 Type 7</a></td></tr>
+  <tr><td>Q3(b)</td><td>Coprimeness and the Bezout identity<div class="zh-line">互质与 Bezout 恒等式</div></td><td><a href="../chapters/chapter-07-polynomial-fraction-description.html#coprime">Ch.7 Type 4</a></td></tr>
+  <tr><td>Q4</td><td>Poles, transmission zeros, McMillan degree<div class="zh-line">极点、传输零点、McMillan 阶</div></td><td><a href="../chapters/chapter-08-polynomial-fraction-applications.html#poles">Ch.8 Type 3</a>, <a href="../chapters/chapter-08-polynomial-fraction-applications.html#zeros">Type 4</a></td></tr>
+  <tr><td>Q5</td><td>MIMO servo with integral action<div class="zh-line">带积分作用的多变量伺服设计</div></td><td><a href="../chapters/chapter-09-state-feedback-and-state-estimation.html#track">Ch.9 Type 5</a>, <a href="../chapters/chapter-10-pole-placement-and-robust-tracking.html#imp">Ch.10 Type 4</a></td></tr>
 </table>
 </div>
 

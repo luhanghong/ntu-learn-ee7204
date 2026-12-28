@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`由 $(A-I)^2$ 找广义特征向量的 Jordan 形`,
   source: {
     kind: "lecture", label: "Lecture 3 Example 3.3", short: "L3 Ex 3.3",
-    ref: "../01-lecture-notes/02-basics-of-linear-algebra/lecture-03-basics-of-linear-algebra.md"
+    ref: "../../01-lecture-notes/02-basics-of-linear-algebra/lecture-03-basics-of-linear-algebra.md"
   },
   statement: String.raw`<p>Consider</p>
 $$A=\bm{1 & 1 & 2\\ 0 & 1 & 3\\ 0 & 0 & 2}.$$

@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`用初等行变换求 GCRD（例 7.6）`,
   source: {
     kind: "lecture", label: "Lecture 7, Example 7.6", short: "Ex 7.6",
-    ref: "../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md"
+    ref: "../../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 8, 1:08 to 1:30（例 7.6、7.7）" }],
   statement: String.raw`<p>Find a GCRD of the polynomial matrices:</p>

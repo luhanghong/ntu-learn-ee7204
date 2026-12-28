@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Past Exam 2024-2025</title>
 <!-- Course part: Part I and Part II (final examination covering both parts); source: ../05-past-exam-papers/ay2024-2025-sem1/. -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<link rel="stylesheet" href="assets/mock.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
-<script defer src="assets/mock-timer.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<link rel="stylesheet" href="../assets/mock.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
+<script defer src="../assets/mock-timer.js"></script>
 </head>
 <body data-page="pe2425">
 
@@ -23,7 +23,7 @@
 <section class="hero">
   <div class="kicker">Final exam, Semester 1 2024-2025 (November / December 2024): both parts, 5 questions of 20 marks, 3 hours, closed book</div>
   <h1>Past paper 2024-2025: responses, Lyapunov, Kalman decomposition, column reduction and a minimal-order controller</h1>
-  <p class="sub">The real paper, question by question, with full worked solutions. Every number on this page was checked with exact symbolic arithmetic. The marks per part are the paper's own. Source: <a href="../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md">transcription</a> of the <a href="../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.pdf">scan</a>.</p>
+  <p class="sub">The real paper, question by question, with full worked solutions. Every number on this page was checked with exact symbolic arithmetic. The marks per part are the paper's own. Source: <a href="../../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md">transcription</a> of the <a href="../../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.pdf">scan</a>.</p>
   <p class="zh-line">真实期末试卷，逐题给出完整解答；所有数值都用精确符号运算验证过，分值为原卷分值。</p>
 </section>
 
@@ -241,7 +241,7 @@
   </div>
 </div>
 
-<div class="call key"><h4>&#x1F3A4; Worked in class</h4><p>Part (b) is in-class exercise 5 of the Part II review sheet; Prof. Su's handwritten solution in <a href="../02-lecture-recordings/week-11/README.md">Week 11</a> (0:14 to 0:16) uses the same two row operations and the same $U(s)$.</p><p class="zh-line">(b) 是第二部分复习题单的练习 5；苏老师在第 11 周（约 0:15）的手写解答用了相同的两步行变换，得到相同的 $U(s)$。</p></div>
+<div class="call key"><h4>&#x1F3A4; Worked in class</h4><p>Part (b) is in-class exercise 5 of the Part II review sheet; Prof. Su's handwritten solution in <a href="../../02-lecture-recordings/week-11/README.md">Week 11</a> (0:14 to 0:16) uses the same two row operations and the same $U(s)$.</p><p class="zh-line">(b) 是第二部分复习题单的练习 5；苏老师在第 11 周（约 0:15）的手写解答用了相同的两步行变换，得到相同的 $U(s)$。</p></div>
 
 <!-- ============================ Q4 ============================ -->
 <h2 id="q4" data-toc="&#x34;&#xFE0F;&#x20E3; Q4 Column reduction">Question 4: right fraction with a given $D(s)$, coprimeness, column reduction (Part II)</h2>
@@ -299,7 +299,7 @@
 <div class="qbox">
   <span class="marks">20 marks</span>
   <p>In the unity-feedback loop of Figure 1 (the disturbance $w$ enters at the plant input), $G(s)=\dfrac{1}{s-1}$; $w$ and $r$ are step functions.</p>
-  <figure class="src-fig"><a href="assets/figures/ay2425-q5-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/ay2425-q5-fig1.png" width="570" height="185" decoding="async" alt="Figure 1: unity-feedback loop. r minus y gives e, which drives C(s); the disturbance w is added to the output of C(s); the sum drives G(s), whose output y is fed back."></a><figcaption>Figure 1, cropped from the exam scan (page 4)</figcaption></figure>
+  <figure class="src-fig"><a href="../assets/figures/ay2425-q5-fig1.png" target="_blank" rel="noopener"><img src="../assets/figures/ay2425-q5-fig1.png" width="570" height="185" decoding="async" alt="Figure 1: unity-feedback loop. r minus y gives e, which drives C(s); the disturbance w is added to the output of C(s); the sum drives G(s), whose output y is fed back."></a><figcaption>Figure 1, cropped from the exam scan (page 4)</figcaption></figure>
   <ol class="parts">
     <li>(a) Design a compensator $C(s)=\frac{B(s)}{A(s)}$ such that the closed-loop transfer function has three stable poles at $-1,-1,-2$, and the system can track any step reference signal asymptotically and reject the impact of $w(t)$ asymptotically. <span class="m">12 marks</span></li>
     <li>(b) Is it possible to lower the degree of $A(s)$ even further, when designing $C(s)=\frac{B(s)}{A(s)}$, such that the closed-loop system is stable and can robustly track any step reference asymptotically and reject the impact of $w(t)$ asymptotically? If yes, provide one design. If not, give a reason. <span class="m">8 marks</span></li>
@@ -344,22 +344,22 @@
   </div>
 </div>
 
-<div class="call key"><h4>&#x1F3A4; Worked in class</h4><p>Prof. Su worked this exact question as in-class exercise 3 in the last lecture (<a href="../02-lecture-recordings/week-13/README.md">Week 13</a>, 0:02 to 0:20) and reached the same answers: $C(s)=\frac{10s+2}{s(s+5)}$, then $C(s)=\frac{3s+1}{s}$ for part (b), adding that the catch is that this $C(s)$ is no longer strictly proper. He warned that the exam may "twist" it, for example by giving only some of the desired poles.</p><p class="zh-line">苏老师在最后一课把这道题作为课堂练习 3 讲过（第 13 周 0:02 到 0:20），答案与本页相同；他指出 (b) 的代价是 $C(s)$ 不再严格真，并提醒考试可能变形，例如只给出部分期望极点。</p></div>
+<div class="call key"><h4>&#x1F3A4; Worked in class</h4><p>Prof. Su worked this exact question as in-class exercise 3 in the last lecture (<a href="../../02-lecture-recordings/week-13/README.md">Week 13</a>, 0:02 to 0:20) and reached the same answers: $C(s)=\frac{10s+2}{s(s+5)}$, then $C(s)=\frac{3s+1}{s}$ for part (b), adding that the catch is that this $C(s)$ is no longer strictly proper. He warned that the exam may "twist" it, for example by giving only some of the desired poles.</p><p class="zh-line">苏老师在最后一课把这道题作为课堂练习 3 讲过（第 13 周 0:02 到 0:20），答案与本页相同；他指出 (b) 的代价是 $C(s)$ 不再严格真，并提醒考试可能变形，例如只给出部分期望极点。</p></div>
 
 <!-- ============================ AFTER ============================ -->
 <h2 id="review" data-toc="&#x1F4CC; After the paper">&#x1F4CC; After the paper: where each question comes from</h2>
-<p class="lede">Route each lost mark to its chapter page. Cross-year patterns and the lecturers' in-class hints are on the <a href="exam-focus.html">exam focus</a> page.</p>
+<p class="lede">Route each lost mark to its chapter page. Cross-year patterns and the lecturers' in-class hints are on the <a href="../exam-prep/exam-focus.html">exam focus</a> page.</p>
 <p class="zh-line">把每个丢分点对应到章节页面复习；跨年份规律和老师提示见考点总览页。</p>
 <div class="tbl-wrap">
 <table>
   <tr><th>Question</th><th>Topic</th><th>Go back to</th></tr>
-  <tr><td>Q1(a)</td><td>Full response with an exponential input<div class="zh-line">指数输入下的全响应</div></td><td><a href="chapter-03-solution-of-state-space-equations.html#sol">Ch.3 Type 2</a></td></tr>
-  <tr><td>Q1(b)</td><td>Jordan form, $e^{At}$, Lyapunov vs asymptotic stability<div class="zh-line">Jordan 形、$e^{At}$、Lyapunov 稳定与渐近稳定</div></td><td><a href="chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Tool 4</a>, <a href="chapter-04-stability.html#internal">Ch.4 Type 3</a></td></tr>
-  <tr><td>Q2</td><td>Rank tests, Kalman decomposition, detectability, transfer function<div class="zh-line">秩判据、Kalman 分解、可检测性、传递函数</div></td><td><a href="chapter-05-controllability-and-observability.html#rank">Ch.5 Type 1</a>, <a href="chapter-05-controllability-and-observability.html#kalman">Type 6</a>, <a href="chapter-05-controllability-and-observability.html#stab">Type 5</a></td></tr>
-  <tr><td>Q3(a)</td><td>Nonlinear equilibrium, Lyapunov function with semidefinite $\dot V$<div class="zh-line">非线性平衡点、$\dot V$ 半负定时的 Lyapunov 论证</div></td><td><a href="chapter-04-stability.html#nl">Ch.4 Type 7</a></td></tr>
-  <tr><td>Q3(b)</td><td>Unimodular row operations<div class="zh-line">幺模行变换</div></td><td><a href="chapter-07-polynomial-fraction-description.html#basics">Ch.7 Type 1</a>, <a href="chapter-07-polynomial-fraction-description.html#gcrd">Type 3</a></td></tr>
-  <tr><td>Q4</td><td>Fraction from $D$, coprimeness, column reduction<div class="zh-line">由 $D$ 求分式、互质、列既约化</div></td><td><a href="chapter-07-polynomial-fraction-description.html#coprime">Ch.7 Type 4</a>, <a href="chapter-07-polynomial-fraction-description.html#colred">Type 6</a></td></tr>
-  <tr><td>Q5</td><td>Internal model principle, minimal compensator degree<div class="zh-line">内模原理、最低阶补偿器</div></td><td><a href="chapter-10-pole-placement-and-robust-tracking.html#imp">Ch.10 Type 4</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#dioph">Type 2</a></td></tr>
+  <tr><td>Q1(a)</td><td>Full response with an exponential input<div class="zh-line">指数输入下的全响应</div></td><td><a href="../chapters/chapter-03-solution-of-state-space-equations.html#sol">Ch.3 Type 2</a></td></tr>
+  <tr><td>Q1(b)</td><td>Jordan form, $e^{At}$, Lyapunov vs asymptotic stability<div class="zh-line">Jordan 形、$e^{At}$、Lyapunov 稳定与渐近稳定</div></td><td><a href="../chapters/chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Tool 4</a>, <a href="../chapters/chapter-04-stability.html#internal">Ch.4 Type 3</a></td></tr>
+  <tr><td>Q2</td><td>Rank tests, Kalman decomposition, detectability, transfer function<div class="zh-line">秩判据、Kalman 分解、可检测性、传递函数</div></td><td><a href="../chapters/chapter-05-controllability-and-observability.html#rank">Ch.5 Type 1</a>, <a href="../chapters/chapter-05-controllability-and-observability.html#kalman">Type 6</a>, <a href="../chapters/chapter-05-controllability-and-observability.html#stab">Type 5</a></td></tr>
+  <tr><td>Q3(a)</td><td>Nonlinear equilibrium, Lyapunov function with semidefinite $\dot V$<div class="zh-line">非线性平衡点、$\dot V$ 半负定时的 Lyapunov 论证</div></td><td><a href="../chapters/chapter-04-stability.html#nl">Ch.4 Type 7</a></td></tr>
+  <tr><td>Q3(b)</td><td>Unimodular row operations<div class="zh-line">幺模行变换</div></td><td><a href="../chapters/chapter-07-polynomial-fraction-description.html#basics">Ch.7 Type 1</a>, <a href="../chapters/chapter-07-polynomial-fraction-description.html#gcrd">Type 3</a></td></tr>
+  <tr><td>Q4</td><td>Fraction from $D$, coprimeness, column reduction<div class="zh-line">由 $D$ 求分式、互质、列既约化</div></td><td><a href="../chapters/chapter-07-polynomial-fraction-description.html#coprime">Ch.7 Type 4</a>, <a href="../chapters/chapter-07-polynomial-fraction-description.html#colred">Type 6</a></td></tr>
+  <tr><td>Q5</td><td>Internal model principle, minimal compensator degree<div class="zh-line">内模原理、最低阶补偿器</div></td><td><a href="../chapters/chapter-10-pole-placement-and-robust-tracking.html#imp">Ch.10 Type 4</a>, <a href="../chapters/chapter-10-pole-placement-and-robust-tracking.html#dioph">Type 2</a></td></tr>
 </table>
 </div>
 

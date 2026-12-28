@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`线性化判指数稳定，再估计吸引域`,
   source: {
     kind: "lecture", label: "Lecture 5, Example 5.11", short: "L5 Ex 5.11",
-    ref: "../01-lecture-notes/04-stability/lecture-05-stability.md"
+    ref: "../../01-lecture-notes/04-stability/lecture-05-stability.md"
   },
   statement: String.raw`<p>Consider</p>
 $$\dot x_1=-x_1+x_1\big(x_1^2+x_2^2\big),\qquad \dot x_2=-x_2+x_2\big(x_1^2+x_2^2\big).$$

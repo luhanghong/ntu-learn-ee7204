@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Ch.8 Speed Guide: Polynomial Fraction Applications</title>
 <!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE). -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
 <style>
 /* Page-specific additions for Chapter 8 (shared files stay untouched). */
 .widget .pms { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; margin: 10px 0; }
@@ -126,7 +126,7 @@
       </ul>
     </div>
   </div>
-  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="../exam-prep/exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
   <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
 </section>
 
@@ -250,7 +250,7 @@
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="real" data-exam="high" data-exam-ev="dimension in 2 finals; construction not tested (Week 11)" data-exam-ref="exam-focus.html#h-w11" data-toc="&#x1F3D7;&#xFE0F; Type 1: minimal realization">&#x1F3D7;&#xFE0F; Type 1: minimal realization from a column-reduced fraction</h2>
+<h2 id="real" data-exam="high" data-exam-ev="dimension in 2 finals; construction not tested (Week 11)" data-exam-ref="../exam-prep/exam-focus.html#h-w11" data-toc="&#x1F3D7;&#xFE0F; Type 1: minimal realization">&#x1F3D7;&#xFE0F; Type 1: minimal realization from a column-reduced fraction</h2>
 <p class="lede">Given a CRPFD $G(s)=N(s)D^{-1}(s)$ with $D(s)$ column reduced, Theorem 8.1 writes a minimal realization by copying coefficients. The state is a set of integrator chains, one chain of length $c_j[D]$ per input; $D(s)$ supplies the feedback rows and $N(s)$ supplies $C$.</p>
 <p class="zh-line">给定互质右分式且 $D(s)$ 列既约，定理 8.1 只需抄系数就能写出最小实现。状态由若干条积分器链组成，每个输入一条，长度为 $c_j[D]$；$D(s)$ 给出反馈行，$N(s)$ 给出 $C$。</p>
 <ul class="recall">
@@ -449,7 +449,7 @@
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="left" data-exam="out" data-exam-ev="Week 8: left fractions not tested" data-exam-ref="exam-focus.html#h-left" data-toc="&#x1FA9E; Type 2: left fraction dual">&#x1FA9E; Type 2: the left fraction dual (Theorem 8.2)</h2>
+<h2 id="left" data-exam="out" data-exam-ev="Week 8: left fractions not tested" data-exam-ref="../exam-prep/exam-focus.html#h-left" data-toc="&#x1FA9E; Type 2: left fraction dual">&#x1FA9E; Type 2: the left fraction dual (Theorem 8.2)</h2>
 <p class="lede">For a CLPFD $G(s)=D_L^{-1}(s)N_L(s)$ with $D_L$ row reduced, everything transposes: row degrees replace column degrees, $D_{hr}$ replaces $D_{hc}$, and the special <em>columns</em> of $A$ (not rows) carry the data. The result is an observer-type form (slide 10).</p>
 <p class="zh-line">对行既约的互质左分式，一切都转置：用行次数代替列次数，用 $D_{hr}$ 代替 $D_{hc}$，$A$ 的特殊<strong>列</strong>（不是行）承载数据，得到观测器型的实现。</p>
 <ul class="recall">
@@ -547,7 +547,7 @@
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="poles" data-exam="high" data-exam-ev="2023-2024 and 2025-2026 Q4" data-exam-ref="exam-focus.html#s-q4" data-toc="&#x1F4CD; Type 3: poles, McMillan degree">&#x1F4CD; Type 3: poles, McMillan degree and the mode of a pole</h2>
+<h2 id="poles" data-exam="high" data-exam-ev="2023-2024 and 2025-2026 Q4" data-exam-ref="../exam-prep/exam-focus.html#s-q4" data-toc="&#x1F4CD; Type 3: poles, McMillan degree">&#x1F4CD; Type 3: poles, McMillan degree and the mode of a pole</h2>
 <p class="lede">For a MIMO $G(s)$ the poles are the roots of $\det D(s)$ of a <em>coprime</em> fraction (Definition 8.2); every coprime fraction, left or right, gives the same roots (Theorem 7.9). Theorem 8.3 says a pole is a frequency that the free response of a minimal realization can show on its own.</p>
 <p class="zh-line">多变量 $G(s)$ 的极点是互质分式中 $\det D(s)$ 的根；任何互质分式（左或右）给出的根都相同。定理 8.3 说明：极点就是最小实现的零输入响应能够单独呈现的频率。</p>
 <ul class="recall">
@@ -670,7 +670,7 @@
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="zeros" data-exam="high" data-exam-ev="2025-2026 Q4; Week 13: &quot;very typical&quot;" data-exam-ref="exam-focus.html#h-w13" data-toc="&#x1F6AB; Type 4: transmission zeros">&#x1F6AB; Type 4: transmission zeros and zero-output inputs</h2>
+<h2 id="zeros" data-exam="high" data-exam-ev="2025-2026 Q4; Week 13: &quot;very typical&quot;" data-exam-ref="../exam-prep/exam-focus.html#h-w13" data-toc="&#x1F6AB; Type 4: transmission zeros">&#x1F6AB; Type 4: transmission zeros and zero-output inputs</h2>
 <p class="lede">A transmission zero is a point where $G(s)$ loses rank. Since $D^{-1}(s)$ is nonsingular wherever it exists, $\operatorname{rank}G=\operatorname{rank}N=\operatorname{rank}N_L$, so the test is on the numerator of a coprime fraction (Definition 8.3). Theorem 8.4 gives the physical meaning: an input $u_0e^{s_0t}$ and an initial state that together produce $y(t)\equiv0$.</p>
 <p class="zh-line">传输零点是 $G(s)$ 降秩的点。由于 $D^{-1}(s)$ 处处非奇异，$G$、$N$、$N_L$ 的秩相同，所以只需检验互质分式的分子。定理 8.4 给出物理意义：存在输入 $u_0e^{s_0t}$ 和初始状态，使输出恒为零。</p>
 <ul class="recall">
@@ -834,7 +834,7 @@
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="fb" data-exam="med" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch78" data-toc="&#x1F501; Type 5: feedback via $\hat D(s)$">&#x1F501; Type 5: state feedback in polynomial fraction form</h2>
+<h2 id="fb" data-exam="med" data-exam-ev="0/3 finals" data-exam-ref="../exam-prep/exam-focus.html#w-ch78" data-toc="&#x1F501; Type 5: feedback via $\hat D(s)$">&#x1F501; Type 5: state feedback in polynomial fraction form</h2>
 <p class="lede">The state of realization (8) is $x=\mathcal{L}^{-1}[\Psi(s)\xi(s)]$, so $u=Kx+Mr$ becomes $U=K\Psi\xi+MR$. Substituting into $D\xi=U$ changes only the denominator: the closed loop is $N(s)\hat D^{-1}(s)$, and any column-reduced $\hat D$ with the same column degrees can be reached (slides 20 to 24).</p>
 <p class="zh-line">实现 (8) 的状态是 $\Psi(s)\xi(s)$，所以状态反馈 $u=Kx+Mr$ 变成 $U=K\Psi\xi+MR$。代入 $D\xi=U$ 后只有分母改变：闭环为 $N(s)\hat D^{-1}(s)$，任何列次数相同且列既约的 $\hat D$ 都可以实现。</p>
 <ul class="recall">
@@ -1039,7 +1039,7 @@
 </div>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch78" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="../exam-prep/exam-focus.html#w-ch78" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
 <p class="lede">Proofs and source corrections. Read once, do not memorize.</p>
 <p class="zh-line">证明和讲义勘误，看一遍即可，不必记忆。</p>
 

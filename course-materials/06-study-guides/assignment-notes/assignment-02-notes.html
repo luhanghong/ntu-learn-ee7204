@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Assignment 2 Notes</title>
 <!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE); source: ../04-assignments/02-assignment-2/. -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<link rel="stylesheet" href="assets/mock.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<link rel="stylesheet" href="../assets/mock.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
 </head>
 <body data-page="as2">
 
@@ -22,7 +22,7 @@
 <section class="hero">
   <div class="kicker">Part II (Prof. Su Rong, School of EEE): take-home Assignment 2, four questions on Chapters 7 to 9</div>
   <h1>Assignment 2 notes: common factors, a rank-one $G(s)$, and an integrator in the loop</h1>
-  <p class="sub">Study notes on the four questions, self-written. The matrices on this sheet have a hidden structure (a common factor, equal rows up to a multiple) that shortens every calculation; the notes use it and then check the result with the standard tests of the chapter pages. Every result was verified with exact symbolic arithmetic. Question text: <a href="../04-assignments/02-assignment-2/assignment-02.md">transcription</a> of the <a href="../04-assignments/02-assignment-2/assignment-02.pdf">sheet</a>.</p>
+  <p class="sub">Study notes on the four questions, self-written. The matrices on this sheet have a hidden structure (a common factor, equal rows up to a multiple) that shortens every calculation; the notes use it and then check the result with the standard tests of the chapter pages. Every result was verified with exact symbolic arithmetic. Question text: <a href="../../04-assignments/02-assignment-2/assignment-02.md">transcription</a> of the <a href="../../04-assignments/02-assignment-2/assignment-02.pdf">sheet</a>.</p>
   <p class="zh-line">第二次作业四道题的学习笔记，解答为自写。这份题的矩阵都有隐藏结构（公因子、成比例的行），利用它可以大大缩短计算，再用章节页的标准判据核对；所有结果都用精确符号运算验证过。</p>
 </section>
 
@@ -38,13 +38,13 @@
 <div class="tbl-wrap">
 <table>
   <tr><th>Question</th><th>Task</th><th>Idea used here</th><th>Standard recipe</th></tr>
-  <tr><td><a href="#q1">Q1</a></td><td>Coprimeness, row Hermite form, GCRD, column reducedness<div class="zh-line">互质、行 Hermite 形、最大公右因子、列既约</div></td><td>A common divisor by inspection; combine rows until two of degree one appear</td><td><a href="chapter-07-polynomial-fraction-description.html">Ch.7</a></td></tr>
-  <tr><td><a href="#q2">Q2</a></td><td>Coprime fraction, poles, zeros and minimal realization of a $3\times2$ $G(s)$<div class="zh-line">互质分式、极点零点、最小实现</div></td><td>Column times row: put the blocked input direction into $D$; poles from minors</td><td><a href="chapter-07-polynomial-fraction-description.html">Ch.7</a>, <a href="chapter-08-polynomial-fraction-applications.html">Ch.8</a></td></tr>
-  <tr><td><a href="#q3">Q3</a></td><td>Minimal realization and a Lyapunov-method gain<div class="zh-line">最小实现与 Lyapunov 法求增益</div></td><td>The same trick, then a target $F$ with two blocks</td><td><a href="chapter-08-polynomial-fraction-applications.html">Ch.8</a>, <a href="chapter-09-state-feedback-and-state-estimation.html">Ch.9</a></td></tr>
-  <tr><td><a href="#q4">Q4</a></td><td>Step tracking with rejection of a constant disturbance<div class="zh-line">阶跃跟踪与常值扰动抑制</div></td><td>One gain vector for the augmented pair by Ackermann; an equilibrium argument</td><td><a href="chapter-09-state-feedback-and-state-estimation.html">Ch.9</a></td></tr>
+  <tr><td><a href="#q1">Q1</a></td><td>Coprimeness, row Hermite form, GCRD, column reducedness<div class="zh-line">互质、行 Hermite 形、最大公右因子、列既约</div></td><td>A common divisor by inspection; combine rows until two of degree one appear</td><td><a href="../chapters/chapter-07-polynomial-fraction-description.html">Ch.7</a></td></tr>
+  <tr><td><a href="#q2">Q2</a></td><td>Coprime fraction, poles, zeros and minimal realization of a $3\times2$ $G(s)$<div class="zh-line">互质分式、极点零点、最小实现</div></td><td>Column times row: put the blocked input direction into $D$; poles from minors</td><td><a href="../chapters/chapter-07-polynomial-fraction-description.html">Ch.7</a>, <a href="../chapters/chapter-08-polynomial-fraction-applications.html">Ch.8</a></td></tr>
+  <tr><td><a href="#q3">Q3</a></td><td>Minimal realization and a Lyapunov-method gain<div class="zh-line">最小实现与 Lyapunov 法求增益</div></td><td>The same trick, then a target $F$ with two blocks</td><td><a href="../chapters/chapter-08-polynomial-fraction-applications.html">Ch.8</a>, <a href="../chapters/chapter-09-state-feedback-and-state-estimation.html">Ch.9</a></td></tr>
+  <tr><td><a href="#q4">Q4</a></td><td>Step tracking with rejection of a constant disturbance<div class="zh-line">阶跃跟踪与常值扰动抑制</div></td><td>One gain vector for the augmented pair by Ackermann; an equilibrium argument</td><td><a href="../chapters/chapter-09-state-feedback-and-state-estimation.html">Ch.9</a></td></tr>
 </table>
 </div>
-<div class="call trap"><h4>&#x26A0;&#xFE0F; About the sheet</h4><p>It prints no title, instructions or deadline. The file name says "2526S1" and the PDF was last modified on 27 October 2025, so it may be the previous run's sheet; what the lectures said about the deadline is recorded in <a href="../00-index/key-information.md">key information</a>. Misprints read as intended: "metrices" is "matrices" and "$u=r-kx$" has a matrix gain (Q3); "$k=[k\ \ k_a]$" uses $k$ twice, and the text writes $B$ where the figure writes $\mathbf b$ (Q4).</p><p class="zh-line">这份题没有标题、说明和截止日期；文件名为“2526S1”，可能是上一年的题。印刷错误按本意理解：Q3 的 metrices 即 matrices，增益是矩阵；Q4 的 $k$ 重复使用，正文的 $B$ 与图中的 $\mathbf b$ 是同一个量。</p></div>
+<div class="call trap"><h4>&#x26A0;&#xFE0F; About the sheet</h4><p>It prints no title, instructions or deadline. The file name says "2526S1" and the PDF was last modified on 27 October 2025, so it may be the previous run's sheet; what the lectures said about the deadline is recorded in <a href="../../00-index/key-information.md">key information</a>. Misprints read as intended: "metrices" is "matrices" and "$u=r-kx$" has a matrix gain (Q3); "$k=[k\ \ k_a]$" uses $k$ twice, and the text writes $B$ where the figure writes $\mathbf b$ (Q4).</p><p class="zh-line">这份题没有标题、说明和截止日期；文件名为“2526S1”，可能是上一年的题。印刷错误按本意理解：Q3 的 metrices 即 matrices，增益是矩阵；Q4 的 $k$ 重复使用，正文的 $B$ 与图中的 $\mathbf b$ 是同一个量。</p></div>
 
 <!-- ============================ Q1 ============================ -->
 <h2 id="q1" data-toc="&#x31;&#xFE0F;&#x20E3; Q1 GCRD, Hermite form">Question 1: coprimeness, row Hermite form and GCRD</h2>
@@ -237,7 +237,7 @@
 <h2 id="q4" data-toc="&#x34;&#xFE0F;&#x20E3; Q4 Integral action">Question 4: robust tracking with integral action</h2>
 <div class="qbox">
   <p>For $A=\bm{-2 & 3\\ 2 & 4}$, $B=\bm{1\\ 1}$, $c=\bm{1 & 1}$, design $\bm{\mathbf k & k_a}$ so that $y$ tracks a step reference $r$ and a constant disturbance $w$ is rejected.</p>
-  <figure class="src-fig"><a href="assets/figures/a2-q4-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/a2-q4-fig1.png" width="500" height="170" decoding="async" alt="Block diagram: r minus y is integrated to x_a, which drives the gain k_a, giving v; v plus the output of k gives u; u plus the disturbance w drives b, the integrator with feedback A gives the state x, and c gives y; x also feeds back through k."></a><figcaption>Block diagram, cropped from the assignment sheet (page 1)</figcaption></figure>
+  <figure class="src-fig"><a href="../assets/figures/a2-q4-fig1.png" target="_blank" rel="noopener"><img src="../assets/figures/a2-q4-fig1.png" width="500" height="170" decoding="async" alt="Block diagram: r minus y is integrated to x_a, which drives the gain k_a, giving v; v plus the output of k gives u; u plus the disturbance w drives b, the integrator with feedback A gives the state x, and c gives y; x also feeds back through k."></a><figcaption>Block diagram, cropped from the assignment sheet (page 1)</figcaption></figure>
   <p class="zh-line">设计增益，使输出跟踪阶跃参考 $r$ 并抑制常值扰动 $w$。</p>
 </div>
 
@@ -292,7 +292,7 @@
     <p class="zh-line">传递函数核对：$T_{yr}(0)=1$，$T_{yw}(0)=0$。</p>
   </div>
 </div>
-<div class="call key"><h4>&#x1F511; Exam relevance</h4><p>Robust tracking is a recurring final-exam topic, and coprime fractions with poles and zeros are the Part II staple; the evidence, with week and timestamp, is on <a href="exam-focus.html#hints">Exam Focus</a>. Constructing a minimal realization and the Lyapunov-method gain (Q2(4), Q3) are not tested; the dimension and the check $\det(sI-A+BK)$ are.</p><p class="zh-line">鲁棒跟踪是期末常考内容，互质分式与极点零点是第二部分的主干，依据见考点总览页。构造最小实现和 Lyapunov 法求增益（Q2(4)、Q3）不考，但维数和用特征多项式验算要会。</p></div>
+<div class="call key"><h4>&#x1F511; Exam relevance</h4><p>Robust tracking is a recurring final-exam topic, and coprime fractions with poles and zeros are the Part II staple; the evidence, with week and timestamp, is on <a href="../exam-prep/exam-focus.html#hints">Exam Focus</a>. Constructing a minimal realization and the Lyapunov-method gain (Q2(4), Q3) are not tested; the dimension and the check $\det(sI-A+BK)$ are.</p><p class="zh-line">鲁棒跟踪是期末常考内容，互质分式与极点零点是第二部分的主干，依据见考点总览页。构造最小实现和 Lyapunov 法求增益（Q2(4)、Q3）不考，但维数和用特征多项式验算要会。</p></div>
 
 <!-- ============================ SOURCES ============================ -->
 <h2 id="sources" data-toc="&#x1F4DA; Results used">&#x1F4DA; Results used, and where the course covers them</h2>

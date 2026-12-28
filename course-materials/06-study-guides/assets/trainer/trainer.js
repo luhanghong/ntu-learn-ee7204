@@ -16,11 +16,11 @@
   /* ---------- configuration ---------- */
   var CFG = {
     storeKey: "ee7204-trainer-v1",
-    homeHref: "index.html",
+    homeHref: "../index.html",
     /* table of contents groups, in this order; any other source kind goes to "other" */
     sourceKinds: ["final", "assignment", "lecture", "class", "other"],
-    problemDir: "assets/trainer/data/problems/",
-    kpDir: "assets/trainer/data/kp/",
+    problemDir: "../assets/trainer/data/problems/",
+    kpDir: "../assets/trainer/data/kp/",
     narrowQuery: "(max-width: 899px)",
     tocMin: 72, tocMaxFrac: 0.55, tocDefault: 190,
     mapMin: 110, mapMaxFrac: 0.6, mapDefault: 210,

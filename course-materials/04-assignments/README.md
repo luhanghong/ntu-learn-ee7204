@@ -4,8 +4,8 @@ Take-home assignment sheets, one folder per assignment (`NN-assignment-N/`), num
 
 | # | Assignment | File | Notes | Deadline (as printed) | Covers |
 | --- | --- | --- | --- | --- | --- |
-| 01 | EE7204 Linear Systems-Assignment #1 | [assignment-01.pdf](01-assignment-1/assignment-01.pdf) (4 pages) | [Assignment 1 notes](../06-study-guides/assignment-01-notes.html) | "Friday, 20 October 2026" (see [key-information.md](../00-index/key-information.md)) | Ch. 1 to 6 |
-| 02 | Assignment 2 (untitled sheet) | [assignment-02.pdf](02-assignment-2/assignment-02.pdf) (1 page) | [Assignment 2 notes](../06-study-guides/assignment-02-notes.html) | none printed (see the content notes) | Ch. 7 to 9 |
+| 01 | EE7204 Linear Systems-Assignment #1 | [assignment-01.pdf](01-assignment-1/assignment-01.pdf) (4 pages) | [Assignment 1 notes](../06-study-guides/assignment-notes/assignment-01-notes.html) | "Friday, 20 October 2026" (see [key-information.md](../00-index/key-information.md)) | Ch. 1 to 6 |
+| 02 | Assignment 2 (untitled sheet) | [assignment-02.pdf](02-assignment-2/assignment-02.pdf) (1 page) | [Assignment 2 notes](../06-study-guides/assignment-notes/assignment-02-notes.html) | none printed (see the content notes) | Ch. 7 to 9 |
 
 ## Content notes
 
@@ -18,7 +18,7 @@ Take-home assignment sheets, one folder per assignment (`NN-assignment-N/`), num
 - Source misprints are kept and flagged with `<!-- sic: ... -->` in the transcription ("inertial", "Fine", "stale", "the matrices ... respectively" with only one matrix printed, and the deadline "Friday, 20 October 2026", which falls on a Tuesday).
 - **Assignment 2 (02)**: four questions on one page, with no title, instructions or deadline. Received as `EE7204_2526S1_Assignment.pdf`; the PDF was last modified on 27 October 2025 and the file name says "2526S1", so it may be the previous run's sheet issued again: confirm on NTULearn.
   1. Coprimeness of a given $N(s)$, $D(s)$ (every entry has the factor $s + 2$), a unimodular $U(s)$ to the row Hermite form and the GCRD, then column reducedness of the reduced $\hat D(s)$ (Ch. 7).
-  2. A $3\times2$ $G(s)$: a coprime right fraction, poles and transmission zeros, column reducedness, and a minimal realization with integrator coefficient matrices (Ch. 7, 8). This $G(s)$ has rank 1 for all $s$, so the transmission-zero definition of Chapter 8 does not apply as printed; see the [notes](../06-study-guides/assignment-02-notes.html#q2).
+  2. A $3\times2$ $G(s)$: a coprime right fraction, poles and transmission zeros, column reducedness, and a minimal realization with integrator coefficient matrices (Ch. 7, 8). This $G(s)$ has rank 1 for all $s$, so the transmission-zero definition of Chapter 8 does not apply as printed; see the [notes](../06-study-guides/assignment-notes/assignment-02-notes.html#q2).
   3. The first two rows of the Q2 $G(s)$: a minimal realization and a state feedback $u = r - Kx$ placing all poles at $-3$ by the Lyapunov method (Ch. 8, 9).
   4. Robust tracking of a step reference with rejection of a constant disturbance by integral action, $u = \mathbf{k}x + k_ax_a$, for a 2-state SISO plant; no pole locations are given (Ch. 9).
 - Deadline from the lectures only: in Week 8 (recording 2:40:07 to 2:40:14, see [week-08](../02-lecture-recordings/week-08/README.md)) Prof. Su Rong said "assignment two will also be given in Week 11" and can be handed in "by the end of the week 14 before your exam start"; in Week 10 (recording 2:56, see [week-10](../02-lecture-recordings/week-10/README.md)) he said "You need to submit it within two weeks, by the end of the week" (the captions stop there). By the Media Gallery dates, Week 14 is the week of 17 November 2026.

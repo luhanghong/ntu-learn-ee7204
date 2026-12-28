@@ -15,7 +15,7 @@
 
   var CFG = {
     dwellMs: 3200,
-    threeSrc: "assets/third-party/three/three-bundle.min.js",
+    threeSrc: "../assets/third-party/three/three-bundle.min.js",
     plotPad: { l: 44, r: 14, t: 12, b: 28 },
     samples: 240,
     colors: { A: "#c8324b", B: "#c9711a", C: "#1f8a70", D: "#6b4fbb", X: "#1d5fd0", K: "#14213d", M: "#8a97ab" }

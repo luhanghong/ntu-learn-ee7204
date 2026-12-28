@@ -21,5 +21,5 @@ Recording: Media Gallery entry "26S1-EE7204-Week 12" (3:00:00). Processed for th
 
 ## After this week
 
-- [Chapter 10 study guide](../../06-study-guides/chapter-10-pole-placement-and-robust-tracking.html): Types 2 to 4 (Diophantine, tracking with $p$, internal model) are examinable; Type 6 (servomechanism in state space) can be skimmed.
+- [Chapter 10 study guide](../../06-study-guides/chapters/chapter-10-pole-placement-and-robust-tracking.html): Types 2 to 4 (Diophantine, tracking with $p$, internal model) are examinable; Type 6 (servomechanism in state space) can be skimmed.
 - Practise the MIMO compensator variant that Prof. Su left as homework in Week 13: 2025-2026 Q5 with $C(s)$ in place of $K_1$ and $K_2$.

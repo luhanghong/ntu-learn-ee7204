@@ -13,14 +13,14 @@ TRAINER.add({
   titleZh: String.raw`TORA 系统：状态方程、平衡点与线性化`,
   source: {
     kind: "assignment", label: "Assignment 1 Q1", short: "A1 Q1",
-    ref: "../04-assignments/01-assignment-1/assignment-01.md"
+    ref: "../../04-assignments/01-assignment-1/assignment-01.md"
   },
   statement: String.raw`<p>Figure 1 shows a schematic diagram of a Translational Oscillator with Rotating Actuator system. The system consists of a platform of mass $M$ connected to a fixed frame of reference by a linear spring, with spring constant $k$. The platform can only move in the horizontal plane, parallel to the spring axis. On the platform, a rotating proof mass is actuated by a DC motor. It has mass $m$ and moment of inertial $I$ around its center of mass, located at a distance $L$ from its rotational axis. The control torque applied to the proof mass is denoted by $u$. The rotating proof mass creates a force which can be controlled to dampen the translational motion of the platform. We will derive a model for the system, neglecting friction. Figure 1a shows that the proof mass is subject to forces $F_x$ and $F_y$ and a torque $u$. The governing equations are</p>
 $$\begin{aligned}& m\frac{d^2}{dt^2}(x_c+L\sin\theta)=F_x,\qquad m\frac{d^2}{dt^2}(L\cos\theta)=F_y\\ & I\frac{d^2\theta}{dt^2}=u+F_yL\sin\theta-F_xL\cos\theta\end{aligned}$$
 <p>where $\theta$ is the angular position of the proof mass (measured counter clockwise). The platform is subject to the forces $F_x$ and $F_y$, in the opposite directions, as well as the restoring force of the spring. Newton's law for the platform yields</p>
 $$M\frac{d^2x_c}{dt^2}=-F_x-kx_c$$
 <p>where $x_c$ is the translational position of the platform.</p>
-<figure class="src-fig"><a href="assets/figures/a1-q1-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/a1-q1-fig1.png" width="465" height="260" decoding="async" alt="Figure 1: platform M between rollers, tied to a wall by the spring k, with the rotating proof mass arm inside. Figure 1a: pivot on the x_c axis with F_x to the right, F_y down, the arm of length L to the mass m at angle theta from the downward vertical, and the torque u counter-clockwise."></a><figcaption>Figure 1 and Figure 1a, cropped from the assignment sheet (page 2)</figcaption></figure>
+<figure class="src-fig"><a href="../assets/figures/a1-q1-fig1.png" target="_blank" rel="noopener"><img src="../assets/figures/a1-q1-fig1.png" width="465" height="260" decoding="async" alt="Figure 1: platform M between rollers, tied to a wall by the spring k, with the rotating proof mass arm inside. Figure 1a: pivot on the x_c axis with F_x to the right, F_y down, the arm of length L to the mass m at angle theta from the downward vertical, and the torque u counter-clockwise."></a><figcaption>Figure 1 and Figure 1a, cropped from the assignment sheet (page 2)</figcaption></figure>
 <ol class="parts">
 <li>(a) Carrying out the indicated differentiation and eliminating $F_x$ and $F_y$, show that the equations of motion reduce to
 $$\bm{I+mL^2 & mL\cos\theta\\ mL\cos\theta & M+m}\bm{\ddot\theta\\ \ddot x_c}=\bm{u\\ mL\dot\theta^2\sin\theta-kx_c}$$

@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`四阶系统的能控性与 Kalman 分解`,
   source: {
     kind: "assignment", label: "Assignment 1 Q4(b)", short: "A1 Q4(b)",
-    ref: "../04-assignments/01-assignment-1/assignment-01.md"
+    ref: "../../04-assignments/01-assignment-1/assignment-01.md"
   },
   statement: String.raw`<p>Verify the controllability of the system:</p>
 $$\dot x=\bm{5 & 1 & 1 & 1\\ 1 & 2 & 1 & 1\\ -2 & 0 & 2 & -2\\ -1 & -1 & -1 & 3}x+\bm{0\\ 1\\ -1\\ 1}u$$

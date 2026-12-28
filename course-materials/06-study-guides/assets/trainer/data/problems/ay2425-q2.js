@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`能控能观、规范分解、可检测、传递函数`,
   source: {
     kind: "final", label: "Final 2024-2025 Q2", short: "24/25 Q2", marks: "8 + 8 + 4",
-    ref: "../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
+    ref: "../../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
   },
   statement: String.raw`<p>Consider the linear time-invariant system</p>
 $$\dot x(t)=Ax(t)+Bu(t),\qquad y(t)=Cx(t),$$

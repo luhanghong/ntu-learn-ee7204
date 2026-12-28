@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`线性时变系统的一致渐近稳定（不考）`,
   source: {
     kind: "assignment", label: "Assignment 1 Q3(a)", short: "A1 Q3(a)",
-    ref: "../04-assignments/01-assignment-1/assignment-01.md"
+    ref: "../../04-assignments/01-assignment-1/assignment-01.md"
   },
   statement: String.raw`<p>Consider the linear time-varying system</p>
 $$\begin{aligned}\dot x_1&=-\alpha x_1+x_2\cos(\omega t)\\ \dot x_2&=x_1\sin(\omega t)-\beta x_2\end{aligned}$$

@@ -13,10 +13,10 @@ TRAINER.add({
   titleZh: String.raw`带积分作用的状态反馈：求 $\mathbf{k}$、$k_a$`,
   source: {
     kind: "assignment", label: "Assignment 2 Q4", short: "A2 Q4",
-    ref: "../04-assignments/02-assignment-2/assignment-02.md"
+    ref: "../../04-assignments/02-assignment-2/assignment-02.md"
   },
   statement: String.raw`<p>Given an SISO system shown below, where $A=\bm{-2 & 3\\ 2 & 4}$, $B=\bm{1\\ 1}$ and $c=\bm{1 & 1}$, design feedback $k=\bm{k & k_a}$ to reject a constant disturbance w and asymptotically track a step reference r.</p>
-<figure class="src-fig"><a href="assets/figures/a2-q4-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/a2-q4-fig1.png" width="500" height="170" decoding="async" alt="Block diagram: r minus y is integrated to x_a, which drives the gain k_a, giving v; v plus the output of k gives u; u plus the disturbance w drives b, the integrator with feedback A gives the state x, and c gives y; x also feeds back through k."></a><figcaption>Block diagram, cropped from the assignment sheet (page 1)</figcaption></figure>`,
+<figure class="src-fig"><a href="../assets/figures/a2-q4-fig1.png" target="_blank" rel="noopener"><img src="../assets/figures/a2-q4-fig1.png" width="500" height="170" decoding="async" alt="Block diagram: r minus y is integrated to x_a, which drives the gain k_a, giving v; v plus the output of k gives u; u plus the disturbance w drives b, the integrator with feedback A gives the state x, and c gives y; x also feeds back through k."></a><figcaption>Block diagram, cropped from the assignment sheet (page 1)</figcaption></figure>`,
   idea: String.raw`<p><mark>把积分器状态 $x_a$ 并进来，就是一个普通的 3 阶单输入极点配置问题</mark>：$u=[\,\mathbf k\ \ k_a\,]\bar x$。写出增广对 $(\bar A,\bar b)$，用 Ackermann 公式一次求出三个增益。</p>
 <p>跟踪和抗扰不用传递函数：闭环稳定时，常值 $r$、$w$ 下状态趋于平衡点，而平衡点处 $\dot x_a=r-y=0$，所以 $y=r$，与 $w$ 无关。</p>`,
   route: [

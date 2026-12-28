@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`$e^{-t}$ 输入的响应；Jordan 形、$e^{At}$、Lyapunov 稳定与渐近稳定`,
   source: {
     kind: "final", label: "Final 2024-2025 Q1", short: "24/25 Q1", marks: "8 + 12",
-    ref: "../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
+    ref: "../../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
   },
   statement: String.raw`<ol class="parts">
 <li>(a) Consider the linear time-invariant system

@@ -42,7 +42,7 @@ Not covered in Week 1: Example 1.9 (rocket, p. 40 to 42), 1.6 Discrete-time syst
 
 ## Exam relevance
 
-What the lecturer said (verbatim lines and context are in the transcript at the given times; collected across weeks on the [exam focus](../../06-study-guides/exam-focus.html#hints) page):
+What the lecturer said (verbatim lines and context are in the transcript at the given times; collected across weeks on the [exam focus](../../06-study-guides/exam-prep/exam-focus.html#hints) page):
 
 - 0:00:38: on the analysis in his lectures: "But I may not require you to [re?] in exam or in assignment here" (caption words; one word is unclear). The analytical parts are presented as being for interest and for PhD students. Worth checking against the recording.
 - 0:09:18: the undergraduate state-space material in the reading list is "the basis" and "the basic requirements" for his part and the exam.
@@ -58,6 +58,6 @@ How this week meets the past finals ([05-past-exam-papers](../../05-past-exam-pa
 
 ## After this week
 
-- Practise the four conversions on [Chapter 1 study guide](../../06-study-guides/chapter-01-introduction-to-dynamical-systems.html): companion form, diagonal form, block diagram, $C(sI-A)^{-1}B+D$ with the adjoint by hand.
+- Practise the four conversions on [Chapter 1 study guide](../../06-study-guides/chapters/chapter-01-introduction-to-dynamical-systems.html): companion form, diagonal form, block diagram, $C(sI-A)^{-1}B+D$ with the adjoint by hand.
 - Read [state-variable techniques 3.1](../../03-reading-materials/02-state-space-approach/state-variable-techniques-3-1-introduction.md), the reading shown at the end of the lecture.
 - Discrete-time systems (p. 43 to 46) and Example 1.9 were left for later weeks or self-study; check the Week 2 summary.

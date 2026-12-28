@@ -14,10 +14,10 @@ TRAINER.add({
   titleZh: String.raw`单位反馈补偿器：五个极点在 $-1$，再加扰动抑制`,
   source: {
     kind: "final", label: "Final 2023-2024 Q5", short: "23/24 Q5", marks: "14 + 6",
-    ref: "../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
+    ref: "../../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
   },
   statement: String.raw`<p>Given the following block diagram in Figure 1, where $G(s)=\frac{s-1}{s^2-2}$ is the transfer function of the plant, $w$ and $r$ are external disturbance and reference signal, respectively, answer the following questions:</p>
-<figure class="src-fig"><a href="assets/figures/ay2324-q5-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/ay2324-q5-fig1.png" width="580" height="165" decoding="async" alt="Figure 1: unity-feedback loop. r minus y gives e, which drives C(s); the disturbance w is added to the output of C(s); the sum drives G(s), whose output y is fed back."></a><figcaption>Figure 1, cropped from the exam scan (page 3)</figcaption></figure>
+<figure class="src-fig"><a href="../assets/figures/ay2324-q5-fig1.png" target="_blank" rel="noopener"><img src="../assets/figures/ay2324-q5-fig1.png" width="580" height="165" decoding="async" alt="Figure 1: unity-feedback loop. r minus y gives e, which drives C(s); the disturbance w is added to the output of C(s); the sum drives G(s), whose output y is fed back."></a><figcaption>Figure 1, cropped from the exam scan (page 3)</figcaption></figure>
 <ol class="parts">
 <li>(a) Assume that there is no disturbance, namely $w(t)=0$. Design a compensator $C(s)$ such that the transfer function of the closed-loop system has five stable poles at -1, -1, -1, -1, -1, and the system can track any step reference signal asymptotically. <span class="m">14 marks</span></li>
 <li>(b) Assume that the disturbance signal $w(t)$ is an arbitrary step function. Design a compensator $C(s)$ such that the transfer function of the closed-loop system has five stable poles at -1, -1, -1, -1, -1, and the system can robustly track any step reference signal asymptotically and reject the impact of $w(t)$ asymptotically. <span class="m">6 marks</span></li>

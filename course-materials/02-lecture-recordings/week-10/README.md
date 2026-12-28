@@ -21,7 +21,7 @@ The screen was captured in the sparse mode of [docs/lecture-recordings.md](../..
 
 ## Exam relevance
 
-Already on the [exam focus](../../06-study-guides/exam-focus.html#hints) page from the caption scan: robust tracking "appears almost every time in a final exam" (2:00:52), and no specific pole-assignment method has to be memorized, but perfect tracking does (2:55:04). The full transcript adds:
+Already on the [exam focus](../../06-study-guides/exam-prep/exam-focus.html#hints) page from the caption scan: robust tracking "appears almost every time in a final exam" (2:00:52), and no specific pole-assignment method has to be memorized, but perfect tracking does (2:55:04). The full transcript adds:
 
 - 0:52:02, after Ackermann's formula and the diagonal canonical form formula: "the exam, I probably will not ask you to memorize all this kind of a formula ... Later on, in a week [13,?] I'll give you a summary."
 - 2:20 to 2:24, on the worked tracking example (p. 31 to 32):
@@ -34,4 +34,4 @@ Already on the [exam focus](../../06-study-guides/exam-focus.html#hints) page fr
 
 - Redo Example 9.2 and the p. 31 to 32 tracking example by coefficient matching, starting with the controllability check of the augmented pair.
 - Skim Ackermann's formula and the Lyapunov-equation method; he said neither has to be memorized.
-- [Chapter 9 study guide](../../06-study-guides/chapter-09-state-feedback-and-state-estimation.html).
+- [Chapter 9 study guide](../../06-study-guides/chapters/chapter-09-state-feedback-and-state-estimation.html).

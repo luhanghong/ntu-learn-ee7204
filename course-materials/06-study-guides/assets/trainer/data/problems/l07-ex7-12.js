@@ -15,7 +15,7 @@ TRAINER.add({
   titleZh: String.raw`例 7.12：列次数与严格真、列既约化`,
   source: {
     kind: "lecture", label: "Lecture 7, Example 7.12", short: "例 7.12",
-    ref: "../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md"
+    ref: "../../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 8, 2:33 到 2:38" }],
   statement: String.raw`<p>Let</p>

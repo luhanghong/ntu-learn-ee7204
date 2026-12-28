@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Ch.4 Speed Guide: Stability</title>
 <!-- Course part: Part I, lecturer Prof. Xie Lihua (School of EEE). -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
 <style>
 /* Page-specific additions for Chapter 4 (verdict badges and widget controls). */
 .badge { display: inline-block; padding: 1px 10px; border-radius: 10px; font-family: var(--font-head); font-size: 13.5px; color: #fff; white-space: nowrap; }
@@ -150,7 +150,7 @@
       </ul>
     </div>
   </div>
-  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="../exam-prep/exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
   <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
 </section>
 
@@ -244,7 +244,7 @@
 </div>
 
 <!-- ============================ TYPE 1 BIBO ============================ -->
-<h2 id="bibo" data-exam="high" data-exam-ev="2023-2024 Q3(a); Week 7 scope" data-exam-ref="exam-focus.html#s-q3a" data-toc="&#x1F4E5; Type 1: BIBO test">&#x1F4E5; Type 1: is it BIBO stable?</h2>
+<h2 id="bibo" data-exam="high" data-exam-ev="2023-2024 Q3(a); Week 7 scope" data-exam-ref="../exam-prep/exam-focus.html#s-q3a" data-toc="&#x1F4E5; Type 1: BIBO test">&#x1F4E5; Type 1: is it BIBO stable?</h2>
 <p class="lede">Three equivalent tests. Pick the one that matches the data you were given.</p>
 <p class="zh-line">三个等价的判据，题目给什么数据就用哪一个。</p>
 <ul class="recall">
@@ -386,7 +386,7 @@
 </details>
 
 <!-- ============================ TYPE 2 STEADY STATE ============================ -->
-<h2 id="ss" data-exam="med" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch4" data-toc="&#x1F4C8; Type 2: steady state">&#x1F4C8; Type 2: steady-state output of a BIBO stable system</h2>
+<h2 id="ss" data-exam="med" data-exam-ev="0/3 finals" data-exam-ref="../exam-prep/exam-focus.html#w-ch4" data-toc="&#x1F4C8; Type 2: steady state">&#x1F4C8; Type 2: steady-state output of a BIBO stable system</h2>
 <p class="lede">For a BIBO stable system the transient dies out, and the output settles to a value you can read from $\hat g(s)$ without any inverse Laplace transform.</p>
 <p class="zh-line">BIBO 稳定的系统，暂态会衰减掉，稳态输出可以直接从传递函数读出，不需要做拉普拉斯反变换。</p>
 <ul class="recall">
@@ -478,7 +478,7 @@
 </div>
 
 <!-- ============================ TYPE 3 INTERNAL ============================ -->
-<h2 id="internal" data-exam="core" data-exam-ev="eigenvalue verdicts in all 3 finals" data-exam-ref="exam-focus.html#w-ch4" data-toc="&#x1F300; Type 3: internal stability">&#x1F300; Type 3: internal stability of $\dot x=Ax$</h2>
+<h2 id="internal" data-exam="core" data-exam-ev="eigenvalue verdicts in all 3 finals" data-exam-ref="../exam-prep/exam-focus.html#w-ch4" data-toc="&#x1F300; Type 3: internal stability">&#x1F300; Type 3: internal stability of $\dot x=Ax$</h2>
 <p class="lede">With $u=0$ the state is $x(t)=e^{\cA{A}t}x(0)$, a mix of modes<span class="zh">模态</span> $t^{k}e^{\lambda_it}$. The eigenvalues of $\cA{A}$ decide everything; on the imaginary axis the Jordan structure<span class="zh">若尔当结构</span> decides the rest.</p>
 <p class="zh-line">输入为零时，状态由各个模态叠加而成。稳定性完全由 $A$ 的特征值决定；特征值落在虚轴上时，还要再看若尔当块的大小。</p>
 <ul class="recall">
@@ -706,7 +706,7 @@
 </div>
 
 <!-- ============================ TYPE 4 VERSUS ============================ -->
-<h2 id="versus" data-exam="high" data-exam-ev="2023-2024 Q3(a); Week 7 scope" data-exam-ref="exam-focus.html#s-q3a" data-toc="&#x1F3AD; Type 4: BIBO vs internal">&#x1F3AD; Type 4: BIBO versus internal stability</h2>
+<h2 id="versus" data-exam="high" data-exam-ev="2023-2024 Q3(a); Week 7 scope" data-exam-ref="../exam-prep/exam-focus.html#s-q3a" data-toc="&#x1F3AD; Type 4: BIBO vs internal">&#x1F3AD; Type 4: BIBO versus internal stability</h2>
 <p class="lede">The classic two-part question: "(a) asymptotically stable? (b) BIBO stable?". The answers can differ, because a pole-zero cancellation<span class="zh">零极点对消</span> can remove an eigenvalue from the transfer function.</p>
 <p class="zh-line">经典的两问题型：(a) 是否渐近稳定？(b) 是否 BIBO 稳定？两个答案可以不同，因为零极点对消会让某个特征值从传递函数里消失。</p>
 <ul class="recall">
@@ -825,7 +825,7 @@
 </div>
 
 <!-- ============================ TYPE 5 LYAPUNOV ============================ -->
-<h2 id="lyap" data-exam="med" data-exam-ev="Week 7 scope; a second route to the Q1 stability verdict, no final needed it" data-exam-ref="exam-focus.html#p-q1" data-toc="&#x1F50B; Type 5: Lyapunov equation">&#x1F50B; Type 5: the Lyapunov equation</h2>
+<h2 id="lyap" data-exam="med" data-exam-ev="Week 7 scope; a second route to the Q1 stability verdict, no final needed it" data-exam-ref="../exam-prep/exam-focus.html#p-q1" data-toc="&#x1F50B; Type 5: Lyapunov equation">&#x1F50B; Type 5: the Lyapunov equation</h2>
 <p class="lede">A stability test that never computes an eigenvalue: solve a <em>linear</em> matrix equation for $P$ and check whether $P$ is positive definite<span class="zh">正定</span>.</p>
 <p class="zh-line">不用求特征值的稳定性判据：解一个关于 $P$ 的线性矩阵方程，再检查 $P$ 是否正定。</p>
 <ul class="recall">
@@ -978,7 +978,7 @@
 </details>
 
 <!-- ============================ TYPE 6 DISCRETE ============================ -->
-<h2 id="dt" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="exam-focus.html#h-dt" data-toc="&#x23F1;&#xFE0F; Type 6: discrete time">&#x23F1;&#xFE0F; Type 6: discrete-time counterparts</h2>
+<h2 id="dt" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="../exam-prep/exam-focus.html#h-dt" data-toc="&#x23F1;&#xFE0F; Type 6: discrete time">&#x23F1;&#xFE0F; Type 6: discrete-time counterparts</h2>
 <p class="lede">Every result carries over. Swap the integral for a sum, the left half plane for the <strong>inside of the unit circle</strong><span class="zh">单位圆内部</span>, and $s=0$ for $z=1$.</p>
 <p class="zh-line">所有结论都可以照搬：积分换成求和，左半平面换成单位圆内部，$s=0$ 换成 $z=1$。</p>
 <ul class="recall">
@@ -1073,7 +1073,7 @@
 </div>
 
 <!-- ============================ TYPE 7 NONLINEAR ============================ -->
-<h2 id="nl" data-exam="high" data-exam-ev="2024-2025 and 2025-2026 Q3(a); Week 6" data-exam-ref="exam-focus.html#p-q3a" data-toc="&#x1F3A2; Type 7: nonlinear">&#x1F3A2; Type 7: nonlinear systems</h2>
+<h2 id="nl" data-exam="high" data-exam-ev="2024-2025 and 2025-2026 Q3(a); Week 6" data-exam-ref="../exam-prep/exam-focus.html#p-q3a" data-toc="&#x1F3A2; Type 7: nonlinear">&#x1F3A2; Type 7: nonlinear systems</h2>
 <p class="lede">Two tools. The indirect method<span class="zh">间接法</span> linearizes and reads eigenvalues: fast, but local and sometimes silent. The direct method<span class="zh">直接法</span> needs a Lyapunov function $V(x)$: harder to start, but it can give global results.</p>
 <p class="zh-line">两种工具。间接法：线性化后看特征值，快，但只是局部结论，有时还判断不了。直接法：构造李雅普诺夫函数 $V$，起步难一些，但可以得到全局结论。</p>
 <ul class="recall">
@@ -1284,7 +1284,7 @@
 </details>
 
 <!-- ============================ FORMAL ============================ -->
-<h2 id="formal" data-exam="low" data-exam-ev="LTV not tested; definitions 0/3" data-exam-ref="exam-focus.html#h-ltv" data-toc="&#x1F4DA; Definitions, LTV (skim)">&#x1F4DA; Formal definitions and time-varying systems</h2>
+<h2 id="formal" data-exam="low" data-exam-ev="LTV not tested; definitions 0/3" data-exam-ref="../exam-prep/exam-focus.html#h-ltv" data-toc="&#x1F4DA; Definitions, LTV (skim)">&#x1F4DA; Formal definitions and time-varying systems</h2>
 <p class="lede">The words behind a verdict such as "stable in the sense of Lyapunov" or "globally asymptotically stable". Know what each word adds; no final has asked for the $\epsilon$-$\delta$ wording itself.</p>
 <p class="zh-line">写结论时用到的术语（如李雅普诺夫意义下稳定、全局渐近稳定）。弄清每个词比前一个多要求了什么即可；三年期末都没有要求默写 $\epsilon$-$\delta$ 定义。</p>
 

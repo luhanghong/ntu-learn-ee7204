@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`$2\times3$ 传递矩阵的极点、传输零点与最小实现维数`,
   source: {
     kind: "final", label: "Final 2025-2026 Q4", short: "25/26 Q4", marks: "14 + 6",
-    ref: "../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
+    ref: "../../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 11, 1:16" }],
   statement: String.raw`<p>Given a strictly proper rational transfer function</p>

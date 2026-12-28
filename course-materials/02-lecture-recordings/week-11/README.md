@@ -10,18 +10,18 @@ The right half of the video shows a Word document "EE7204_in class exercises"; t
 
 | Sheet | Past paper | Worked here | Handwritten result, compared with the guide |
 | --- | --- | --- | --- |
-| Problem 5, unimodular $U(s)$ with $U(s)P(s)$ diagonal | 2024-2025 Q3(b) | 0:14 to 0:16 | $U(s)=E_{21}(\frac15)E_{12}(-(s+3))=\begin{bmatrix}\frac{2-s}{5}&\frac15\\-(s+3)&1\end{bmatrix}$: same as the [guide](../../06-study-guides/past-exam-ay2024-2025-sem1.html#q3) |
-| Problem 6, Bezout $X(s)P(s)+Y(s)Q(s)=I$ | 2025-2026 Q3(b) | 0:17 to 0:27 | Method 1: reduce $\begin{bmatrix}P\\Q\end{bmatrix}$ to $\begin{bmatrix}R\\0\end{bmatrix}$, coprime if $R$ is unimodular; Method 2: the three $2\times2$ minors have no common root, so coprime and $X$, $Y$ exist: same conclusion as the [guide](../../06-study-guides/past-exam-ay2025-2026-sem1.html#q3) |
-| Problem 1, fraction with a given $D(s)$, coprime, column reduced | 2024-2025 Q4 | 0:28 to 1:16 | $N(s)=G(s)D(s)$; $3\times3$ determinants of $\begin{bmatrix}D\\N\end{bmatrix}$ at each root, for example $12\cdot(-2-6)-6\cdot(-16-7)\neq0$ at $s=-2$; coprime; $c_j[D]=3,2,2$, not column reduced; $\hat D=D\,E_{31}(-s)$, $\hat N=N\,E_{31}(-s)$: same as the [guide](../../06-study-guides/past-exam-ay2024-2025-sem1.html#q4) (the guide's value at $s=-2$ is the same, 42) |
-| Problem 2, a $2\times3$ $G(s)$: fraction, coprime, column reduced, poles and transmission zeros, minimal realization | 2025-2026 Q4 (the sheet has more parts than the paper) | 1:16 to 1:40 | $c_j[D]=2,3,2$ and $\deg\det D=7$: column reduced; poles at $-1,-2,-3,-4$; "There is no transmission zero": consistent with the [guide](../../06-study-guides/past-exam-ay2025-2026-sem1.html#q4) (McMillan degree 7, with $-1,-2,-3$ double) |
-| Problem 4, MIMO plant with $K_1$ and $K_2/s$, poles $-2,-2,-3,-3$ | 2025-2026 Q5 | 1:40 to 2:10 | $Y=(sG^{-1}+sK_1+K_2)^{-1}[K_2R+sW]$, $sG^{-1}=sDN^{-1}$, $N^{-1}=\begin{bmatrix}-1&2\\1&-1\end{bmatrix}$, $\det A=(s+2)^2(s+3)^2$: same as the [guide](../../06-study-guides/past-exam-ay2025-2026-sem1.html#q5); worked again in Week 13 |
+| Problem 5, unimodular $U(s)$ with $U(s)P(s)$ diagonal | 2024-2025 Q3(b) | 0:14 to 0:16 | $U(s)=E_{21}(\frac15)E_{12}(-(s+3))=\begin{bmatrix}\frac{2-s}{5}&\frac15\\-(s+3)&1\end{bmatrix}$: same as the [guide](../../06-study-guides/past-exams/past-exam-ay2024-2025-sem1.html#q3) |
+| Problem 6, Bezout $X(s)P(s)+Y(s)Q(s)=I$ | 2025-2026 Q3(b) | 0:17 to 0:27 | Method 1: reduce $\begin{bmatrix}P\\Q\end{bmatrix}$ to $\begin{bmatrix}R\\0\end{bmatrix}$, coprime if $R$ is unimodular; Method 2: the three $2\times2$ minors have no common root, so coprime and $X$, $Y$ exist: same conclusion as the [guide](../../06-study-guides/past-exams/past-exam-ay2025-2026-sem1.html#q3) |
+| Problem 1, fraction with a given $D(s)$, coprime, column reduced | 2024-2025 Q4 | 0:28 to 1:16 | $N(s)=G(s)D(s)$; $3\times3$ determinants of $\begin{bmatrix}D\\N\end{bmatrix}$ at each root, for example $12\cdot(-2-6)-6\cdot(-16-7)\neq0$ at $s=-2$; coprime; $c_j[D]=3,2,2$, not column reduced; $\hat D=D\,E_{31}(-s)$, $\hat N=N\,E_{31}(-s)$: same as the [guide](../../06-study-guides/past-exams/past-exam-ay2024-2025-sem1.html#q4) (the guide's value at $s=-2$ is the same, 42) |
+| Problem 2, a $2\times3$ $G(s)$: fraction, coprime, column reduced, poles and transmission zeros, minimal realization | 2025-2026 Q4 (the sheet has more parts than the paper) | 1:16 to 1:40 | $c_j[D]=2,3,2$ and $\deg\det D=7$: column reduced; poles at $-1,-2,-3,-4$; "There is no transmission zero": consistent with the [guide](../../06-study-guides/past-exams/past-exam-ay2025-2026-sem1.html#q4) (McMillan degree 7, with $-1,-2,-3$ double) |
+| Problem 4, MIMO plant with $K_1$ and $K_2/s$, poles $-2,-2,-3,-3$ | 2025-2026 Q5 | 1:40 to 2:10 | $Y=(sG^{-1}+sK_1+K_2)^{-1}[K_2R+sW]$, $sG^{-1}=sDN^{-1}$, $N^{-1}=\begin{bmatrix}-1&2\\1&-1\end{bmatrix}$, $\det A=(s+2)^2(s+3)^2$: same as the [guide](../../06-study-guides/past-exams/past-exam-ay2025-2026-sem1.html#q5); worked again in Week 13 |
 | Problem 3, SISO compensator | 2024-2025 Q5 | not here (Week 13) | |
 
 After the second break (2:20 to 2:38) the lecture starts Chapter 10 on the slides: the compensator equation and unity-feedback pole placement (pages 1 to 5 of the [Chapter 10 notes](../../01-lecture-notes/10-pole-placement-and-robust-tracking/lecture-10-pole-placement-and-robust-tracking.md)).
 
 ## Exam relevance
 
-What was said about the exam (quoted with their caption words on the [exam focus](../../06-study-guides/exam-focus.html#hints) page; check a line against the recording before relying on its exact wording):
+What was said about the exam (quoted with their caption words on the [exam focus](../../06-study-guides/exam-prep/exam-focus.html#hints) page; check a line against the recording before relying on its exact wording):
 
 - 0:09:59: "in a final exam, if this kind of question coming out, if you can write down to this step, you got almost every point": the method line carries the marks.
 - 0:23:58 and 0:25:55: for "does there exist $X$, $Y$", the answer must be justified; computing $X$ and $Y$ "take a lot of time. Typically the exam will not ask you to do that".
@@ -32,5 +32,5 @@ What was said about the exam (quoted with their caption words on the [exam focus
 
 ## After this week
 
-- Redo the five worked problems from the guides without looking: [2024-2025](../../06-study-guides/past-exam-ay2024-2025-sem1.html) Q3(b) and Q4, [2025-2026](../../06-study-guides/past-exam-ay2025-2026-sem1.html) Q3(b), Q4 and Q5. Write the method line first in each.
+- Redo the five worked problems from the guides without looking: [2024-2025](../../06-study-guides/past-exams/past-exam-ay2024-2025-sem1.html) Q3(b) and Q4, [2025-2026](../../06-study-guides/past-exams/past-exam-ay2025-2026-sem1.html) Q3(b), Q4 and Q5. Write the method line first in each.
 - For coprimeness, practise both routes he showed: the rank at every root of $\det D$ (or the minors), and row reduction to $\begin{bmatrix}R\\0\end{bmatrix}$.

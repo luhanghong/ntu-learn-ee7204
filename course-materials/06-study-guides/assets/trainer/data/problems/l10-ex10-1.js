@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`串联内模的鲁棒跟踪设计（例 10.1，讲义已改正）`,
   source: {
     kind: "lecture", label: "Lecture 10, Example 10.1", short: "Ex 10.1",
-    ref: "../01-lecture-notes/10-pole-placement-and-robust-tracking/lecture-10-pole-placement-and-robust-tracking.md"
+    ref: "../../01-lecture-notes/10-pole-placement-and-robust-tracking/lecture-10-pole-placement-and-robust-tracking.md"
   },
   statement: String.raw`<p>Consider the plant $\hat g(s)=\frac{s-2}{s^2-1}$. Design a unity-feedback system with a set of desired poles to track robustly any step reference input.</p>
 <p>The slide selects the five desired poles at $-2$, $-2\pm j1$ and $-1\pm j2$.</p>`,

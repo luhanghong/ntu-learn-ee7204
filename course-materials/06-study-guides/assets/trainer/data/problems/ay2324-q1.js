@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`Jordan 形、$e^{At}$、初值加阶跃的输出`,
   source: {
     kind: "final", label: "Final 2023-2024 Q1", short: "23/24 Q1", marks: "15 + 5",
-    ref: "../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
+    ref: "../../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
   },
   statement: String.raw`<p>Consider the linear time-invariant system</p>
 $$\dot x(t)=Ax(t)+Bu(t),\qquad y(t)=Cx(t)$$

@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`$3\times2$ 多项式矩阵的秩与降秩点`,
   source: {
     kind: "final", label: "Final 2023-2024 Q3(b)", short: "23/24 Q3(b)", marks: "10",
-    ref: "../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
+    ref: "../../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
   },
   statement: String.raw`<ol class="parts">
 <li>(b) Given the following polynomial matrix

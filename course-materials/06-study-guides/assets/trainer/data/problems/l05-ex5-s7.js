@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`BIBO 稳定但内部不稳定：讲义第 7 页反例`,
   source: {
     kind: "lecture", label: "Lecture 5, slide 7 (example)", short: "L5 p.7",
-    ref: "../01-lecture-notes/04-stability/lecture-05-stability.md"
+    ref: "../../01-lecture-notes/04-stability/lecture-05-stability.md"
   },
   statement: String.raw`<p>Every pole of $\hat G(s)=C(sI-A)^{-1}B+D$ is an eigenvalue of $A$, so if all eigenvalues of $A$ have negative real parts, the system is BIBO stable. Show that the converse is not true with the example</p>
 $$\dot x=x+0\cdot u,\qquad y=0.5x+0.5u:$$

@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`例 7.9：用 GCRD 约出互质分式`,
   source: {
     kind: "lecture", label: "Lecture 7, Example 7.9", short: "例 7.9",
-    ref: "../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md"
+    ref: "../../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 8, 1:47" }],
   statement: String.raw`<p>Find a CRPFD of the transfer function matrix</p>

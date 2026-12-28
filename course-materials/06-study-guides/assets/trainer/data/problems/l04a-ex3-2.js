@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`三个不同特征值：对角化求 $e^{At}$`,
   source: {
     kind: "lecture", label: "Lecture 4a Example 3.2", short: "L4a Ex 3.2",
-    ref: "../01-lecture-notes/03-solution-of-state-space-equations/lecture-04a-solution-of-state-space-equations.md"
+    ref: "../../01-lecture-notes/03-solution-of-state-space-equations/lecture-04a-solution-of-state-space-equations.md"
   },
   statement: String.raw`<p>Consider the LTI system</p>
 $$\dot x=\bm{2 & -1 & -1\\ 0 & -1 & 0\\ 0 & 2 & 1}x+\bm{7\\ 2\\ 3}u.$$

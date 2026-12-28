@@ -7,26 +7,26 @@ Scope: all of Part I, lecture numbers 1 to 7 (Chapters 1 to 6), and all of Part 
 | Page | Status |
 | --- | --- |
 | `index.html` | ready |
-| `chapter-01-introduction-to-dynamical-systems.html` | ready (approved style template) |
-| `chapter-02-basics-of-linear-algebra.html` | ready |
-| `chapter-03-solution-of-state-space-equations.html` | ready |
-| `chapter-04-stability.html` | ready |
-| `chapter-05-controllability-and-observability.html` | ready |
-| `chapter-06-time-domain-synthesis.html` | ready (includes an exam-style question and the Part I review map) |
-| `mock-quiz-1.html` | ready (three self-made papers, two short questions each, 30 minute timer) |
-| `assignment-01-notes.html` | ready (the five Part I assignment questions with worked solutions and quick checks; see [Assignment notes](#assignment-notes)) |
-| `chapter-07-polynomial-fraction-description.html` | ready (Part II) |
-| `chapter-08-polynomial-fraction-applications.html` | ready (Part II) |
-| `chapter-09-state-feedback-and-state-estimation.html` | ready (Part II) |
-| `chapter-10-pole-placement-and-robust-tracking.html` | ready (Part II; corrects Example 10.1) |
-| `mock-quiz-2.html` | ready (recalled past Quiz 2 paper with a marked solution, then three self-made papers on Chapters 7 to 9, 30 minute timer) |
-| `assignment-02-notes.html` | ready (the four Part II assignment questions with worked solutions and quick checks; see [Assignment notes](#assignment-notes)) |
-| `exam-focus.html` | ready (slot map of the three archived finals, marks by chapter, 2026 prediction, recurring traps; the lecture-hint section grows as recording weeks are processed) |
-| `memory-handbook.html` | ready (pre-exam memory cards by slot, Q1 to Q5: formulas, mnemonics, answer skeletons, traps, English answer sentences, a do-not-memorize list, a last-ten-minutes page and a recall drill; see [Memory handbook](#memory-handbook)) |
-| `past-exam-ay2023-2024-sem1.html` | ready (the 2023-2024 final with full worked solutions and quick checks, 180 minute timer) |
-| `past-exam-ay2024-2025-sem1.html` | ready (the 2024-2025 final with full worked solutions and quick checks, 180 minute timer) |
-| `past-exam-ay2025-2026-sem1.html` | ready (the 2025-2026 final with full worked solutions and quick checks, 180 minute timer) |
-| `exam-trainer.html` | ready (54 official big questions by exam slot, Q1 to Q5: the 18 past-final items, both assignments, lecture and in-class examples; see [Exam trainer](#exam-trainer)) |
+| `chapters/chapter-01-introduction-to-dynamical-systems.html` | ready (approved style template) |
+| `chapters/chapter-02-basics-of-linear-algebra.html` | ready |
+| `chapters/chapter-03-solution-of-state-space-equations.html` | ready |
+| `chapters/chapter-04-stability.html` | ready |
+| `chapters/chapter-05-controllability-and-observability.html` | ready |
+| `chapters/chapter-06-time-domain-synthesis.html` | ready (includes an exam-style question and the Part I review map) |
+| `mock-quizzes/mock-quiz-1.html` | ready (three self-made papers, two short questions each, 30 minute timer) |
+| `assignment-notes/assignment-01-notes.html` | ready (the five Part I assignment questions with worked solutions and quick checks; see [Assignment notes](#assignment-notes)) |
+| `chapters/chapter-07-polynomial-fraction-description.html` | ready (Part II) |
+| `chapters/chapter-08-polynomial-fraction-applications.html` | ready (Part II) |
+| `chapters/chapter-09-state-feedback-and-state-estimation.html` | ready (Part II) |
+| `chapters/chapter-10-pole-placement-and-robust-tracking.html` | ready (Part II; corrects Example 10.1) |
+| `mock-quizzes/mock-quiz-2.html` | ready (recalled past Quiz 2 paper with a marked solution, then three self-made papers on Chapters 7 to 9, 30 minute timer) |
+| `assignment-notes/assignment-02-notes.html` | ready (the four Part II assignment questions with worked solutions and quick checks; see [Assignment notes](#assignment-notes)) |
+| `exam-prep/exam-focus.html` | ready (slot map of the three archived finals, marks by chapter, 2026 prediction, recurring traps; the lecture-hint section grows as recording weeks are processed) |
+| `exam-prep/memory-handbook.html` | ready (pre-exam memory cards by slot, Q1 to Q5: formulas, mnemonics, answer skeletons, traps, English answer sentences, a do-not-memorize list, a last-ten-minutes page and a recall drill; see [Memory handbook](#memory-handbook)) |
+| `past-exams/past-exam-ay2023-2024-sem1.html` | ready (the 2023-2024 final with full worked solutions and quick checks, 180 minute timer) |
+| `past-exams/past-exam-ay2024-2025-sem1.html` | ready (the 2024-2025 final with full worked solutions and quick checks, 180 minute timer) |
+| `past-exams/past-exam-ay2025-2026-sem1.html` | ready (the 2025-2026 final with full worked solutions and quick checks, 180 minute timer) |
+| `exam-prep/exam-trainer.html` | ready (54 official big questions by exam slot, Q1 to Q5: the 18 past-final items, both assignments, lecture and in-class examples; see [Exam trainer](#exam-trainer)) |
 
 The past exam pages follow the mock quiz layout (`assets/mock.css`, `assets/mock-timer.js`, one paper per page with `data-minutes="180"`). Their question text is taken from the transcriptions in `../05-past-exam-papers/`; the solutions are self-written (no official solutions are archived) and every number was checked with exact symbolic arithmetic. `exam-focus.html` is the only page that quotes the lecture recordings (`../02-lecture-recordings/`), always with week and timestamp; the chapter pages name a lecturer remark by week only, in a level badge or an exam card, and link the exam-focus row that holds it.
 
@@ -34,7 +34,19 @@ Every page uses the page shell described below. The chapter pages and the mock q
 
 ## Structure
 
-- `assets/pages.js`: the page manifest (id, file, chapter number, title, in reading order; `group` for the guide-switcher heading; `exam` with the chapter's final-exam level, evidence and exam-focus link). `study.js` builds the guide switcher, the per-guide progress, the previous/next links and the chapter level marks from it, so adding a page means one entry here. Its `backup` entry sets the whole-site progress backup in every page's Tools card: Back up saves every `localStorage` key with one of its prefixes (the guide pages and the Exam Trainer) to one JSON file tagged with `app` and `version`, Restore replaces them from such a file and ignores any other key, and Clear all deletes them; Reset my answers still clears only the current page.
+Only `index.html`, this README and `assets/` sit at the top; every other page lives in the folder of its type:
+
+| Folder | Pages |
+| --- | --- |
+| `chapters/` | one page per chapter, Chapters 1 to 10 |
+| `mock-quizzes/` | one timed mock quiz per quiz |
+| `assignment-notes/` | one notes page per take-home assignment |
+| `past-exams/` | one timed page per archived final |
+| `exam-prep/` | the cross-year final-exam pages: exam focus, memory handbook and exam trainer |
+
+The folders sort files only. The guide switcher and the index keep their own order, by course part and then the final exam (`group` in `assets/pages.js`). Elsewhere this README names a page by its file name alone. Links in a page are relative to its own folder (`../assets/...`, `../exam-prep/exam-focus.html#row`), and so are the links in the trainer data files, which resolve from `exam-prep/exam-trainer.html`; only the paths in `assets/pages.js` start from the folder of `index.html`.
+
+- `assets/pages.js`: the page manifest (id, file path from the folder of `index.html`, chapter number, title, in reading order; `group` for the guide-switcher heading; `exam` with the chapter's final-exam level, evidence and exam-focus link). `study.js` builds the guide switcher, the per-guide progress, the previous/next links and the chapter level marks from it, so adding a page means one entry here. Its `backup` entry sets the whole-site progress backup in every page's Tools card: Back up saves every `localStorage` key with one of its prefixes (the guide pages and the Exam Trainer) to one JSON file tagged with `app` and `version`, Restore replaces them from such a file and ignores any other key, and Clear all deletes them; Reset my answers still clears only the current page.
 - Page shell, built by `study.js` on every page:
   - Left sidebar: the guide switcher at the top (every page one click away, with answered counts), grouped under Part I, Part II and Final exam headings; every number is the same neutral ring, Core and High chapters add a corner dot, and the current page has a yellow number. Then "On this page" with one entry per `h2` and its quick-check count; each entry has a fixed icon column that shows the section's level dot, or its emoji when the section has no level, and counts are set in fixed cells so their slashes line up. One legend at the foot of the sidebar names the dot levels that occur on the page. The section list scrolls and follows the reading position; the guide list is capped at 45% of the window height and scrolls on its own beyond that (it starts with the current page centered), so short screens such as a phone in landscape still reach every guide and the section list.
   - Right section guide rail: the outline of the current section (formulas, recipe, worked examples, checks with their status, callouts), its "Remember" items, progress with the list of questions missed on the first try, and tools (exam-only view on rated chapter pages, Chinese notes, show or hide all steps, reset). It docks at 1340px and wider and is a drawer opened from a floating button below that.
@@ -45,7 +57,7 @@ Every page uses the page shell described below. The chapter pages and the mock q
 - `assets/third-party/katex/`: KaTeX 0.16.11 (MIT, see its `LICENSE`), vendored so math renders without a network connection. Only the `woff2` fonts are kept.
 - `assets/third-party/three/`: three.js 0.187.0 (MIT, see its `LICENSE`) with `OrbitControls`, bundled into one classic script, `three-bundle.min.js`, because pages opened from the file system cannot load ES modules. Only `exam-trainer.html` uses it, and only once a 3D animation is opened. To rebuild, in an empty scratch folder: `npm install three@<version> esbuild`, write `entry.js` with `import * as T from "three"; import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"; window.THREE = Object.assign({}, T, { OrbitControls });`, then run `npx esbuild entry.js --bundle --minify --format=iife --legal-comments=none --charset=ascii --target=es2019 --outfile=three-bundle.min.js`.
 - `exam-trainer.html` with `assets/trainer/`: the exam trainer, described in [Exam trainer](#exam-trainer).
-- `assets/figures/`: figures cropped from the source PDFs, shown in a problem statement where the source question has a figure. Each is cut with poppler at 200 dpi in grayscale, `pdftoppm -r 200 -gray -png -singlefile -f P -l P -x X -y Y -W W -H H <source.pdf> <name>`, and the page shows it at half its pixel size (so it stays sharp on high-density screens). Markup: `<figure class="src-fig"><a href="assets/figures/<name>.png" target="_blank" rel="noopener"><img src="..." width="..." height="..." decoding="async" alt="<short text description>"></a><figcaption>...</figcaption></figure>`; the explicit size keeps the layout from jumping while the image loads, and a click opens the full image. The styles are in `study.css` and `trainer.css`.
+- `assets/figures/`: figures cropped from the source PDFs, shown in a problem statement where the source question has a figure. Each is cut with poppler at 200 dpi in grayscale, `pdftoppm -r 200 -gray -png -singlefile -f P -l P -x X -y Y -W W -H H <source.pdf> <name>`, and the page shows it at half its pixel size (so it stays sharp on high-density screens). Markup: `<figure class="src-fig"><a href="../assets/figures/<name>.png" target="_blank" rel="noopener"><img src="..." width="..." height="..." decoding="async" alt="<short text description>"></a><figcaption>...</figcaption></figure>`; the explicit size keeps the layout from jumping while the image loads, and a click opens the full image. The styles are in `study.css` and `trainer.css`.
 
   | File | Source PDF | Page | Crop box at 200 dpi (x, y, W, H) | Used in |
   | --- | --- | --- | --- | --- |
@@ -76,7 +88,7 @@ Every page uses the page shell described below. The chapter pages and the mock q
 - Every `.quiz` and `.fill` needs a unique `data-qid`; `<body data-page="...">` namespaces the saved answers.
 - Questions not taken from the slides carry `<span class="tag src">self-made</span>`.
 - Final exam marks (chapter pages; rendered by `initExam` in `study.js`):
-  - Every `h2` carries `data-exam`: `core` (asked in all three finals), `high` (one or two finals, or named typical by the lecturer), `med` (in scope, never asked alone), `low` (optional, not required or outside the stated scope), `out` (the lecturer said it is not tested), or `none` for meta sections (exam map, concept tables, exercises, cheat sheet). A rated heading also has `data-exam-ev` (short ASCII evidence) and `data-exam-ref` (the `exam-focus.html#row` that holds it). A badge never claims more than its exam-focus row.
+  - Every `h2` carries `data-exam`: `core` (asked in all three finals), `high` (one or two finals, or named typical by the lecturer), `med` (in scope, never asked alone), `low` (optional, not required or outside the stated scope), `out` (the lecturer said it is not tested), or `none` for meta sections (exam map, concept tables, exercises, cheat sheet). A rated heading also has `data-exam-ev` (short ASCII evidence) and `data-exam-ref` (the `../exam-prep/exam-focus.html#row` that holds it). A badge never claims more than its exam-focus row.
   - `study.js` draws the badge on the heading, the dot in the table of contents, the badge in the rail and on the matching exam-map card; the map cards carry no level of their own.
   - `section.exam-card` sits right after the hero: slot, marks, how it is asked, the lecturer's remark, then must know, key points and traps, and the low or not-tested sections, with the shared levels paragraph; its `.xc-level` is filled from the page's `exam` entry in `assets/pages.js`.
   - `class="x-must"` with `data-exam-ev` marks a formula, recipe, callout, list item, table row or `h3` that a past final or a recorded lecturer remark supports (a few per page, only in core or high sections, never on a check or worked example).

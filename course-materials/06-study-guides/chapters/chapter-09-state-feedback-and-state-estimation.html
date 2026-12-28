@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Ch.9 Speed Guide: State Feedback and Estimation</title>
 <!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE). -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
 <style>
 /* Page-specific additions for Chapter 9 (shared files stay untouched). */
 .widget .mat input[type="number"] { width: 62px; text-align: center; padding: 4px 2px; }
@@ -143,7 +143,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
       </ul>
     </div>
   </div>
-  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="../exam-prep/exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
   <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
 </section>
 
@@ -240,7 +240,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="effect" data-exam="med" data-exam-ev="a concept question, 0/3 finals" data-exam-ref="exam-focus.html#w-ch10" data-toc="&#x1F50D; Type 1: what feedback changes">&#x1F50D; Type 1: what state feedback changes, and what it cannot</h2>
+<h2 id="effect" data-exam="med" data-exam-ev="a concept question, 0/3 finals" data-exam-ref="../exam-prep/exam-focus.html#w-ch10" data-toc="&#x1F50D; Type 1: what feedback changes">&#x1F50D; Type 1: what state feedback changes, and what it cannot</h2>
 <p class="lede">Material for a short concept question; no final has asked it. Theorem 9.1 says controllability survives any $k$; Example 9.1 shows observability does not; equations (16) and (17) show that only the poles move (slides 2 to 4 and 12).</p>
 <p class="zh-line">可作为简短的概念题，三年期末都没有考过。定理 9.1：任何 $k$ 都不改变能控性；例 9.1：能观性可能丢失；式 (16)、(17)：只有极点移动，零点不动。</p>
 <ul class="recall">
@@ -349,7 +349,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="place" data-exam="high" data-exam-ev="2025-2026 Q5 gains; Week 13 scope" data-exam-ref="exam-focus.html#p-q5" data-toc="&#x1F3AF; Type 2: four routes to $k$">&#x1F3AF; Type 2: SISO pole placement, four routes to the same $k$</h2>
+<h2 id="place" data-exam="high" data-exam-ev="2025-2026 Q5 gains; Week 13 scope" data-exam-ref="../exam-prep/exam-focus.html#p-q5" data-toc="&#x1F3AF; Type 2: four routes to $k$">&#x1F3AF; Type 2: SISO pole placement, four routes to the same $k$</h2>
 <p class="lede">Theorem 9.3 guarantees a gain when $(A,b)$ is controllable. The deck gives four ways to compute it: direct matching (slide 14), the canonical-form route of the proof (slides 6 to 10), Ackermann's formula (slide 12) and the diagonal canonical form, or eigenvector, formula (slide 13). Ch.6 drilled the first and third; the <a href="chapter-06-time-domain-synthesis.html#direct">direct method</a> and <a href="chapter-06-time-domain-synthesis.html#canon">Ackermann</a> are explained there step by step.</p>
 <p class="zh-line">定理 9.3 保证能控时一定存在增益。讲义给出四种求法：直接比较系数、定理证明中的标准型法、Ackermann 公式、对角标准型（特征向量）公式。第 6 章已详细练习了直接法和 Ackermann 公式。</p>
 <ul class="recall">
@@ -588,7 +588,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="lyap" data-exam="out" data-exam-ev="Week 13: the Lyapunov route for k is not tested" data-exam-ref="exam-focus.html#h-w13" data-toc="&#x1F9EE; Type 3: Lyapunov equation">&#x1F9EE; Type 3: the Lyapunov-equation method (Procedure 9.1)</h2>
+<h2 id="lyap" data-exam="out" data-exam-ev="Week 13: the Lyapunov route for k is not tested" data-exam-ref="../exam-prep/exam-focus.html#h-w13" data-toc="&#x1F9EE; Type 3: Lyapunov equation">&#x1F9EE; Type 3: the Lyapunov-equation method (Procedure 9.1)</h2>
 <p class="lede">Instead of polynomials, pick a matrix $F$ that already has the wanted eigenvalues and solve a linear matrix equation for a similarity $T$ that turns $A-bk$ into $F$ (slides 17 to 21). New in this deck; it is also the method that generalizes to several inputs (Type 8).</p>
 <p class="zh-line">不用多项式，而是先选一个具有期望特征值的矩阵 $F$，再解一个线性矩阵方程得到相似变换 $T$，使 $A-bk$ 与 $F$ 相似。这是本章新内容，也是能推广到多输入情形的方法。</p>
 <ul class="recall">
@@ -708,7 +708,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="region" data-exam="low" data-exam-ev="0/3 finals; not in the Week 13 scope list" data-exam-ref="exam-focus.html#h-w13" data-toc="&#x1F5FA;&#xFE0F; Type 4: where to put the poles">&#x1F5FA;&#xFE0F; Type 4: the preferred region for eigenvalues</h2>
+<h2 id="region" data-exam="low" data-exam-ev="0/3 finals; not in the Week 13 scope list" data-exam-ref="../exam-prep/exam-focus.html#h-w13" data-toc="&#x1F5FA;&#xFE0F; Type 4: where to put the poles">&#x1F5FA;&#xFE0F; Type 4: the preferred region for eigenvalues</h2>
 <p class="lede">Slides 15 and 16 (Figure 8.3) give the rules of thumb for choosing the desired poles. Short checks only; the full specification formulas (overshoot, settling time) are in <a href="chapter-06-time-domain-synthesis.html#specs">Ch.6, Type 1</a>.</p>
 <p class="zh-line">讲义第 15、16 页（图 8.3）给出选择期望极点的经验规则，这里只做简单练习；超调、调节时间等完整公式见第 6 章题型 1。</p>
 <ul class="recall">
@@ -780,7 +780,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="track" data-exam="core" data-exam-ev="robust tracking in every Q5; Week 10: &quot;almost every time&quot;" data-exam-ref="exam-focus.html#h-robust" data-toc="&#x1F3C1; Type 5: robust tracking">&#x1F3C1; Type 5: robust tracking and disturbance rejection with integral action</h2>
+<h2 id="track" data-exam="core" data-exam-ev="robust tracking in every Q5; Week 10: &quot;almost every time&quot;" data-exam-ref="../exam-prep/exam-focus.html#h-robust" data-toc="&#x1F3C1; Type 5: robust tracking">&#x1F3C1; Type 5: robust tracking and disturbance rejection with integral action</h2>
 <p class="lede">Ch.6 reached zero steady-state error with a reference gain $h$, which is exact only for the nominal plant and fails under a disturbance. Section 9.2.1 integrates the error instead: $\dot x_a=r-y$. The loop then tracks any step $r$ and rejects any step $w$, even when the plant parameters drift (slides 22 to 32).</p>
 <p class="zh-line">第 6 章用参考增益 $h$ 消除稳态误差，但只对标称对象准确，遇到扰动也会失效。9.2.1 节改为对误差积分：$\dot x_a=r-y$。这样即使对象参数漂移，也能跟踪任意阶跃参考并抑制任意阶跃扰动。</p>
 <ul class="recall">
@@ -989,7 +989,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
-<h2 id="stab" data-exam="low" data-exam-ev="0/3 finals; not in the Week 13 scope list" data-exam-ref="exam-focus.html#h-w13" data-toc="&#x1F6DF; Type 6: stabilization">&#x1F6DF; Type 6: stabilization</h2>
+<h2 id="stab" data-exam="low" data-exam-ev="0/3 finals; not in the Week 13 scope list" data-exam-ref="../exam-prep/exam-focus.html#h-w13" data-toc="&#x1F6DF; Type 6: stabilization">&#x1F6DF; Type 6: stabilization</h2>
 <p class="lede">Controllability is sufficient for stabilization but not necessary: it is enough that the uncontrollable part is already stable (slide 33). The PBH test and worked examples are in <a href="chapter-06-time-domain-synthesis.html#stab">Ch.6, Type 4</a>.</p>
 <p class="zh-line">能控是可镇定的充分条件而非必要条件：只要不能控部分本身稳定就够了。PBH 判据和例题见第 6 章题型 4。</p>
 <ul class="recall">
@@ -1026,7 +1026,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 7 ============================ -->
-<h2 id="observer" data-exam="low" data-exam-ev="0/3 finals; not in the Week 13 scope list" data-exam-ref="exam-focus.html#h-w13" data-toc="&#x1F52D; Type 7: state estimator">&#x1F52D; Type 7: state estimator, Luenberger and Lyapunov (slides 34 and 35)</h2>
+<h2 id="observer" data-exam="low" data-exam-ev="0/3 finals; not in the Week 13 scope list" data-exam-ref="../exam-prep/exam-focus.html#h-w13" data-toc="&#x1F52D; Type 7: state estimator">&#x1F52D; Type 7: state estimator, Luenberger and Lyapunov (slides 34 and 35)</h2>
 <p class="lede">Only $y$ is measured. An open-loop copy of the plant would need a stable $A$; feeding back the output error $y-c\hat x$ lets you choose how fast the error dies. The direct and duality routes are drilled in <a href="chapter-06-time-domain-synthesis.html#observer">Ch.6, Type 5</a>; this deck adds the Lyapunov observer (Procedure 9.2).</p>
 <p class="zh-line">只能测量 $y$。开环副本要求 $A$ 稳定；加入输出误差反馈后，误差衰减速度可以任意设计。直接法和对偶法在第 6 章题型 5 已练过，本章新增李雅普诺夫观测器（步骤 9.2）。</p>
 <ul class="recall">
@@ -1157,7 +1157,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ TYPE 8 ============================ -->
-<h2 id="sep" data-exam="med" data-exam-ev="Week 13: at most a concept question" data-exam-ref="exam-focus.html#h-w13" data-toc="&#x1F517; Type 8: separation, MIMO">&#x1F517; Type 8: feedback from estimated states, separation, and the multivariable case</h2>
+<h2 id="sep" data-exam="med" data-exam-ev="Week 13: at most a concept question" data-exam-ref="../exam-prep/exam-focus.html#h-w13" data-toc="&#x1F517; Type 8: separation, MIMO">&#x1F517; Type 8: feedback from estimated states, separation, and the multivariable case</h2>
 <p class="lede">Feed the estimate: $u=r-k\hat x$. In the coordinates $(x,e)$ the closed loop (55) is block triangular, so $k$ and $l$ are designed independently, and the observer does not appear in the transfer function (slides 36 to 38). Sections 9.5 to 9.7 repeat everything for $p$ inputs; mostly concept questions.</p>
 <p class="zh-line">用估计状态反馈。在 $(x,e)$ 坐标下闭环矩阵是分块上三角的，所以 $k$ 和 $l$ 可以分开设计，观测器也不出现在传递函数中。9.5 到 9.7 节把这些推广到多输入情形，以概念题为主。</p>
 <ul class="recall">
@@ -1334,7 +1334,7 @@ table.cmp td, table.cmp th { font-size: 15px; }
 </div>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch10" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="../exam-prep/exam-focus.html#w-ch10" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
 <p class="lede">Proofs and the list of slide misprints. Read once.</p>
 <p class="zh-line">定理证明和讲义勘误，看一遍即可。</p>
 

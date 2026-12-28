@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Ch.6 Speed Guide: Time-domain Synthesis</title>
 <!-- Course part: Part I, lecturer Prof. Xie Lihua (School of EEE). -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
 <style>
 /* Page-specific additions for Chapter 6 (shared files stay untouched). */
 .widget .mat input[type="number"] { width: 62px; text-align: center; padding: 4px 2px; }
@@ -129,7 +129,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
       </ul>
     </div>
   </div>
-  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="../exam-prep/exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
   <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
 </section>
 
@@ -237,7 +237,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="specs" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F4D0; Type 1: specs to poles">&#x1F4D0; Type 1: from specifications to desired poles</h2>
+<h2 id="specs" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="../exam-prep/exam-focus.html#w-ch6" data-toc="&#x1F4D0; Type 1: specs to poles">&#x1F4D0; Type 1: from specifications to desired poles</h2>
 <p class="lede">A pole placement question needs a target. When the target is given in words (overshoot, response times), translate it through the standard second-order system<span class="zh">标准二阶系统</span> of slide 5.</p>
 <p class="zh-line">极点配置需要目标极点。如果目标是用文字（超调、响应时间）给出的，就借助标准二阶系统把它翻译成极点位置。</p>
 <ul class="recall">
@@ -372,7 +372,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="direct" data-exam="med" data-exam-ev="Part I: &quot;just take a look&quot;; the same matching is the Part II Q5 tool" data-exam-ref="exam-focus.html#h-brute" data-toc="&#x1F3AF; Type 2: direct matching">&#x1F3AF; Type 2: pole placement by direct coefficient matching</h2>
+<h2 id="direct" data-exam="med" data-exam-ev="Part I: &quot;just take a look&quot;; the same matching is the Part II Q5 tool" data-exam-ref="../exam-prep/exam-focus.html#h-brute" data-toc="&#x1F3AF; Type 2: direct matching">&#x1F3AF; Type 2: pole placement by direct coefficient matching</h2>
 <p class="lede">The method you will use most by hand: write $A-BK$ with unknown gains, take its characteristic polynomial, and set it equal to $\Delta^*(s)$ coefficient by coefficient (slide 13).</p>
 <p class="zh-line">手算最常用的方法：写出含未知增益的 $A-BK$，求特征多项式，与期望多项式逐项比较系数。</p>
 <ul class="recall">
@@ -526,7 +526,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="canon" data-exam="low" data-exam-ev="0/3 finals; Week 10: formulas need not be memorized" data-exam-ref="exam-focus.html#h-formulas" data-toc="&#x1F504; Type 3: canonical, Ackermann">&#x1F504; Type 3: canonical-form route and Ackermann's formula</h2>
+<h2 id="canon" data-exam="low" data-exam-ev="0/3 finals; Week 10: formulas need not be memorized" data-exam-ref="../exam-prep/exam-focus.html#h-formulas" data-toc="&#x1F504; Type 3: canonical, Ackermann">&#x1F504; Type 3: canonical-form route and Ackermann's formula</h2>
 <p class="lede">Direct matching gets messy for $n=3$ with a full $A$. The slides' systematic route moves to controllable canonical coordinates<span class="zh">能控标准型坐标</span>, where the gain can be read off, and moves back with $P$. Reading 3.4 packs the same idea into Ackermann's formula<span class="zh">Ackermann 公式</span>.</p>
 <p class="zh-line">$A$ 是满矩阵时直接法很繁琐。讲义的系统方法是：先变换到能控标准型坐标，在那里直接读出增益，再用 $P$ 变换回来。阅读材料把同一思路写成了 Ackermann 公式。</p>
 <ul class="recall">
@@ -720,7 +720,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="stab" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F6DF; Type 4: stabilization">&#x1F6DF; Type 4: stabilization of an uncontrollable system</h2>
+<h2 id="stab" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="../exam-prep/exam-focus.html#w-ch6" data-toc="&#x1F6DF; Type 4: stabilization">&#x1F6DF; Type 4: stabilization of an uncontrollable system</h2>
 <p class="lede">If $(A,B)$ is not controllable, some eigenvalues are glued in place. Feedback can still stabilize the system exactly when those glued eigenvalues are already stable (slides 14 and 15).</p>
 <p class="zh-line">系统不能控时，有些特征值是“钉死”的。只有当这些钉死的特征值本来就稳定时，反馈才能使系统稳定。</p>
 <ul class="recall">
@@ -807,7 +807,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="observer" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F52D; Type 5: observer">&#x1F52D; Type 5: state observer (Luenberger)</h2>
+<h2 id="observer" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="../exam-prep/exam-focus.html#w-ch6" data-toc="&#x1F52D; Type 5: observer">&#x1F52D; Type 5: state observer (Luenberger)</h2>
 <p class="lede">When $x$ cannot be measured, run a copy of the plant and correct it with the output error $y-C\hat x$. The gain $L$ is chosen so that the estimation error dies out fast (slides 16 to 21).</p>
 <p class="zh-line">状态测不到时，就运行一个系统副本，并用输出误差 $y-C\hat x$ 去修正它。选择增益 $L$，使估计误差快速衰减到零。</p>
 <ul class="recall">
@@ -973,7 +973,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
-<h2 id="sep" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F517; Type 6: separation">&#x1F517; Type 6: observer-based feedback and the separation principle</h2>
+<h2 id="sep" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="../exam-prep/exam-focus.html#w-ch6" data-toc="&#x1F517; Type 6: separation">&#x1F517; Type 6: observer-based feedback and the separation principle</h2>
 <p class="lede">Feed the estimate instead of the state: $u=-K\hat x+v$. Writing the loop in the coordinates $(x,e)$ makes the closed-loop matrix block triangular, so its eigenvalues split (slides 22 and 23).</p>
 <p class="zh-line">用估计状态代替真实状态做反馈。在 $(x,e)$ 坐标下闭环矩阵是分块上三角的，所以特征值自然分成两组。</p>
 <ul class="recall">
@@ -1059,7 +1059,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 7 ============================ -->
-<h2 id="ref" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F3C1; Type 7: reference gain">&#x1F3C1; Type 7: reference gain for zero steady-state error</h2>
+<h2 id="ref" data-exam="low" data-exam-ev="0/3 finals; Week 7: &quot;just take a look&quot;" data-exam-ref="../exam-prep/exam-focus.html#w-ch6" data-toc="&#x1F3C1; Type 7: reference gain">&#x1F3C1; Type 7: reference gain for zero steady-state error</h2>
 <p class="lede">Pole placement fixes the transient, not the final value. Reading 3.4 adds a scalar gain on the reference, $u=-Kx+hr$, and picks $h$ so that a unit step gives $y(\infty)=1$.</p>
 <p class="zh-line">极点配置只决定动态过程，不决定终值。阅读材料在参考输入前加一个标量增益 $h$，使单位阶跃输入的稳态输出等于 1。</p>
 <ul class="recall">
@@ -1205,7 +1205,7 @@ table.specs td, table.specs th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch6" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="../exam-prep/exam-focus.html#w-ch6" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
 <p class="lede">Background and source corrections. Read once, do not memorize.</p>
 <p class="zh-line">背景知识和原始资料的勘误，看一遍即可，不必记忆。</p>
 

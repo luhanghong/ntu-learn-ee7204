@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`拉氏变换求 $e^{At}$ 并写出解 $x(t)$`,
   source: {
     kind: "lecture", label: "Lecture 4a Example 3.1", short: "L4a Ex 3.1",
-    ref: "../01-lecture-notes/03-solution-of-state-space-equations/lecture-04a-solution-of-state-space-equations.md"
+    ref: "../../01-lecture-notes/03-solution-of-state-space-equations/lecture-04a-solution-of-state-space-equations.md"
   },
   statement: String.raw`<p>Consider the state equation with $t_0=0$:</p>
 $$\dot{\mathbf x}(t)=\bm{0 & -1\\ 1 & -2}\mathbf x(t)+\bm{0\\ 1}u(t)$$

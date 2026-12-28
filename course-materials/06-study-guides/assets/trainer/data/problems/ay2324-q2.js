@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`含参数的能控性、能控性分解、可镇定`,
   source: {
     kind: "final", label: "Final 2023-2024 Q2", short: "23/24 Q2", marks: "8 + 12",
-    ref: "../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
+    ref: "../../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
   },
   statement: String.raw`<p>Consider the linear time-invariant system</p>
 $$\dot x(t)=Ax(t)+Bu(t),$$

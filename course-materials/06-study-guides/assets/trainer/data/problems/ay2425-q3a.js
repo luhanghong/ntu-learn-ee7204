@@ -32,7 +32,7 @@
     titleZh: String.raw`平衡点与给定 $V$ 的全局渐近稳定`,
     source: {
       kind: "final", label: "Final 2024-2025 Q3(a)", short: "24/25 Q3(a)", marks: "10",
-      ref: "../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
+      ref: "../../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
     },
     statement: String.raw`<p>Consider the nonlinear system</p>
 $$\begin{aligned}\dot x_1&=x_2-x_1x_2^2,\\ \dot x_2&=-2x_1-x_2^3\end{aligned}$$

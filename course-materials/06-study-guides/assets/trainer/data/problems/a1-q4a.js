@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`参数 $a$、$b$ 的能控能观范围`,
   source: {
     kind: "assignment", label: "Assignment 1 Q4(a)", short: "A1 Q4(a)",
-    ref: "../04-assignments/01-assignment-1/assignment-01.md"
+    ref: "../../04-assignments/01-assignment-1/assignment-01.md"
   },
   statement: String.raw`<p>Find the ranges of $a$ and $b$ if exists such that the system</p>
 $$\dot x=\bm{1 & 2 & -1\\ 0 & 1 & 0\\ 1 & -4 & 3}x+\bm{0\\ 0\\ a}u,\qquad y=\bm{1 & -1 & b}x$$

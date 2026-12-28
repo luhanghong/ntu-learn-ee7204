@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`积分器系数矩阵求最小实现，Lyapunov 方法配置极点`,
   source: {
     kind: "assignment", label: "Assignment 2 Q3", short: "A2 Q3",
-    ref: "../04-assignments/02-assignment-2/assignment-02.md"
+    ref: "../../04-assignments/02-assignment-2/assignment-02.md"
   },
   statement: String.raw`<p>Given a matrix transfer function $G(s)=\bm{\frac{2}{s+1} & \frac{2}{s+4}\\ \frac{s+2}{(s+1)^2} & \frac{s+2}{(s+4)(s+1)}}$, determine a minimal realization of G(s) by using integrator coefficient metrices. Design a state feedback law u=r-kx, that assigns all system poles to s=-3 by using the Lyapunov method.</p>`,
   idea: String.raw`<p>不考的题，<mark>只看思路</mark>：$G$ 仍是一列乘一行，用作业 Q2 的同一个技巧写出互质分式和 3 维实现；再选 $F$ 和 $\bar K$，解 $AT-TF=B\bar K$，$K=\bar KT^{-1}$。</p>

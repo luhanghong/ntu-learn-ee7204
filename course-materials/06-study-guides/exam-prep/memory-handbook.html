@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Memory Handbook</title>
 <!-- Course part: Part I (Prof. Xie Lihua, School of EEE) and Part II (Prof. Su Rong, School of EEE). Pre-exam memory handbook by final-exam slot; sources: the chapter pages, the exam trainer knowledge points and exam-focus.html. The mnemonics (.rhyme) are self-made. -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
 <style>
 /* Page-only styles: memory cards, mnemonics and the recall drill. */
 .mem-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 14px; margin: 14px 0 22px; }
@@ -210,7 +210,7 @@ body.only-unknown .mem.known { display: none; }
   <li>Modes that cancel in the output (all three years): the response is simpler than $e^{At}$; state why.<div class="zh-line">输出中被抵消的模态（三年都有）：响应比 $e^{At}$ 简单，要写出原因</div></li>
   <li>Polynomial method: differentiate with respect to $\lambda$, so $\frac{d}{d\lambda}e^{\lambda t}=te^{\lambda t}$.<div class="zh-line">多项式法是对 $\lambda$ 求导，会多出一个 $t$</div></li>
 </ul></div>
-<p class="src-links">Study: <a href="chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Jordan form</a>, <a href="chapter-03-solution-of-state-space-equations.html#m-jor">Ch.3 Jordan route</a>, <a href="chapter-03-solution-of-state-space-equations.html#sol">Ch.3 response</a>, <a href="chapter-04-stability.html#lyap">Ch.4 Lyapunov equation</a>. Evidence: <a href="exam-focus.html#s-q1">slot map</a>, <a href="exam-focus.html#p-q1">2026 prediction</a>, <a href="exam-focus.html#h-inverse">inverse up to 3&times;3</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q1.</p>
+<p class="src-links">Study: <a href="../chapters/chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Jordan form</a>, <a href="../chapters/chapter-03-solution-of-state-space-equations.html#m-jor">Ch.3 Jordan route</a>, <a href="../chapters/chapter-03-solution-of-state-space-equations.html#sol">Ch.3 response</a>, <a href="../chapters/chapter-04-stability.html#lyap">Ch.4 Lyapunov equation</a>. Evidence: <a href="exam-focus.html#s-q1">slot map</a>, <a href="exam-focus.html#p-q1">2026 prediction</a>, <a href="exam-focus.html#h-inverse">inverse up to 3&times;3</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q1.</p>
 
 <!-- ============================ Q2 ============================ -->
 <h2 id="q2" data-toc="&#x32;&#xFE0F;&#x20E3; Q2 Controllability">&#x32;&#xFE0F;&#x20E3; Q2: controllability, observability, decompositions</h2>
@@ -326,7 +326,7 @@ body.only-unknown .mem.known { display: none; }
   <li>An eigenvalue on the imaginary axis counts as unstable for stabilizable and detectable.<div class="zh-line">虚轴上的特征值在判断可镇定、可检测时算不稳定</div></li>
   <li>Multi-input: $n-\operatorname{rank}B+1$ blocks of $\mathcal C$ are enough; do not stop at a square sub-matrix.<div class="zh-line">多输入只需 $n-\operatorname{rank}B+1$ 块；不要只看一个方阵子块</div></li>
 </ul></div>
-<p class="src-links">Study: <a href="chapter-05-controllability-and-observability.html#rank">Ch.5 rank test</a>, <a href="chapter-05-controllability-and-observability.html#kalman">Ch.5 Kalman</a>, <a href="chapter-05-controllability-and-observability.html#stab">Ch.5 stabilizable</a>, <a href="chapter-01-introduction-to-dynamical-systems.html#ccf">Ch.1 canonical form</a>. Evidence: <a href="exam-focus.html#s-q2">slot map</a>, <a href="exam-focus.html#p-q2">2026 prediction</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q2.</p>
+<p class="src-links">Study: <a href="../chapters/chapter-05-controllability-and-observability.html#rank">Ch.5 rank test</a>, <a href="../chapters/chapter-05-controllability-and-observability.html#kalman">Ch.5 Kalman</a>, <a href="../chapters/chapter-05-controllability-and-observability.html#stab">Ch.5 stabilizable</a>, <a href="../chapters/chapter-01-introduction-to-dynamical-systems.html#ccf">Ch.1 canonical form</a>. Evidence: <a href="exam-focus.html#s-q2">slot map</a>, <a href="exam-focus.html#p-q2">2026 prediction</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q2.</p>
 
 <!-- ============================ Q3(a) ============================ -->
 <h2 id="q3a" data-toc="&#x33;&#xFE0F;&#x20E3; Q3(a) Stability">&#x33;&#xFE0F;&#x20E3; Q3(a): stability</h2>
@@ -427,7 +427,7 @@ body.only-unknown .mem.known { display: none; }
   <li>Stopping at "$\dot V\le0$, so asymptotically stable": the semidefinite case needs (ii)'.<div class="zh-line">只写"$\dot V\le0$ 所以渐近稳定"：半负定必须补 (ii)'</div></li>
   <li>Declaring "not BIBO stable" before factoring the numerator.<div class="zh-line">没分解分子就下"不是 BIBO 稳定"的结论</div></li>
 </ul></div>
-<p class="src-links">Study: <a href="chapter-04-stability.html#nl">Ch.4 nonlinear</a>, <a href="chapter-04-stability.html#versus">Ch.4 BIBO vs internal</a>, <a href="chapter-01-introduction-to-dynamical-systems.html#lin">Ch.1 linearization</a>. Evidence: <a href="exam-focus.html#s-q3a">slot map</a>, <a href="exam-focus.html#p-q3a">2026 prediction</a>, <a href="exam-focus.html#h-nl">Week 6</a>, <a href="exam-focus.html#h-w07">Week 7</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q3(a).</p>
+<p class="src-links">Study: <a href="../chapters/chapter-04-stability.html#nl">Ch.4 nonlinear</a>, <a href="../chapters/chapter-04-stability.html#versus">Ch.4 BIBO vs internal</a>, <a href="../chapters/chapter-01-introduction-to-dynamical-systems.html#lin">Ch.1 linearization</a>. Evidence: <a href="exam-focus.html#s-q3a">slot map</a>, <a href="exam-focus.html#p-q3a">2026 prediction</a>, <a href="exam-focus.html#h-nl">Week 6</a>, <a href="exam-focus.html#h-w07">Week 7</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q3(a).</p>
 
 <!-- ============================ Q3(b) ============================ -->
 <h2 id="q3b" data-toc="&#x1F9EE; Q3(b) Polynomial matrix">&#x1F9EE; Q3(b): one polynomial-matrix property</h2>
@@ -496,7 +496,7 @@ body.only-unknown .mem.known { display: none; }
   <li>The calculator may check arithmetic but cannot give the row Hermite form: show the row operations (Week 8).<div class="zh-line">计算器可以核对运算，但不能直接给出行 Hermite 形：行变换步骤要写出（第 8 周）</div></li>
   <li>In 2025-2026 Q3(b) the letters are $XP+YQ=I$ with $P$ in the role of $D$: read which matrix is square before testing.<div class="zh-line">2025-2026 Q3(b) 写成 $XP+YQ=I$，$P$ 相当于 $D$：先看清哪个是方阵</div></li>
 </ul></div>
-<p class="src-links">Study: <a href="chapter-07-polynomial-fraction-description.html#basics">Ch.7 unimodular, rank</a>, <a href="chapter-07-polynomial-fraction-description.html#coprime">Ch.7 coprimeness</a>. Evidence: <a href="exam-focus.html#s-q3b">slot map</a>, <a href="exam-focus.html#h-order">Week 8 method order</a>, <a href="exam-focus.html#h-hermite">Hermite form</a>, <a href="exam-focus.html#h-bezout">Bezout</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q3(b).</p>
+<p class="src-links">Study: <a href="../chapters/chapter-07-polynomial-fraction-description.html#basics">Ch.7 unimodular, rank</a>, <a href="../chapters/chapter-07-polynomial-fraction-description.html#coprime">Ch.7 coprimeness</a>. Evidence: <a href="exam-focus.html#s-q3b">slot map</a>, <a href="exam-focus.html#h-order">Week 8 method order</a>, <a href="exam-focus.html#h-hermite">Hermite form</a>, <a href="exam-focus.html#h-bezout">Bezout</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q3(b).</p>
 
 <!-- ============================ Q4 ============================ -->
 <h2 id="q4" data-toc="&#x34;&#xFE0F;&#x20E3; Q4 Fractions">&#x34;&#xFE0F;&#x20E3; Q4: fractions, coprimeness, poles and zeros</h2>
@@ -584,7 +584,7 @@ body.only-unknown .mem.known { display: none; }
   <li>The lcm of the entries understates the McMillan degree: use all minors.<div class="zh-line">只看元素的最小公倍式会低估 McMillan 阶</div></li>
   <li>2025-2026 Q4: $s=0$ is not a zero, because not every maximal minor vanishes there over the pole polynomial.<div class="zh-line">2025-2026 Q4：$s=0$ 不是零点，因为不是所有最高阶子式的分子都在那里为零</div></li>
 </ul></div>
-<p class="src-links">Study: <a href="chapter-07-polynomial-fraction-description.html#gcrd">Ch.7 GCRD</a>, <a href="chapter-07-polynomial-fraction-description.html#colred">Ch.7 column reduced</a>, <a href="chapter-07-polynomial-fraction-description.html#mcmillan">Ch.7 McMillan</a>, <a href="chapter-08-polynomial-fraction-applications.html#poles">Ch.8 poles</a>, <a href="chapter-08-polynomial-fraction-applications.html#zeros">Ch.8 zeros</a>. Evidence: <a href="exam-focus.html#s-q4">slot map</a>, <a href="exam-focus.html#p-q4">2026 prediction</a>, <a href="exam-focus.html#h-gcrd">Week 8</a>, <a href="exam-focus.html#h-colred">Theorem 7.11</a>, <a href="exam-focus.html#h-mcmillan">Week 9</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q4.</p>
+<p class="src-links">Study: <a href="../chapters/chapter-07-polynomial-fraction-description.html#gcrd">Ch.7 GCRD</a>, <a href="../chapters/chapter-07-polynomial-fraction-description.html#colred">Ch.7 column reduced</a>, <a href="../chapters/chapter-07-polynomial-fraction-description.html#mcmillan">Ch.7 McMillan</a>, <a href="../chapters/chapter-08-polynomial-fraction-applications.html#poles">Ch.8 poles</a>, <a href="../chapters/chapter-08-polynomial-fraction-applications.html#zeros">Ch.8 zeros</a>. Evidence: <a href="exam-focus.html#s-q4">slot map</a>, <a href="exam-focus.html#p-q4">2026 prediction</a>, <a href="exam-focus.html#h-gcrd">Week 8</a>, <a href="exam-focus.html#h-colred">Theorem 7.11</a>, <a href="exam-focus.html#h-mcmillan">Week 9</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q4.</p>
 
 <!-- ============================ Q5 ============================ -->
 <h2 id="q5" data-toc="&#x35;&#xFE0F;&#x20E3; Q5 Compensator">&#x35;&#xFE0F;&#x20E3; Q5: compensator design, internal model, tracking</h2>
@@ -715,7 +715,7 @@ body.only-unknown .mem.known { display: none; }
   <li>A zero or negative coefficient in $F$ or $\Delta_f$ means unstable: recheck the matching.<div class="zh-line">闭环多项式出现零或负系数就不稳定，要重新检查</div></li>
   <li>Mixing the sign conventions of Ch.9 inside one answer.<div class="zh-line">在同一道题里混用第 9 章的两种符号约定</div></li>
 </ul></div>
-<p class="src-links">Study: <a href="chapter-10-pole-placement-and-robust-tracking.html#dioph">Ch.10 Diophantine</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#imp">Ch.10 internal model</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#embed">Ch.10 embedded model</a>, <a href="chapter-09-state-feedback-and-state-estimation.html#track">Ch.9 integral action</a>, <a href="chapter-09-state-feedback-and-state-estimation.html#place">Ch.9 pole placement</a>. Evidence: <a href="exam-focus.html#s-q5">slot map</a>, <a href="exam-focus.html#p-q5">2026 prediction</a>, <a href="exam-focus.html#h-robust">Week 10</a>, <a href="exam-focus.html#h-brute">brute force</a>, <a href="exam-focus.html#h-w13">Week 13</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q5.</p>
+<p class="src-links">Study: <a href="../chapters/chapter-10-pole-placement-and-robust-tracking.html#dioph">Ch.10 Diophantine</a>, <a href="../chapters/chapter-10-pole-placement-and-robust-tracking.html#imp">Ch.10 internal model</a>, <a href="../chapters/chapter-10-pole-placement-and-robust-tracking.html#embed">Ch.10 embedded model</a>, <a href="../chapters/chapter-09-state-feedback-and-state-estimation.html#track">Ch.9 integral action</a>, <a href="../chapters/chapter-09-state-feedback-and-state-estimation.html#place">Ch.9 pole placement</a>. Evidence: <a href="exam-focus.html#s-q5">slot map</a>, <a href="exam-focus.html#p-q5">2026 prediction</a>, <a href="exam-focus.html#h-robust">Week 10</a>, <a href="exam-focus.html#h-brute">brute force</a>, <a href="exam-focus.html#h-w13">Week 13</a>. Drill: <a href="exam-trainer.html">Exam Trainer</a> Q5.</p>
 
 <!-- ============================ TOOLS ============================ -->
 <h2 id="tools" data-toc="&#x1F9F0; Shared tools">&#x1F9F0; Shared tools used in several slots</h2>

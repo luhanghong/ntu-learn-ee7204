@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`内部稳定与 BIBO 稳定（不稳定零极点对消）`,
   source: {
     kind: "final", label: "Final 2023-2024 Q3(a)", short: "23/24 Q3(a)", marks: "10",
-    ref: "../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
+    ref: "../../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
   },
   statement: String.raw`<p>Consider the linear time-invariant system</p>
 $$\dot x(t)=Ax(t)+Bu(t),\qquad y(t)=Cx(t)$$

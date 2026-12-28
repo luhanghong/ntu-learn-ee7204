@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Past Exam 2023-2024</title>
 <!-- Course part: Part I and Part II (final examination covering both parts); source: ../05-past-exam-papers/ay2023-2024-sem1/. -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<link rel="stylesheet" href="assets/mock.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
-<script defer src="assets/mock-timer.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<link rel="stylesheet" href="../assets/mock.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
+<script defer src="../assets/mock-timer.js"></script>
 <style>
   .qbox ol.parts.num { list-style: decimal; }
 </style>
@@ -26,7 +26,7 @@
 <section class="hero">
   <div class="kicker">Final exam, Semester 1 2023-2024 (November / December 2023): both parts, 5 questions of 20 marks, 3 hours, closed book</div>
   <h1>Past paper 2023-2024: Jordan form, a parametric controllability test, fractions and a five-pole compensator</h1>
-  <p class="sub">The real paper, question by question, with full worked solutions. Every number on this page was checked with exact symbolic arithmetic. The marks per part are the paper's own. Source: <a href="../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md">transcription</a> of the <a href="../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.pdf">scan</a>.</p>
+  <p class="sub">The real paper, question by question, with full worked solutions. Every number on this page was checked with exact symbolic arithmetic. The marks per part are the paper's own. Source: <a href="../../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md">transcription</a> of the <a href="../../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.pdf">scan</a>.</p>
   <p class="zh-line">真实期末试卷，逐题给出完整解答；所有数值都用精确符号运算验证过，分值为原卷分值。原卷见转录文件和扫描件。</p>
 </section>
 
@@ -325,7 +325,7 @@
 <div class="qbox">
   <span class="marks">20 marks</span>
   <p>In the unity-feedback loop of Figure 1, $G(s)=\dfrac{s-1}{s^2-2}$ is the plant; $w$ and $r$ are the external disturbance and reference.</p>
-  <figure class="src-fig"><a href="assets/figures/ay2324-q5-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/ay2324-q5-fig1.png" width="580" height="165" decoding="async" alt="Figure 1: unity-feedback loop. r minus y gives e, which drives C(s); the disturbance w is added to the output of C(s); the sum drives G(s), whose output y is fed back."></a><figcaption>Figure 1, cropped from the exam scan (page 3)</figcaption></figure>
+  <figure class="src-fig"><a href="../assets/figures/ay2324-q5-fig1.png" target="_blank" rel="noopener"><img src="../assets/figures/ay2324-q5-fig1.png" width="580" height="165" decoding="async" alt="Figure 1: unity-feedback loop. r minus y gives e, which drives C(s); the disturbance w is added to the output of C(s); the sum drives G(s), whose output y is fed back."></a><figcaption>Figure 1, cropped from the exam scan (page 3)</figcaption></figure>
   <ol class="parts">
     <li>(a) Assume $w(t)=0$. Design a compensator $C(s)$ such that the closed-loop transfer function has five stable poles at $-1,-1,-1,-1,-1$, and the system can track any step reference signal asymptotically. <span class="m">14 marks</span></li>
     <li>(b) Assume $w(t)$ is an arbitrary step function. Design $C(s)$ such that the closed loop has five stable poles at $-1$ (five times), and the system can robustly track any step reference asymptotically and reject the impact of $w(t)$ asymptotically. <span class="m">6 marks</span></li>
@@ -382,17 +382,17 @@
 
 <!-- ============================ AFTER ============================ -->
 <h2 id="review" data-toc="&#x1F4CC; After the paper">&#x1F4CC; After the paper: where each question comes from</h2>
-<p class="lede">Route each lost mark to its chapter page. The cross-year patterns (which question types repeat, and what the lecturers said in class) are collected on the <a href="exam-focus.html">exam focus</a> page.</p>
+<p class="lede">Route each lost mark to its chapter page. The cross-year patterns (which question types repeat, and what the lecturers said in class) are collected on the <a href="../exam-prep/exam-focus.html">exam focus</a> page.</p>
 <p class="zh-line">把每个丢分点对应到章节页面复习；跨年份的题型规律和老师课上的提示汇总在考点总览页。</p>
 <div class="tbl-wrap">
 <table>
   <tr><th>Question</th><th>Topic</th><th>Go back to</th></tr>
-  <tr><td>Q1</td><td>Jordan form, $e^{At}$, full response<div class="zh-line">Jordan 形、$e^{At}$、全响应</div></td><td><a href="chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Tool 4</a>, <a href="chapter-03-solution-of-state-space-equations.html#m-jor">Ch.3 Jordan method</a>, <a href="chapter-03-solution-of-state-space-equations.html#sol">Ch.3 Type 2</a></td></tr>
-  <tr><td>Q2</td><td>Controllability with a parameter, decomposition, stabilizability<div class="zh-line">含参数的能控性、能控性分解、可镇定性</div></td><td><a href="chapter-05-controllability-and-observability.html#param">Ch.5 Type 7</a>, <a href="chapter-05-controllability-and-observability.html#kalman">Type 6</a>, <a href="chapter-05-controllability-and-observability.html#stab">Type 5</a></td></tr>
-  <tr><td>Q3(a)</td><td>Internal vs BIBO stability<div class="zh-line">内部稳定与 BIBO 稳定</div></td><td><a href="chapter-04-stability.html#versus">Ch.4 Type 4</a></td></tr>
-  <tr><td>Q3(b)</td><td>Rank of a polynomial matrix<div class="zh-line">多项式矩阵的秩</div></td><td><a href="chapter-07-polynomial-fraction-description.html#basics">Ch.7 Type 1</a></td></tr>
-  <tr><td>Q4</td><td>Fraction from $N$, coprimeness, column reduced, McMillan degree<div class="zh-line">由 $N$ 求分式、互质、列既约、McMillan 阶</div></td><td><a href="chapter-07-polynomial-fraction-description.html#coprime">Ch.7 Type 4</a>, <a href="chapter-07-polynomial-fraction-description.html#colred">Type 6</a>, <a href="chapter-08-polynomial-fraction-applications.html#poles">Ch.8 Type 3</a></td></tr>
-  <tr><td>Q5</td><td>Diophantine design, tracking, internal model<div class="zh-line">丢番图方程设计、跟踪、内模原理</div></td><td><a href="chapter-10-pole-placement-and-robust-tracking.html#dioph">Ch.10 Type 2</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#ptrack">Type 3</a>, <a href="chapter-10-pole-placement-and-robust-tracking.html#imp">Type 4</a></td></tr>
+  <tr><td>Q1</td><td>Jordan form, $e^{At}$, full response<div class="zh-line">Jordan 形、$e^{At}$、全响应</div></td><td><a href="../chapters/chapter-02-basics-of-linear-algebra.html#jordan">Ch.2 Tool 4</a>, <a href="../chapters/chapter-03-solution-of-state-space-equations.html#m-jor">Ch.3 Jordan method</a>, <a href="../chapters/chapter-03-solution-of-state-space-equations.html#sol">Ch.3 Type 2</a></td></tr>
+  <tr><td>Q2</td><td>Controllability with a parameter, decomposition, stabilizability<div class="zh-line">含参数的能控性、能控性分解、可镇定性</div></td><td><a href="../chapters/chapter-05-controllability-and-observability.html#param">Ch.5 Type 7</a>, <a href="../chapters/chapter-05-controllability-and-observability.html#kalman">Type 6</a>, <a href="../chapters/chapter-05-controllability-and-observability.html#stab">Type 5</a></td></tr>
+  <tr><td>Q3(a)</td><td>Internal vs BIBO stability<div class="zh-line">内部稳定与 BIBO 稳定</div></td><td><a href="../chapters/chapter-04-stability.html#versus">Ch.4 Type 4</a></td></tr>
+  <tr><td>Q3(b)</td><td>Rank of a polynomial matrix<div class="zh-line">多项式矩阵的秩</div></td><td><a href="../chapters/chapter-07-polynomial-fraction-description.html#basics">Ch.7 Type 1</a></td></tr>
+  <tr><td>Q4</td><td>Fraction from $N$, coprimeness, column reduced, McMillan degree<div class="zh-line">由 $N$ 求分式、互质、列既约、McMillan 阶</div></td><td><a href="../chapters/chapter-07-polynomial-fraction-description.html#coprime">Ch.7 Type 4</a>, <a href="../chapters/chapter-07-polynomial-fraction-description.html#colred">Type 6</a>, <a href="../chapters/chapter-08-polynomial-fraction-applications.html#poles">Ch.8 Type 3</a></td></tr>
+  <tr><td>Q5</td><td>Diophantine design, tracking, internal model<div class="zh-line">丢番图方程设计、跟踪、内模原理</div></td><td><a href="../chapters/chapter-10-pole-placement-and-robust-tracking.html#dioph">Ch.10 Type 2</a>, <a href="../chapters/chapter-10-pole-placement-and-robust-tracking.html#ptrack">Type 3</a>, <a href="../chapters/chapter-10-pole-placement-and-robust-tracking.html#imp">Type 4</a></td></tr>
 </table>
 </div>
 

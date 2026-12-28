@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Ch.7 Speed Guide: Polynomial Fraction Description</title>
 <!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE). -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
 <style>
 /* Page-specific additions for Chapter 7 (shared files stay untouched). */
 .widget .btn.on { background: var(--ink); color: #fff; }
@@ -124,7 +124,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
       </ul>
     </div>
   </div>
-  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="../exam-prep/exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
   <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
 </section>
 
@@ -214,7 +214,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="basics" data-exam="high" data-exam-ev="2023-2024 and 2024-2025 Q3(b)" data-exam-ref="exam-focus.html#s-q3b" data-toc="&#x1F9EE; Type 1: unimodular, rank">&#x1F9EE; Type 1: nonsingular, unimodular, rank</h2>
+<h2 id="basics" data-exam="high" data-exam-ev="2023-2024 and 2024-2025 Q3(b)" data-exam-ref="../exam-prep/exam-focus.html#s-q3b" data-toc="&#x1F9EE; Type 1: unimodular, rank">&#x1F9EE; Type 1: nonsingular, unimodular, rank</h2>
 <p class="lede">Everything in the chapter is built from square polynomial matrices whose determinant is either a real polynomial or a nonzero constant. Classifying one takes a single determinant (slides 1 to 3).</p>
 <p class="zh-line">本章的一切都建立在多项式方阵上：行列式要么是非零多项式，要么是非零常数。判断它属于哪一类，只需要算一个行列式。</p>
 <ul class="recall">
@@ -357,7 +357,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="mcmillan" data-exam="high" data-exam-ev="2023-2024 Q4; 2025-2026 Q4 dimension" data-exam-ref="exam-focus.html#s-q4" data-toc="&#x1F522; Type 2: McMillan degree">&#x1F522; Type 2: characteristic polynomial and McMillan degree</h2>
+<h2 id="mcmillan" data-exam="high" data-exam-ev="2023-2024 Q4; 2025-2026 Q4 dimension" data-exam-ref="../exam-prep/exam-focus.html#s-q4" data-toc="&#x1F522; Type 2: McMillan degree">&#x1F522; Type 2: characteristic polynomial and McMillan degree</h2>
 <p class="lede">For a scalar $n(s)/d(s)$ in lowest terms the "order" is $\deg d$. For a matrix you need the denominators of <em>all</em> its minors (Definition 7.4, slides 4 to 6).</p>
 <p class="zh-line">标量传递函数约分后的阶就是分母次数；矩阵则要看它所有阶子式的分母。</p>
 <ul class="recall">
@@ -508,7 +508,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="gcrd" data-exam="high" data-exam-ev="Q4 in 2 finals; Week 8: &quot;frequently&quot;" data-exam-ref="exam-focus.html#h-gcrd" data-toc="&#x1FA93; Type 3: GCRD by row ops">&#x1FA93; Type 3: polynomial fractions and the GCRD by row operations</h2>
+<h2 id="gcrd" data-exam="high" data-exam-ev="Q4 in 2 finals; Week 8: &quot;frequently&quot;" data-exam-ref="../exam-prep/exam-focus.html#h-gcrd" data-toc="&#x1FA93; Type 3: GCRD by row ops">&#x1FA93; Type 3: polynomial fractions and the GCRD by row operations</h2>
 <p class="lede">A right fraction is never unique: any common right factor $R$ of $N$ and $D$ can be pulled out without changing $G$. The greatest one is found by row operations on the stacked matrix $[D;\,N]$ (Theorems 7.1 and 7.2, slides 9 to 20).</p>
 <p class="zh-line">右分式从来不唯一：$N$ 与 $D$ 的任何公共右因子都可以提出来而不改变 $G$。最大的那个可以通过对堆叠矩阵 $[D;\,N]$ 做行变换求得。</p>
 <ul class="recall">
@@ -665,7 +665,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="coprime" data-exam="core" data-exam-ev="all 3 finals (Q4 twice, Bezout in Q3(b))" data-exam-ref="exam-focus.html#s-q4" data-toc="&#x1F50E; Type 4: coprimeness tests">&#x1F50E; Type 4: coprimeness tests</h2>
+<h2 id="coprime" data-exam="core" data-exam-ev="all 3 finals (Q4 twice, Bezout in Q3(b))" data-exam-ref="../exam-prep/exam-focus.html#s-q4" data-toc="&#x1F50E; Type 4: coprimeness tests">&#x1F50E; Type 4: coprimeness tests</h2>
 <p class="lede">You rarely need the whole Hermite reduction to answer "are $N$ and $D$ right coprime?". Theorem 7.3 gives two shortcuts: a rank test at finitely many points, and a Bezout identity as a certificate (slides 21 to 23).</p>
 <p class="zh-line">判断右互质通常不必做完整的 Hermite 化简。定理 7.3 给出两条捷径：在有限个点上检查秩，或者给出 Bezout 恒等式作为证明。</p>
 <ul class="recall">
@@ -845,7 +845,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="crpfd" data-exam="high" data-exam-ev="2023-2024 and 2024-2025 Q4" data-exam-ref="exam-focus.html#s-q4" data-toc="&#x2702;&#xFE0F; Type 5: coprime fractions">&#x2702;&#xFE0F; Type 5: coprime fractions, left fractions, and Theorem 7.9</h2>
+<h2 id="crpfd" data-exam="high" data-exam-ev="2023-2024 and 2024-2025 Q4" data-exam-ref="../exam-prep/exam-focus.html#s-q4" data-toc="&#x2702;&#xFE0F; Type 5: coprime fractions">&#x2702;&#xFE0F; Type 5: coprime fractions, left fractions, and Theorem 7.9</h2>
 <p class="lede">Put Types 3 and 4 together and you can produce a coprime right fraction for any $G(s)$. It is essentially unique, its left twin has the same determinant up to a constant, and the roots of that determinant are the poles of $G$ (slides 24 to 38).</p>
 <p class="zh-line">把题型 3 和 4 合起来，就能为任何 $G(s)$ 求出互质右分式。它在幺模意义下唯一，对应的互质左分式的分母行列式只差一个常数，这个行列式的根就是 $G$ 的极点。</p>
 <ul class="recall">
@@ -1014,7 +1014,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
-<h2 id="colred" data-exam="high" data-exam-ev="Q4 in 2 finals; Week 13: only occasionally" data-exam-ref="exam-focus.html#h-colred" data-toc="&#x1F4CF; Type 6: column reduced">&#x1F4CF; Type 6: column degrees, $D_{hc}$, column reduced</h2>
+<h2 id="colred" data-exam="high" data-exam-ev="Q4 in 2 finals; Week 13: only occasionally" data-exam-ref="../exam-prep/exam-focus.html#h-colred" data-toc="&#x1F4CF; Type 6: column reduced">&#x1F4CF; Type 6: column degrees, $D_{hc}$, column reduced</h2>
 <p class="lede">Two coprime fractions of the same $G$ can have very different column degrees (Example 7.11). A <strong>column reduced</strong> $D$ is the one without hidden cancellation: its column degrees add up to $\deg\det D$, and only then do they decide strict properness. Chapter 8 builds its realization on such a $D$ (slides 39 to 50).</p>
 <p class="zh-line">同一个 $G$ 的两个互质分式，列次数可能相差很大（例 7.11）。列既约的 $D$ 没有“隐藏的抵消”：列次数之和等于 $\deg\det D$，也只有这时列次数才能判断严格真。第 8 章的实现就建立在这样的 $D$ 上。</p>
 <ul class="recall">
@@ -1266,7 +1266,7 @@ table.rk td, table.rk th { font-size: 14.5px; padding: 5px 9px; }
 </div>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch78" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="../exam-prep/exam-focus.html#w-ch78" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
 <p class="lede">Proof ideas, side examples and the full list of slide corrections. Read once, do not memorize.</p>
 <p class="zh-line">证明思路、旁支例题和讲义勘误的完整列表，看一遍即可，不必记忆。</p>
 

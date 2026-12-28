@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`重特征值但可对角化：对角形与 $e^{At}$`,
   source: {
     kind: "assignment", label: "Assignment 1 Q2(a)", short: "A1 Q2(a)",
-    ref: "../04-assignments/01-assignment-1/assignment-01.md"
+    ref: "../../04-assignments/01-assignment-1/assignment-01.md"
   },
   statement: String.raw`<p>(a) Find a linear transformation that transforms the matrices</p>
 $$A=\bm{1 & 0 & 2\\ 0 & 1 & 0\\ 0 & 0 & -1},$$

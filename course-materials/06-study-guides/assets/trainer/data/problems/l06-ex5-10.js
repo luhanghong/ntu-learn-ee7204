@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`用 PBH 判据判断能观性（四阶）`,
   source: {
     kind: "lecture", label: "Lecture 6 Example 5.10", short: "L6 Ex 5.10",
-    ref: "../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.md"
+    ref: "../../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.md"
   },
   statement: String.raw`<p>Determine if the following system is observable using the PBH test.</p>
 $$\dot x=\bm{0 & 1 & 0 & 0\\ 0 & 0 & -1 & 0\\ 0 & 0 & 0 & 1\\ 0 & 0 & 5 & 0}x,\qquad y=\bm{0 & 1 & 0 & -2\\ 1 & 0 & 1 & 0}x,\qquad n=4$$`,

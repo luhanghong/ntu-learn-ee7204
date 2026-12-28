@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`能控标准形、能控能观、Kalman 分解`,
   source: {
     kind: "final", label: "Final 2025-2026 Q2", short: "25/26 Q2", marks: "10 + 10",
-    ref: "../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
+    ref: "../../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
   },
   statement: String.raw`<p>Consider the linear time-invariant system $Y(s)=G(s)U(s)$, where $Y(s)$ and $U(s)$ are the Laplace transforms of the output $y(t)$ and the input $u(t)$, respectively, and $G(s)$ is the transfer function of the system given by</p>
 $$G(s)=\frac{s^2-s-2}{s^3+2s^2+4s+3}.$$

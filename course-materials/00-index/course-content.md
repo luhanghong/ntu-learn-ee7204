@@ -52,8 +52,8 @@ Weekly Media Gallery recordings (3 hours each, 13 weeks; Weeks 1 to 7 Prof. Xie 
 
 | Order | Item | Local status | Location |
 | ---: | --- | --- | --- |
-| 1 | EE7204 Linear Systems-Assignment #1 (take-home, 2026) | PDF + MD transcription (worked notes: `../06-study-guides/assignment-01-notes.html`) | `../04-assignments/01-assignment-1/` |
-| 2 | Assignment 2 (untitled one-page sheet, Part II; no deadline printed) | PDF + MD transcription (worked notes: `../06-study-guides/assignment-02-notes.html`) | `../04-assignments/02-assignment-2/` |
+| 1 | EE7204 Linear Systems-Assignment #1 (take-home, 2026) | PDF + MD transcription (worked notes: `../06-study-guides/assignment-notes/assignment-01-notes.html`) | `../04-assignments/01-assignment-1/` |
+| 2 | Assignment 2 (untitled one-page sheet, Part II; no deadline printed) | PDF + MD transcription (worked notes: `../06-study-guides/assignment-notes/assignment-02-notes.html`) | `../04-assignments/02-assignment-2/` |
 
 ## Past exam papers
 

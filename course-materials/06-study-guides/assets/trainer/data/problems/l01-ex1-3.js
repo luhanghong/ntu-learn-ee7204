@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`双真传递函数的能控标准形`,
   source: {
     kind: "lecture", label: "Lecture 1 Example 1.3", short: "L1 Ex 1.3",
-    ref: "../01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.md"
+    ref: "../../01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.md"
   },
   statement: String.raw`<p>Consider the SISO system described by the transfer function</p>
 $$\hat g(s)=\frac{4s^3+160s+720}{s^3+16s^2+194s+640}.$$

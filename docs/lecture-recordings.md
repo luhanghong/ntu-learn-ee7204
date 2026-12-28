@@ -62,7 +62,7 @@ in the recording (Weeks 9 and 10: the document camera shows only on a small proj
 view), since denser frames would not add text. A handwriting stretch shorter than about 150 s can fall between
 two sparse frames and be missed; the week's files say which mode was used. The transcript and its
 audit are the same in both modes.
-5. Analysis: the week's `README.md`, and exam hints added to `course-materials/06-study-guides/exam-focus.html`
+5. Analysis: the week's `README.md`, and exam hints added to `course-materials/06-study-guides/exam-prep/exam-focus.html`
    with week and timestamp.
 
 ## Captions-only stage

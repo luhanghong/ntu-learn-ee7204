@@ -14,11 +14,11 @@ TRAINER.add({
   titleZh: String.raw`内模补偿器设计，能否降低 $\deg A$`,
   source: {
     kind: "final", label: "Final 2024-2025 Q5", short: "24/25 Q5", marks: "12 + 8",
-    ref: "../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
+    ref: "../../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 13, 0:02 to 0:20" }],
   statement: String.raw`<p>Given the following block diagram in Figure 1, where $G(s)=\frac{1}{s-1}$ is the transfer function of the plant, $w$ and $r$ are step functions, representing external disturbance and reference signal, respectively, answer the following questions:</p>
-<figure class="src-fig"><a href="assets/figures/ay2425-q5-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/ay2425-q5-fig1.png" width="570" height="185" decoding="async" alt="Figure 1: unity-feedback loop. r minus y gives e, which drives C(s); the disturbance w is added to the output of C(s); the sum drives G(s), whose output y is fed back."></a><figcaption>Figure 1, cropped from the exam scan (page 4)</figcaption></figure>
+<figure class="src-fig"><a href="../assets/figures/ay2425-q5-fig1.png" target="_blank" rel="noopener"><img src="../assets/figures/ay2425-q5-fig1.png" width="570" height="185" decoding="async" alt="Figure 1: unity-feedback loop. r minus y gives e, which drives C(s); the disturbance w is added to the output of C(s); the sum drives G(s), whose output y is fed back."></a><figcaption>Figure 1, cropped from the exam scan (page 4)</figcaption></figure>
 <ol class="parts">
 <li>(a) Design a compensator $C(s)=\frac{B(s)}{A(s)}$ such that the transfer function of the closed-loop system has three stable poles at -1, -1, -2, and the system can track any step reference signal asymptotically and reject the impact of $w(t)$ asymptotically. <span class="m">12 marks</span></li>
 <li>(b) Is it possible to lower the degree of $A(s)$ even further, when designing a compensator $C(s)=\frac{B(s)}{A(s)}$, such that the closed-loop system is stable and can robustly track any step reference signal asymptotically and reject the impact of $w(t)$ asymptotically? If yes, provide one design. If not, give a reason. <span class="m">8 marks</span></li>

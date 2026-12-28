@@ -34,7 +34,7 @@ He reads the deck page by page in Acrobat with no ink. What the recording adds t
 
 ## Exam relevance
 
-The remarks already found by the caption scan are on the [exam focus](../../06-study-guides/exam-focus.html#hints) page: GCRD by elementary row operations "frequently appear in the final exam" (1:20), first check rank at the roots and use elementary operations only when that fails (1:34 to 1:36, 1:50), an advanced calculator is allowed (1:38), and left fractions are not tested (2:39). The full transcript adds:
+The remarks already found by the caption scan are on the [exam focus](../../06-study-guides/exam-prep/exam-focus.html#hints) page: GCRD by elementary row operations "frequently appear in the final exam" (1:20), first check rank at the roots and use elementary operations only when that fails (1:34 to 1:36, 1:50), an advanced calculator is allowed (1:38), and left fractions are not tested (2:39). The full transcript adds:
 
 - 1:14:23 to 1:14:32: "if you're not aiming for the row Hermite form, and then the final R(s) may not be unique. For me, if I want you to find a solution, I typically ask you to get the row Hermite form, then the solution is unique. Easy for me to mark." When a question asks for $R(s)$ or $U(s)$, end at the row Hermite form.
 - 1:38: the calculator "will not allow you [to?] directly calculate the [row?] [hermit?] [form.?]", so the reduction steps must be shown.
@@ -45,4 +45,4 @@ The remarks already found by the caption scan are on the [exam focus](../../06-s
 
 - Practise building a fraction both ways (with $d(s)I$ and column by column) for the $G(s)$ of the past Q4s, then test coprimeness by the rank at each root of $\det D$ before any row reduction.
 - Learn the row Hermite form well enough to stop at it: a triangular $R(s)$ that is not in row Hermite form is not unique, so it is not the expected final answer.
-- [Chapter 7 study guide](../../06-study-guides/chapter-07-polynomial-fraction-description.html).
+- [Chapter 7 study guide](../../06-study-guides/chapters/chapter-07-polynomial-fraction-description.html).

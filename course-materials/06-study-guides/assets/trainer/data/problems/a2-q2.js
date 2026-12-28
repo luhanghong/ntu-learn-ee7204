@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`$3\times2$ 传递矩阵：互质分式、极点零点、列既约、最小实现`,
   source: {
     kind: "assignment", label: "Assignment 2 Q2", short: "A2 Q2",
-    ref: "../04-assignments/02-assignment-2/assignment-02.md"
+    ref: "../../04-assignments/02-assignment-2/assignment-02.md"
   },
   statement: String.raw`<p>Given a matrix transfer function</p>
 $$G(s)=\bm{\frac{2}{s+1} & \frac{2}{s+4}\\[4pt] \frac{s+2}{(s+1)^2} & \frac{s+2}{(s+4)(s+1)}\\[4pt] \frac{s+2}{(s+1)(s+4)} & \frac{s+2}{(s+4)^2}}$$

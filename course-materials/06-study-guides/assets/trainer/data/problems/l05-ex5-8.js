@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`解 Lyapunov 方程判断渐近稳定`,
   source: {
     kind: "lecture", label: "Lecture 5, Example 5.8", short: "L5 Ex 5.8",
-    ref: "../01-lecture-notes/04-stability/lecture-05-stability.md"
+    ref: "../../01-lecture-notes/04-stability/lecture-05-stability.md"
   },
   statement: String.raw`<p>Consider the LTI system $\dot x=\bm{-1 & 1\\ 2 & -3}x$. Set $Q=I$. Solve the Lyapunov equation $A^TP+PA=-Q$ and determine whether the system is asymptotically stable.</p>`,
   idea: String.raw`<p><mark>Theorem 5.11：$\dot x=Ax$ 渐近稳定 $\iff$ 对 $Q=I$ 解出的 $P$ 正定。</mark>$P$ 对称，只有 3 个未知数；比较 $(1,1)$、$(1,2)$、$(2,2)$ 三个元素得到 3 个线性方程。最后用顺序主子式判正定。</p>`,

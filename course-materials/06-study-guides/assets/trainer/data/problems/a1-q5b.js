@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`状态反馈能否任意配置极点`,
   source: {
     kind: "assignment", label: "Assignment 1 Q5(b)", short: "A1 Q5(b)",
-    ref: "../04-assignments/01-assignment-1/assignment-01.md"
+    ref: "../../04-assignments/01-assignment-1/assignment-01.md"
   },
   statement: String.raw`<p>Consider the linear system</p>
 $$\dot x=\bm{-1 & 1 & 0\\ 0 & -1 & 1\\ 0 & 1 & -1}x+\bm{0\\ 1\\ 0}u,\qquad y=\bm{1 & 0 & 1}x$$

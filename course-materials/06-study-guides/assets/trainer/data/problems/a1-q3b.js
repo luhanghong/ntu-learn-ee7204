@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`平衡点、指数稳定与吸引域估计`,
   source: {
     kind: "assignment", label: "Assignment 1 Q3(b)", short: "A1 Q3(b)",
-    ref: "../04-assignments/01-assignment-1/assignment-01.md"
+    ref: "../../04-assignments/01-assignment-1/assignment-01.md"
   },
   statement: String.raw`<p>Consider the system</p>
 $$\begin{aligned}\dot x_1&=-2x_1+x_1\big(x_1^2+x_2^2\big)\\ \dot x_2&=-x_2+x_2\big(x_1^2+x_2^2\big)\end{aligned}$$

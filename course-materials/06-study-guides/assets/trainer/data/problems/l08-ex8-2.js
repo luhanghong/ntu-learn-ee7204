@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`例 8.2 与 8.3：极点、传输零点，以及元素零点的误导`,
   source: {
     kind: "lecture", label: "Lecture 8, Examples 8.2 and 8.3", short: "例 8.2/8.3",
-    ref: "../01-lecture-notes/08-polynomial-fraction-applications/lecture-08-polynomial-fraction-applications.md"
+    ref: "../../01-lecture-notes/08-polynomial-fraction-applications/lecture-08-polynomial-fraction-applications.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 9, 1:34" }],
   statement: String.raw`<p>Find the poles and transmission zeros of</p>

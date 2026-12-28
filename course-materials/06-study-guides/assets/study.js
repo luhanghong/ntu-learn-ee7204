@@ -41,6 +41,9 @@
   };
 
   var SITE = window.STUDY_SITE || { course: "", pages: [] };
+  /* Path from this page to the folder of index.html, read from this script's own src
+     ("../assets/study.js" gives "../"); the manifest paths are relative to that folder. */
+  var ROOT = document.currentScript.getAttribute("src").replace(/assets\/study\.js.*$/, "");
   /* Whole-site progress backup settings, or null to leave the backup buttons out. */
   var BACKUP = SITE.backup && SITE.backup.prefixes && SITE.backup.prefixes.length ? SITE.backup : null;
   /* Group headings of the guide switcher, keyed by "group" in assets/pages.js. */
@@ -53,6 +56,7 @@
 
   function zh() { return String.fromCharCode.apply(null, arguments); }
   function icon(cp) { return String.fromCodePoint(cp); }
+  function siteUrl(path) { return ROOT + path; }
 
   var ZH = {
     section: zh(0x672C, 0x8282),
@@ -361,7 +365,7 @@
 
     var head = make("div", "side-head");
     var course = make("a", "course", SITE.course);
-    course.href = SITE.pages.length ? SITE.pages[0].file : "#";
+    course.href = SITE.pages.length ? siteUrl(SITE.pages[0].file) : "#";
     head.appendChild(course);
 
     var guides = make("nav", "guides");
@@ -377,7 +381,7 @@
       }
       var li = make("li");
       var a = make("a");
-      a.href = p.file;
+      a.href = siteUrl(p.file);
       a.title = pageName(p);
       var num = make("span", "num");
       /* inner box: trimmed to the glyph in CSS; an emoji is not trimmed, two digits are set smaller */
@@ -611,7 +615,7 @@
         [[prev, "prev", "Previous", ZH.prev], [next, "next", "Next", ZH.next]].forEach(function (d) {
           if (!d[0]) { nav.appendChild(make("span")); return; }
           var a = make("a", d[1]);
-          a.href = d[0].file;
+          a.href = siteUrl(d[0].file);
           a.appendChild(glossed("small", "", (d[1] === "prev" ? icon(0x2190) + " " : "") + d[2] + (d[1] === "next" ? " " + icon(0x2192) : ""), d[3]));
           a.appendChild(make("span", "", pageName(d[0])));
           nav.appendChild(a);
@@ -723,7 +727,7 @@
 
   /* ---------- final exam levels ----------
      Markup contract (see README, "Final exam marks"):
-       <h2 id data-exam="core|high|med|low|out|none" data-exam-ev="3/3 finals" data-exam-ref="exam-focus.html#row">
+       <h2 id data-exam="core|high|med|low|out|none" data-exam-ev="3/3 finals" data-exam-ref="../exam-prep/exam-focus.html#row">
        <span class="xb" data-lvl="core"></span>   a static badge, filled here
        class="x-must" data-exam-ev="..."           a must-know block or list item
        .exam-card .xc-level                        filled with this page's level from assets/pages.js
@@ -777,12 +781,12 @@
     SITE.pages.forEach(function (p) {
       var ex = pageExam(p);
       if (!ex) { return; }
-      document.querySelectorAll(".guides a[href='" + p.file + "']").forEach(function (a) {
+      document.querySelectorAll(".guides a[href='" + siteUrl(p.file) + "']").forEach(function (a) {
         a.classList.add("x-" + ex.level);
         a.title += " (final exam: " + LEVELS[ex.level].en + ")";
       });
       if (main) {
-        main.querySelectorAll(".map a[href='" + p.file + "']").forEach(function (a) {
+        main.querySelectorAll(".map a[href='" + siteUrl(p.file) + "']").forEach(function (a) {
           a.insertBefore(levelBadge(ex.level, ex.ev, ""), a.firstChild);
         });
       }
@@ -791,7 +795,7 @@
     /* this chapter's exam card */
     var me = pageExam(SITE.pages[pageIndex()]);
     document.querySelectorAll(".exam-card .xc-level").forEach(function (slot) {
-      if (me) { slot.appendChild(levelBadge(me.level, me.ev, me.ref || "")); }
+      if (me) { slot.appendChild(levelBadge(me.level, me.ev, me.ref ? siteUrl(me.ref) : "")); }
     });
 
     if (!main) { return; }

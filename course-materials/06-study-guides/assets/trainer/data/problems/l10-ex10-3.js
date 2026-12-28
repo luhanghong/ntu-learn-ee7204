@@ -14,10 +14,10 @@ TRAINER.add({
   titleZh: String.raw`正弦扰动的内模：把 $s^2+4$ 放进 $A(s)$`,
   source: {
     kind: "lecture", label: "Lecture 10, Example 10.3", short: "Ex 10.3",
-    ref: "../01-lecture-notes/10-pole-placement-and-robust-tracking/lecture-10-pole-placement-and-robust-tracking.md"
+    ref: "../../01-lecture-notes/10-pole-placement-and-robust-tracking/lecture-10-pole-placement-and-robust-tracking.md"
   },
   statement: String.raw`<p>Consider the unity-feedback system in Fig. 9.2(b) with $\hat g(s)=1/s$. Design a proper compensator $C(s)=B(s)/A(s)$ so that the system will track asymptotically any step reference input and reject disturbance $w(t)=a\sin(2t+\theta)$ with unknown $a$ and $\theta$.</p>
-<figure class="src-fig"><a href="assets/figures/l10-ex10-3-fig9-2.png" target="_blank" rel="noopener"><img src="assets/figures/l10-ex10-3-fig9-2.png" width="722" height="185" decoding="async" alt="Figure 9.2: (a) r minus y gives e, which drives B(s)/A(s) and then the internal model 1/phi(s), together forming C(s); w is added at the plant input of g(s), whose output y is fed back. (b) The same loop with C(s) = B(s)/(A-tilde(s) phi(s))."></a><figcaption>Figure 9.2, cropped from the lecture deck (slide 10); this example uses (b)</figcaption></figure>
+<figure class="src-fig"><a href="../assets/figures/l10-ex10-3-fig9-2.png" target="_blank" rel="noopener"><img src="../assets/figures/l10-ex10-3-fig9-2.png" width="722" height="185" decoding="async" alt="Figure 9.2: (a) r minus y gives e, which drives B(s)/A(s) and then the internal model 1/phi(s), together forming C(s); w is added at the plant input of g(s), whose output y is fed back. (b) The same loop with C(s) = B(s)/(A-tilde(s) phi(s))."></a><figcaption>Figure 9.2, cropped from the lecture deck (slide 10); this example uses (b)</figcaption></figure>
 <p><small>The slide chooses $F(s)=(s+2)(s^2+2s+2)$.</small></p>`,
   idea: String.raw`<p><mark>先列出要消去的不稳定极点，再分配：</mark>阶跃参考的 $0$ 由对象自带的 $\frac1s$ 提供（误差 $\hat e=\frac{AD}{F}\hat r$ 里有 $D$）；正弦扰动的 $\pm j2$ 加在对象输入端，$\hat y_w=\frac{NA}{F}\hat w$ 里没有 $D$，只能由 $A(s)$ 提供。所以 $A=\tilde A_0(s^2+4)$。</p>`,
   route: [

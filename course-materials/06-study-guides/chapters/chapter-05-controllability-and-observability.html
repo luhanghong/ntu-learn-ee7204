@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Ch.5 Speed Guide: Controllability and Observability</title>
 <!-- Course part: Part I, lecturer Prof. Xie Lihua (School of EEE). -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
 <style>
 /* Page-specific additions for Chapter 5 (shared files stay untouched). */
 .widget .mat input[type="number"] { width: 62px; text-align: center; padding: 4px 2px; }
@@ -137,7 +137,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
       </ul>
     </div>
   </div>
-  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="../exam-prep/exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
   <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
 </section>
 
@@ -249,7 +249,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="rank" data-exam="core" data-exam-ev="every Q2" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F9EE; Type 1: rank test">&#x1F9EE; Type 1: the rank test</h2>
+<h2 id="rank" data-exam="core" data-exam-ev="every Q2" data-exam-ref="../exam-prep/exam-focus.html#s-q2" data-toc="&#x1F9EE; Type 1: rank test">&#x1F9EE; Type 1: the rank test</h2>
 <p class="lede">The default tool. Build the controllability matrix<span class="zh">能控性矩阵</span> column block by column block, or the observability matrix<span class="zh">能观性矩阵</span> row block by row block, and check for full rank<span class="zh">满秩</span>.</p>
 <p class="zh-line">最通用的方法：按列块构造能控性矩阵，或按行块构造能观性矩阵，然后判断是否满秩。</p>
 <ul class="recall">
@@ -477,7 +477,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="pbh" data-exam="med" data-exam-ev="a shortcut for Q2, 0/3 asked by name" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F50E; Type 2: PBH test">&#x1F50E; Type 2: PBH test and eigenvector test</h2>
+<h2 id="pbh" data-exam="med" data-exam-ev="a shortcut for Q2, 0/3 asked by name" data-exam-ref="../exam-prep/exam-focus.html#s-q2" data-toc="&#x1F50E; Type 2: PBH test">&#x1F50E; Type 2: PBH test and eigenvector test</h2>
 <p class="lede">The Popov-Belevitch-Hautus (PBH) test<span class="zh">PBH 判据</span> checks one eigenvalue at a time, so it tells you <strong>which mode</strong> is uncontrollable or unobservable. The slides abbreviate it "PHB".</p>
 <p class="zh-line">PBH 判据逐个特征值检查，所以能指出具体是哪个模态不能控或不能观。讲义上缩写成 PHB，是同一个东西。</p>
 <ul class="recall">
@@ -687,7 +687,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="modal" data-exam="med" data-exam-ev="a shortcut for Q2, 0/3 asked by name" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1FA9C; Type 3: diagonal, Jordan">&#x1FA9C; Type 3: diagonal and Jordan form, answer by inspection</h2>
+<h2 id="modal" data-exam="med" data-exam-ev="a shortcut for Q2, 0/3 asked by name" data-exam-ref="../exam-prep/exam-focus.html#s-q2" data-toc="&#x1FA9C; Type 3: diagonal, Jordan">&#x1FA9C; Type 3: diagonal and Jordan form, answer by inspection</h2>
 <p class="lede">When $A$ is diagonal<span class="zh">对角型</span> or in Jordan form<span class="zh">若尔当型</span>, each mode is its own little subsystem. You only have to look at which entries of $B$ and $C$ are zero.</p>
 <p class="zh-line">$A$ 为对角型或若尔当型时，每个模态都是一个独立的小子系统，只要看 $B$ 和 $C$ 中哪些元素为零即可。</p>
 <ul class="recall">
@@ -888,7 +888,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="dual" data-exam="med" data-exam-ev="a shortcut for Q2, 0/3 asked by name" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1FA9E; Type 4: duality">&#x1FA9E; Type 4: duality, learn one side only</h2>
+<h2 id="dual" data-exam="med" data-exam-ev="a shortcut for Q2, 0/3 asked by name" data-exam-ref="../exam-prep/exam-focus.html#s-q2" data-toc="&#x1FA9E; Type 4: duality">&#x1FA9E; Type 4: duality, learn one side only</h2>
 <p class="lede">Every observability statement is a controllability statement about the transposed system. This is the duality principle<span class="zh">对偶原理</span>.</p>
 <p class="zh-line">每一条能观性结论，都是转置系统的一条能控性结论，这就是对偶原理。只需要记住一边。</p>
 <ul class="recall">
@@ -973,7 +973,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="stab" data-exam="core" data-exam-ev="every Q2" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F6DF; Type 5: stabilizable">&#x1F6DF; Type 5: stabilizability and detectability</h2>
+<h2 id="stab" data-exam="core" data-exam-ev="every Q2" data-exam-ref="../exam-prep/exam-focus.html#s-q2" data-toc="&#x1F6DF; Type 5: stabilizable">&#x1F6DF; Type 5: stabilizability and detectability</h2>
 <p class="lede">A weaker, more practical demand: the modes you cannot control (or observe) are allowed to exist as long as they are <strong>stable on their own</strong>.</p>
 <p class="zh-line">比能控、能观弱一些但更实用的要求：允许存在不能控（不能观）的模态，只要这些模态本身是稳定的。</p>
 <ul class="recall">
@@ -1060,7 +1060,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
-<h2 id="kalman" data-exam="core" data-exam-ev="every Q2 asks a decomposition" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F9F1; Type 6: Kalman decomp.">&#x1F9F1; Type 6: Kalman decomposition, minimal realization, pole-zero cancellation</h2>
+<h2 id="kalman" data-exam="core" data-exam-ev="every Q2 asks a decomposition" data-exam-ref="../exam-prep/exam-focus.html#s-q2" data-toc="&#x1F9F1; Type 6: Kalman decomp.">&#x1F9F1; Type 6: Kalman decomposition, minimal realization, pole-zero cancellation</h2>
 <p class="lede">When a rank test fails, a change of coordinates separates the part the input can reach from the part it cannot. The transfer function only keeps the reachable and visible part.</p>
 <p class="zh-line">秩判据不通过时，可以通过坐标变换把“输入够得着的部分”和“够不着的部分”分开。传递函数里只保留既能控又能观的部分。</p>
 <ul class="recall">
@@ -1246,7 +1246,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 7 ============================ -->
-<h2 id="param" data-exam="high" data-exam-ev="2023-2024 Q2 (a parameter)" data-exam-ref="exam-focus.html#s-q2" data-toc="&#x1F39B;&#xFE0F; Type 7: parameters">&#x1F39B;&#xFE0F; Type 7: "for which values of $a$ ...?"</h2>
+<h2 id="param" data-exam="high" data-exam-ev="2023-2024 Q2 (a parameter)" data-exam-ref="../exam-prep/exam-focus.html#s-q2" data-toc="&#x1F39B;&#xFE0F; Type 7: parameters">&#x1F39B;&#xFE0F; Type 7: "for which values of $a$ ...?"</h2>
 <p class="lede">A parameter sits somewhere in $A$, $B$ or $C$. You are asked for the values that keep (or destroy) controllability or observability.</p>
 <p class="zh-line">矩阵里含有参数，题目问参数取何值时系统能控（能观），或者何时失去能控性（能观性）。</p>
 <ul class="recall">
@@ -1358,7 +1358,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 8 ============================ -->
-<h2 id="gram" data-exam="low" data-exam-ev="0/3 finals; not in the Week 7 scope list" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x1F4CA; Type 8: Gramians">&#x1F4CA; Type 8: Gramians</h2>
+<h2 id="gram" data-exam="low" data-exam-ev="0/3 finals; not in the Week 7 scope list" data-exam-ref="../exam-prep/exam-focus.html#h-w07" data-toc="&#x1F4CA; Type 8: Gramians">&#x1F4CA; Type 8: Gramians</h2>
 <p class="lede">The controllability Gramian<span class="zh">能控性格拉姆矩阵</span> is the integral version of the rank test. It is the only test that also works for time-varying systems, and it hands you the steering input.</p>
 <p class="zh-line">格拉姆矩阵是秩判据的“积分版本”。它是唯一对时变系统也适用的判据，而且能直接给出把状态转移到目标的控制输入。</p>
 <ul class="recall">
@@ -1451,7 +1451,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ TYPE 9 ============================ -->
-<h2 id="dt" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="exam-focus.html#h-dt" data-toc="&#x23F1;&#xFE0F; Type 9: discrete, sampled">&#x23F1;&#xFE0F; Type 9: discrete time and sampled-data systems</h2>
+<h2 id="dt" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="../exam-prep/exam-focus.html#h-dt" data-toc="&#x23F1;&#xFE0F; Type 9: discrete, sampled">&#x23F1;&#xFE0F; Type 9: discrete time and sampled-data systems</h2>
 <p class="lede">The algebraic tests carry over unchanged. Two things are new: a discrete system needs up to $n$ steps, and sampling a controllable system can make it uncontrollable.</p>
 <p class="zh-line">代数判据原样照搬。新内容有两点：离散系统最多需要 $n$ 步才能到达目标；对能控的连续系统采样，可能得到不能控的离散系统。</p>
 <ul class="recall">
@@ -1564,7 +1564,7 @@ table.pbh th, table.pbh td { text-align: center; font-size: 14.5px; padding: 6px
 </div>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch5" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="../exam-prep/exam-focus.html#w-ch5" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
 <p class="lede">Know that these exist and what they say in one sentence. None of them was asked in the three past finals.</p>
 <p class="zh-line">知道有这些内容、各用一句话说得出大意即可，三年期末都没有考过。</p>
 

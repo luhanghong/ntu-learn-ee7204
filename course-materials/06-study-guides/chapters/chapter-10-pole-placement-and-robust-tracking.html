@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Ch.10 Speed Guide: Pole Placement and Robust Tracking</title>
 <!-- Course part: Part II, lecturer Prof. Su Rong (School of EEE). -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
 <style>
 /* Page-specific additions for Chapter 10 (shared files stay untouched). */
 .widget .mat input[type="number"] { width: 62px; text-align: center; padding: 4px 2px; }
@@ -125,7 +125,7 @@
       <ul>
         <li>No pre-gain in the loop: step tracking needs $A(0)=0$ (as $D(0)\neq0$), so 2023-2024 Q5(a) and (b) end with the same $C(s)$<div class="zh-line">环路没有前置增益时，跟踪阶跃要求 $A(0)=0$（因为 $D(0)\neq0$），所以 2023-2024 年 Q5(a)、(b) 得到同一个 $C(s)$</div></li>
         <li>Twists Prof. Su named (Week 13): a ramp or sinusoidal reference ($\phi=s^2$, $s^2+\omega_0^2$), only some poles given, $\phi$ placed in $A$ instead of $D$<div class="zh-line">苏老师提到的变化（第 13 周）：斜坡或正弦参考（$\phi=s^2$、$s^2+\omega_0^2$）、只给部分极点、把 $\phi$ 并入 $A$ 而不是 $D$</div></li>
-        <li>The 2025-2026 "MIMO servo" is a transfer-function design with constant $N$ and gains $K_1$, $K_2/s$ (<a href="past-exam-ay2025-2026-sem1.html#q5">past paper</a>), not the state-space servomechanism of Type 6<div class="zh-line">2025-2026 年的"多变量伺服"是常数 $N$ 加增益 $K_1$、$K_2/s$ 的传递函数设计，不是题型 6 的状态空间伺服机构</div></li>
+        <li>The 2025-2026 "MIMO servo" is a transfer-function design with constant $N$ and gains $K_1$, $K_2/s$ (<a href="../past-exams/past-exam-ay2025-2026-sem1.html#q5">past paper</a>), not the state-space servomechanism of Type 6<div class="zh-line">2025-2026 年的"多变量伺服"是常数 $N$ 加增益 $K_1$、$K_2/s$ 的传递函数设计，不是题型 6 的状态空间伺服机构</div></li>
       </ul>
     </div>
     <div class="xc-skip">
@@ -136,7 +136,7 @@
       </ul>
     </div>
   </div>
-  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="../exam-prep/exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
   <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
 </section>
 
@@ -226,7 +226,7 @@
 </div>
 
 <!-- ============================ TYPE 1 ============================ -->
-<h2 id="config" data-exam="med" data-exam-ev="short-answer only, 0/3 finals" data-exam-ref="exam-focus.html#s-q5" data-toc="&#x1F500; Type 1: configurations">&#x1F500; Type 1: control configurations and zeros</h2>
+<h2 id="config" data-exam="med" data-exam-ev="short-answer only, 0/3 finals" data-exam-ref="../exam-prep/exam-focus.html#s-q5" data-toc="&#x1F500; Type 1: configurations">&#x1F500; Type 1: control configurations and zeros</h2>
 <p class="lede">Slides 1 and 2 list four ways to connect a compensator. Only the unity-feedback loop is designed in this chapter, but a short-answer question may ask you to name or compare them.</p>
 <p class="zh-line">第 1、2 页列出四种补偿器连接方式。本章只设计单位反馈回路，但简答题可能要求说出或比较这几种结构。</p>
 <ul class="recall">
@@ -295,7 +295,7 @@
 </div>
 
 <!-- ============================ TYPE 2 ============================ -->
-<h2 id="dioph" data-exam="high" data-exam-ev="2023-2024 and 2024-2025 Q5" data-exam-ref="exam-focus.html#s-q5" data-toc="&#x1F3AF; Type 2: Diophantine">&#x1F3AF; Type 2: unity-feedback pole placement by the Diophantine equation</h2>
+<h2 id="dioph" data-exam="high" data-exam-ev="2023-2024 and 2024-2025 Q5" data-exam-ref="../exam-prep/exam-focus.html#s-q5" data-toc="&#x1F3AF; Type 2: Diophantine">&#x1F3AF; Type 2: unity-feedback pole placement by the Diophantine equation</h2>
 <p class="lede">Pick the closed-loop polynomial $F(s)$ from the desired poles, then find $A(s)$ and $B(s)$ with $AD+BN=F$. Matching coefficients turns this into a square linear system when $\deg A=\deg B=n-1$ (slides 3 to 8).</p>
 <p class="zh-line">由期望极点写出闭环多项式 $F(s)$，再求满足 $AD+BN=F$ 的 $A(s)$、$B(s)$。取 $\deg A=\deg B=n-1$ 时，比较系数得到一个方阵线性方程组。</p>
 <ul class="recall">
@@ -523,7 +523,7 @@
 </div>
 
 <!-- ============================ TYPE 3 ============================ -->
-<h2 id="ptrack" data-exam="high" data-exam-ev="2023-2024 Q5(a) tracking condition" data-exam-ref="exam-focus.html#s-q5" data-toc="&#x1F4CF; Type 3: tracking with $p$">&#x1F4CF; Type 3: step tracking with the gain $p$, and why it is fragile</h2>
+<h2 id="ptrack" data-exam="high" data-exam-ev="2023-2024 Q5(a) tracking condition" data-exam-ref="../exam-prep/exam-focus.html#s-q5" data-toc="&#x1F4CF; Type 3: tracking with $p$">&#x1F4CF; Type 3: step tracking with the gain $p$, and why it is fragile</h2>
 <p class="lede">Pole placement makes the loop stable; the gain $p$ in front of the loop then fixes the final value for a step. It works only for the exact plant (slides 9 and 10).</p>
 <p class="zh-line">极点配置使闭环稳定；回路前的增益 $p$ 再把阶跃响应的终值调到正确值。但这只对精确的对象模型成立。</p>
 <ul class="recall">
@@ -638,7 +638,7 @@
 </div>
 
 <!-- ============================ TYPE 4 ============================ -->
-<h2 id="imp" data-exam="core" data-exam-ev="every Q5; Week 10: &quot;almost every time&quot;" data-exam-ref="exam-focus.html#h-robust" data-toc="&#x1F6E1;&#xFE0F; Type 4: internal model">&#x1F6E1;&#xFE0F; Type 4: robust tracking and disturbance rejection, the internal model principle</h2>
+<h2 id="imp" data-exam="core" data-exam-ev="every Q5; Week 10: &quot;almost every time&quot;" data-exam-ref="../exam-prep/exam-focus.html#h-robust" data-toc="&#x1F6E1;&#xFE0F; Type 4: internal model">&#x1F6E1;&#xFE0F; Type 4: robust tracking and disturbance rejection, the internal model principle</h2>
 <p class="lede">Model the signals: $\hat r=N_r/D_r$ and $\hat w=N_w/D_w$ with known denominators. Put their unstable poles, collected in $\phi(s)$, into the compensator. Then the error and the disturbance response have only the stable roots of $F$ as poles, for any plant that keeps the loop stable (slides 10 to 14).</p>
 <p class="zh-line">先给信号建模：参考和扰动的分母已知、分子未知。把它们的不稳定极点合成 $\phi(s)$ 放进补偿器。这样误差和扰动响应的极点只剩 $F$ 的稳定根，只要闭环稳定，对任何对象参数都成立。</p>
 <ul class="recall">
@@ -831,7 +831,7 @@
 </div>
 
 <!-- ============================ TYPE 5 ============================ -->
-<h2 id="embed" data-exam="high" data-exam-ev="2023-2024 Q5(a) and 2024-2025 Q5(b)" data-exam-ref="exam-focus.html#s-q5" data-toc="&#x1F9F3; Type 5: embedded model">&#x1F9F3; Type 5: embedding the internal model in $A(s)$</h2>
+<h2 id="embed" data-exam="high" data-exam-ev="2023-2024 Q5(a) and 2024-2025 Q5(b)" data-exam-ref="../exam-prep/exam-focus.html#s-q5" data-toc="&#x1F9F3; Type 5: embedded model">&#x1F9F3; Type 5: embedding the internal model in $A(s)$</h2>
 <p class="lede">Theorem 10.3 puts $1/\phi$ in series with a full $B/A$. Cheaper: raise $\deg A$ to $n$, which frees one parameter, and spend it on $A_0=0$ so that $A(s)$ itself contains $s$ (slides 17 to 20, Section 9.2.3 of Chen).</p>
 <p class="zh-line">定理 10.3 把 $1/\phi$ 串在完整的 $B/A$ 后面。更省的做法：把 $\deg A$ 提高到 $n$，多出一个自由参数，用它令 $A_0=0$，让 $A(s)$ 自己含有因子 $s$。</p>
 <ul class="recall">
@@ -964,7 +964,7 @@
 </div>
 
 <!-- ============================ TYPE 6 ============================ -->
-<h2 id="servo" data-exam="out" data-exam-ev="Week 12: slides 21 to 28 not tested" data-exam-ref="exam-focus.html#h-servo" data-toc="&#x2699;&#xFE0F; Type 6: servomechanism">&#x2699;&#xFE0F; Type 6: the servomechanism problem in state space</h2>
+<h2 id="servo" data-exam="out" data-exam-ev="Week 12: slides 21 to 28 not tested" data-exam-ref="../exam-prep/exam-focus.html#h-servo" data-toc="&#x2699;&#xFE0F; Type 6: servomechanism">&#x2699;&#xFE0F; Type 6: the servomechanism problem in state space</h2>
 <p class="lede">The same goal in state-space form: track a constant reference despite an unknown constant disturbance, using only $y$. Model the disturbance as a state, $\dot w=A_ww$, estimate $x$ and $w$ with one observer, and feed both estimates back (slides 21 to 28).</p>
 <p class="zh-line">同一目标的状态空间版本：只用输出 $y$，在未知常值扰动下跟踪常值参考。把扰动当作状态 $\dot w=A_ww$，用一个观测器同时估计 $x$ 和 $w$，再把两个估计值都反馈回去。</p>
 <ul class="recall">
@@ -1166,7 +1166,7 @@
 </div>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch10" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="../exam-prep/exam-focus.html#w-ch10" data-toc="&#x1F4A4; Skim only">&#x1F4A4; Skim only</h2>
 <p class="lede">Proofs and source corrections. Read once, do not memorize.</p>
 <p class="zh-line">证明和原始资料的勘误，看一遍即可，不必记忆。</p>
 

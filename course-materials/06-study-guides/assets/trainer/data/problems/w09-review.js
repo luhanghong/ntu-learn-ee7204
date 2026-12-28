@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`第 9 周复习例题：分式、两种互质检验、列既约`,
   source: {
     kind: "class", label: "Week 9 review example", short: "W9 复习",
-    ref: "../02-lecture-recordings/week-09/week-09-transcript.md"
+    ref: "../../02-lecture-recordings/week-09/week-09-transcript.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 9, 0:04" }],
   statement: String.raw`<p>For the strictly proper $1\times2$ transfer function</p>

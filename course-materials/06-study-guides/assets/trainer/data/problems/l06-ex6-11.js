@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`能观性分解与可检测`,
   source: {
     kind: "lecture", label: "Lecture 6 Example 6.11", short: "L6 Ex 6.11",
-    ref: "../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.md"
+    ref: "../../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.md"
   },
   statement: String.raw`$$\dot x=\bm{-2 & 0 & 0\\ 1 & -2 & 0\\ 0 & 0 & -2}x+\bm{0 & 1\\ 1 & 0\\ 0 & 1}u,\qquad y=\bm{1 & 0 & 1}x$$
 <p>Show that the system is not observable and find its observable decomposition with $T$ built from the independent rows of $\mathcal O$. Is the system detectable? What is its transfer function?</p>`,

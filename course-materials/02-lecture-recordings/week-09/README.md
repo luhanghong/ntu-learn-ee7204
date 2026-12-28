@@ -27,6 +27,6 @@ No remark from this lecture was found by the caption scan. The full transcript a
 
 ## After this week
 
-- Practise the McMillan degree as $\deg\det D$ of a coprime fraction, and check it against all the minors of $G(s)$ (the trap noted on the [exam focus](../../06-study-guides/exam-focus.html#traps) page).
+- Practise the McMillan degree as $\deg\det D$ of a coprime fraction, and check it against all the minors of $G(s)$ (the trap noted on the [exam focus](../../06-study-guides/exam-prep/exam-focus.html#traps) page).
 - For transmission zeros, test the rank of $N(s)$ of a coprime fraction at each candidate value, as in Example 8.2 (p. 14 to 15).
-- [Chapter 8 study guide](../../06-study-guides/chapter-08-polynomial-fraction-applications.html).
+- [Chapter 8 study guide](../../06-study-guides/chapters/chapter-08-polynomial-fraction-applications.html).

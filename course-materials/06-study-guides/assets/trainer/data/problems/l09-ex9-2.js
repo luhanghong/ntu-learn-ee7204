@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`状态反馈配置极点：$-1\pm j2$`,
   source: {
     kind: "lecture", label: "Lecture 9, Example 9.2", short: "Ex 9.2",
-    ref: "../01-lecture-notes/09-state-feedback-and-state-estimation/lecture-09-state-feedback-and-state-estimation.md"
+    ref: "../../01-lecture-notes/09-state-feedback-and-state-estimation/lecture-09-state-feedback-and-state-estimation.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 10, 0:01 to 0:13" }],
   statement: String.raw`<p>Consider a plant described by</p>

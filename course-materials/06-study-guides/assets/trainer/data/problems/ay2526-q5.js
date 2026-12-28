@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`多变量伺服：内环 $K_1$、积分外环 $K_2/s$`,
   source: {
     kind: "final", label: "Final 2025-2026 Q5", short: "25/26 Q5", marks: "20",
-    ref: "../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
+    ref: "../../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
   },
   badges: [
     { kind: "class", text: "苏老师课上讲过：Week 11, 1:40 to 2:10" },
@@ -23,7 +23,7 @@ TRAINER.add({
   statement: String.raw`<p>Given a MIMO system, whose block diagram is shown in Figure 1, where</p>
 $$G(s)=\bm{\dfrac{1}{s-3} & \dfrac{2}{s-2}\\ \dfrac{1}{s-3} & \dfrac{1}{s-2}}$$
 <p>is the transfer function of the plant, and $W(s)$ and $R(s)$ are the Laplace transforms of the vectors of step functions, representing noise and reference signals, respectively.</p>
-<figure class="src-fig"><a href="assets/figures/ay2526-q5-fig1.png" target="_blank" rel="noopener"><img src="assets/figures/ay2526-q5-fig1.png" width="560" height="240" decoding="async" alt="Figure 1: R(s) minus Y(s) drives K2/s; W(s) is added to its output, giving V(s); V(s) minus K1 Y(s) drives G(s), whose output is Y(s). K1 is the inner loop, the unity feedback of Y(s) the outer loop."></a><figcaption>Figure 1, cropped from the exam scan (page 3)</figcaption></figure>
+<figure class="src-fig"><a href="../assets/figures/ay2526-q5-fig1.png" target="_blank" rel="noopener"><img src="../assets/figures/ay2526-q5-fig1.png" width="560" height="240" decoding="async" alt="Figure 1: R(s) minus Y(s) drives K2/s; W(s) is added to its output, giving V(s); V(s) minus K1 Y(s) drives G(s), whose output is Y(s). K1 is the inner loop, the unity feedback of Y(s) the outer loop."></a><figcaption>Figure 1, cropped from the exam scan (page 3)</figcaption></figure>
 <ol class="parts">
 <li>Design feedback gain matrices $K_1$ and $K_2$ such that the transfer function of the closed-loop system has four stable poles at -2, -2, -3, -3 and the system can track any step reference signal and reject the impact of $w(t)$ asymptotically. <span class="m">20 marks</span></li>
 </ol>`,

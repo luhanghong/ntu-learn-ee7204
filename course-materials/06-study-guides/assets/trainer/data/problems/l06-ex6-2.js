@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`秩判据与 PBH：找出不能控的模态`,
   source: {
     kind: "lecture", label: "Lecture 6 Example 6.2", short: "L6 Ex 6.2",
-    ref: "../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.md"
+    ref: "../../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.md"
   },
   statement: String.raw`$$A=\bm{\lambda_1 & 0 & 0\\ 0 & \lambda_2 & 1\\ 0 & 0 & \lambda_2},\qquad B=\bm{0\\ 0\\ 1}$$
 <p>Is the system controllable? Check it with the controllability matrix, then with the PBH test $\rank[A-\lambda I,\ B]$, and name the uncontrollable mode.</p>`,

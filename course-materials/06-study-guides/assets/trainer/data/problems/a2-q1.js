@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`互质、行 Hermite 形与 GCRD、列既约`,
   source: {
     kind: "assignment", label: "Assignment 2 Q1", short: "A2 Q1",
-    ref: "../04-assignments/02-assignment-2/assignment-02.md"
+    ref: "../../04-assignments/02-assignment-2/assignment-02.md"
   },
   statement: String.raw`<p>Given two polynomial matrices</p>
 $$N(s)=\bm{s+2 & (s+2)^2\\ (s+2)(s+3) & (s+4)(s^2-4)}\ \text{and}\ D(s)=\bm{(s+2)^2 & s+2\\ s+2 & s^3+8}$$

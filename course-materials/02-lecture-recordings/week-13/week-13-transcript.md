@@ -8,7 +8,7 @@ conversion: automatic captions cleaned block by block by an extraction pass; an 
 
 # Week 13 lecture recording (0:00 to 0:42): cleaned transcript
 
-> The review exercises of the last lecture, as spoken, from the automatic captions in [week-13-captions.json](week-13-captions.json), in 2-minute blocks with the recording time. Clear misrecognitions are corrected using the course vocabulary (for example "DiPenti" to "Diophantine"); numbers and matrix entries are kept exactly as recognized, even where they are clearly garbled (for example "1001" for the identity matrix), doubtful words are marked `[word?]`, and a few stretches of garbled caption words are summarized as `[inaudible]`. The final-exam scope that follows from 0:42 is quoted, with times, on the [exam focus](../../06-study-guides/exam-focus.html#hints) page; the captions cover the whole lecture.
+> The review exercises of the last lecture, as spoken, from the automatic captions in [week-13-captions.json](week-13-captions.json), in 2-minute blocks with the recording time. Clear misrecognitions are corrected using the course vocabulary (for example "DiPenti" to "Diophantine"); numbers and matrix entries are kept exactly as recognized, even where they are clearly garbled (for example "1001" for the identity matrix), doubtful words are marked `[word?]`, and a few stretches of garbled caption words are summarized as `[inaudible]`. The final-exam scope that follows from 0:42 is quoted, with times, on the [exam focus](../../06-study-guides/exam-prep/exam-focus.html#hints) page; the captions cover the whole lecture.
 
 ## [0:00:00 - 0:02:00]
 

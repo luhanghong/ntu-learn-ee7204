@@ -32,7 +32,7 @@
     titleZh: String.raw`线性化、指数稳定与全局渐近稳定`,
     source: {
       kind: "final", label: "Final 2025-2026 Q3(a)", short: "25/26 Q3(a)", marks: "10",
-      ref: "../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
+      ref: "../../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
     },
     statement: String.raw`<p>Consider a nonlinear system described by</p>
 $$\begin{aligned}\dot x_1&=x_2,\\ \dot x_2&=-x_1-x_2-x_1^2x_2,\end{aligned}$$

@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`多项式法求 $e^{At}$（含重特征值）`,
   source: {
     kind: "lecture", label: "Lecture 3 Example 3.5", short: "L3 Ex 3.5",
-    ref: "../01-lecture-notes/02-basics-of-linear-algebra/lecture-03-basics-of-linear-algebra.md"
+    ref: "../../01-lecture-notes/02-basics-of-linear-algebra/lecture-03-basics-of-linear-algebra.md"
   },
   statement: String.raw`<p>Compute $e^{At}$ where</p>
 $$A=\bm{0 & 0 & -2\\ 0 & 1 & 0\\ 1 & 0 & 3}.$$

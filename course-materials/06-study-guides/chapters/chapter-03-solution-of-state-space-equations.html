@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EE7204 Ch.3 Speed Guide: Solution of State-space Equations</title>
 <!-- Course part: Part I, lecturer Prof. Xie Lihua (School of EEE). -->
-<link rel="stylesheet" href="assets/third-party/katex/katex.min.css">
-<link rel="stylesheet" href="assets/study.css">
-<script defer src="assets/third-party/katex/katex.min.js"></script>
-<script defer src="assets/third-party/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/pages.js"></script>
-<script defer src="assets/study.js"></script>
+<link rel="stylesheet" href="../assets/third-party/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script defer src="../assets/third-party/katex/katex.min.js"></script>
+<script defer src="../assets/third-party/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/study.js"></script>
 <style>
 /* Page-specific helpers for Chapter 3: one color per method of computing exp(At). */
 .chip {
@@ -130,7 +130,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
       </ul>
     </div>
   </div>
-  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
+  <p class="xc-ev">Levels: <span class="xb" data-lvl="core"></span> in all three finals, <span class="xb" data-lvl="high"></span> in one or two, or named as typical by the lecturer, <span class="xb" data-lvl="med"></span> in scope but never asked alone, <span class="xb" data-lvl="low"></span> optional or not required, <span class="xb" data-lvl="out"></span> the lecturer said it is not tested. Three papers are a small sample; every badge links its evidence on <a href="../exam-prep/exam-focus.html">Exam Focus</a>. The <strong>Exam-only view</strong> button in the right-hand tools folds the low and not-tested sections.</p>
   <p class="zh-line">等级说明：必考 = 三年都考；常考 = 考过一到两次，或老师称为典型题；可能考 = 在范围内但从未单独考；低优先 = 老师说可选或不要求；不考 = 老师明确说不考。三份试卷样本很小，每个标签都链接到 Exam Focus 页上的依据。右侧工具栏的“只看考点”按钮可折叠低优先和不考的小节。</p>
 </section>
 
@@ -157,7 +157,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ TYPE 1: PICK A METHOD ============================ -->
-<h2 id="pick" data-exam="core" data-exam-ev="every Q1 (3/3 finals)" data-exam-ref="exam-focus.html#s-q1" data-toc="&#x1F9EE; Type 1: $e^{At}$, pick a method">&#x1F9EE; Type 1: compute $e^{At}$, first pick a method</h2>
+<h2 id="pick" data-exam="core" data-exam-ev="every Q1 (3/3 finals)" data-exam-ref="../exam-prep/exam-focus.html#s-q1" data-toc="&#x1F9EE; Type 1: $e^{At}$, pick a method">&#x1F9EE; Type 1: compute $e^{At}$, first pick a method</h2>
 <p class="lede">$e^{At}$ is the state transition matrix<span class="zh">状态转移矩阵</span> of an LTI system. The slides give three methods. They always agree, so pick by the shape of $A$.</p>
 <p class="zh-line">$e^{At}$ 就是线性时不变系统的状态转移矩阵。讲义给出三种求法，结果必然一致，根据 $A$ 的形状挑最省事的一种。</p>
 <ul class="recall">
@@ -252,7 +252,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ METHOD: LAPLACE ============================ -->
-<h2 id="m-lap" data-exam="high" data-exam-ev="2024-2025 Q1(a); Week 7: any method if none is asked" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x1F7E6; Method: Laplace">&#x1F7E6; <span class="chip L">Laplace</span> $e^{At}=\mathcal L^{-1}\big[(sI-A)^{-1}\big]$ <span class="tag">default for 2&times;2</span></h2>
+<h2 id="m-lap" data-exam="high" data-exam-ev="2024-2025 Q1(a); Week 7: any method if none is asked" data-exam-ref="../exam-prep/exam-focus.html#h-w07" data-toc="&#x1F7E6; Method: Laplace">&#x1F7E6; <span class="chip L">Laplace</span> $e^{At}=\mathcal L^{-1}\big[(sI-A)^{-1}\big]$ <span class="tag">default for 2&times;2</span></h2>
 <p class="lede">The safest route for a $2\times2$ matrix. You already know $(sI-A)^{-1}$ from Chapter 1. (The slides call this Method 3.)</p>
 <p class="zh-line">二阶矩阵最稳妥的方法。$(sI-A)^{-1}$ 在第 1 章已经练过。讲义里把它称为方法 3。</p>
 <ul class="recall">
@@ -351,7 +351,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ METHOD: POLYNOMIAL ============================ -->
-<h2 id="m-poly" data-exam="med" data-exam-ev="a valid route, never required" data-exam-ref="exam-focus.html#h-w07" data-toc="&#x1F7EA; Method: polynomial">&#x1F7EA; <span class="chip P">Polynomial</span> matching on the spectrum (Cayley-Hamilton)</h2>
+<h2 id="m-poly" data-exam="med" data-exam-ev="a valid route, never required" data-exam-ref="../exam-prep/exam-focus.html#h-w07" data-toc="&#x1F7EA; Method: polynomial">&#x1F7EA; <span class="chip P">Polynomial</span> matching on the spectrum (Cayley-Hamilton)</h2>
 <p class="lede">By the Cayley-Hamilton theorem<span class="zh">凯莱-哈密顿定理</span>, any function of an $n\times n$ matrix equals a polynomial in $A$ of degree $n-1$. Find its coefficients from the eigenvalues only. (The slides call this Method 1; it is the Chapter 2 technique applied to $f(\lambda)=e^{\lambda t}$.)</p>
 <p class="zh-line">由凯莱-哈密顿定理，$n$ 阶矩阵的任何函数都能写成 $A$ 的 $n-1$ 次多项式，系数只靠特征值就能确定。讲义称之为方法 1，其实就是第 2 章的矩阵函数求法，取 $f(\lambda)=e^{\lambda t}$。</p>
 <ul class="recall">
@@ -485,7 +485,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ METHOD: JORDAN ============================ -->
-<h2 id="m-jor" data-exam="core" data-exam-ev="every Q1 asks for the Jordan form" data-exam-ref="exam-focus.html#s-q1" data-toc="&#x1F7E9; Method: Jordan form">&#x1F7E9; <span class="chip J">Jordan</span> diagonalize, or use the Jordan form</h2>
+<h2 id="m-jor" data-exam="core" data-exam-ev="every Q1 asks for the Jordan form" data-exam-ref="../exam-prep/exam-focus.html#s-q1" data-toc="&#x1F7E9; Method: Jordan form">&#x1F7E9; <span class="chip J">Jordan</span> diagonalize, or use the Jordan form</h2>
 <p class="lede">Change to eigenvector coordinates, where the exponential is written by inspection, then change back. (The slides call this Method 2.)</p>
 <p class="zh-line">换到特征向量坐标系，在那里矩阵指数可以直接写出，然后再换回来。讲义称之为方法 2。</p>
 <ul class="recall">
@@ -608,7 +608,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ TYPE 2: FULL RESPONSE ============================ -->
-<h2 id="sol" data-exam="core" data-exam-ev="every Q1 asks a response" data-exam-ref="exam-focus.html#s-q1" data-toc="&#x1F4C8; Type 2: full response">&#x1F4C8; Type 2: the full response $x(t)$ and $y(t)$</h2>
+<h2 id="sol" data-exam="core" data-exam-ev="every Q1 asks a response" data-exam-ref="../exam-prep/exam-focus.html#s-q1" data-toc="&#x1F4C8; Type 2: full response">&#x1F4C8; Type 2: the full response $x(t)$ and $y(t)$</h2>
 <p class="lede">Once $e^{At}$ is known, the solution is one formula: a zero-input part<span class="zh">零输入响应</span> driven by $x(t_0)$ plus a zero-state part<span class="zh">零状态响应</span> driven by $u$.</p>
 <p class="zh-line">求出 $e^{At}$ 之后，解就是一个公式：由初始状态引起的零输入响应，加上由输入引起的零状态响应。</p>
 <ul class="recall">
@@ -751,7 +751,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ TYPE 3: PROPERTIES ============================ -->
-<h2 id="prop" data-exam="med" data-exam-ev="self-checks, 0/3 asked alone" data-exam-ref="exam-focus.html#w-ch23" data-toc="&#x1F9F7; Type 3: properties of $\Phi$">&#x1F9F7; Type 3: properties of the state transition matrix</h2>
+<h2 id="prop" data-exam="med" data-exam-ev="self-checks, 0/3 asked alone" data-exam-ref="../exam-prep/exam-focus.html#w-ch23" data-toc="&#x1F9F7; Type 3: properties of $\Phi$">&#x1F9F7; Type 3: properties of the state transition matrix</h2>
 <p class="lede">For an LTI system $\Phi(t-t_0)=e^{A(t-t_0)}$. Its properties are short-answer material and free self-checks.</p>
 <p class="zh-line">线性时不变系统的状态转移矩阵就是 $e^{A(t-t_0)}$。它的性质既是简答题考点，也是免费的自检工具。</p>
 <ul class="recall">
@@ -844,7 +844,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ TYPE 4: DISCRETIZATION ============================ -->
-<h2 id="disc" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="exam-focus.html#h-dt" data-toc="&#x23F2;&#xFE0F; Type 4: discretization">&#x23F2;&#xFE0F; Type 4: discretization</h2>
+<h2 id="disc" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="../exam-prep/exam-focus.html#h-dt" data-toc="&#x23F2;&#xFE0F; Type 4: discretization">&#x23F2;&#xFE0F; Type 4: discretization</h2>
 <p class="lede">Sample every $T$ seconds and hold the input constant in between (zero-order hold<span class="zh">零阶保持</span>). The solution formula over one period gives an exact discrete-time model.</p>
 <p class="zh-line">每隔 $T$ 秒采样一次，输入在采样间隔内保持不变（零阶保持）。把解的公式用在一个采样周期上，就得到精确的离散时间模型。</p>
 <ul class="recall">
@@ -960,7 +960,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </details>
 
 <!-- ============================ TYPE 5: DISCRETE-TIME SOLUTION ============================ -->
-<h2 id="dt" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="exam-focus.html#h-dt" data-toc="&#x1F522; Type 5: discrete solution">&#x1F522; Type 5: solution of the discrete-time equation</h2>
+<h2 id="dt" data-exam="low" data-exam-ev="Week 4: discrete time not required" data-exam-ref="../exam-prep/exam-focus.html#h-dt" data-toc="&#x1F522; Type 5: discrete solution">&#x1F522; Type 5: solution of the discrete-time equation</h2>
 <p class="lede">Iterate $x(k+1)=Ax(k)+Bu(k)$ and a pattern appears. $A^k$ plays the role of $e^{At}$.</p>
 <p class="zh-line">把差分方程逐步迭代就能看出规律。$A^k$ 扮演的角色与连续时间里的 $e^{At}$ 相同。</p>
 <ul class="recall">
@@ -1065,7 +1065,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </div>
 
 <!-- ============================ TYPE 6: EQUIVALENCE ============================ -->
-<h2 id="equiv" data-exam="med" data-exam-ev="the change of basis behind Q1 and Q2, never asked alone" data-exam-ref="exam-focus.html#w-ch23" data-toc="&#x1F500; Type 6: equivalence">&#x1F500; Type 6: equivalence transformations and canonical forms</h2>
+<h2 id="equiv" data-exam="med" data-exam-ev="the change of basis behind Q1 and Q2, never asked alone" data-exam-ref="../exam-prep/exam-focus.html#w-ch23" data-toc="&#x1F500; Type 6: equivalence">&#x1F500; Type 6: equivalence transformations and canonical forms</h2>
 <p class="lede">A change of state coordinates $\bar x=Px$ gives a different-looking model of the <em>same</em> system. Canonical forms<span class="zh">标准型</span> are just convenient choices of $P$.</p>
 <p class="zh-line">状态坐标变换 $\bar x=Px$ 得到的是同一个系统的另一种写法。各种标准型只不过是 $P$ 的几种方便选法。</p>
 <ul class="recall">
@@ -1201,7 +1201,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </details>
 
 <!-- ============================ TYPE 7: LTV ============================ -->
-<h2 id="ltv" data-exam="out" data-exam-ev="Weeks 3 and 4: LTV not in the exam" data-exam-ref="exam-focus.html#h-ltv" data-toc="&#x1F300; Type 7: time-varying">&#x1F300; Type 7: linear time-varying systems</h2>
+<h2 id="ltv" data-exam="out" data-exam-ev="Weeks 3 and 4: LTV not in the exam" data-exam-ref="../exam-prep/exam-focus.html#h-ltv" data-toc="&#x1F300; Type 7: time-varying">&#x1F300; Type 7: linear time-varying systems</h2>
 <p class="lede">When $A$ depends on $t$ there is no $e^{At}$. Solve the scalar equations one at a time, collect the solutions into a fundamental matrix<span class="zh">基本解矩阵</span>, then form $\Phi(t,t_0)$.</p>
 <p class="zh-line">$A$ 随时间变化时没有 $e^{At}$ 可用。做法是逐个解标量方程，把解排成基本解矩阵，再由它得到状态转移矩阵。</p>
 <ul class="recall">
@@ -1316,7 +1316,7 @@ ol.recipe.L > li { border-left-color: var(--mX); }
 </details>
 
 <!-- ============================ SKIM ============================ -->
-<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="exam-focus.html#w-ch23" data-toc="&#x1F440; Skim only">&#x1F440; Skim only: theory with little exam value</h2>
+<h2 id="skim" data-exam="low" data-exam-ev="0/3 finals" data-exam-ref="../exam-prep/exam-focus.html#w-ch23" data-toc="&#x1F440; Skim only">&#x1F440; Skim only: theory with little exam value</h2>
 <p class="lede">Read the summaries once. They are collapsed because they rarely turn into a calculation.</p>
 <p class="zh-line">下面的内容看一遍摘要即可。它们很少变成计算题，所以默认折叠。</p>
 

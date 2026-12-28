@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`友矩阵系统的内部稳定与 BIBO 稳定`,
   source: {
     kind: "assignment", label: "Assignment 1 Q5(a)", short: "A1 Q5(a)",
-    ref: "../04-assignments/01-assignment-1/assignment-01.md"
+    ref: "../../04-assignments/01-assignment-1/assignment-01.md"
   },
   statement: String.raw`<p>Consider the LTI system</p>
 $$\begin{aligned}\dot x&=\bm{0 & 1 & 0\\ 0 & 0 & 1\\ 250 & 0 & -5}x+\bm{0\\ 0\\ 10}u\\ y&=\bm{-25 & 5 & 0}x\end{aligned}$$

@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`Bezout 恒等式：$X$、$Y$ 是否存在`,
   source: {
     kind: "final", label: "Final 2025-2026 Q3(b)", short: "25/26 Q3(b)", marks: "10",
-    ref: "../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
+    ref: "../../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 11, 0:17 to 0:27（两种方法）" }],
   statement: String.raw`<ol class="parts">

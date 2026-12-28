@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`两输入系统的能控性分解`,
   source: {
     kind: "lecture", label: "Lecture 6 Example 6.10", short: "L6 Ex 6.10",
-    ref: "../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.md"
+    ref: "../../01-lecture-notes/05-controllability-and-observability/lecture-06-controllability-and-observability.md"
   },
   statement: String.raw`$$\dot x=\bm{1 & 1 & 0\\ 0 & 1 & 0\\ 0 & 1 & 1}x+\bm{0 & 1\\ 1 & 0\\ 0 & 1}u,\qquad y=\bm{1 & 1 & 1}x$$
 <p>Show that the system is uncontrollable, find the controllable decomposition with $T^{-1}$ built from the first independent columns of $[B\ \ AB]$, and the reduced controllable subsystem with its transfer function.</p>`,

@@ -13,7 +13,7 @@ TRAINER.add({
   titleZh: String.raw`Jordan 形、$e^{At}$、阶跃响应`,
   source: {
     kind: "final", label: "Final 2025-2026 Q1", short: "25/26 Q1", marks: "14 + 6",
-    ref: "../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
+    ref: "../../05-past-exam-papers/ay2025-2026-sem1/exam-ay2025-2026-sem1.md"
   },
   statement: String.raw`<p>Consider the following linear time-invariant system</p>
 $$\begin{aligned}\dot x(t)&=Ax(t)+Bu(t),\\ y(t)&=Cx(t),\end{aligned}$$

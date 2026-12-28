@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`用子式和 $\det D$ 的根判断右互质（例 7.8）`,
   source: {
     kind: "lecture", label: "Lecture 7, Example 7.8", short: "Ex 7.8",
-    ref: "../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md"
+    ref: "../../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 8, 1:30 to 1:50（互质的两种检验、例 7.8）" }],
   statement: String.raw`<p>Determine if the matrix polynomials</p>

@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`给定 $D(s)$ 求右分式、判断互质、列既约化`,
   source: {
     kind: "final", label: "Final 2024-2025 Q4", short: "24/25 Q4", marks: "5 + 10 + 5",
-    ref: "../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
+    ref: "../../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 11, 0:28" }],
   statement: String.raw`<p>Given a strictly proper rational transfer function $G(s)$, answer the following questions.</p>

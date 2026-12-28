@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`给定 $N(s)$ 求右分式、互质、列既约、McMillan 阶`,
   source: {
     kind: "final", label: "Final 2023-2024 Q4", short: "23/24 Q4", marks: "5 + 6 + 6 + 3",
-    ref: "../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
+    ref: "../../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md"
   },
   statement: String.raw`<p>Given a strictly proper transition $G(s)$ below, answer the following questions.</p>
 $$G(s)=\bm{\dfrac{s(s+1)}{(s+2)^2(s^3+4s^2+5s+2)} & \dfrac{s}{(s+2)^2}\\[10pt] \dfrac{-s(s+1)-s^2(s+2)^2}{(s+2)^2(s^3+4s^2+5s+2)} & \dfrac{-s}{(s+2)^2}}$$

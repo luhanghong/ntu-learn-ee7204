@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`幺模 $U(s)$ 使 $U(s)P(s)$ 为对角阵`,
   source: {
     kind: "final", label: "Final 2024-2025 Q3(b)", short: "24/25 Q3(b)", marks: "10",
-    ref: "../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
+    ref: "../../05-past-exam-papers/ay2024-2025-sem1/exam-ay2024-2025-sem1.md"
   },
   badges: [{ kind: "class", text: "苏老师课上讲过：Week 11, 0:14 to 0:16（Week 13, 0:32 再次展示）" }],
   statement: String.raw`<ol class="parts">

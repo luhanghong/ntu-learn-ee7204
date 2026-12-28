@@ -14,7 +14,7 @@ TRAINER.add({
   titleZh: String.raw`初值加单位阶跃的输出（特征方向法）`,
   source: {
     kind: "assignment", label: "Assignment 1 Q2(b)", short: "A1 Q2(b)",
-    ref: "../04-assignments/01-assignment-1/assignment-01.md"
+    ref: "../../04-assignments/01-assignment-1/assignment-01.md"
   },
   statement: String.raw`<p>(b) Consider the linear time-invariant system</p>
 $$\begin{aligned}\dot x&=\bm{-2 & 1 & 0\\ 0 & 0 & -1\\ 0 & 1 & -2}x+\bm{1\\ 0\\ 0}u,\\ y&=\bm{1 & 0 & 0}x\end{aligned}$$
