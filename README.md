@@ -129,3 +129,13 @@ Reports and fixes of errors are welcome; new course materials are not accepted f
 - **Code of Conduct**: [Contributor Covenant 3.0](CODE_OF_CONDUCT.md)
 - **Security**: report problems privately per [SECURITY.md](SECURITY.md)
 <!-- - Terms of Service: [TERMS.md](TERMS.md) (hosted services only) -->
+
+## ⭐ Star History
+
+<a href="https://www.star-history.com/#luhanghong/ntu-learn-ee7204&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date">
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date" width="600">
+  </picture>
+</a>

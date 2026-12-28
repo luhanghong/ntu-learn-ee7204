@@ -127,3 +127,13 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 - **行为准则**：[Contributor Covenant 3.0](../../CODE_OF_CONDUCT.md)
 - **安全**：请按 [SECURITY.md](../../SECURITY.md) 私下报告问题
 <!-- - Terms of Service: [TERMS.md](../../TERMS.md) (hosted services only) -->
+
+## ⭐ 星标历史
+
+<a href="https://www.star-history.com/#luhanghong/ntu-learn-ee7204&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date">
+    <img alt="星标历史图" src="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date" width="600">
+  </picture>
+</a>
