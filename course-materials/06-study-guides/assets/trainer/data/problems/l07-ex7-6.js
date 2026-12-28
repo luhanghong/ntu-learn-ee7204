@@ -1,7 +1,7 @@
 /* EE7204 Exam Trainer problem: Lecture 7 Example 7.6 (Part II, Prof. Su Rong, School of EEE).
    Source: ../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md
    (slide 16); solution as on chapter-07-polynomial-fraction-description.html (Example 7.6, which adds the
-   row Hermite form), re-verified with exact arithmetic (tmp/exam-trainer/verify/l07-ex7-6.js). */
+   row Hermite form), re-verified with exact arithmetic. */
 TRAINER.add({
   id: "l07-ex7-6",
   slot: "q3b",

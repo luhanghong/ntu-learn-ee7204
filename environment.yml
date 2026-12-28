@@ -5,4 +5,5 @@ dependencies:
   - python=3.12
   - pypdf
   - poppler
+  - pillow
   # add project packages here; pip-only deps go under a "- pip:" block

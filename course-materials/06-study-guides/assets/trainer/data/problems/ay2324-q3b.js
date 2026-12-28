@@ -1,7 +1,6 @@
 /* EE7204 Exam Trainer problem: Final 2023-2024 Q3(b) (Part II, Prof. Su Rong, School of EEE).
    Source: ../05-past-exam-papers/ay2023-2024-sem1/exam-ay2023-2024-sem1.md (question text);
-   solution as on past-exam-ay2023-2024-sem1.html#q3, re-verified with exact arithmetic
-   (tmp/exam-trainer/verify/ay2324-q3b.js). */
+   solution as on past-exam-ay2023-2024-sem1.html#q3, re-verified with exact arithmetic. */
 TRAINER.add({
   id: "ay2324-q3b",
   slot: "q3b",

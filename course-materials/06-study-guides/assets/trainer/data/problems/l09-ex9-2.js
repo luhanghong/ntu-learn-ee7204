@@ -1,7 +1,7 @@
 /* EE7204 Exam Trainer problem: Lecture 9 (Chapter 9), Example 9.2 (Part II, Prof. Su Rong, School of EEE).
    Source: ../01-lecture-notes/09-state-feedback-and-state-estimation/lecture-09-state-feedback-and-state-estimation.md
    (slide 5); solution as on chapter-09-state-feedback-and-state-estimation.html (Example 9.2),
-   re-verified with exact arithmetic (tmp/exam-trainer/verify/l09-ex9-2.js). */
+   re-verified with exact arithmetic. */
 TRAINER.add({
   id: "l09-ex9-2",
   slot: "q5",

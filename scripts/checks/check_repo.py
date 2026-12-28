@@ -8,7 +8,7 @@ Checks every tracked or new file that git does not ignore:
   PDF and caption attachment is listed there;
 - Python scripts compile.
 
-Usage: python scripts/check_repo.py    (exit code 1 when a check fails)
+Usage: python scripts/checks/check_repo.py    (exit code 1 when a check fails)
 """
 
 import hashlib
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 MATERIALS = "course-materials/"
 GUIDES = MATERIALS + "06-study-guides"
 MANIFEST = MATERIALS + "00-index/source-manifest.md"

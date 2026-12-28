@@ -25,7 +25,7 @@ hashes are recorded in `course-materials/00-index/source-manifest.md`.
 2. Build the segments and the screenshot plan:
 
    ```
-   python scripts/caption_segments.py <week-NN-captions.json> <scratch-dir> --label "Week NN" \
+   python scripts/materials/caption_segments.py <week-NN-captions.json> <scratch-dir> --label "Week NN" \
      --segment-seconds 120 --frame-interval 50 --pause-seconds 8 --skip-gap-seconds 300 \
      --min-frame-spacing 20 --low-confidence 50 --anchor-window 20 \
      --anchor-min-confidence 70 --anchor-min-length 5 --anchor-max-count 3
@@ -71,7 +71,7 @@ A week can stop after step 1: its folder then holds only the two caption files. 
 are found with a keyword scan and its chapters with term counts:
 
 ```
-python scripts/caption_scan.py <out.md> <week-NN-captions.json>... --keywords exam,quiz,assignment,final,marks,... --topics jordan,controllab,coprime,... --window 22 --merge-seconds 20 --low-confidence 50
+python scripts/materials/caption_scan.py <out.md> <week-NN-captions.json>... --keywords exam,quiz,assignment,final,marks,... --topics jordan,controllab,coprime,... --window 22 --merge-seconds 20 --low-confidence 50
 ```
 
 Each remark that matters is then read in the raw captions around its time and entered on the

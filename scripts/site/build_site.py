@@ -5,7 +5,7 @@ needs: links that leave the study-guide folder (transcriptions, source PDFs, rec
 point to the file on GitHub, and every page gets the site icon. The pages in the repository
 stay usable offline and are never changed. Standard library only.
 
-Usage: python scripts/build_site.py <output folder> --repository OWNER/NAME [--branch main]
+Usage: python scripts/site/build_site.py <output folder> --repository OWNER/NAME [--branch main]
 """
 
 import argparse
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 GUIDES = "course-materials/06-study-guides"
 ICON = "assets/favicon.svg"
 # A quoted relative path that climbs out of its folder, as in href="../../x.md#y" or

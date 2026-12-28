@@ -1,7 +1,7 @@
 /* EE7204 Exam Trainer problem: Lecture 10 (Chapter 10), Example 10.1 (Part II, Prof. Su Rong, School of EEE).
    Source: ../01-lecture-notes/10-pole-placement-and-robust-tracking/lecture-10-pole-placement-and-robust-tracking.md
    (slides 15 and 16); solution as on chapter-10-pole-placement-and-robust-tracking.html#imp (corrected),
-   re-verified with exact arithmetic (tmp/exam-trainer/verify/l10-ex10-1.js). */
+   re-verified with exact arithmetic. */
 TRAINER.add({
   id: "l10-ex10-1",
   slot: "q5",

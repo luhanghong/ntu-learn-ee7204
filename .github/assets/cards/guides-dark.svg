@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="88" viewBox="0 0 600 88" role="img" aria-label="Open the study guides">
+<title>Open the study guides</title>
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#b18cff"/></linearGradient></defs>
+<rect x=".75" y=".75" width="598.5" height="86.5" rx="14" fill="#161f36" stroke="#33456f" stroke-width="1.5"/>
+<g font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<text x="28" y="40" font-size="21" font-weight="600" fill="#fff">Open the study guides</text>
+<text x="28" y="63" font-size="14" fill="#a9b7d0">10 chapters, 54 practice problems, 3 timed past papers</text>
+</g>
+<path d="M406.0 20.0L407.4 22.1L408.7 25.9L410.1 31.0L411.4 36.7L412.8 42.6L414.2 48.2L415.5 52.8L416.9 56.3L418.2 58.5L419.6 59.1L421.0 58.4L422.3 56.5L423.7 53.7L425.0 50.3L426.4 46.6L427.8 43.0L429.1 39.8L430.5 37.2L431.8 35.5L433.2 34.6L434.6 34.7L435.9 35.5L437.3 37.0L438.6 39.0L440.0 41.3L441.4 43.6L442.7 45.7L444.1 47.5L445.4 48.9L446.8 49.7L448.2 49.9L449.5 49.6L450.9 48.8L452.2 47.7L453.6 46.4L455.0 44.9L456.3 43.5L457.7 42.3L459.0 41.3L460.4 40.7L461.8 40.3L463.1 40.4L464.5 40.7L465.8 41.3L467.2 42.1L468.6 43.0L469.9 43.9L471.3 44.7L472.6 45.4L474.0 45.9L475.4 46.2L476.7 46.3L478.1 46.2L479.4 45.9L480.8 45.4L482.2 44.9L483.5 44.3L484.9 43.8L486.2 43.3L487.6 42.9L489.0 42.7L490.3 42.6L491.7 42.6L493.0 42.7L494.4 43.0L495.8 43.3L497.1 43.6L498.5 44.0L499.8 44.3L501.2 44.6L502.6 44.8L503.9 44.9L505.3 44.9L506.6 44.8L508.0 44.7L509.4 44.5L510.7 44.3L512.1 44.1L513.4 43.9L514.8 43.7" fill="none" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M546 44h22m-8-8l8 8-8 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

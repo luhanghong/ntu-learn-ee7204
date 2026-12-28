@@ -1,8 +1,7 @@
 /* EE7204 Exam Trainer problem: Lecture 7, Example 7.12 (Part II, Prof. Su Rong, School of EEE).
    Source: ../01-lecture-notes/07-polynomial-fraction-description/lecture-07-polynomial-fraction-description.md
    (slides 46 and 47); the column reduction follows chapter-07-polynomial-fraction-description.html
-   (Example 7.12 block, with U' from Example 7.11), re-verified with exact arithmetic
-   (tmp/exam-trainer/verify/l07-ex7-12.js). */
+   (Example 7.12 block, with U' from Example 7.11), re-verified with exact arithmetic. */
 TRAINER.add({
   id: "l07-ex7-12",
   slot: "q4",

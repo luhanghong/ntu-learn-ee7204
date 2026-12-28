@@ -2,7 +2,7 @@
 
 Every course PDF under `course-materials/` has a same-name `.md` file next to it: a structured, page-by-page transcription made from the rendered page images and checked against them page by page. The PDF stays authoritative for figures and layout.
 
-`scripts/extract_text_pdf_to_md.py` only dumps the embedded text layer; it garbles math and returns nothing for image-only slides, so use it as a reading aid, not as the output.
+`scripts/materials/extract_text_pdf_to_md.py` only dumps the embedded text layer; it garbles math and returns nothing for image-only slides, so use it as a reading aid, not as the output.
 
 ## Format
 

@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../.github/assets/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/banner-light.svg">
-  <img alt="ntu-learn-ee7204" src="../../.github/assets/banner-light.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../.github/assets/banner/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/banner/light.svg">
+  <img alt="ntu-learn-ee7204" src="../../.github/assets/banner/light.svg" width="640">
 </picture>
 
 <h1>📚 NTULearn EE7204 课程工作区</h1>
@@ -12,22 +12,41 @@
 
 <p>
   <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue"></a>
+  <a href="https://github.com/luhanghong/ntu-learn-ee7204/releases"><img alt="Release" src="https://img.shields.io/github/v/release/luhanghong/ntu-learn-ee7204"></a>
+  <a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="Study guides" src="https://img.shields.io/website?url=https%3A%2F%2Fluhanghong.github.io%2Fntu-learn-ee7204%2F&label=study%20guides"></a>
   <a href="https://github.com/luhanghong/ntu-learn-ee7204/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/luhanghong/ntu-learn-ee7204/actions/workflows/checks.yml/badge.svg?branch=main"></a>
   <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
   <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
 </p>
 
-<p>🚀 <a href="https://luhanghong.github.io/ntu-learn-ee7204/"><b>打开学习指南</b></a></p>
-
 <p>🌐 <a href="../../README.md">English</a> | <b>简体中文</b></p>
+
+<p><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../.github/assets/cards/guides-zh-cn-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/cards/guides-zh-cn-light.svg">
+  <img alt="打开学习指南：10 章指南、54 道大题训练、3 份计时往年试卷" src="../../.github/assets/cards/guides-zh-cn-light.svg" width="600">
+</picture></a></p>
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-04-stability.html#pole-widget"><img alt="极点对向右越过虚轴，响应从衰减变为等幅振荡，再变为发散" src="../../.github/assets/demos/poles.gif"></a></td>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11&s=s6"><img alt="碗面上的轨迹：单位圆内的滑向平衡点，圆外的逃逸" src="../../.github/assets/demos/attraction.gif"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>移动极点</b>，看稳定性如何变化</td>
+    <td align="center"><b>转动碗面</b>，看清吸引域</td>
+  </tr>
+</table>
+
+<p><sub>两张图在网站上都可以操作，点击即可试试。</sub></p>
 
 </div>
 
 南洋理工大学（NTU）EE7204 Linear Systems 课程的学生学习归档，包含课程资料、其结构化 Markdown 转录，以及自行编写的学习指南。每份课程 PDF 旁都有一份可搜索的逐页转录，版式和图示仍以 PDF 为准。
 
 > [!IMPORTANT]
-> 课程资料经许可收录，NTU 及各作者保留全部权利，**不属于**开源内容。只有代码和原创文字以开放许可发布，具体划分见 [NOTICE.md](../../NOTICE.md)。本项目为非官方项目，与 NTU 无隶属关系，也未获其背书。
+> NTU 及各作者保留课程资料的全部权利，课程资料**不属于**开源内容。只有代码和原创文字以开放许可发布，具体划分见 [NOTICE.md](../../NOTICE.md)。本项目为非官方项目，与 NTU 无隶属关系，也未获其背书。
 
 ## ✨ 亮点
 
@@ -35,6 +54,19 @@
 - 🗂️ **按章节整理**：讲义按章节放在 `01-lecture-notes/` 下，每章附一份学习摘要。
 - ⚡ **学习指南**：`06-study-guides/` 下有用于备考的交互式 HTML 速览指南。
 - 🧭 **课程索引**：每门课程的 `00-index/` 存放课程地图、关键课程信息和源文件哈希。
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-05-controllability-and-observability.html#pbh"><img alt="PBH 能控性与能观性判据的五个步骤" src="../../.github/assets/screenshots/chapter.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="一道稳定性题目的六步解题逻辑，必须掌握的步骤用黄框标出" src="../../.github/assets/screenshots/map.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="第 1 到 6 章的卡片，每张标有期末考查等级" src="../../.github/assets/screenshots/home.png"></a></td>
+  </tr>
+  <tr>
+    <td align="center">每类题型的<b>解题套路</b></td>
+    <td align="center">训练页里的<b>解题逻辑图</b></td>
+    <td align="center"><b>每章一页</b>，标明考查等级</td>
+  </tr>
+</table>
 
 ## 🎓 课程
 
@@ -78,7 +110,7 @@ pdftoppm -r 150 -png -f N -l N <source.pdf> <scratch-prefix>
 导出 PDF 内嵌文本层作为阅读辅助（不是最终转录）：
 
 ```sh
-python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
+python scripts/materials/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
 ```
 
 完整流程见 [docs/pdf-transcription.md](../../docs/pdf-transcription.md)。
@@ -97,7 +129,7 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 | `course-materials/05-past-exam-papers/` | 往年期末试卷及其转录 |
 | `course-materials/06-study-guides/` | 交互式 HTML 速览指南 |
 | `docs/` | 转录与课堂录像处理流程文档（课程 PDF 从不放在这里） |
-| `scripts/` | PDF 文本层提取脚本、字幕工具、网站构建脚本，以及 CI 运行的检查 |
+| `scripts/` | PDF 文本层提取脚本、字幕工具、网站构建脚本、README 配图录制脚本，以及 CI 运行的检查 |
 
 ## 📖 文档
 
@@ -125,3 +157,13 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 - **行为准则**：[Contributor Covenant 3.0](../../CODE_OF_CONDUCT.md)
 - **安全**：请按 [SECURITY.md](../../SECURITY.md) 私下报告问题
 <!-- - Terms of Service: [TERMS.md](../../TERMS.md) (hosted services only) -->
+
+## ⭐ 星标历史
+
+<a href="https://www.star-history.com/#luhanghong/ntu-learn-ee7204&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date">
+    <img alt="星标历史图" src="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date" width="600">
+  </picture>
+</a>

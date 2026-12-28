@@ -10,7 +10,7 @@
 
 - **报告问题**：可以为错误的转录、失效的链接或学习指南的缺陷开 issue，请写明文件以及页码或章节。
 - **发送拉取请求**：欢迎修正转录、学习指南、脚本和文档。较大的改动请先开 issue。
-- **课程资料**：请勿提交新的课程资料，也不要提交仍在进行中的作业的解答。只有维护者会在 [NOTICE.md](../../NOTICE.md) 所述的许可范围内添加课程资料。
+- **课程资料**：请勿提交新的课程资料，也不要提交仍在进行中的作业的解答。只有维护者会添加课程资料，已收录的种类见 [NOTICE.md](../../NOTICE.md)。
 
 ## 开发环境
 
@@ -21,8 +21,10 @@
 检查只需要 Python 3 和 Node.js，不需要 conda 环境：
 
 ```sh
-python scripts/check_repo.py
-node scripts/check_math.js
+python scripts/checks/check_repo.py
+node scripts/checks/check_math.js
+node scripts/checks/check_trainer.js
+python scripts/readme/build_readme_cards.py --check
 ```
 
 CI 还会用学习指南构建网站，并在 Chrome 中打开每个页面。如需自己运行，见 `AGENTS.md`（Commands）。
@@ -51,7 +53,7 @@ CI 还会用学习指南构建网站，并在 Chrome 中打开每个页面。如
 
 ## 改动规则
 
-- **权利**：NTU 及各作者保留课程资料的全部权利。`main` 上的内容都是公开的，因此只有在许可涵盖时才提交新类型的资料，并保持 [NOTICE.md](../../NOTICE.md) 准确。
+- **权利**：NTU 及各作者保留课程资料的全部权利。`main` 上的内容都是公开的，因此提交 [NOTICE.md](../../NOTICE.md) 尚未列出的资料类型前请先询问维护者，并保持该文件准确。
 - **产出物**：代码、注释和仓库内文档使用英文，且只用 ASCII 字符。例外是 README 和 CONTRIBUTING 文件及其译文，以及学习指南页面，它们可以包含中文和 emoji。
 - **命名**：文件和文件夹名使用小写 ASCII kebab-case；在 `00-index/source-manifest.md` 中记录每份 PDF 的原始文件名和 SHA-256。
 - **转录**：每份 PDF 旁都有同名 `.md` 转录，并已对照渲染出的页面逐页核对。
@@ -61,7 +63,7 @@ CI 还会用学习指南构建网站，并在 Chrome 中打开每个页面。如
 
 - [ ] 每份新 PDF 都有转录，其哈希已记入 `00-index/source-manifest.md`。
 - [ ] `00-index/course-content.md` 反映了新的状态。
-- [ ] `python scripts/check_repo.py` 和 `node scripts/check_math.js` 都输出 `PASS`。
+- [ ] [开发环境](#开发环境)一节列出的四项检查都输出 `PASS`。
 - [ ] README 和 CONTRIBUTING 文件与其译文一致。
 - [ ] 拉取请求的标题和每条提交信息都符合 Conventional Commits。
 

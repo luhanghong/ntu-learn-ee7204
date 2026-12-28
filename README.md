@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
-  <img alt="ntu-learn-ee7204" src=".github/assets/banner-light.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner/light.svg">
+  <img alt="ntu-learn-ee7204" src=".github/assets/banner/light.svg" width="640">
 </picture>
 
 <h1>📚 NTULearn EE7204 Course Workspace</h1>
@@ -12,22 +12,41 @@
 
 <p>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue"></a>
+  <a href="https://github.com/luhanghong/ntu-learn-ee7204/releases"><img alt="Release" src="https://img.shields.io/github/v/release/luhanghong/ntu-learn-ee7204"></a>
+  <a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="Study guides" src="https://img.shields.io/website?url=https%3A%2F%2Fluhanghong.github.io%2Fntu-learn-ee7204%2F&label=study%20guides"></a>
   <a href="https://github.com/luhanghong/ntu-learn-ee7204/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/luhanghong/ntu-learn-ee7204/actions/workflows/checks.yml/badge.svg?branch=main"></a>
   <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
   <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
 </p>
 
-<p>🚀 <a href="https://luhanghong.github.io/ntu-learn-ee7204/"><b>Open the study guides</b></a></p>
-
 <p>🌐 <b>English</b> | <a href="docs/i18n/README.zh-CN.md">简体中文</a></p>
+
+<p><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/cards/guides-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/guides-light.svg">
+  <img alt="Open the study guides: 10 chapters, 54 practice problems, 3 timed past papers" src=".github/assets/cards/guides-light.svg" width="600">
+</picture></a></p>
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-04-stability.html#pole-widget"><img alt="A pole pair moves right across the imaginary axis; the response decays, then oscillates, then grows" src=".github/assets/demos/poles.gif"></a></td>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11&s=s6"><img alt="Trajectories on a bowl: inside the unit circle they slide to the equilibrium, outside they escape" src=".github/assets/demos/attraction.gif"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Move a pole</b>, watch stability change</td>
+    <td align="center"><b>Turn the bowl</b>, see the region of attraction</td>
+  </tr>
+</table>
+
+<p><sub>Both figures are interactive on the website: click one to try it.</sub></p>
 
 </div>
 
 A student's study archive for EE7204 Linear Systems at Nanyang Technological University (NTU): the course materials, structured Markdown transcriptions of them, and self-written study guides. Every course PDF sits next to a searchable page-by-page transcription, and the PDF stays the authoritative source for layout and diagrams.
 
 > [!IMPORTANT]
-> NTU and the respective authors keep all rights in the course materials, which are included with permission and are **not** open source. Only the code and the original text are openly licensed; [NOTICE.md](NOTICE.md) says which part is which. This is an unofficial project, not affiliated with or endorsed by NTU.
+> NTU and the respective authors keep all rights in the course materials, which are **not** open source. Only the code and the original text are openly licensed; [NOTICE.md](NOTICE.md) says which part is which. This is an unofficial project, not affiliated with or endorsed by NTU.
 
 ## ✨ Highlights
 
@@ -35,6 +54,19 @@ A student's study archive for EE7204 Linear Systems at Nanyang Technological Uni
 - 🗂️ **Chapter folders**: lecture notes are grouped by chapter under `01-lecture-notes/`, each with a study summary.
 - ⚡ **Study guides**: interactive HTML speed guides for exam preparation under `06-study-guides/`.
 - 🧭 **Course indexes**: each course's `00-index/` holds the course map, key course facts, and source hashes.
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-05-controllability-and-observability.html#pbh"><img alt="Five numbered steps of the PBH test for controllability and observability" src=".github/assets/screenshots/chapter.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="Six linked steps that solve a stability question, with the ones to master outlined in yellow" src=".github/assets/screenshots/map.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="Cards of Chapters 1 to 6, each with its final-exam level" src=".github/assets/screenshots/home.png"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Recipes</b> for each question type</td>
+    <td align="center"><b>Solution maps</b> in the exam trainer</td>
+    <td align="center"><b>Chapter pages</b> with exam levels</td>
+  </tr>
+</table>
 
 ## 🎓 Courses
 
@@ -78,7 +110,7 @@ pdftoppm -r 150 -png -f N -l N <source.pdf> <scratch-prefix>
 Dump a PDF's embedded text layer as a reading aid (not a final transcription):
 
 ```sh
-python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
+python scripts/materials/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
 ```
 
 The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
@@ -97,7 +129,7 @@ The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
 | `course-materials/05-past-exam-papers/` | Past final exam papers and their transcriptions |
 | `course-materials/06-study-guides/` | Interactive HTML speed guides |
 | `docs/` | Transcription and lecture-recording procedures (course PDFs never go here) |
-| `scripts/` | PDF text-layer extractor, caption tools, the website build, and the checks that CI runs |
+| `scripts/` | PDF text-layer extractor, caption tools, the website build, the README pictures, and the checks that CI runs |
 
 ## 📖 Documentation
 
@@ -127,3 +159,13 @@ Reports and fixes of errors are welcome; new course materials are not accepted f
 - **Code of Conduct**: [Contributor Covenant 3.0](CODE_OF_CONDUCT.md)
 - **Security**: report problems privately per [SECURITY.md](SECURITY.md)
 <!-- - Terms of Service: [TERMS.md](TERMS.md) (hosted services only) -->
+
+## ⭐ Star History
+
+<a href="https://www.star-history.com/#luhanghong/ntu-learn-ee7204&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date">
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=luhanghong/ntu-learn-ee7204&type=Date" width="600">
+  </picture>
+</a>
