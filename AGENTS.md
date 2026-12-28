@@ -16,6 +16,15 @@ No build. Run both checks before every pull request; CI runs them too:
 - `python scripts/check_repo.py`: links with exact letter case, ASCII, source hashes against the manifest, Python syntax.
 - `node scripts/check_math.js`: every study-guide formula parses in KaTeX, and page scripts have valid syntax.
 
+After a change to a study-guide page, also build the website and open every page in headless Chrome (Node.js 22 or later):
+
+```
+python scripts/build_site.py <empty folder> --repository luhanghong/ntu-learn-ee7204
+node scripts/check_site.js <that folder>
+```
+
+`.github/workflows/site.yml` does the same on every pull request, and on `main` it then deploys to <https://luhanghong.github.io/ntu-learn-ee7204/>. The site holds only `06-study-guides/`; the build points links that leave it to the files on GitHub.
+
 The other tooling is poppler (for rendering pages), the text-layer extractor, the caption segmenter and scanner, and their conda env.
 
 - Create the env from the root spec: `conda env create -f environment.yml`, then activate it by the `name:` in that file (currently `conda activate ntu-learn-ee7204_env_py312`).

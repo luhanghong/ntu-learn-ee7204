@@ -25,6 +25,8 @@ python scripts/check_repo.py
 node scripts/check_math.js
 ```
 
+CI also builds the website from the study guides and opens every page in Chrome. To do that yourself, see `AGENTS.md` (Commands).
+
 ## Workflow
 
 The workflow is GitHub flow: every change to `main`, the maintainer's included, goes through a pull request.

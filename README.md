@@ -18,6 +18,8 @@
   <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
 </p>
 
+<p>🚀 <a href="https://luhanghong.github.io/ntu-learn-ee7204/"><b>Open the study guides</b></a></p>
+
 <p>🌐 <b>English</b> | <a href="docs/i18n/README.zh-CN.md">简体中文</a></p>
 
 </div>
@@ -45,7 +47,9 @@ The course has two parts. Part I, taught by Prof. Xie Lihua (School of EEE), is 
 ## 🚀 Quick Start
 
 > [!NOTE]
-> The study guides need only a browser and work offline.
+> The study guides need only a browser.
+
+Read them online at <https://luhanghong.github.io/ntu-learn-ee7204/>, or keep an offline copy:
 
 1. Clone the repository (on Windows, `core.longpaths` avoids errors from long file names):
 
@@ -93,7 +97,7 @@ The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
 | `course-materials/05-past-exam-papers/` | Past final exam papers and their transcriptions |
 | `course-materials/06-study-guides/` | Interactive HTML speed guides |
 | `docs/` | Transcription and lecture-recording procedures (course PDFs never go here) |
-| `scripts/` | PDF text-layer extractor, caption tools, and the repository checks that CI runs |
+| `scripts/` | PDF text-layer extractor, caption tools, the website build, and the checks that CI runs |
 
 ## 📖 Documentation
 

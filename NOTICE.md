@@ -18,7 +18,7 @@ The following is included with permission. NTU and the respective authors keep a
 - the captions, transcripts and screen records of the lectures in `02-lecture-recordings/`;
 - wherever the study guides, summaries or indexes reproduce any of these: question texts, slide examples, figures in `06-study-guides/assets/figures/`, and quoted lecturer remarks.
 
-The folders above are inside `course-materials/`. The permission covers this repository only. To reuse this material elsewhere, ask NTU or the author. The scanned examination papers carry the NTU Library's notice that the Singapore Copyright Act applies to their use.
+The folders above are inside `course-materials/`. The permission covers this repository and the study-guide website built from it, <https://luhanghong.github.io/ntu-learn-ee7204/>. To reuse this material elsewhere, ask NTU or the author. The scanned examination papers carry the NTU Library's notice that the Singapore Copyright Act applies to their use.
 
 Some course material reproduces figures from published books. Those figures belong to their publishers or authors.
 
