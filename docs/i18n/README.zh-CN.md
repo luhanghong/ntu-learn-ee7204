@@ -18,6 +18,8 @@
   <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
 </p>
 
+<p>🚀 <a href="https://luhanghong.github.io/ntu-learn-ee7204/"><b>打开学习指南</b></a></p>
+
 <p>🌐 <a href="../../README.md">English</a> | <b>简体中文</b></p>
 
 </div>
@@ -45,7 +47,9 @@
 ## 🚀 快速开始
 
 > [!NOTE]
-> 学习指南只需要浏览器，可离线使用。
+> 学习指南只需要浏览器。
+
+在线阅读：<https://luhanghong.github.io/ntu-learn-ee7204/>。也可以保留一份离线副本：
 
 1. 克隆仓库（在 Windows 上，`core.longpaths` 可避免文件名过长导致的错误）：
 
@@ -93,7 +97,7 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 | `course-materials/05-past-exam-papers/` | 往年期末试卷及其转录 |
 | `course-materials/06-study-guides/` | 交互式 HTML 速览指南 |
 | `docs/` | 转录与课堂录像处理流程文档（课程 PDF 从不放在这里） |
-| `scripts/` | PDF 文本层提取脚本、字幕工具，以及 CI 运行的仓库检查 |
+| `scripts/` | PDF 文本层提取脚本、字幕工具、网站构建脚本，以及 CI 运行的检查 |
 
 ## 📖 文档
 

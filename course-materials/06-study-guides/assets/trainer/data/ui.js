@@ -131,6 +131,7 @@ window.TRAINER_UI = {
   resetDone: "进度已清空",
   importDone: "进度已导入",
   importFail: "导入失败：文件格式不对",
+  rightsNote: "非官方学习归档，与 NTU 无隶属关系，也未获其背书。课程资料经许可收录，NTU 及各作者保留全部权利；原创文字采用 CC BY 4.0，代码采用 MIT。详见",
   storageNote: "进度、标记和笔记保存在本机浏览器里；清理浏览器数据会丢失，建议定期导出备份。这里只备份本训练页；各指南页右侧 Tools 卡片里的全站备份会把全部指南页和本训练页的进度一起导出。",
   keysHead: "快捷键",
   keysList: [

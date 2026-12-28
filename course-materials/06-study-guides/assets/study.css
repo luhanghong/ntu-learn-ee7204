@@ -235,6 +235,10 @@ body.open-nav .scrim, body.open-rail .scrim { opacity: 1; pointer-events: auto; 
 .pager-end small { display: block; font-family: var(--font-head); font-size: 13px; color: var(--muted); }
 .pager-end span { font-family: var(--font-head); font-size: 16.5px; }
 
+/* rights note under the last section */
+.site-note { margin: 32px 0 0; padding: 14px 0 0; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+.site-note p { margin: 0 0 4px; }
+
 @media (min-width: 1340px) {
   main { margin-right: var(--rail-w); }
   .fabs { right: calc(var(--rail-w) + 16px); }

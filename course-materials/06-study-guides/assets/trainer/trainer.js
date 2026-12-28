@@ -17,6 +17,7 @@
   var CFG = {
     storeKey: "ee7204-trainer-v1",
     homeHref: "../index.html",
+    noticeHref: "https://github.com/luhanghong/ntu-learn-ee7204/blob/main/NOTICE.md",
     /* table of contents groups, in this order; any other source kind goes to "other" */
     sourceKinds: ["final", "assignment", "lecture", "class", "other"],
     problemDir: "../assets/trainer/data/problems/",
@@ -1083,6 +1084,7 @@
       "<label class=\"lb\">" + esc(UI("importBtn")) + "<input type=\"file\" accept=\"application/json,.json\" hidden></label>" +
       "<button type=\"button\" class=\"lb warn\" data-m=\"reset\">" + esc(UI("resetBtn")) + "</button></div>" +
       "<p class=\"muted\">" + esc(UI("storageNote")) + "</p>" +
+      "<p class=\"muted\">" + esc(UI("rightsNote")) + " <a href=\"" + CFG.noticeHref + "\" target=\"_blank\" rel=\"noopener\">NOTICE.md</a></p>" +
       "<h4>" + esc(UI("keysHead")) + "</h4><ul class=\"keys\">" + UI("keysList").map(function (k) { return "<li><kbd>" + esc(k[0]) + "</kbd> " + esc(k[1]) + "</li>"; }).join("") + "</ul>" +
       "<h4>" + esc(UI("levelsHead")) + "</h4><ul class=\"lvls\">" + LEVELS.map(function (l) { return "<li>" + lvlDot(l) + " <b>" + esc(UI("lvl_" + l)) + "</b> " + esc(UI("lvlDesc_" + l)) + "</li>"; }).join("") + "</ul>";
     b.addEventListener("click", function (e) {

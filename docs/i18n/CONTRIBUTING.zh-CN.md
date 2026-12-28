@@ -25,6 +25,8 @@ python scripts/check_repo.py
 node scripts/check_math.js
 ```
 
+CI 还会用学习指南构建网站，并在 Chrome 中打开每个页面。如需自己运行，见 `AGENTS.md`（Commands）。
+
 ## 工作流程
 
 本仓库采用 GitHub flow：对 `main` 的每次改动都通过拉取请求进行，维护者也不例外。

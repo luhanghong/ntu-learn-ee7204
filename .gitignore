@@ -122,3 +122,6 @@ coverage/
 *.brf
 
 # Project-local
+
+# Built website
+/_site/
