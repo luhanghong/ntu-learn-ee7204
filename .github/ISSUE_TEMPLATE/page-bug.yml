@@ -1,0 +1,29 @@
+name: Report a page or script bug
+description: A study guide displays or behaves wrongly, or a script fails.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. You may write in English or Chinese.
+  - type: input
+    id: page
+    attributes:
+      label: Page or script
+      placeholder: Exam trainer, problem ay2526-q1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or Python version, and operating system
+      placeholder: Chrome 143 on Android 16
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: The steps, what you saw, and what you expected. A screenshot helps.
+    validations:
+      required: true

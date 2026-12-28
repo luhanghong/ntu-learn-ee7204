@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Code of conduct
+    url: https://github.com/luhanghong/ntu-learn-ee7204/blob/main/CODE_OF_CONDUCT.md#reporting-an-issue
+    about: How to report a conduct problem privately by email.

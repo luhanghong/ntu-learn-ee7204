@@ -8,10 +8,11 @@
 
 <h1>📚 NTULearn EE7204 Course Workspace</h1>
 
-<p><b>Private archive of EE7204 course materials with page-by-page Markdown transcriptions, study summaries, and study guides</b></p>
+<p><b>Archive of NTU EE7204 Linear Systems course materials with page-by-page Markdown transcriptions, study summaries, and study guides</b></p>
 
 <p>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Proprietary-red"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue"></a>
+  <a href="https://github.com/luhanghong/ntu-learn-ee7204/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/luhanghong/ntu-learn-ee7204/actions/workflows/checks.yml/badge.svg?branch=main"></a>
   <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
   <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
@@ -21,10 +22,10 @@
 
 </div>
 
-Local workspace for collecting course materials, producing structured Markdown transcriptions, and organising later study notes for EE7204. Every course PDF sits next to a searchable page-by-page transcription, and the PDF stays the authoritative source for layout and diagrams.
+A student's study archive for EE7204 Linear Systems at Nanyang Technological University (NTU): the course materials, structured Markdown transcriptions of them, and self-written study guides. Every course PDF sits next to a searchable page-by-page transcription, and the PDF stays the authoritative source for layout and diagrams.
 
 > [!IMPORTANT]
-> Course materials are for the enrolled student's own study only. Never redistribute or publish them.
+> NTU and the respective authors keep all rights in the course materials, which are included with permission and are **not** open source. Only the code and the original text are openly licensed; [NOTICE.md](NOTICE.md) says which part is which. This is an unofficial project, not affiliated with or endorsed by NTU.
 
 ## ✨ Highlights
 
@@ -44,19 +45,25 @@ The course has two parts. Part I, taught by Prof. Xie Lihua (School of EEE), is 
 ## 🚀 Quick Start
 
 > [!NOTE]
-> Needs conda. The environment brings Python 3.12, poppler, and pypdf.
+> The study guides need only a browser and work offline.
 
-1. Create and activate the environment:
+1. Clone the repository (on Windows, `core.longpaths` avoids errors from long file names):
 
    ```sh
-   conda env create -f environment.yml
-   conda activate ntu-learn-ee7204_env_py312
+   git clone -c core.longpaths=true https://github.com/luhanghong/ntu-learn-ee7204.git
    ```
 
 2. Open a study guide: `course-materials/06-study-guides/index.html` in a browser.
 
 <details>
 <summary>Tools for adding new materials</summary>
+
+These need conda. Create and activate the environment, which brings Python 3.12, poppler, and pypdf:
+
+```sh
+conda env create -f environment.yml
+conda activate ntu-learn-ee7204_env_py312
+```
 
 Render a page for transcription:
 
@@ -86,7 +93,7 @@ The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
 | `course-materials/05-past-exam-papers/` | Past final exam papers and their transcriptions |
 | `course-materials/06-study-guides/` | Interactive HTML speed guides |
 | `docs/` | Transcription and lecture-recording procedures (course PDFs never go here) |
-| `scripts/` | PDF text-layer extractor and caption segmenter |
+| `scripts/` | PDF text-layer extractor, caption tools, and the repository checks that CI runs |
 
 ## 📖 Documentation
 
@@ -95,11 +102,12 @@ The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).
 | [docs/pdf-transcription.md](docs/pdf-transcription.md) | Transcription format and procedure |
 | [Study guides README](course-materials/06-study-guides/README.md) | Study-guide status and conventions |
 | [AGENTS.md](AGENTS.md) | Commands and layout rules for AI agents |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Commit and branch conventions |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to report errors and send fixes, checks, and releases |
+| [NOTICE.md](NOTICE.md) | Rights in the course materials and licenses of the rest |
 
 ## 🤝 Contributing
 
-This is a private, single-maintainer archive, and outside contributions are not accepted. The maintainer's workflow is in [CONTRIBUTING.md](CONTRIBUTING.md).
+Reports and fixes of errors are welcome; new course materials are not accepted from outside. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 🙏 Acknowledgements
 
@@ -108,8 +116,10 @@ This is a private, single-maintainer archive, and outside contributions are not 
 
 ## ⚖️ Legal
 
-- **License**: [All rights reserved](LICENSE). Course materials are for the
-  enrolled student's own study only; do not redistribute or publish them.
+- **License**: code under [MIT](LICENSE), original text under
+  [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- **Course materials**: all rights reserved by NTU and the respective authors;
+  see [NOTICE.md](NOTICE.md).
 - **Code of Conduct**: [Contributor Covenant 3.0](CODE_OF_CONDUCT.md)
 - **Security**: report problems privately per [SECURITY.md](SECURITY.md)
 <!-- - Terms of Service: [TERMS.md](TERMS.md) (hosted services only) -->

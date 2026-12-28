@@ -12,7 +12,7 @@ The course has two parts. **Part I** (Chapters 1 to 6) is taught by **Prof. Xie 
 - `05-past-exam-papers/`: past final examination papers, one folder per paper (`ayYYYY-YYYY-semN/`), each scan next to its same-name `.md` transcription; see [05-past-exam-papers/README.md](05-past-exam-papers/README.md) for the question map.
 - `06-study-guides/`: interactive, exam-oriented HTML speed guides (offline-capable), sorted into `chapters/`, `mock-quizzes/`, `assignment-notes/`, `past-exams/` and `exam-prep/`; open [06-study-guides/index.html](06-study-guides/index.html) in a browser and see [06-study-guides/README.md](06-study-guides/README.md) for status and conventions.
 - File names are lowercase kebab-case: `lecture-NN-<topic>.pdf` for lecture decks, a descriptive `<series>-<topic>.pdf` for reading materials, and `assignment-NN.pdf` for assignments.
-- Materials are kept for the enrolled student's own study only and must not be redistributed.
+- NTU and the respective authors keep all rights in the course materials, which are included with permission; see [NOTICE.md](../NOTICE.md).
 
 Start with [00-index/course-content.md](00-index/course-content.md) and [00-index/key-information.md](00-index/key-information.md).
 

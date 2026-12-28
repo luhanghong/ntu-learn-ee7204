@@ -5,13 +5,18 @@ file is the single source of instructions; edit it, never an adapter file.
 
 ## Project
 
-ntu-learn-ee7204: private workspace for NTULearn course EE7204: archived course PDFs, searchable Markdown derivatives, and later study notes.
+ntu-learn-ee7204: public study archive for NTULearn course EE7204: archived course PDFs, searchable Markdown derivatives, and later study notes.
 
 The course has two parts: Part I (Chapters 1 to 6), taught by Prof. Xie Lihua (School of EEE), and Part II (Chapters 7 to 10), taught by Prof. Su Rong (School of EEE). The reading materials and Assignment 1 belong to Part I; the Part II items collected so far are its four lecture decks and Assignment 2. New docs, transcription front matter (`course_part`), and source comments state the part and lecturer, as `"Part I (Prof. Xie Lihua, School of EEE)"` or `"Part II (Prof. Su Rong, School of EEE)"`; take the part of any other new item (quizzes, tutorials) from the item itself instead of assuming either part.
 
 ## Commands
 
-No build or test suite. The tooling is poppler (for rendering pages), the text-layer extractor, the caption segmenter and scanner, and their conda env.
+No build. Run both checks before every pull request; CI runs them too:
+
+- `python scripts/check_repo.py`: links with exact letter case, ASCII, source hashes against the manifest, Python syntax.
+- `node scripts/check_math.js`: every study-guide formula parses in KaTeX, and page scripts have valid syntax.
+
+The other tooling is poppler (for rendering pages), the text-layer extractor, the caption segmenter and scanner, and their conda env.
 
 - Create the env from the root spec: `conda env create -f environment.yml`, then activate it by the `name:` in that file (currently `conda activate ntu-learn-ee7204_env_py312`).
 - Render pages for transcription: `pdftoppm -r 150 -png -f N -l N <source.pdf> <scratch-prefix>` (poppler ships in the env).
@@ -54,9 +59,19 @@ No build or test suite. The tooling is poppler (for rendering pages), the text-l
 
 ## Conventions
 
-- Course materials are for the enrolled student's own study only (see `LICENSE`); never redistribute or publish them.
-- Trunk-based: commit directly to `main`; short-lived branches are optional.
-  Never force-push or rewrite `main`.
+- NTU and the respective authors keep all rights in the course materials, which
+  are published here with permission; code is MIT and original text CC BY 4.0
+  (see `NOTICE.md`). Everything pushed is public: ask the user before adding a
+  kind of material that `NOTICE.md` does not list, and keep `NOTICE.md` in sync.
+- GitHub flow: every change to `main`, the maintainer's included, goes through
+  a pull request from a short-lived branch, with the `checks` job passing, and
+  is merged with a merge commit. Its title becomes that commit's subject, and
+  the branch's own commits join `main` as they are, so all of them follow the
+  commit format. Never force-push or rewrite `main`.
+- Releases are milestones, tagged `vX.Y.Z` on the merge commit. The first is
+  v1.0.0, once the study-guide website is live and verified. After that, a
+  major version restructures the repository, a minor one adds a chapter or
+  feature, and a patch collects corrections. A published tag never moves.
 - Commit messages follow
   [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and
   branch names follow [Conventional Branch](https://conventionalbranch.org/).

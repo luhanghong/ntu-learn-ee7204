@@ -8,10 +8,11 @@
 
 <h1>📚 NTULearn EE7204 课程工作区</h1>
 
-<p><b>EE7204 课程资料的私有归档，附逐页 Markdown 转录、学习摘要和学习指南</b></p>
+<p><b>NTU EE7204 Linear Systems 课程资料归档，附逐页 Markdown 转录、学习摘要和学习指南</b></p>
 
 <p>
-  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Proprietary-red"></a>
+  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue"></a>
+  <a href="https://github.com/luhanghong/ntu-learn-ee7204/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/luhanghong/ntu-learn-ee7204/actions/workflows/checks.yml/badge.svg?branch=main"></a>
   <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
   <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
@@ -21,10 +22,10 @@
 
 </div>
 
-用于收集 EE7204 课程资料、生成结构化 Markdown 转录并整理后续学习笔记的本地工作区。每份课程 PDF 旁都有一份可搜索的逐页转录，版式和图示仍以 PDF 为准。
+南洋理工大学（NTU）EE7204 Linear Systems 课程的学生学习归档，包含课程资料、其结构化 Markdown 转录，以及自行编写的学习指南。每份课程 PDF 旁都有一份可搜索的逐页转录，版式和图示仍以 PDF 为准。
 
 > [!IMPORTANT]
-> 课程资料仅供已注册学生本人学习使用，切勿转发或公开。
+> 课程资料经许可收录，NTU 及各作者保留全部权利，**不属于**开源内容。只有代码和原创文字以开放许可发布，具体划分见 [NOTICE.md](../../NOTICE.md)。本项目为非官方项目，与 NTU 无隶属关系，也未获其背书。
 
 ## ✨ 亮点
 
@@ -44,19 +45,25 @@
 ## 🚀 快速开始
 
 > [!NOTE]
-> 需要 conda。环境会安装 Python 3.12、poppler 和 pypdf。
+> 学习指南只需要浏览器，可离线使用。
 
-1. 创建并激活环境：
+1. 克隆仓库（在 Windows 上，`core.longpaths` 可避免文件名过长导致的错误）：
 
    ```sh
-   conda env create -f environment.yml
-   conda activate ntu-learn-ee7204_env_py312
+   git clone -c core.longpaths=true https://github.com/luhanghong/ntu-learn-ee7204.git
    ```
 
 2. 在浏览器中打开学习指南：`course-materials/06-study-guides/index.html`。
 
 <details>
 <summary>添加新资料用到的工具</summary>
+
+这些工具需要 conda。创建并激活环境，其中包含 Python 3.12、poppler 和 pypdf：
+
+```sh
+conda env create -f environment.yml
+conda activate ntu-learn-ee7204_env_py312
+```
 
 渲染一页用于转录：
 
@@ -86,7 +93,7 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 | `course-materials/05-past-exam-papers/` | 往年期末试卷及其转录 |
 | `course-materials/06-study-guides/` | 交互式 HTML 速览指南 |
 | `docs/` | 转录与课堂录像处理流程文档（课程 PDF 从不放在这里） |
-| `scripts/` | PDF 文本层提取脚本和字幕切分脚本 |
+| `scripts/` | PDF 文本层提取脚本、字幕工具，以及 CI 运行的仓库检查 |
 
 ## 📖 文档
 
@@ -95,11 +102,12 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 | [docs/pdf-transcription.md](../../docs/pdf-transcription.md) | 转录格式和流程 |
 | [学习指南 README](../../course-materials/06-study-guides/README.md) | 学习指南的进度和约定 |
 | [AGENTS.md](../../AGENTS.md) | 面向 AI 代理的命令和目录规则 |
-| [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md) | 提交和分支约定 |
+| [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md) | 如何报告错误和提交修正，以及检查和发版 |
+| [NOTICE.md](../../NOTICE.md) | 课程资料的权利归属和其余内容的许可 |
 
 ## 🤝 参与贡献
 
-这是一个私有的单人维护归档，不接受外部贡献。维护者的工作流程见 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)。
+欢迎报告和修正错误；不接受外部提交的新课程资料。详见 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)。
 
 ## 🙏 致谢
 
@@ -108,7 +116,8 @@ python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<cou
 
 ## ⚖️ 法律信息
 
-- **许可**：[保留所有权利](../../LICENSE)。课程资料仅供已注册学生本人学习使用，切勿转发或公开。
+- **许可**：代码采用 [MIT](../../LICENSE)，原创文字采用 [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt)。
+- **课程资料**：NTU 及各作者保留全部权利，见 [NOTICE.md](../../NOTICE.md)。
 - **行为准则**：[Contributor Covenant 3.0](../../CODE_OF_CONDUCT.md)
 - **安全**：请按 [SECURITY.md](../../SECURITY.md) 私下报告问题
 <!-- - Terms of Service: [TERMS.md](../../TERMS.md) (hosted services only) -->
