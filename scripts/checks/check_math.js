@@ -2,13 +2,13 @@
 // with the macros the pages use, and every script (inline ones included) has valid syntax.
 // Formulas that a page script builds at run time are not covered.
 //
-// Usage: node scripts/check_math.js    (exit code 1 when a check fails)
+// Usage: node scripts/checks/check_math.js    (exit code 1 when a check fails)
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const GUIDES = path.resolve(__dirname, "../course-materials/06-study-guides");
+const GUIDES = path.resolve(__dirname, "../../course-materials/06-study-guides");
 const ASSETS = path.join(GUIDES, "assets");
 const katex = require(path.join(ASSETS, "third-party/katex/katex.min.js"));
 

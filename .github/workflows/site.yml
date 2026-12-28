@@ -24,9 +24,9 @@ jobs:
         with:
           node-version: 24
       - name: Build
-        run: python3 scripts/build_site.py _site --repository "$GITHUB_REPOSITORY"
+        run: python3 scripts/site/build_site.py _site --repository "$GITHUB_REPOSITORY"
       - name: Open every page in Chrome
-        run: node scripts/check_site.js _site
+        run: node scripts/site/check_site.js _site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
 

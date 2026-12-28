@@ -21,10 +21,10 @@ The commands for rendering pages and dumping a PDF's text layer are in `AGENTS.m
 The checks need only Python 3 and Node.js, not the conda environment:
 
 ```sh
-python scripts/check_repo.py
-node scripts/check_math.js
-node scripts/check_trainer.js
-python scripts/build_readme_cards.py --check
+python scripts/checks/check_repo.py
+node scripts/checks/check_math.js
+node scripts/checks/check_trainer.js
+python scripts/readme/build_readme_cards.py --check
 ```
 
 CI also builds the website from the study guides and opens every page in Chrome. To do that yourself, see `AGENTS.md` (Commands).

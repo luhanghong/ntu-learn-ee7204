@@ -4,7 +4,7 @@ An animation becomes a GIF that plays once and stops on its last frame, with one
 all frames so that colors do not flicker. A single picture becomes a PNG with a palette. The
 run fails when an animation is longer than 5 seconds or a file is too large.
 
-Usage: python scripts/encode_readme_media.py <plan.json>    (called by capture_readme_media.js)
+Usage: python scripts/readme/encode_readme_media.py <plan.json>    (called by capture_readme_media.js)
 """
 
 import json

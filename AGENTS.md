@@ -13,24 +13,24 @@ The course has two parts: Part I (Chapters 1 to 6), taught by Prof. Xie Lihua (S
 
 No build. Run all four checks before every pull request; CI runs them too:
 
-- `python scripts/check_repo.py`: links with exact letter case, ASCII, source hashes against the manifest, Python syntax.
-- `node scripts/check_math.js`: every study-guide formula parses in KaTeX, and page scripts have valid syntax.
-- `node scripts/check_trainer.js`: the exam trainer data is complete, its references resolve, and its statements match the transcriptions.
-- `python scripts/build_readme_cards.py --check`: the README entrance cards show the current numbers of chapters, problems and past papers. Without `--check` it writes them again.
+- `python scripts/checks/check_repo.py`: links with exact letter case, ASCII, source hashes against the manifest, Python syntax.
+- `node scripts/checks/check_math.js`: every study-guide formula parses in KaTeX, and page scripts have valid syntax.
+- `node scripts/checks/check_trainer.js`: the exam trainer data is complete, its references resolve, and its statements match the transcriptions.
+- `python scripts/readme/build_readme_cards.py --check`: the README entrance cards show the current numbers of chapters, problems and past papers. Without `--check` it writes them again.
 
 After a change to a study-guide page, also build the website and open every page in headless Chrome (Node.js 22 or later):
 
 ```
-python scripts/build_site.py <empty folder> --repository luhanghong/ntu-learn-ee7204
-node scripts/check_site.js <that folder>
+python scripts/site/build_site.py <empty folder> --repository luhanghong/ntu-learn-ee7204
+node scripts/site/check_site.js <that folder>
 ```
 
 `.github/workflows/site.yml` does the same on every pull request, and on `main` it then deploys to <https://luhanghong.github.io/ntu-learn-ee7204/>. The site holds only `06-study-guides/`; the build points links that leave it to the files on GitHub.
 
-The README pictures in `.github/assets/` (`demo-*.gif`, `shot-*.png`) are recorded from the study guides. After a change to a pictured figure, record them again and look at each one; no picture may show the statement of an NTU problem. The entrance cards (`guides-card*.svg`) come from `scripts/build_readme_cards.py`; change that script, not the files. Needs Chrome, and Pillow from the conda env:
+The README pictures in `.github/assets/demos/` and `.github/assets/screenshots/` are recorded from the study guides. After a change to a pictured figure, record them again and look at each one; no picture may show the statement of an NTU problem. The entrance cards in `.github/assets/cards/` come from `scripts/readme/build_readme_cards.py`; change that script, not the files. `--only` takes names such as `demos/poles`. Needs Chrome, and Pillow from the conda env:
 
 ```
-node scripts/capture_readme_media.js [--only <name,name>] [--python <python>]
+node scripts/readme/capture_readme_media.js [--only <name,name>] [--python <python>]
 ```
 
 The other tooling is poppler (for rendering pages), the text-layer extractor, the caption segmenter and scanner, and their conda env.
@@ -40,7 +40,7 @@ The other tooling is poppler (for rendering pages), the text-layer extractor, th
 - Dump a PDF's embedded text layer as a reading aid (not a final transcription; it garbles math and is empty for image-only slides):
 
   ```
-  python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
+  python scripts/materials/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
   ```
 
   - `--slides`: label each PDF page as two slides, for 2-per-page slide handouts.
@@ -50,12 +50,12 @@ The other tooling is poppler (for rendering pages), the text-layer extractor, th
 - Split a Media Gallery word-level caption JSON into transcript blocks and a screenshot plan (standard library only; every threshold is an argument, the values in use are in `docs/lecture-recordings.md`):
 
   ```
-  python scripts/caption_segments.py <week-NN-captions.json> <scratch-dir> --label "Week NN" --segment-seconds S --frame-interval S --pause-seconds S --skip-gap-seconds S --min-frame-spacing S --low-confidence N --anchor-window S --anchor-min-confidence N --anchor-min-length N --anchor-max-count N
+  python scripts/materials/caption_segments.py <week-NN-captions.json> <scratch-dir> --label "Week NN" --segment-seconds S --frame-interval S --pause-seconds S --skip-gap-seconds S --min-frame-spacing S --low-confidence N --anchor-window S --anchor-min-confidence N --anchor-min-length N --anchor-max-count N
   ```
 - Scan caption JSON files for keywords (exam remarks, with time and context) and count topic terms per file:
 
   ```
-  python scripts/caption_scan.py <out.md> <week-NN-captions.json>... --keywords K1,K2 --topics T1,T2 --window N --merge-seconds S --low-confidence N
+  python scripts/materials/caption_scan.py <out.md> <week-NN-captions.json>... --keywords K1,K2 --topics T1,T2 --window N --merge-seconds S --low-confidence N
   ```
 
 ## Content layout
@@ -100,6 +100,12 @@ The other tooling is poppler (for rendering pages), the text-layer extractor, th
 
 ## Layout
 
+- `scripts/`, by purpose, with nothing at its top: `checks/` (repository checks
+  that need no browser), `site/` (build and check the website), `readme/`
+  (README cards and pictures), `materials/` (transcription and caption tools),
+  `lib/` (modules that several scripts share).
+- `.github/assets/`, the pictures of the README files, by kind: `banner/`,
+  `cards/`, `demos/` (animations), `screenshots/`.
 - `AGENTS.md` (this file): instructions. Tools that do not read it get a
   thin adapter that imports it, never a copy; `CLAUDE.md` holds only the
   `@AGENTS.md` import.

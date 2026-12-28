@@ -21,10 +21,10 @@
 检查只需要 Python 3 和 Node.js，不需要 conda 环境：
 
 ```sh
-python scripts/check_repo.py
-node scripts/check_math.js
-node scripts/check_trainer.js
-python scripts/build_readme_cards.py --check
+python scripts/checks/check_repo.py
+node scripts/checks/check_math.js
+node scripts/checks/check_trainer.js
+python scripts/readme/build_readme_cards.py --check
 ```
 
 CI 还会用学习指南构建网站，并在 Chrome 中打开每个页面。如需自己运行，见 `AGENTS.md`（Commands）。

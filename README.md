@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
-  <img alt="ntu-learn-ee7204" src=".github/assets/banner-light.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner/light.svg">
+  <img alt="ntu-learn-ee7204" src=".github/assets/banner/light.svg" width="640">
 </picture>
 
 <h1>📚 NTULearn EE7204 Course Workspace</h1>
@@ -23,15 +23,15 @@
 <p>🌐 <b>English</b> | <a href="docs/i18n/README.zh-CN.md">简体中文</a></p>
 
 <p><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/guides-card-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset=".github/assets/guides-card-light.svg">
-  <img alt="Open the study guides: 10 chapters, 54 practice problems, 3 timed past papers" src=".github/assets/guides-card-light.svg" width="600">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/cards/guides-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/cards/guides-light.svg">
+  <img alt="Open the study guides: 10 chapters, 54 practice problems, 3 timed past papers" src=".github/assets/cards/guides-light.svg" width="600">
 </picture></a></p>
 
 <table>
   <tr>
-    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-04-stability.html#pole-widget"><img alt="A pole pair moves right across the imaginary axis; the response decays, then oscillates, then grows" src=".github/assets/demo-poles.gif"></a></td>
-    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11&s=s6"><img alt="Trajectories on a bowl: inside the unit circle they slide to the equilibrium, outside they escape" src=".github/assets/demo-attraction.gif"></a></td>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-04-stability.html#pole-widget"><img alt="A pole pair moves right across the imaginary axis; the response decays, then oscillates, then grows" src=".github/assets/demos/poles.gif"></a></td>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11&s=s6"><img alt="Trajectories on a bowl: inside the unit circle they slide to the equilibrium, outside they escape" src=".github/assets/demos/attraction.gif"></a></td>
   </tr>
   <tr>
     <td align="center"><b>Move a pole</b>, watch stability change</td>
@@ -57,9 +57,9 @@ A student's study archive for EE7204 Linear Systems at Nanyang Technological Uni
 
 <table>
   <tr>
-    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-05-controllability-and-observability.html#pbh"><img alt="Five numbered steps of the PBH test for controllability and observability" src=".github/assets/shot-chapter.png"></a></td>
-    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="Six linked steps that solve a stability question, with the ones to master outlined in yellow" src=".github/assets/shot-map.png"></a></td>
-    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="Cards of Chapters 1 to 6, each with its final-exam level" src=".github/assets/shot-home.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-05-controllability-and-observability.html#pbh"><img alt="Five numbered steps of the PBH test for controllability and observability" src=".github/assets/screenshots/chapter.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="Six linked steps that solve a stability question, with the ones to master outlined in yellow" src=".github/assets/screenshots/map.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="Cards of Chapters 1 to 6, each with its final-exam level" src=".github/assets/screenshots/home.png"></a></td>
   </tr>
   <tr>
     <td align="center"><b>Recipes</b> for each question type</td>
@@ -110,7 +110,7 @@ pdftoppm -r 150 -png -f N -l N <source.pdf> <scratch-prefix>
 Dump a PDF's embedded text layer as a reading aid (not a final transcription):
 
 ```sh
-python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
+python scripts/materials/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
 ```
 
 The full procedure is in [docs/pdf-transcription.md](docs/pdf-transcription.md).

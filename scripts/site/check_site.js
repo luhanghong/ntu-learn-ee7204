@@ -4,13 +4,13 @@
 // that was not built, or a link that leaves the site for a local path. The exam trainer must
 // also open a problem from its address. Needs Node.js 22 or later and Chrome; no packages.
 //
-// Usage: node scripts/check_site.js <site folder> [Chrome executable]
+// Usage: node scripts/site/check_site.js <site folder> [Chrome executable]
 "use strict";
 const fs = require("fs");
 const http = require("http");
 const os = require("os");
 const path = require("path");
-const { withChrome } = require("./chrome.js");
+const { withChrome } = require("../lib/chrome.js");
 
 const PREFIX = "/ntu-learn-ee7204/";
 const WIDTHS = [1340, 390];

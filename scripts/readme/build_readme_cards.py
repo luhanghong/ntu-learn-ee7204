@@ -1,12 +1,12 @@
 """Write the entrance cards of the README and its Chinese translation. Standard library only.
 
 Counts the chapter guides, trainer problems and past papers in the study guides, then writes
-the four cards in .github/assets/ (two languages, light and dark) and the alternative text of
+the four cards in .github/assets/cards/ (two languages, light and dark) and the alternative text of
 the card in both README files. The output depends on the repository alone, so it is the same
 on every computer.
 
-Usage: python scripts/build_readme_cards.py            write the files that changed
-       python scripts/build_readme_cards.py --check    write nothing; exit code 1 when a file is out of date
+Usage: python scripts/readme/build_readme_cards.py            write the files that changed
+       python scripts/readme/build_readme_cards.py --check    write nothing; exit code 1 when a file is out of date
 """
 
 import math
@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 GUIDES = ROOT / "course-materials/06-study-guides"
 COUNTED = {
     "chapters": "chapters/chapter-*.html",
@@ -84,7 +84,7 @@ def build():
     files = {}
     for language in LANGUAGES:
         facts = [fact.format(**counts) for fact in language["facts"]]
-        name = ".github/assets/guides-card" + language["suffix"]
+        name = ".github/assets/cards/guides" + language["suffix"]
         for mode, (fill, line) in MODES.items():
             files[f"{name}-{mode}.svg"] = CARD.format(
                 title=escape(language["title"]), facts=escape(language["separator"].join(facts)),
@@ -118,7 +118,7 @@ def main():
     for name in changed:
         print(("ERROR out of date: " if check else "wrote ") + name)
     if check:
-        print("FAIL: run python scripts/build_readme_cards.py" if changed else "PASS")
+        print("FAIL: run python scripts/readme/build_readme_cards.py" if changed else "PASS")
     return 1 if check and changed else 0
 
 

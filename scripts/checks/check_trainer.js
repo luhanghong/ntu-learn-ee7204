@@ -3,13 +3,13 @@
 // UI labels, animation parameters and their formulas, and leftovers such as placeholders.
 // A WARN line is a hint and does not fail the check.
 //
-// Usage: node scripts/check_trainer.js    (exit code 1 when a check fails)
+// Usage: node scripts/checks/check_trainer.js    (exit code 1 when a check fails)
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const root = path.resolve(__dirname, "../course-materials/06-study-guides");
+const root = path.resolve(__dirname, "../../course-materials/06-study-guides");
 const A = path.join(root, "assets");
 const PAGE_DIR = path.join(root, "exam-prep"); // links in the data files resolve from exam-trainer.html
 const katex = require(path.join(A, "third-party/katex/katex.min.js"));

@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../.github/assets/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/banner-light.svg">
-  <img alt="ntu-learn-ee7204" src="../../.github/assets/banner-light.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../.github/assets/banner/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/banner/light.svg">
+  <img alt="ntu-learn-ee7204" src="../../.github/assets/banner/light.svg" width="640">
 </picture>
 
 <h1>📚 NTULearn EE7204 课程工作区</h1>
@@ -23,15 +23,15 @@
 <p>🌐 <a href="../../README.md">English</a> | <b>简体中文</b></p>
 
 <p><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../.github/assets/guides-card-zh-cn-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/guides-card-zh-cn-light.svg">
-  <img alt="打开学习指南：10 章指南、54 道大题训练、3 份计时往年试卷" src="../../.github/assets/guides-card-zh-cn-light.svg" width="600">
+  <source media="(prefers-color-scheme: dark)" srcset="../../.github/assets/cards/guides-zh-cn-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/cards/guides-zh-cn-light.svg">
+  <img alt="打开学习指南：10 章指南、54 道大题训练、3 份计时往年试卷" src="../../.github/assets/cards/guides-zh-cn-light.svg" width="600">
 </picture></a></p>
 
 <table>
   <tr>
-    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-04-stability.html#pole-widget"><img alt="极点对向右越过虚轴，响应从衰减变为等幅振荡，再变为发散" src="../../.github/assets/demo-poles.gif"></a></td>
-    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11&s=s6"><img alt="碗面上的轨迹：单位圆内的滑向平衡点，圆外的逃逸" src="../../.github/assets/demo-attraction.gif"></a></td>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-04-stability.html#pole-widget"><img alt="极点对向右越过虚轴，响应从衰减变为等幅振荡，再变为发散" src="../../.github/assets/demos/poles.gif"></a></td>
+    <td width="50%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11&s=s6"><img alt="碗面上的轨迹：单位圆内的滑向平衡点，圆外的逃逸" src="../../.github/assets/demos/attraction.gif"></a></td>
   </tr>
   <tr>
     <td align="center"><b>移动极点</b>，看稳定性如何变化</td>
@@ -57,9 +57,9 @@
 
 <table>
   <tr>
-    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-05-controllability-and-observability.html#pbh"><img alt="PBH 能控性与能观性判据的五个步骤" src="../../.github/assets/shot-chapter.png"></a></td>
-    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="一道稳定性题目的六步解题逻辑，必须掌握的步骤用黄框标出" src="../../.github/assets/shot-map.png"></a></td>
-    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="第 1 到 6 章的卡片，每张标有期末考查等级" src="../../.github/assets/shot-home.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/chapters/chapter-05-controllability-and-observability.html#pbh"><img alt="PBH 能控性与能观性判据的五个步骤" src="../../.github/assets/screenshots/chapter.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/exam-prep/exam-trainer.html#p=l05-ex5-11"><img alt="一道稳定性题目的六步解题逻辑，必须掌握的步骤用黄框标出" src="../../.github/assets/screenshots/map.png"></a></td>
+    <td width="33%"><a href="https://luhanghong.github.io/ntu-learn-ee7204/"><img alt="第 1 到 6 章的卡片，每张标有期末考查等级" src="../../.github/assets/screenshots/home.png"></a></td>
   </tr>
   <tr>
     <td align="center">每类题型的<b>解题套路</b></td>
@@ -110,7 +110,7 @@ pdftoppm -r 150 -png -f N -l N <source.pdf> <scratch-prefix>
 导出 PDF 内嵌文本层作为阅读辅助（不是最终转录）：
 
 ```sh
-python scripts/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
+python scripts/materials/extract_text_pdf_to_md.py <source.pdf> <output.md> --course "<course>" --content-item "<item title>" [--course-part "<part> (<lecturer>)"] [--term-note "<note>"] [--slides]
 ```
 
 完整流程见 [docs/pdf-transcription.md](../../docs/pdf-transcription.md)。

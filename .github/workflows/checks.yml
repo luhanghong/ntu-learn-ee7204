@@ -24,13 +24,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Links, ASCII, source hashes, Python syntax
-        run: python3 scripts/check_repo.py
+        run: python3 scripts/checks/check_repo.py
       - name: Formulas and page scripts
         if: ${{ !cancelled() }}
-        run: node scripts/check_math.js
+        run: node scripts/checks/check_math.js
       - name: Exam trainer data
         if: ${{ !cancelled() }}
-        run: node scripts/check_trainer.js
+        run: node scripts/checks/check_trainer.js
       - name: README cards
         if: ${{ !cancelled() }}
-        run: python3 scripts/build_readme_cards.py --check
+        run: python3 scripts/readme/build_readme_cards.py --check

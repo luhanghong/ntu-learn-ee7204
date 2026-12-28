@@ -8,7 +8,7 @@ For each caption file this writes a Markdown section with:
   a recording covers.
 
 Usage example (values are arguments, nothing is hard-coded):
-  python scripts/caption_scan.py out.md week-02/week-02-captions.json week-03/week-03-captions.json \
+  python scripts/materials/caption_scan.py out.md week-02/week-02-captions.json week-03/week-03-captions.json \
     --keywords exam,quiz,assignment --topics jordan,lyapunov,coprime --window 25 \
     --merge-seconds 20 --low-confidence 50
 """

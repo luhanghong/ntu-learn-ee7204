@@ -9,7 +9,7 @@ conversion: screen captures of the lecture-screen half of the video at the plann
 
 # Week 1 lecture recording: screen record
 
-> What the lecture screen showed in the Week 1 recording, sampled about every 50 s of speech (plan: `scripts/caption_segments.py`, see `docs/lecture-recordings.md`). Each frame names the matching page of [lecture-01-02-introduction-to-dynamical-systems.md](../../01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.md) and transcribes everything shown that the PDF does not contain: the lecturer's red pen ink (underlines, circles, worked lines), extra slides and other windows. "player" is the time the player actually showed. Ink is erased when the slide changes, and ink written and erased between two frames is not captured. Unreadable parts are marked `<!-- uncertain: ... -->`.
+> What the lecture screen showed in the Week 1 recording, sampled about every 50 s of speech (plan: `scripts/materials/caption_segments.py`, see `docs/lecture-recordings.md`). Each frame names the matching page of [lecture-01-02-introduction-to-dynamical-systems.md](../../01-lecture-notes/01-introduction-to-dynamical-systems/lecture-01-02-introduction-to-dynamical-systems.md) and transcribes everything shown that the PDF does not contain: the lecturer's red pen ink (underlines, circles, worked lines), extra slides and other windows. "player" is the time the player actually showed. Ink is erased when the slide changes, and ink written and erased between two frames is not captured. Unreadable parts are marked `<!-- uncertain: ... -->`.
 
 ### F001 target 0:00:00, player 0:00:02
 - view: software

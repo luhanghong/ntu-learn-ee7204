@@ -1,12 +1,13 @@
 // Record the README pictures from the study guides, so they can be made again after a page
-// changes: two short animations and three screenshots, written to .github/assets/.
+// changes: two short animations and three screenshots, written to demos/ and screenshots/ in
+// .github/assets/.
 //
 // The animations run on virtual time: the page's animation clock moves only when a frame is
 // taken, so a slow computer gives the same motion. With the same Chrome, Pillow and fonts, a
 // second run gives the same files byte for byte. Only self-made figures are framed; keep
 // statements of NTU problems out of every picture.
 //
-// Usage: node scripts/capture_readme_media.js [--only name,name] [--python python] [Chrome executable]
+// Usage: node scripts/readme/capture_readme_media.js [--only name,name] [--python python] [Chrome executable]
 // Needs Chrome, and Pillow in the given Python (it is in environment.yml).
 "use strict";
 const fs = require("fs");
@@ -14,9 +15,9 @@ const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { pathToFileURL } = require("url");
-const { withChrome } = require("./chrome.js");
+const { withChrome } = require("../lib/chrome.js");
 
-const ROOT = path.resolve(__dirname, "..");
+const ROOT = path.resolve(__dirname, "../..");
 const GUIDES = path.join(ROOT, "course-materials/06-study-guides");
 const OUT = path.join(ROOT, ".github/assets");
 const PAGE_TIMEOUT = 20000;
@@ -68,7 +69,7 @@ function play(frames) {
 const PICTURES = {
   // Drag the pole pair across the imaginary axis: decay, constant oscillation, growth. The page
   // rescales the response to fit; here its axis stays fixed, so that growth leaves the plot.
-  "demo-poles": {
+  "demos/poles": {
     page: "chapters/chapter-04-stability.html",
     ready: "!!document.querySelector('#pm-read .badge') && !!document.querySelector('#pm-read .katex')",
     setup: `(() => {
@@ -101,7 +102,7 @@ const PICTURES = {
   // Inside the unit circle every trajectory slides to the equilibrium; outside, it escapes.
   // The scene is the page's own (lecture Example 5.11). Only the look is set for a small
   // picture: camera, a brighter bowl, line colors that stand out on it, and thicker lines.
-  "demo-attraction": {
+  "demos/attraction": {
     page: "exam-prep/exam-trainer.html#p=l05-ex5-11",
     ready: "!!(window.TRAINER_ANIM && window.TRAINER && TRAINER.reg.problems['l05-ex5-11'])",
     setup: `(async () => {
@@ -125,7 +126,7 @@ const PICTURES = {
     frames: [...play(8), { run: "__show(2)", ms: 0 }, ...play(45)]
   },
   // The recipe of one question type: the way every chapter page is built.
-  "shot-chapter": {
+  "screenshots/chapter": {
     page: "chapters/chapter-05-controllability-and-observability.html",
     ready: "document.querySelectorAll('ol.recipe .katex').length > 5",
     setup: `(() => {
@@ -138,7 +139,7 @@ const PICTURES = {
     })()`
   },
   // The solution map alone: the pane beside it on the page shows the problem statement.
-  "shot-map": {
+  "screenshots/map": {
     page: "exam-prep/exam-trainer.html#p=l05-ex5-11",
     ready: "document.querySelectorAll('.mm-node').length > 3",
     size: { width: 480, height: 300, scale: 2.5 },
@@ -150,7 +151,7 @@ const PICTURES = {
       await new Promise((r) => setTimeout(r, 300));
     })()`
   },
-  "shot-home": {
+  "screenshots/home": {
     page: "index.html",
     ready: "document.querySelectorAll('main .map a').length > 6",
     setup: `(() => {
@@ -200,7 +201,7 @@ async function capture(browser, name, folder) {
     for (let i = 0; i < (step.run ? step.repeat || 1 : 0); i += 1) { await run(step.run + "; 0"); }
     if (!step.ms && !step.still) { continue; }
     const { data } = await send("Page.captureScreenshot", { format: "png", clip });
-    const file = path.join(folder, name + "-" + String(frames.length).padStart(3, "0") + ".png");
+    const file = path.join(folder, path.basename(name) + "-" + String(frames.length).padStart(3, "0") + ".png");
     fs.writeFileSync(file, Buffer.from(data, "base64"));
     frames.push({ file, ms: step.ms });
   }
